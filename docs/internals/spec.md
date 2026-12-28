@@ -48,10 +48,10 @@ Look for these yourself in `git diff spec/`:
 These look like gaps and are the design:
 
 - **No type for each error.** They are all `APIException`, and a code we don't know still reaches the caller as `RawApiError`.
-- **No type for each Connect response.** Three generic envelopes model them all ([why](connect.md#envelopes)).
+- **No type for each Connect response.** Three generic envelopes model every JSON:API one ([why](connect.md#envelopes)).
 - **A Connect type under another name.** `RenamedTypes` in [`ConnectCheck.cs`](../../tools/AppleSpec/ConnectCheck.cs) lists them.
 - **Members Apple doesn't have.** The `…Utc` companions to its millisecond timestamps, `_Unmapped`, `LocalTesting`, and the paging and upload helpers are ours.
 
 ## Deprecations
 
-Apple's OpenAPI document leaves `deprecated` off many operations that its documentation pages deprecate, so `check` reads both for Connect. Apple also flags a request type and not the types nested in it, and we mark those too.
+Apple's OpenAPI document leaves `deprecated` off many operations that its documentation pages deprecate, so `check` reads both for Connect. Some properties are deprecated only in their description, with no flag anywhere, and `check` reads the sentence Apple opens those with. Apple also flags a request type and not the types nested in it, and we mark those too.

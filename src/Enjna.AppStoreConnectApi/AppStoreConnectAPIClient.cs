@@ -34,6 +34,9 @@ public partial class AppStoreConnectAPIClient : IDisposable
     internal static readonly JsonSerializerOptions JsonOptions = new()
     {
         DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        // Each frame of a diagnostic log's call stack nests two levels deeper, and the default of 64
+        // rejects a stack of about 30 frames.
+        MaxDepth = 1024,
         TypeInfoResolver = new DefaultJsonTypeInfoResolver
         {
             Modifiers = { AttributeChangeSet.ConfigureChangeTracking }
@@ -240,13 +243,14 @@ public partial class AppStoreConnectAPIClient : IDisposable
         Dictionary<string, string[]>? queryParameters,
         object? body,
         bool parseResponse,
+        string accept = "application/json",
         CancellationToken cancellationToken = default)
     {
         using var response = await SendRequestAsync(
                 url: BuildRequestUrl(path, queryParameters),
                 method: method,
                 body: body,
-                accept: "application/json",
+                accept: accept,
                 cancellationToken: cancellationToken)
             .ConfigureAwait(false);
 

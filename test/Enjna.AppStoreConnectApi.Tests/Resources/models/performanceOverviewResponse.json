@@ -1,0 +1,181 @@
+{
+  "version": "2.0",
+  "appMetadata": {
+    "bundleId": "com.example.app",
+    "appId": "1234567890",
+    "latestVersion": "2.0",
+    "platform": "iOS"
+  },
+  "insights": {
+    "regressions": [
+      {
+        "metricCategory": "BATTERY",
+        "latestVersion": "2.0",
+        "metric": "onScreen",
+        "summaryString": "On-screen battery use trended up.",
+        "referenceVersions": [
+          "1.8",
+          "1.9"
+        ],
+        "maxLatestVersionValue": 0.24,
+        "subSystemLabel": "Display",
+        "highImpact": true,
+        "populations": [
+          {
+            "deltaPercentage": 12.5,
+            "percentile": "percentile.fifty",
+            "summaryString": "Increased 12.5% across iPhone (All)",
+            "referenceAverageValue": 0.21,
+            "latestVersionValue": 0.24,
+            "device": "all_iphones"
+          }
+        ]
+      }
+    ],
+    "trendingUp": [
+      {
+        "metricCategory": "HANG",
+        "latestVersion": "2.0",
+        "metric": "hangRate",
+        "summaryString": "Hang rate is improving.",
+        "referenceVersions": [
+          "1.8",
+          "1.9"
+        ],
+        "maxLatestVersionValue": 0.24,
+        "subSystemLabel": "Main thread",
+        "highImpact": true,
+        "populations": [
+          {
+            "deltaPercentage": 12.5,
+            "percentile": "percentile.fifty",
+            "summaryString": "Increased 12.5% across iPhone (All)",
+            "referenceAverageValue": 0.21,
+            "latestVersionValue": 0.24,
+            "device": "all_iphones"
+          }
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "identifier": "batteryUsage",
+      "displayName": "Battery Usage",
+      "sections": [
+        {
+          "identifier": "onScreen",
+          "displayName": "On-Screen",
+          "relevanceScore": 0.75,
+          "sortOrder": 8,
+          "unit": {
+            "identifier": "percent",
+            "displayName": "%"
+          },
+          "datasets": [
+            {
+              "filterCriteria": {
+                "percentile": "percentile.fifty",
+                "device": "all_iphones",
+                "deviceMarketingName": "All iPhones"
+              },
+              "points": [
+                {
+                  "version": "2.0",
+                  "value": 0.24,
+                  "errorMargin": 0.05,
+                  "percentageBreakdown": [
+                    {
+                      "value": 60,
+                      "subSystemLabel": "Display"
+                    },
+                    {
+                      "value": 40,
+                      "subSystemLabel": "Networking"
+                    }
+                  ]
+                }
+              ],
+              "recommendedMetricGoal": {
+                "value": 0.2,
+                "detail": "Based on similar apps."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "signatures": {
+    "topHangPoint": [
+      {
+        "signatureId": "hang-1",
+        "signature": "ExampleApp: -[Feed reload] + 23",
+        "count": 42,
+        "weight": 0.61,
+        "sourceFile": "Feed.m",
+        "lineNumber": 120,
+        "trendInfo": "UP",
+        "metricsSummary": {
+          "referenceVersions": [
+            {
+              "version": "1.9",
+              "value": 0.4
+            },
+            {
+              "version": "2.0",
+              "value": 0.61
+            }
+          ]
+        }
+      }
+    ],
+    "topLaunchPoint": [
+      {
+        "signatureId": "launch-1",
+        "signature": "ExampleApp: main + 8",
+        "count": 42,
+        "weight": 0.61,
+        "sourceFile": "main.m",
+        "lineNumber": 14,
+        "trendInfo": "DOWN",
+        "metricsSummary": {
+          "referenceVersions": [
+            {
+              "version": "1.9",
+              "value": 0.4
+            },
+            {
+              "version": "2.0",
+              "value": 0.61
+            }
+          ]
+        }
+      }
+    ],
+    "topDiskWritePoint": [
+      {
+        "signatureId": "disk-1",
+        "signature": "ExampleApp: -[Store save] + 100",
+        "count": 42,
+        "weight": 0.61,
+        "sourceFile": "Store.m",
+        "lineNumber": 77,
+        "trendInfo": "UNDEFINED",
+        "metricsSummary": {
+          "referenceVersions": [
+            {
+              "version": "1.9",
+              "value": 0.4
+            },
+            {
+              "version": "2.0",
+              "value": 0.61
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "telemetryIdentifier": "7d1c9f2e-3b52-4f0c-9d0a-8a1f5a1f7c11"
+}

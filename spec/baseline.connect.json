@@ -278,6 +278,16 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/perfPowerMetrics",
+      "method": "GetPerfPowerMetricsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/performanceOverviews",
+      "method": "GetPerformanceOverviewForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/preReleaseVersions",
       "method": "ListPrereleaseVersionsForAppAsync"
     },
@@ -533,8 +543,18 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/builds/{id}/diagnosticSignatures",
+      "method": "ListDiagnosticSignaturesForBuildAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/builds/{id}/individualTesters",
       "method": "ListIndividualTestersForBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/perfPowerMetrics",
+      "method": "GetPerfPowerMetricsForBuildAsync"
     },
     {
       "verb": "GET",
@@ -550,6 +570,11 @@
       "verb": "POST",
       "path": "/v1/builds/{id}/relationships/betaGroups",
       "method": "AddBetaGroupsToBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/diagnosticSignatures",
+      "method": "ListDiagnosticSignatureIdsForBuildAsync"
     },
     {
       "verb": "DELETE",
@@ -585,6 +610,11 @@
       "verb": "GET",
       "path": "/v1/customerReviews/{id}/response",
       "method": "GetResponseForCustomerReviewAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/diagnosticSignatures/{id}/logs",
+      "method": "GetLogsForDiagnosticSignatureAsync"
     },
     {
       "verb": "GET",
