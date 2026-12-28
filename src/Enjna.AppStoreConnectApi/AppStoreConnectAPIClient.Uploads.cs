@@ -21,7 +21,7 @@ public partial class AppStoreConnectAPIClient
     /// <c>uploaded</c> set to <c>true</c>. Where the resource's update request also takes a
     /// <c>sourceFileChecksum</c>, such as an App Review screenshot, send the checksum from
     /// <see cref="ComputeSourceFileChecksum"/> with it. The v2 in-app purchase and subscription
-    /// images, and the images and videos of the asset library, take no checksum.
+    /// images, the Game Center images, and the images and videos of the asset library take no checksum.
     /// </summary>
     /// <remarks>
     /// The parts go one after another, and the first that fails throws. Until you commit the upload,
