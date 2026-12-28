@@ -567,13 +567,13 @@ public class AppAssetLibraryTests
         await AssertList("/v1/appEventLocalizations/1/placements", (client, token) => client.ListPlacementsForAppEventLocalizationAsync("1", query, token));
         await AssertList("/v1/appEventLocalizations/1/relationships/placements", (client, token) => client.ListPlacementIdsForAppEventLocalizationAsync("1", query, token));
 
-        await AssertRead("/v1/apps/1/assetLibrary?limit=5", (client, token) => client.GetAppAssetLibraryForAppAsync("1", query, token));
+        await AssertRead("/v1/apps/1/assetLibrary?fields[appAssetLibraries]=images", (client, token) => client.GetAppAssetLibraryForAppAsync("1", new AppStoreConnectQuery().Fields("appAssetLibraries", "images"), token));
         await AssertRead("/v1/apps/1/relationships/assetLibrary", (client, token) => client.GetAppAssetLibraryIdForAppAsync("1", token));
-        await AssertRead("/v1/appAssetLibraries/1?limit=5", (client, token) => client.GetAppAssetLibraryAsync("1", query, token));
-        await AssertRead("/v1/appAssetLibraryImages/1?limit=5", (client, token) => client.GetAppAssetLibraryImageAsync("1", query, token));
-        await AssertRead("/v1/appAssetLibraryVideos/1?limit=5", (client, token) => client.GetAppAssetLibraryVideoAsync("1", query, token));
-        await AssertRead("/v1/appAssetLibraryPlacements/1?limit=5", (client, token) => client.GetAppAssetLibraryPlacementAsync("1", query, token));
-        await AssertRead("/v1/appAssetLibraryRefData/1?limit=5", (client, token) => client.GetAppAssetLibraryRefDatumAsync("1", query, token));
+        await AssertRead("/v1/appAssetLibraries/1?fields[appAssetLibraries]=images", (client, token) => client.GetAppAssetLibraryAsync("1", new AppStoreConnectQuery().Fields("appAssetLibraries", "images"), token));
+        await AssertRead("/v1/appAssetLibraryImages/1?fields[appAssetLibraryImages]=category", (client, token) => client.GetAppAssetLibraryImageAsync("1", new AppStoreConnectQuery().Fields("appAssetLibraryImages", "category"), token));
+        await AssertRead("/v1/appAssetLibraryVideos/1?fields[appAssetLibraryVideos]=category", (client, token) => client.GetAppAssetLibraryVideoAsync("1", new AppStoreConnectQuery().Fields("appAssetLibraryVideos", "category"), token));
+        await AssertRead("/v1/appAssetLibraryPlacements/1?fields[appAssetLibraryPlacements]=mediaType", (client, token) => client.GetAppAssetLibraryPlacementAsync("1", new AppStoreConnectQuery().Fields("appAssetLibraryPlacements", "mediaType"), token));
+        await AssertRead("/v1/appAssetLibraryRefData/1?fields[appAssetLibraryRefData]=features", (client, token) => client.GetAppAssetLibraryRefDatumAsync("1", new AppStoreConnectQuery().Fields("appAssetLibraryRefData", "features"), token));
     }
 
     [Fact]

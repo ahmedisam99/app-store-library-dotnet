@@ -1,12 +1,11 @@
-using System;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
-using System.Threading;
 using System.Threading.Tasks;
 using Enjna.AppStoreConnectApi.Models;
 using Enjna.AppStoreConnectApi.Models.Enums;
 using Xunit;
+using static Enjna.AppStoreConnectApi.Tests.TestUtilities;
 
 namespace Enjna.AppStoreConnectApi.Tests;
 
@@ -15,11 +14,6 @@ namespace Enjna.AppStoreConnectApi.Tests;
 /// </summary>
 public class RetentionMessagingTests
 {
-    private const string BaseUrl = "https://api.appstoreconnect.apple.com";
-
-    private const string ListResponse =
-        """{"data":[{"type":"things","id":"first"}],"links":{"self":"https://api.appstoreconnect.apple.com/v1/self"}}""";
-
     [Fact]
     public async Task CreatesAMessage()
     {
@@ -270,13 +264,13 @@ public class RetentionMessagingTests
         await AssertList("/v1/retentionOffers/1/prices", (client, token) => client.ListPricesForRetentionOfferAsync("1", query, token));
         await AssertList("/v1/retentionOffers/1/relationships/prices", (client, token) => client.ListPriceIdsForRetentionOfferAsync("1", query, token));
 
-        await AssertRead("/v1/retentionMessages/1?limit=5", (client, token) => client.GetRetentionMessageAsync("1", query, token));
-        await AssertRead("/v1/retentionMessageVersions/1?limit=5", (client, token) => client.GetRetentionMessageVersionAsync("1", query, token));
-        await AssertRead("/v1/retentionMessageLocalizations/1?limit=5", (client, token) => client.GetRetentionMessageLocalizationAsync("1", query, token));
-        await AssertRead("/v1/retentionOffers/1?limit=5", (client, token) => client.GetRetentionOfferAsync("1", query, token));
-        await AssertRead("/v1/subscriptions/1/retentionMessage?limit=5", (client, token) => client.GetRetentionMessageForSubscriptionAsync("1", query, token));
+        await AssertRead("/v1/retentionMessages/1?fields[retentionMessages]=referenceName", (client, token) => client.GetRetentionMessageAsync("1", new AppStoreConnectQuery().Fields("retentionMessages", "referenceName"), token));
+        await AssertRead("/v1/retentionMessageVersions/1?fields[retentionMessageVersions]=state", (client, token) => client.GetRetentionMessageVersionAsync("1", new AppStoreConnectQuery().Fields("retentionMessageVersions", "state"), token));
+        await AssertRead("/v1/retentionMessageLocalizations/1?fields[retentionMessageLocalizations]=locale", (client, token) => client.GetRetentionMessageLocalizationAsync("1", new AppStoreConnectQuery().Fields("retentionMessageLocalizations", "locale"), token));
+        await AssertRead("/v1/retentionOffers/1?fields[retentionOffers]=referenceName", (client, token) => client.GetRetentionOfferAsync("1", new AppStoreConnectQuery().Fields("retentionOffers", "referenceName"), token));
+        await AssertRead("/v1/subscriptions/1/retentionMessage?fields[retentionMessages]=referenceName", (client, token) => client.GetRetentionMessageForSubscriptionAsync("1", new AppStoreConnectQuery().Fields("retentionMessages", "referenceName"), token));
         await AssertRead("/v1/subscriptions/1/relationships/retentionMessage", (client, token) => client.GetRetentionMessageIdForSubscriptionAsync("1", token));
-        await AssertRead("/v1/retentionMessageVersions/1/placement?limit=5", (client, token) => client.GetPlacementForRetentionMessageVersionAsync("1", query, token));
+        await AssertRead("/v1/retentionMessageVersions/1/placement?fields[appAssetLibraryPlacements]=mediaType", (client, token) => client.GetPlacementForRetentionMessageVersionAsync("1", new AppStoreConnectQuery().Fields("appAssetLibraryPlacements", "mediaType"), token));
         await AssertRead("/v1/retentionMessageVersions/1/relationships/placement", (client, token) => client.GetPlacementIdForRetentionMessageVersionAsync("1", token));
     }
 
@@ -297,49 +291,5 @@ public class RetentionMessagingTests
         var response = await client.GetRetentionMessageVersionAsync("1", cancellationToken: TestContext.Current.CancellationToken);
 
         Assert.Equal(RetentionMessageVersionState._Unmapped, response.Data.Attributes!.State);
-    }
-
-    private static void AssertSent(TestHttpMessageHandler handler, HttpMethod method, string path, string expectedBody)
-    {
-        Assert.Equal(method, handler.CapturedRequest!.Method);
-        Assert.Equal(BaseUrl + path, handler.CapturedRequest.RequestUri!.ToString());
-        TestUtilities.AssertJsonEquivalent(TestUtilities.ReadResourceAsString(expectedBody), handler.CapturedRequestBody);
-    }
-
-    private static async Task AssertList<T>(
-        string path,
-        Func<AppStoreConnectAPIClient, CancellationToken, Task<ResourceListResponse<T>>> call) where T : class
-    {
-        var (client, handler) = TestUtilities.GetClientWithBody(ListResponse);
-
-        var response = await call(client, TestContext.Current.CancellationToken);
-
-        Assert.Single(response.Data);
-        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
-        Assert.Equal(BaseUrl + path + "?limit=5", handler.CapturedRequest.RequestUri!.ToString());
-    }
-
-    private static async Task AssertRead<T>(
-        string path,
-        Func<AppStoreConnectAPIClient, CancellationToken, Task<ResourceResponse<T>>> call) where T : class
-    {
-        var (client, handler) = TestUtilities.GetClientWithBody("""{"data":{"type":"things","id":"first"}}""");
-
-        var response = await call(client, TestContext.Current.CancellationToken);
-
-        Assert.NotNull(response.Data);
-        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
-        Assert.Equal(BaseUrl + path, handler.CapturedRequest.RequestUri!.ToString());
-    }
-
-    private static async Task AssertDelete(string path, Func<AppStoreConnectAPIClient, CancellationToken, Task> call)
-    {
-        var (client, handler) = TestUtilities.GetClientWithJson(null, HttpStatusCode.NoContent);
-
-        await call(client, TestContext.Current.CancellationToken);
-
-        Assert.Equal(HttpMethod.Delete, handler.CapturedRequest!.Method);
-        Assert.Equal(BaseUrl + path, handler.CapturedRequest.RequestUri!.ToString());
-        Assert.Null(handler.CapturedRequestBody);
     }
 }
