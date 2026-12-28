@@ -54,4 +54,4 @@ These look like gaps and are the design:
 
 ## Deprecations
 
-Apple's OpenAPI document leaves `deprecated` off many operations that its documentation pages deprecate, so `check` reads both for Connect. Some properties are deprecated only in their description, with no flag anywhere, and `check` reads the sentence Apple opens those with. Apple also flags a request type and not the types nested in it, and we mark those too.
+Apple's OpenAPI document leaves `deprecated` off many operations that its documentation pages deprecate, and the pages leave it off some members that the OpenAPI document deprecates, so `check` reads both for Connect. Some members are deprecated only in their description, with no flag in either, and `check` reads the sentence Apple opens those with. Apple also flags a request type and not the types nested in it, and we mark those too.
