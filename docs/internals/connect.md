@@ -17,15 +17,17 @@ When Apple requires a filter, make it a parameter and add it with `SetRequiredFi
 
 Apple's OpenAPI document has a response type for each operation, and every JSON:API one is the same three shapes. `Resource<TAttributes>`, `ResourceResponse<T>` and `ResourceListResponse<T>` replace them, so a new resource needs its attributes, its requests and its enums, but no response type. An endpoint under `/relationships/` returns only types and IDs, so it uses the same envelopes with `ResourceIdentifier`.
 
+The matchmaking metrics use `ResourceListResponse` too, though their items aren't resources. Each item is the type Apple calls `…MetricResponse.Data`. Apple's reference and its example responses disagree on two values in there: a granularity is `PT15M` in one and `900` in the other, and a Boolean result is a string in one and a Boolean in the other. Both forms have to be read, so their converters stay. The examples also give each item a `type` that the reference doesn't list, and we don't keep it.
+
 Request types carry Apple's name with the dots removed: `ReviewSubmissionCreateRequest.Data.Attributes` is `ReviewSubmissionCreateRequestDataAttributes`. `check` matches types by that rule, and skips a class it can't match without a word. Where Apple's name would mislead, rename the class and add it to `RenamedTypes` in `ConnectCheck.cs`. Apple's `CustomerReviewResponse` is an envelope, for example, while ours is the developer's reply to a review.
+
+Apple sometimes splits the attributes of one resource into a type for each state, as it does for the images and videos of the App Asset Library. We keep one class with the attributes of all of them, so a state Apple adds later still decodes. `check` compares each of Apple's types with that class, through `AttributesVariant` in `ConnectCheck.cs`.
 
 ## Responses that aren't JSON:API
 
 The performance metrics, the performance overview and the diagnostic logs are plain documents. Each is modelled under Apple's own names, which start with a capital here (`xcodeMetrics` is `XcodeMetrics`), and none can be paged. Pass their media type as `accept:`, since Apple answers 406 to one an endpoint doesn't support.
 
 Apple's types for them are wrong in places. Where its own example or description shows a list and the type says a single value, `JsonSingleOrArrayConverter` reads both, because one mismatched type fails the whole response.
-
-Apple sometimes splits the attributes of one resource into a type for each state, as it does for the images and videos of the App Asset Library. We keep one class with the attributes of all of them, so a state Apple adds later still decodes. `check` compares each of Apple's types with that class, through `AttributesVariant` in `ConnectCheck.cs`.
 
 ## Partial updates
 
