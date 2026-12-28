@@ -40,6 +40,7 @@ Look for these yourself in `git diff spec/`:
 - **Deprecations in the server package.** `check` reads Apple's flags only for Connect.
 - **Query parameters.** Connect takes any through `AppStoreConnectQuery`, except those of the sales and finance reports, which are enums of our own. The server package names each one on its method or request type. In both, Apple can start requiring one that was optional.
 - **What an endpoint takes and returns.** `check` matches the route, not the types on it.
+- **A Connect class whose name matches none of Apple's types.** It is skipped without a word, so a field it lacks goes unseen. [`connect.md`](connect.md#envelopes) has the naming rule and what to do about an exception.
 - **Behavior described in prose.** Rate limits, required order, and rules on who may call are in Apple's changelogs and articles.
 
 ## False alarms
