@@ -1,0 +1,214 @@
+{
+  "id": "rest:app_store_server_api:post:groups-v1-transactions-{}-seats-{}-associate",
+  "title": "Associate Seat",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/Associate-Seat",
+  "slug": "appstoreserverapi/associate-seat",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Associate a customer with a claimed seat in a group subscription that uses developer-hosted invitations.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "POST",
+      "baseUrl": "https://api.storekit.apple.com/",
+      "path": "groups/v1/transactions/{originalTransactionId}/seats/{seatClaimId}/associate",
+      "parameters": [
+        "{originalTransactionId}",
+        "{seatClaimId}"
+      ]
+    },
+    {
+      "title": "Sandbox URL",
+      "method": "POST",
+      "baseUrl": "https://api.storekit-sandbox.apple.com/",
+      "path": "groups/v1/transactions/{originalTransactionId}/seats/{seatClaimId}/associate",
+      "parameters": [
+        "{originalTransactionId}",
+        "{seatClaimId}"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "in": "Path Parameters",
+      "name": "originalTransactionId",
+      "type": "originalTransactionId",
+      "typeId": "data:app_store_server_api:originalTransactionId",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The original transaction identifier of the group purchaser’s subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Path Parameters",
+      "name": "seatClaimId",
+      "type": "seatClaimId",
+      "typeId": "data:app_store_server_api:seatClaimId",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The identifier of the seat claim, which the `Claim-Seat` endpoint returns.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat"
+        ]
+      }
+    }
+  ],
+  "requestBody": {
+    "mimeType": "application/json",
+    "type": "AssociateSeatRequest",
+    "typeId": "data:app_store_server_api:AssociateSeatRequest",
+    "abstract": {
+      "text": "The request body that contains the app transaction identifier of the customer who occupies the seat.",
+      "refs": []
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "reason": "OK",
+      "mimeType": null,
+      "type": null,
+      "typeId": null,
+      "abstract": {
+        "text": "Request succeeded.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "(InvalidTransactionIdError | AppTransactionIdNotSupportedError | FamilyTransactionNotSupportedError | BundleTransactionIdNotSupportedError | TransactionNotDevManagedGroupError)",
+      "typeId": "data:app_store_server_api:InvalidTransactionIdError|data:app_store_server_api:AppTransactionIdNotSupportedError|data:app_store_server_api:FamilyTransactionNotSupportedError|data:app_store_server_api:BundleTransactionIdNotSupportedError|data:app_store_server_api:TransactionNotDevManagedGroupError",
+      "abstract": {
+        "text": "Invalid request. See the error code for more information.",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": null,
+      "type": null,
+      "typeId": null,
+      "abstract": {
+        "text": "The JSON Web Token (JWT) in the authorization header is invalid. For more information, see `generating-json-web-tokens-for-api-requests`.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/generating-json-web-tokens-for-api-requests"
+        ]
+      }
+    },
+    {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "SubscriptionNotActiveError",
+      "typeId": "data:app_store_server_api:SubscriptionNotActiveError",
+      "abstract": {
+        "text": "The subscription isn’t active.",
+        "refs": []
+      }
+    },
+    {
+      "status": 404,
+      "reason": "Not Found",
+      "mimeType": "application/json",
+      "type": "(OriginalTransactionIdNotFoundError | AppTransactionIdNotFoundError | SeatClaimIdNotFoundError)",
+      "typeId": "data:app_store_server_api:OriginalTransactionIdNotFoundError|data:app_store_server_api:AppTransactionIdNotFoundError|data:app_store_server_api:SeatClaimIdNotFoundError",
+      "abstract": {
+        "text": "The original transaction identifier, the app transaction identifier, or the seat claim identifier wasn’t found.",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "RateLimitExceededError",
+      "typeId": "data:app_store_server_api:RateLimitExceededError",
+      "abstract": {
+        "text": "The request exceeded the rate limit.",
+        "refs": []
+      }
+    },
+    {
+      "status": 500,
+      "reason": "Internal Server Error",
+      "mimeType": "application/json",
+      "type": "(GeneralInternalError | GeneralInternalRetryableError)",
+      "typeId": "data:app_store_server_api:GeneralInternalError|data:app_store_server_api:GeneralInternalRetryableError",
+      "abstract": {
+        "text": "Server error. Try again later.",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Call this endpoint only for an active group subscription that uses developer-hosted invitations, where the `invitationManagement` value in the purchaser’s transaction is `DEVELOPER`. Use it to tell the App Store which customer occupies a seat that you already claimed, when you learn the customer’s `appTransactionId` after the claim. Provide the `appTransactionId` in an `AssociateSeatRequest`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/appTransactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AssociateSeatRequest"
+          ]
+        },
+        {
+          "text": "If you know the customer’s `appTransactionId` when you claim the seat, include it in the `ClaimSeatRequest` instead; you don’t need to call this endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatRequest"
+          ]
+        },
+        {
+          "text": "Associating a customer with a seat doesn’t grant them access. You’re responsible for providing access to the subscription.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatRequest",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AssociateSeatRequest"
+      ]
+    }
+  ]
+}

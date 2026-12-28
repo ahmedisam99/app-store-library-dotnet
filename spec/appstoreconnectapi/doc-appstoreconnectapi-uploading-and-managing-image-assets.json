@@ -1,0 +1,326 @@
+{
+  "id": "doc:appstoreconnectapi/uploading-and-managing-image-assets",
+  "title": "Uploading and managing image assets",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+  "slug": "appstoreconnectapi/uploading-and-managing-image-assets",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Reserve, upload, and commit an image to your app’s asset library, then update, archive, or delete it.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " Asset library commits take `uploaded` alone. Unlike the deprecated `appScreenshots` flow, there’s no `sourceFileChecksum` attribute to send. App Store Connect validates the transfer against the `fileSize` you declared in the reservation, so the commit fails if the bytes received don’t match.",
+        "refs": []
+      }
+    },
+    {
+      "style": "important",
+      "prose": {
+        "text": " Deleting an asset doesn’t cascade to its placements. Delete every placement that uses the image first, or the request returns a 409 with the code `STATE_ERROR.ASSET_HAS_PLACEMENTS` and the detail `The asset cannot be deleted while placements still use it. Delete those placements first.`",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "An asset library image is a reusable image you upload once and place across your App Store surfaces. Uploading one follows the same reserve-upload-commit pattern as other App Store Connect assets: you create a reservation that returns upload operations, transfer the bytes to those URLs, then commit the reservation so App Store Connect can process the file. This article walks through that workflow and the management operations that follow.",
+          "refs": []
+        },
+        {
+          "text": "For the shared four-step asset delivery model, see `uploading-assets-to-app-store-connect`. For the broader asset library concept, see `understanding-the-app-asset-library`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-assets-to-app-store-connect",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Confirm specifications before you begin",
+      "paragraphs": [
+        {
+          "text": "Find your app’s asset library and confirm the image specifications:",
+          "refs": []
+        },
+        {
+          "text": "Image specifications state exact dimensions, not ranges. Resize your file to match a specification before you reserve it; App Store Connect matches the file you upload against the catalog during processing.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read the library with `GET /v1/apps/{id}/assetLibrary` (`GET-v1-apps-_id_-assetLibrary`) and note the returned `appAssetLibraries` `id`. You relate every image you upload to this library.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_-assetLibrary"
+          ]
+        },
+        {
+          "text": "Query the reference data with `GET /v1/appAssetLibraryRefData` (`GET-v1-appAssetLibraryRefData`) to read the valid `imageSpecs` (dimensions, aspect ratios, allowed file extensions, and maximum file sizes) for the placement types you’re targeting. For more information about specifications, see `discovering-asset-specifications`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Reserve the image",
+      "paragraphs": [
+        {
+          "text": "Create the image with `POST /v1/appAssetLibraryImages` (`POST-v1-appAssetLibraryImages`). Supply the filename, the file size in bytes, and a category (`AppAssetLibraryAssetCategory`), and relate the image to your asset library. The `referenceName` attribute is optional and helps you identify the asset later.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryImages",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryAssetCategory"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryImages\",\n    \"attributes\": {\n      \"fileName\": \"ync-menu-6-9.png\",\n      \"fileSize\": 14619,\n      \"category\": \"APP_SCREENSHOTS_AND_PREVIEWS\",\n      \"referenceName\": \"Menu screen — iPhone 6.9\\\"\"\n    },\n    \"relationships\": {\n      \"assetLibrary\": {\n        \"data\": {\n          \"type\": \"appAssetLibraries\",\n          \"id\": \"1234567890\"\n        }\n      }\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "A successful response returns the image `id`, a `state` of `AWAITING_UPLOAD`, and an `uploadOperations` array. Each operation specifies the HTTP `method`, `url`, `length`, `offset`, and `requestHeaders` to use when you transfer the bytes:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryImages\",\n    \"id\": \"f4000005-e036-8f0b-8018-d259974bee61\",\n    \"attributes\": {\n      \"category\": \"APP_SCREENSHOTS_AND_PREVIEWS\",\n      \"createdDate\": \"2026-08-11T22:44:12.019637Z\",\n      \"lastModifiedDate\": \"2026-08-11T22:44:12.019637Z\",\n      \"fileName\": \"ync-menu-6-9.png\",\n      \"fileSize\": 14619,\n      \"imageAsset\": null,\n      \"referenceName\": \"Menu screen — iPhone 6.9\\\"\",\n      \"specId\": null,\n      \"state\": \"AWAITING_UPLOAD\",\n      \"stateDetails\": null,\n      \"uploadOperations\": [\n        {\n          \"method\": \"PUT\",\n          \"url\": \"https://store-030.blobstore.apple.com/...\",\n          \"length\": 14619,\n          \"offset\": 0,\n          \"requestHeaders\": [\n            { \"name\": \"Content-Type\", \"value\": \"image/png\" }\n          ]\n        }\n      ]\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "Note the `id`; you use it to upload, commit, and later manage the image. `imageAsset` and `specId` are `null` at this stage; App Store Connect fills both in after processing.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Upload the image",
+      "paragraphs": [
+        {
+          "text": "Transfer the file to the URLs from `uploadOperations`. For each operation, make an HTTP request using the specified `method`, `url`, and `requestHeaders`, and send the bytes from the given `offset` and `length` in the request body. Large files return multiple operations; upload the parts concurrently and in any order to improve performance. The upload URLs are unauthenticated and time-limited, so you don’t send a JSON Web Token (JWT), and you don’t share them.",
+          "refs": []
+        },
+        {
+          "text": "The image stays in `AWAITING_UPLOAD` while you transfer the parts.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Commit the upload",
+      "paragraphs": [
+        {
+          "text": "After every part uploads, commit the reservation with `PATCH /v1/appAssetLibraryImages/{id}` (`PATCH-v1-appAssetLibraryImages-_id_`) by setting `uploaded` to `true`:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appAssetLibraryImages-_id_"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryImages\",\n    \"id\": \"f4000005-e036-8f0b-8018-d259974bee61\",\n    \"attributes\": {\n      \"uploaded\": true\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  Asset library commits take `uploaded` alone. Unlike the deprecated `appScreenshots` flow, there’s no `sourceFileChecksum` attribute to send. App Store Connect validates the transfer against the `fileSize` you declared in the reservation, so the commit fails if the bytes received don’t match.",
+          "refs": []
+        },
+        {
+          "text": "The image moves to `UPLOAD_COMPLETE`, and processing begins.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Verify processing",
+      "paragraphs": [
+        {
+          "text": "Processing is asynchronous. Re-fetch the image with `GET /v1/appAssetLibraryImages/{id}` (`GET-v1-appAssetLibraryImages-_id_`) to check its `state`:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryImages-_id_"
+          ]
+        },
+        {
+          "text": "When processing succeeds, three attributes become readable. Here’s the example response, truncated for clarity:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"fileName\": \"ync-menu-6-9.png\",\n  \"state\": \"PREPARE_FOR_SUBMISSION\",\n  \"specId\": \"f56c777c-99ea-5760-97ae-27c5f8cbb884\",\n  \"imageAsset\": {\n    \"templateUrl\": \"https://is1.mzstatic.com/image/thumb/AOsFKpK1JfF_vrxSCSbIew/{w}x{h}bb.{f}\",\n    \"width\": 1290,\n    \"height\": 2796\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "`specId` is the specification to which App Store Connect matched your file, in this case the 1290×2796 iPhone screenshot specification. You never send `specId` yourself. Compare the returned value against the reference data to confirm your file landed on the specification you intended, because a file that matches a different specification limits which placement groups accept it.",
+          "refs": []
+        },
+        {
+          "text": "Read `imageAsset` for the processed image: substitute width, height, and format into `templateUrl` to render a thumbnail.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "`UPLOAD_COMPLETE`: App Store Connect received the file and is processing it.",
+          "refs": []
+        },
+        {
+          "text": "`PREPARE_FOR_SUBMISSION`: Processing succeeded and the image is ready to place.",
+          "refs": []
+        },
+        {
+          "text": "`FAILED`: Processing didn’t succeed. Read `stateDetails` for the reason, then delete the image and start over with a new reservation.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Update an image",
+      "paragraphs": [
+        {
+          "text": "Use `PATCH /v1/appAssetLibraryImages/{id}` (`PATCH-v1-appAssetLibraryImages-_id_`) to change an image’s `referenceName`. The image binary is immutable after commit; to change the picture, upload a new asset and replace the placements that use it.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appAssetLibraryImages-_id_"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryImages\",\n    \"id\": \"f4000005-e036-8f0b-8018-d259974bee61\",\n    \"attributes\": {\n      \"referenceName\": \"Menu screen (Fall 2026)\"\n    }\n  }\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Archive an image",
+      "paragraphs": [
+        {
+          "text": "To retire an image without removing its record, set `archived` to `true` with the same `PATCH` endpoint. Archiving moves the image to `ARCHIVED` and hides it from active use.",
+          "refs": []
+        },
+        {
+          "text": "Archiving works only on an approved asset. Archiving one that’s still in `PREPARE_FOR_SUBMISSION` returns a 409:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"errors\": [\n    {\n      \"status\": \"409\",\n      \"code\": \"STATE_ERROR.INVALID_ASSET_STATE\",\n      \"title\": \"The request cannot be fulfilled because of the state of another resource.\",\n      \"detail\": \"Only an approved asset can be archived.\"\n    }\n  ]\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Delete an image",
+      "paragraphs": [
+        {
+          "text": "To remove an image entirely, use `DELETE /v1/appAssetLibraryImages/{id}` (`DELETE-v1-appAssetLibraryImages-_id_`), which returns `204 No Content` on success.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appAssetLibraryImages-_id_"
+          ]
+        },
+        {
+          "text": "> **Important**\n>\n>  Deleting an asset doesn’t cascade to its placements. Delete every placement that uses the image first, or the request returns a 409 with the code `STATE_ERROR.ASSET_HAS_PLACEMENTS` and the detail `The asset cannot be deleted while placements still use it. Delete those placements first.`",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Find image placements",
+      "paragraphs": [
+        {
+          "text": "To see the placements that reuse an image, use `GET /v1/appAssetLibraryImages/{id}/placements` (`GET-v1-appAssetLibraryImages-_id_-placements`), or fetch just the relationship linkages with `GET /v1/appAssetLibraryImages/{id}/relationships/placements` (`GET-v1-appAssetLibraryImages-_id_-relationships-placements`).",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryImages-_id_-placements",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryImages-_id_-relationships-placements"
+          ]
+        },
+        {
+          "text": "This is also the check to run before a delete. Filter by surface, for example, `filter[appStoreVersionLocalization]`, or by `filter[placementType]` and `filter[placementGroup]` to narrow the results.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "List the images in your library",
+      "paragraphs": [
+        {
+          "text": "Read the whole library with `GET /v1/appAssetLibraries/{id}/images` (`GET-v1-appAssetLibraries-_id_-images`). Useful filters and sorts:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraries-_id_-images"
+          ]
+        },
+        {
+          "text": "Filtering on `filter[state]=AWAITING_UPLOAD` is a practical way to find abandoned reservations and clean them up.",
+          "refs": []
+        },
+        {
+          "text": "After your image reaches `PREPARE_FOR_SUBMISSION`, place it on a surface. For more information, see `placing-assets-on-your-app-store-surfaces`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "`filter[state]`: Find assets stuck in `AWAITING_UPLOAD`, or list only `APPROVED` ones.",
+          "refs": []
+        },
+        {
+          "text": "`filter[category]`, `filter[specId]`, `filter[referenceName]`, `filter[id]`.",
+          "refs": []
+        },
+        {
+          "text": "`sort` by `createdDate`, `lastModifiedDate`, or `referenceName`. Prefix with `-` to reverse.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Essentials",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library"
+      ]
+    }
+  ]
+}

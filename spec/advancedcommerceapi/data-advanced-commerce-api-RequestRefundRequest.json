@@ -6,7 +6,7 @@
   "framework": "advancedcommerceapi",
   "path": "/documentation/AdvancedCommerceAPI/RequestRefundRequest",
   "slug": "advancedcommerceapi/requestrefundrequest",
-  "introducedAt": "1.1",
+  "introducedAt": "1.3",
   "deprecated": null,
   "beta": false,
   "abstract": {
@@ -29,7 +29,7 @@
       "typeId": "data:advanced-commerce-api:currency",
       "required": false,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -39,12 +39,12 @@
     },
     {
       "in": null,
-      "name": "items",
-      "type": "[RequestRefundItem]",
-      "typeId": "data:advanced-commerce-api:RequestRefundItem",
+      "name": "refundItem",
+      "type": "RefundItem",
+      "typeId": "data:advanced-commerce-api:RefundItem",
       "required": true,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -57,9 +57,9 @@
       "name": "refundRiskingPreference",
       "type": "refundRiskingPreference",
       "typeId": "data:advanced-commerce-api:refundRiskingPreference",
-      "required": true,
+      "required": false,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -74,7 +74,7 @@
       "typeId": "data:advanced-commerce-api:RequestInfo",
       "required": true,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -89,7 +89,7 @@
       "typeId": "data:advanced-commerce-api:storefront",
       "required": false,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -130,7 +130,9 @@
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Request-Transaction-Refund",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundResponse",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundItem"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RefundItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundRequestV1"
       ]
     }
   ]

@@ -90,11 +90,7 @@
           ]
         },
         {
-          "text": "You use the API to select retention messages for customers in two ways:",
-          "refs": []
-        },
-        {
-          "text": "The system doesn’t display a retention message for a product in any locale that lacks a default retention message.",
+          "text": "Use the Retention Messaging API to select retention messages for customers in two ways:",
           "refs": []
         }
       ],
@@ -116,11 +112,11 @@
           "refs": []
         },
         {
-          "text": "By configuring default messages, which are text-based messages, with or without an image or bullet points, that apply to specific products and locales.",
+          "text": "Configure default retention messages. Default retention messages are text-based messages, with or without an image or bullet points, that apply to specific products and locales. Retention messages that you configure in App Store Connect take precedence over these default retention messages.",
           "refs": []
         },
         {
-          "text": "By choosing a retention message in real time, when you respond to a server-to-server call from the App Store server. You also configure default messages, which the system uses as a fallback if real-time calls fail for any reason.",
+          "text": "Choose a retention message in real time when you respond to a server-to-server call from the App Store server. Retention messages you select in real time take precedence over default retention messages and retention messages configured in App Store Connect.",
           "refs": []
         }
       ]
@@ -169,7 +165,7 @@
           "refs": []
         },
         {
-          "text": "The real-time call informs you about the subscription, including the original transaction ID, and the customer’s locale. You respond by selecting an appropriate preconfigured message for the system to display. You can choose from all the retention message types, including those with switch-plan or promotional offers.",
+          "text": "The real-time call informs you about the subscription, including the original transaction ID, and the customer’s locale. You respond by selecting an appropriate preconfigured message for the system to display. You can choose from all the retention message types, including those with switch-plan or promotional offers. You can also choose to present one of the messages you configured in App Store Connect.",
           "refs": []
         },
         {
@@ -185,9 +181,10 @@
           ]
         },
         {
-          "text": "Configure a default retention message for every product in each locale. The system requires the default messages to use as a fallback if a real-time call to your server fails for any reason. For more information, see `Configure-Default-Message`.",
+          "text": "Configure a default retention message for every product in each locale, as a fallback for when your real-time response fails and you haven’t configured a retention message in App Store Connect. For more information, see `Configure-Default-Message` and `responding-to-realtime-retention-messaging-requests`.",
           "refs": [
-            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Configure-Default-Message"
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Configure-Default-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/responding-to-realtime-retention-messaging-requests"
           ]
         },
         {

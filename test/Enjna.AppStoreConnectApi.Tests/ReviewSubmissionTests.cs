@@ -498,6 +498,9 @@ public class ReviewSubmissionTests
     [InlineData("inAppPurchaseVersion", "inAppPurchaseVersions")]
     [InlineData("subscriptionVersion", "subscriptionVersions")]
     [InlineData("subscriptionGroupVersion", "subscriptionGroupVersions")]
+    [InlineData("retentionMessageVersion", "retentionMessageVersions")]
+    [InlineData("appAssetLibraryImage", "appAssetLibraryImages")]
+    [InlineData("appAssetLibraryVideo", "appAssetLibraryVideos")]
     public async Task SendsTheSubmissionAndTheOneThingAnItemNames(string relationshipName, string resourceType)
     {
         var (client, handler) = TestUtilities.GetClientWithJson(
@@ -705,6 +708,15 @@ public class ReviewSubmissionTests
                 break;
             case "subscriptionGroupVersion":
                 relationships.SubscriptionGroupVersion = target;
+                break;
+            case "retentionMessageVersion":
+                relationships.RetentionMessageVersion = target;
+                break;
+            case "appAssetLibraryImage":
+                relationships.AppAssetLibraryImage = target;
+                break;
+            case "appAssetLibraryVideo":
+                relationships.AppAssetLibraryVideo = target;
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(relationshipName), relationshipName, null);

@@ -1,0 +1,113 @@
+{
+  "id": "data:app_store_server_api:SeatClaimIdNotFoundError",
+  "title": "SeatClaimIdNotFoundError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/SeatClaimIdNotFoundError",
+  "slug": "appstoreserverapi/seatclaimidnotfounderror",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the seat claim identifier wasn’t found.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object SeatClaimIdNotFoundError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "int64",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4040025"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Seat claim id not found."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A request returns this error if you call the `Unclaim-Seat` or `Associate-Seat` endpoint with a `seatClaimId` that the App Store can’t find for the subscription. To get the identifiers of the active seat claims, call the `Get-Seat-Info` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/seatClaimId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management errors",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AppTransactionIdNotFoundError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/BundleTransactionIdNotSupportedError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/NoAvailableSeatsError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SubscriptionNotActiveError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionNotDevManagedGroupError"
+      ]
+    }
+  ]
+}

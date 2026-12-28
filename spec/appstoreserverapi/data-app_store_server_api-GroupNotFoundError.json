@@ -1,0 +1,113 @@
+{
+  "id": "data:app_store_server_api:GroupNotFoundError",
+  "title": "GroupNotFoundError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/GroupNotFoundError",
+  "slug": "appstoreserverapi/groupnotfounderror",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the group wasn’t found.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object GroupNotFoundError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "int64",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4040022"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Group not found."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A request returns this error if you call the `Get-Group-Members` endpoint with a `groupId` that’s well-formed but doesn’t identify a group in your app.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members"
+          ]
+        },
+        {
+          "text": "A group that existed previously can stop existing — for example, when its subscription ends. Get a current `groupId` by calling the `Get-Customer-Groups` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Group membership errors",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/InvalidGroupIdError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/InvalidLimitError"
+      ]
+    }
+  ]
+}

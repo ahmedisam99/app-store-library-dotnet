@@ -18,7 +18,7 @@ public enum Subtype
     /// <summary>
     /// Applies to the <see cref="NotificationTypeV2.Subscribed"/>
     /// notification type. A notification with this subtype indicates that the customer purchased
-    /// the subscription for the first time or that the customer received access to the subscription through Family Sharing for the first time.
+    /// the subscription for the first time, or received access to it for the first time through Family Sharing, an organization, or a group.
     /// </summary>
     [EnumMember(Value = "INITIAL_BUY")]
     InitialBuy,
@@ -26,7 +26,8 @@ public enum Subtype
     /// <summary>
     /// Applies to the <see cref="NotificationTypeV2.Subscribed"/>
     /// notification type. A notification with this subtype indicates that the customer resubscribed
-    /// or received access through Family Sharing to the same subscription or to another subscription within the same subscription group.
+    /// or received access to the same subscription, or to another one in the same subscription group, through Family Sharing, an
+    /// organization, or a group.
     /// </summary>
     [EnumMember(Value = "RESUBSCRIBE")]
     Resubscribe,
@@ -175,5 +176,40 @@ public enum Subtype
     /// <see cref="Models.ExternalPurchaseToken">externalPurchaseToken</see>.
     /// </summary>
     [EnumMember(Value = "ACTIVE_TOKEN_REMINDER")]
-    ActiveTokenReminder
+    ActiveTokenReminder,
+
+    /// <summary>
+    /// Applies to the <see cref="NotificationTypeV2.DidChangeRenewalPref"/>
+    /// notification type. A notification with this subtype indicates that the group purchaser of a multiseat purchase added
+    /// seats to the subscription. The added seats take effect immediately, in a transaction of their own.
+    /// </summary>
+    [EnumMember(Value = "INCREASE_QUANTITY")]
+    IncreaseQuantity,
+
+    /// <summary>
+    /// Applies to the <see cref="NotificationTypeV2.DidChangeRenewalPref"/>
+    /// notification type. A notification with this subtype indicates that the group purchaser of a multiseat purchase reduced
+    /// the number of seats, or undid an earlier reduction. The change takes effect at the next renewal date. Read the number of
+    /// seats that renew from <see cref="JWSRenewalInfoDecodedPayload.RenewalQuantity"/>.
+    /// </summary>
+    [EnumMember(Value = "DECREASE_QUANTITY")]
+    DecreaseQuantity,
+
+    /// <summary>
+    /// Applies to the <see cref="NotificationTypeV2.Refund"/>
+    /// notification type. A notification with this subtype indicates that the App Store refunded some of the seats of a multiseat
+    /// purchase. The transaction remains valid for its remaining seats. For the number of revoked seats, see
+    /// <see cref="TransactionMultiSeatInfo.RevokedSeatQuantity"/>.
+    /// </summary>
+    [EnumMember(Value = "SEATS")]
+    Seats,
+
+    /// <summary>
+    /// Applies to the <see cref="NotificationTypeV2.Subscribed"/>, <see cref="NotificationTypeV2.Refund"/>,
+    /// <see cref="NotificationTypeV2.DidChangeRenewalStatus"/>, and <see cref="NotificationTypeV2.Expired"/>
+    /// notification types. A notification with this subtype indicates that the event results from adding the subscription to,
+    /// or removing it from, a subscription bundle.
+    /// </summary>
+    [EnumMember(Value = "BUNDLE_PLAN_CHANGE")]
+    BundlePlanChange
 }

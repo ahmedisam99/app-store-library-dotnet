@@ -1,0 +1,81 @@
+{
+  "id": "data:app_store_server_api:advancedCommerceRevokedSeatQuantity",
+  "title": "advancedCommerceRevokedSeatQuantity",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/advancedCommerceRevokedSeatQuantity",
+  "slug": "appstoreserverapi/advancedcommercerevokedseatquantity",
+  "introducedAt": "1.25",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The number of seats that a refund revoked from an Advanced Commerce subscription.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 advancedCommerceRevokedSeatQuantity",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `revokedSeatQuantity` field of `advancedCommerceRefund` uses this type. It’s present when a refund revokes some, but not all, of the seats of a subscription that a customer buys as a multiseat purchase.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRefund"
+          ]
+        },
+        {
+          "text": "To revoke seats, call the `Revoke-Subscription` endpoint and specify the `revokeSeatQuantity`. The App Store then sends a `REFUND` notification. If the subscription remains active with its remaining seats, the notification has a subtype of `SEATS`. If the request revokes every seat, the notification has no subtype. For more information, see `subtype`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AdvancedCommerceAPI/Revoke-Subscription",
+            "doc://com.apple.documentation/documentation/AdvancedCommerceAPI/revokeSeatQuantity",
+            "doc://com.apple.documentation/documentation/AppStoreServerNotifications/subtype"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceConsistencyToken",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceDescription",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceDisplayName",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceEstimatedTax",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceMaximumSeatQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceOfferPeriod",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceOfferPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartnerId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartnerName",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartners",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePeriod",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePeriodCount",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePriceIncreaseInfoDependentSKU",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePriceIncreaseInfoPrice"
+      ]
+    }
+  ]
+}

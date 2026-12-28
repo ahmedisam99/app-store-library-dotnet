@@ -5,7 +5,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The details of a one-time charge product, including its display name, price, SKU, and metadata.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/onetimechargeitem"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceOneTimeChargeItemV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/onetimechargeitemv1"/>
 public sealed class AdvancedCommerceOneTimeChargeItem
 {
     /// <summary>
@@ -31,4 +34,11 @@ public sealed class AdvancedCommerceOneTimeChargeItem
     /// </summary>
     [JsonPropertyName("price")]
     public required long Price { get; set; }
+
+    /// <summary>
+    /// The mini app partners to associate with the item.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("partners")]
+    public AdvancedCommercePartner[]? Partners { get; set; }
 }

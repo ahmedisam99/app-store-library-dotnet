@@ -1,0 +1,105 @@
+{
+  "id": "data:app_store_server_api:bundleTransactionId",
+  "title": "bundleTransactionId",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/bundleTransactionId",
+  "slug": "appstoreserverapi/bundletransactionid",
+  "introducedAt": "1.26",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The unique identifier of the transaction for the bundle that includes this product.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string bundleTransactionId",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " If you transfer an app to a different Apple Developer account, this identifier and `bundleOriginalTransactionId` change, and they change for every transaction, including transactions that already exist. If your server stores either identifier, update the stored values after a transfer.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
+        ]
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A subscription bundle purchase creates a transaction for each leaf subscription the bundle includes, not for the bundle itself. A *leaf subscription* is the individual auto-renewable subscription your app contributes to the bundle. `transactionId` identifies the transaction for your app’s leaf subscription, and isn’t shared with any other leaf subscription. `bundleTransactionId` identifies the subscription to the bundle, and every leaf subscription in the same Apple Developer account reports the same value.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/transactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleTransactionId"
+          ]
+        },
+        {
+          "text": "Like `transactionId`, this identifier applies to a single billing period, because the App Store creates a new transaction each time the subscription renews. To identify a bundle subscription across its renewals, use `bundleOriginalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/transactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "This field is omitted when the customer purchases the product on its own, outside a bundle.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Understand the scope of the identifier",
+      "paragraphs": [
+        {
+          "text": "This identifier is scoped to your Apple Developer account. Every product in the bundle that belongs to the same account shares one value, and products that belong to a different account have a value of their own. The same scoping applies to a subscription suite. For an example, and for guidance on grouping a bundle subscription’s transactions across renewals, see `bundleOriginalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "> **Important**\n>\n>  If you transfer an app to a different Apple Developer account, this identifier and `bundleOriginalTransactionId` change, and they change for every transaction, including transactions that already exist. If your server stores either identifier, update the stored values after a transfer.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Transaction identifiers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/transactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/webOrderLineItemId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/anyTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/previousOriginalTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
+      ]
+    }
+  ]
+}

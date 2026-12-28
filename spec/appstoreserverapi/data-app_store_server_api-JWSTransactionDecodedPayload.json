@@ -24,6 +24,21 @@
   "properties": [
     {
       "in": null,
+      "name": "additionalTransactionReason",
+      "type": "additionalTransactionReason",
+      "typeId": "data:app_store_server_api:additionalTransactionReason",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The reason that more than one transaction represents the subscription period. This field is present only when the group purchaser of a multiseat purchase added seats during the period.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "appAccountToken",
       "type": "appAccountToken",
       "typeId": "data:app_store_server_api:appAccountToken",
@@ -33,9 +48,11 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "A UUID you create at the time of purchase that associates the transaction with a customer on your own service. If your app doesn’t provide an `appAccountToken`, this field is omitted. For more information, see `appAccountToken(_:)`.",
+        "text": "A UUID you create at the time of purchase that associates the transaction with a customer on your own service. If your app doesn’t provide an `appAccountToken`, this field is omitted. For more information, see `appAccountToken(_:)`. If you’re using the `AdvancedCommerceAPI`, see `RequestInfo`.",
         "refs": [
-          "doc://com.apple.documentation/documentation/StoreKit/Product/PurchaseOption/appAccountToken(_:)"
+          "doc://com.apple.documentation/documentation/StoreKit/Product/PurchaseOption/appAccountToken(_:)",
+          "doc://com.apple.documentation/documentation/AdvancedCommerceAPI",
+          "doc://com.apple.documentation/documentation/AdvancedCommerceAPI/RequestInfo"
         ]
       }
     },
@@ -71,6 +88,81 @@
     },
     {
       "in": null,
+      "name": "billingPlanType",
+      "type": "billingPlanType",
+      "typeId": "data:app_store_server_api:billingPlanType",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The billing plan of the subscription purchase, either billed up front or billed monthly with a 12-month commitment.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleOriginalTransactionId",
+      "type": "bundleOriginalTransactionId",
+      "typeId": "data:app_store_server_api:bundleOriginalTransactionId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The transaction identifier of the original purchase of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleProductId",
+      "type": "bundleProductId",
+      "typeId": "data:app_store_server_api:bundleProductId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The product identifier of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleSubscriptionGroupIdentifier",
+      "type": "bundleSubscriptionGroupIdentifier",
+      "typeId": "data:app_store_server_api:bundleSubscriptionGroupIdentifier",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The subscription group identifier of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleTransactionId",
+      "type": "bundleTransactionId",
+      "typeId": "data:app_store_server_api:bundleTransactionId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The unique identifier of the transaction for the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "currency",
       "type": "currency",
       "typeId": "data:app_store_server_api:currency",
@@ -81,6 +173,21 @@
       "typeDetails": null,
       "abstract": {
         "text": "The three-letter ISO 4217 currency code associated with the `price` parameter. This value is present only if `price` is present.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "commitmentInfo",
+      "type": "TransactionCommitmentInfo",
+      "typeId": "data:app_store_server_api:TransactionCommitmentInfo",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Information about the commitment, such as the current billing period and when the commitment expires, for a monthly subscription with a 12-month commitment.",
         "refs": []
       }
     },
@@ -125,7 +232,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "A string that describes whether the transaction was purchased by the customer, or is available to them through Family Sharing.",
+        "text": "A string that describes whether the transaction was purchased by the customer, was assigned to them by an organization or group, or is available to them through Family Sharing.",
         "refs": []
       }
     },
@@ -141,6 +248,21 @@
       "typeDetails": null,
       "abstract": {
         "text": "A Boolean value that indicates whether the customer upgraded to another subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "multiSeatInfo",
+      "type": "TransactionMultiSeatInfo",
+      "typeId": "data:app_store_server_api:TransactionMultiSeatInfo",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Information about the seats in the transaction, for a subscription that a customer buys as a multiseat purchase.",
         "refs": []
       }
     },
@@ -236,6 +358,21 @@
     },
     {
       "in": null,
+      "name": "previousOriginalTransactionId",
+      "type": "previousOriginalTransactionId",
+      "typeId": "data:app_store_server_api:previousOriginalTransactionId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The previous subscription’s original transaction identifier from before it migrated to the current subscription group.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "price",
       "type": "price",
       "typeId": "data:app_store_server_api:price",
@@ -292,7 +429,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The number of consumable products the customer purchased.",
+        "text": "The number of products or seats the customer purchased.",
         "refs": []
       }
     },
@@ -453,7 +590,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The reason for the purchase transaction, which indicates whether it’s a customer’s purchase or a renewal for an auto-renewable subscription that the system initates.",
+        "text": "The reason for the purchase transaction, which indicates whether it’s a customer’s purchase or a renewal for an auto-renewable subscription that the system initiates.",
         "refs": []
       }
     },
@@ -501,36 +638,6 @@
         "text": "Transaction information that is present only for Advanced Commerce SKUs.",
         "refs": []
       }
-    },
-    {
-      "in": null,
-      "name": "billingPlanType",
-      "type": "billingPlanType",
-      "typeId": "data:app_store_server_api:billingPlanType",
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
-      "name": "commitmentInfo",
-      "type": "TransactionCommitmentInfo",
-      "typeId": "data:app_store_server_api:TransactionCommitmentInfo",
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
     }
   ],
   "endpoints": null,
@@ -554,6 +661,10 @@
       "level": 2,
       "heading": "Discussion",
       "paragraphs": [
+        {
+          "text": "This payload includes a number of fields. To ensure adaptability, tolerate unknown fields as you parse, rather than treating an unknown field as an error.",
+          "refs": []
+        },
         {
           "text": "> **Important**\n>\n>  Don’t use the `price` or `currency` values for any revenue reconciliation or recognition. App Store Connect reporting is your source of record for financial and accounting purposes. For more information, see `https://developer.apple.com/help/app-store-connect/measure-app-performance/overview-of-reporting-tools`.",
           "refs": [

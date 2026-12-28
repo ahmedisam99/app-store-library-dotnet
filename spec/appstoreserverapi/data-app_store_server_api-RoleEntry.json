@@ -1,0 +1,97 @@
+{
+  "id": "data:app_store_server_api:RoleEntry",
+  "title": "RoleEntry",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/RoleEntry",
+  "slug": "appstoreserverapi/roleentry",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A customer’s role for a single product within a group.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object RoleEntry",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "productId",
+      "type": "productId",
+      "typeId": "data:app_store_server_api:productId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The product identifier of the in-app purchase that the role applies to.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "role",
+      "type": "role",
+      "typeId": "data:app_store_server_api:role",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The customer’s role for the product.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Each `GroupEntry` contains an array of `RoleEntry` values. The array contains one role entry for each of your products for which the group provides the customer access.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry"
+          ]
+        },
+        {
+          "text": "Read the `role` for the `productId` you’re evaluating. A customer can hold the `ADMIN` role for one product and the `NONE` role for another within the same group.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry/role",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry/productId"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Response data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry"
+      ]
+    }
+  ]
+}

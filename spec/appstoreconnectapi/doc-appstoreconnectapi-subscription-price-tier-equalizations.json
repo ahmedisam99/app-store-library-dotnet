@@ -1,0 +1,119 @@
+{
+  "id": "doc:appstoreconnectapi/subscription-price-tier-equalizations",
+  "title": "Subscription price tier equalizations",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/subscription-price-tier-equalizations",
+  "slug": "appstoreconnectapi/subscription-price-tier-equalizations",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Calculate equalized volume pricing tiers for every territory from the tiers in your base territory.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " The response includes only the first 10 price points by default. Add `limit[priceTierPricePoints]` to return more.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `subscriptionPriceTierEqualizations` resource represents the volume pricing tiers for each territory that Apple calculates from a base territory’s tiers. Provide the base territory’s single-seat price point and the additional tiers you want, each with a minimum number of seats and a price point. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "The request doesn’t save anything. It only calculates the equalized tiers. To apply them, create a price for each territory with `POST-v1-subscriptionPrices`. For more information, see `configuring-volume-pricing-for-multi-seat-subscriptions`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n>  The response includes only the first 10 price points by default. Add `limit[priceTierPricePoints]` to return more.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Convert a set of tiers in your base territory into equalized tiers for every other territory in one request.",
+          "refs": []
+        },
+        {
+          "text": "Get the price points that the equalized tiers use by including `priceTierPricePoints` in the response.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Calculating equalized tiers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPriceTierEqualizations"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceTierEqualization",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceTierEqualizationCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceTierEqualizationResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionEqualizedPriceTiersForTerritory",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/ProposedSubscriptionPriceTier"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Managing Auto-Renewable Subscriptions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/managing-auto-renewable-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/working-with-subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/querying-adjusted-subscription-price-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations-v1",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-points-and-subscription-prices",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tiers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-change-previews",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images"
+      ]
+    }
+  ]
+}

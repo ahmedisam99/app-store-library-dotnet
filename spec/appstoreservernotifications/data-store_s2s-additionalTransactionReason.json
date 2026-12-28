@@ -1,0 +1,82 @@
+{
+  "id": "data:store_s2s:additionalTransactionReason",
+  "title": "additionalTransactionReason",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/additionalTransactionReason",
+  "slug": "appstoreservernotifications/additionaltransactionreason",
+  "introducedAt": "2.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The reason that more than one transaction represents a subscription period.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string additionalTransactionReason",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": [
+    {
+      "name": "SEAT_ADDITION",
+      "abstract": {
+        "text": "The group purchaser added seats to the subscription during the period.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    }
+  ],
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "When a group purchaser adds seats to a subscription during a subscription period, the App Store creates an additional transaction for the added seats. The additional transaction doesn’t replace the existing one. Every transaction that represents the period contains an `additionalTransactionReason`, including the transaction that existed before the group purchaser added seats. This field is absent when a single transaction represents the period.",
+          "refs": []
+        },
+        {
+          "text": "To determine the number of seats for the period, add the `quantity` of each transaction in the period, excluding any seats that a refund revoked. For more information about revoked seats, see `revokedSeatQuantity`. For an active subscription with developer-hosted invitations, you can also call the `Get-Seat-Info` endpoint. Its `totalSeatCount` is the number of seats in the current period. The group purchaser keeps access unless every transaction in the period is revoked.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/quantity",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revokedSeatQuantity",
+            "doc://com.apple.documentation/documentation/AppStoreServerAPI/Get-Seat-Info"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/invitationManagement",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/MultiSeatPriceTier",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierPrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revokedSeatQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/RenewalMultiSeatInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalQuantity"
+      ]
+    }
+  ]
+}

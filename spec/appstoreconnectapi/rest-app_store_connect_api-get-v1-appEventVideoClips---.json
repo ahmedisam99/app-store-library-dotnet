@@ -7,7 +7,15 @@
   "path": "/documentation/AppStoreConnectAPI/GET-v1-appEventVideoClips-_id_",
   "slug": "appstoreconnectapi/get-v1-appeventvideoclips-_id_",
   "introducedAt": "1.7",
-  "deprecated": null,
+  "deprecated": {
+    "at": "4.5",
+    "summary": {
+      "text": "This endpoint is deprecated. Use `GET-v1-appAssetLibraryVideos-_id_` instead.",
+      "refs": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryVideos-_id_"
+      ]
+    }
+  },
   "beta": false,
   "abstract": {
     "text": "Get information about a specific video clip for an in-app event.",
@@ -121,7 +129,8 @@
             "longDescription",
             "appEvent",
             "appEventScreenshots",
-            "appEventVideoClips"
+            "appEventVideoClips",
+            "placements"
           ]
         }
       ],

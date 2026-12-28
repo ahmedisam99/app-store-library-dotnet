@@ -34,11 +34,13 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "When a customer initiates an In-App Purchase in your app, you can optionally generate an app account token and call `appAccountToken(_:)` to associate it with the purchase. If you use the `original-api-for-in-app-purchase`, you can provide a UUID in the `applicationUsername` property. The App Store returns the same UUID in `appAccountToken` in the transaction information and subscription renewal information after the customer completes the purchase.",
+          "text": "When a customer initiates an In-App Purchase in your app, you can optionally generate an app account token and call `appAccountToken(_:)` to associate it with the purchase. If you use the `original-api-for-in-app-purchase`, you can provide a UUID in the `applicationUsername` property. For an `AdvancedCommerceAPI` SKU, provide the UUID at the time of purchase in the `appAccountToken` field of `RequestInfo`. The App Store returns the same UUID in `appAccountToken` in the transaction information and subscription renewal information after the customer completes the purchase.",
           "refs": [
             "doc://com.apple.documentation/documentation/StoreKit/Product/PurchaseOption/appAccountToken(_:)",
             "doc://com.apple.documentation/documentation/StoreKit/original-api-for-in-app-purchase",
             "doc://com.apple.documentation/documentation/StoreKit/SKMutablePayment/applicationUsername",
+            "doc://com.apple.documentation/documentation/AdvancedCommerceAPI",
+            "doc://com.apple.documentation/documentation/AdvancedCommerceAPI/RequestInfo",
             "doc://com.apple.documentation/documentation/StoreKit/Transaction/appAccountToken"
           ]
         },

@@ -1,0 +1,118 @@
+{
+  "id": "data:retention_messaging:BadRequestInvalidTextFieldError",
+  "title": "BadRequestInvalidTextFieldError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "retentionmessaging",
+  "path": "/documentation/RetentionMessaging/BadRequestInvalidTextFieldError",
+  "slug": "retentionmessaging/badrequestinvalidtextfielderror",
+  "introducedAt": "1.6",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates a text field in the request is invalid.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object BadRequestInvalidTextFieldError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "number",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.6.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000250"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.6.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request. A text field is invalid."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "This error occurs when a text field in the `UploadMessageRequestBody` contains characters the system doesn’t allow, such as emoji. Each text field, including `header`, `body`, `altText`, and `bulletPointText`, needs to be a valid UTF-8-encoded string that contains only allowed Unicode characters. To resolve this error, remove any disallowed characters from the text fields and upload the message again.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/UploadMessageRequestBody",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/header",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/body",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/altText",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/bulletPointText"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Errors for bad requests",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestAboveImageRequiresAnImageError",
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestAppTransactionIdForUnsupportedEndpointError",
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestBulletPointTextTooLongError",
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestImageSizeError",
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestRealtimeUrlError",
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestTooManyBulletPointsError",
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestTransactionIdError",
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestTransactionIdNotOtidError",
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestTransactionIdNotSupportedForFamilySharingError"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "data:advanced-commerce-api:Partner",
+  "title": "Partner",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/Partner",
+  "slug": "advancedcommerceapi/partner",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The identifier and name of a mini app partner associated with a purchase.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object Partner",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "id",
+      "type": "string",
+      "typeId": null,
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The unique identifier you set for the mini app partner.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "name",
+      "type": "string",
+      "typeId": null,
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The name of the mini app partner.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "Use the `Partner` object only if your app participates in the `https://developer.apple.com/programs/mini-apps-partner/`. If it does, include a `Partner` object in the `partners` array of an item to identify the mini app partner for that purchase. If your app doesn’t participate in the program, don’t include the `partners` property in your requests.",
+          "refs": [
+            "https://developer.apple.com/programs/mini-apps-partner/"
+          ]
+        },
+        {
+          "text": "For more information, see `creating-skus-for-the-mini-app-partner-program`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-skus-for-the-mini-app-partner-program"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Objects",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Descriptors",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Offer",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/OfferV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestInfo",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SeatPriceTier",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyAddItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyDescriptors",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyPeriodChange",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyRemoveItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionPriceChangeItem"
+      ]
+    }
+  ]
+}

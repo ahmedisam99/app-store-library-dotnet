@@ -26,4 +26,17 @@ public sealed class SubscriptionUpdateRequestDataRelationships
     /// </summary>
     [JsonPropertyName("prices")]
     public RelationshipDeclarationList? Prices { get; set; }
+
+    /// <summary>
+    /// The retention message of the subscription, of type <c>retentionMessages</c>.
+    /// </summary>
+    [JsonPropertyName("retentionMessage")]
+    public RelationshipDeclaration? RetentionMessage { get; set; }
+
+    /// <summary>
+    /// The retention offers that appear with the retention message of the subscription, of type
+    /// <c>retentionOffers</c>.
+    /// </summary>
+    [JsonPropertyName("retentionMessageOffers")]
+    public RelationshipDeclarationList? RetentionMessageOffers { get; set; }
 }

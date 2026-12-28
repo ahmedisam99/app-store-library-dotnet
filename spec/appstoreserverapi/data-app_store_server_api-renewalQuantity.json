@@ -1,0 +1,72 @@
+{
+  "id": "data:app_store_server_api:renewalQuantity",
+  "title": "renewalQuantity",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/renewalQuantity",
+  "slug": "appstoreserverapi/renewalquantity",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The number of seats in the next renewal of an auto-renewable subscription.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 renewalQuantity",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The group purchaser manages the number of seats. Seats they add take effect immediately, and a reduction takes effect at the next renewal date. The group purchaser can change the number of seats that renew more than once before the subscription renews, so read `renewalQuantity` from the latest renewal information, for example by calling the `Get-All-Subscription-Statuses` endpoint, rather than tracking the changes yourself.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-All-Subscription-Statuses"
+          ]
+        },
+        {
+          "text": "For the notifications the App Store sends when the number of seats changes, see the `INCREASE_QUANTITY` and `DECREASE_QUANTITY` values of `subtype`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerNotifications/subtype"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/additionalTransactionReason",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/MultiSeatPriceTier",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revokedSeatQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RenewalMultiSeatInfo"
+      ]
+    }
+  ]
+}

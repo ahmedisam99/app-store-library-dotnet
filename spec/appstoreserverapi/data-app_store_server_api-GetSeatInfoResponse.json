@@ -1,0 +1,131 @@
+{
+  "id": "data:app_store_server_api:GetSeatInfoResponse",
+  "title": "GetSeatInfoResponse",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/GetSeatInfoResponse",
+  "slug": "appstoreserverapi/getseatinforesponse",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A response that contains the seat counts and the seat claims of a group subscription that uses developer-hosted invitations.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object GetSeatInfoResponse",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "availableSeatCount",
+      "type": "availableSeatCount",
+      "typeId": "data:app_store_server_api:availableSeatCount",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The number of seats that are available to claim.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "totalSeatCount",
+      "type": "totalSeatCount",
+      "typeId": "data:app_store_server_api:totalSeatCount",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The total number of seats in the subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "assignedSeatClaimIds",
+      "type": "[seatClaimId]",
+      "typeId": "data:app_store_server_api:seatClaimId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "An array of the identifiers of the active seat claims.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This response contains information that you request by calling the `Get-Seat-Info` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info"
+          ]
+        },
+        {
+          "text": "Each value in the `assignedSeatClaimIds` array is a `seatClaimId` that the `Claim-Seat` endpoint returned. The array can contain more identifiers than the `totalSeatCount`, if the subscription renews with fewer seats than are claimed.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/seatClaimId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [
+    {
+      "title": "Seat data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/seatClaimId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse/availableSeatCount",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse/totalSeatCount"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Seat management",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatRequest",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AssociateSeatRequest"
+      ]
+    }
+  ]
+}

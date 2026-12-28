@@ -6,7 +6,7 @@
   "framework": "advancedcommerceapi",
   "path": "/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataItem",
   "slug": "advancedcommerceapi/subscriptionchangemetadataitem",
-  "introducedAt": "1.1",
+  "introducedAt": "1.3",
   "deprecated": null,
   "beta": false,
   "abstract": {
@@ -29,7 +29,7 @@
       "typeId": "data:advanced-commerce-api:SKU",
       "required": false,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "maximumLength",
@@ -45,12 +45,27 @@
     },
     {
       "in": null,
+      "name": "bundleItems",
+      "type": "[ChangeMetadataBundleItem]",
+      "typeId": "data:advanced-commerce-api:ChangeMetadataBundleItem",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "currentSKU",
       "type": "SKU",
       "typeId": "data:advanced-commerce-api:SKU",
       "required": true,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "maximumLength",
@@ -71,7 +86,7 @@
       "typeId": "data:advanced-commerce-api:description",
       "required": false,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "maximumLength",
@@ -92,7 +107,7 @@
       "typeId": "data:advanced-commerce-api:displayName",
       "required": false,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "maximumLength",
@@ -108,16 +123,31 @@
     },
     {
       "in": null,
-      "name": "effective",
-      "type": "effective",
-      "typeId": "data:advanced-commerce-api:effective",
-      "required": true,
+      "name": "partners",
+      "type": "[Partner]",
+      "typeId": "data:advanced-commerce-api:Partner",
+      "required": false,
       "deprecated": false,
-      "introducedVersion": "1.1.0",
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The string that determines when the metadata change goes into effect.",
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "taxCode",
+      "type": "taxCode",
+      "typeId": "data:advanced-commerce-api:taxCode",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
         "refs": []
       }
     }
@@ -141,7 +171,10 @@
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Change-Subscription-Metadata",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataRequest",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataResponse",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataDescriptors"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataDescriptors",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ChangeMetadataBundleItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataItemV1"
       ]
     }
   ]

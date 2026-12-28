@@ -260,7 +260,12 @@ public static class ConnectCheck
             $"{rest.Count} paths",
             $"neither a newer form of nor adjacent to anything implemented; {retired} fully deprecated paths excluded. Only the new ones are listed."));
 
-        foreach (var method in surface.NonEndpointMethods.Where(method => Array.IndexOf(NonEndpointMethods, method) < 0).OrderBy(method => method, StringComparer.Ordinal))
+        // An overload that hands over to the one that issues the request covers no route of its own.
+        var issuing = surface.Calls.Select(call => call.Method).ToHashSet(StringComparer.Ordinal);
+
+        foreach (var method in surface.NonEndpointMethods
+            .Where(method => Array.IndexOf(NonEndpointMethods, method) < 0 && !issuing.Contains(method))
+            .OrderBy(method => method, StringComparer.Ordinal))
         {
             report.Reports.Add(new CheckItem("Public method issuing no documented request", method, "either it should call an endpoint, or it belongs on this check's exemption list."));
         }

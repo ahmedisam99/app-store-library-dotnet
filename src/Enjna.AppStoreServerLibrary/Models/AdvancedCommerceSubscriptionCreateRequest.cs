@@ -6,7 +6,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The request data your app provides when a customer purchases an auto-renewable subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreaterequest"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceSubscriptionCreateRequestV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreaterequestv1"/>
 public sealed class AdvancedCommerceSubscriptionCreateRequest : AdvancedCommerceInAppRequest
 {
     /// <summary>

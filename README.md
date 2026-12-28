@@ -4,7 +4,7 @@ Two independent NuGet packages for Apple's App Store APIs. Each has its own vers
 
 | Package | For | Guide |
 | --- | --- | --- |
-| [`Enjna.AppStoreServerLibrary`](https://www.nuget.org/packages/Enjna.AppStoreServerLibrary) | The [App Store Server API](https://developer.apple.com/documentation/appstoreserverapi), [App Store Server Notifications](https://developer.apple.com/documentation/appstoreservernotifications), and the [Retention Messaging API](https://developer.apple.com/documentation/retentionmessaging): look up and verify purchases, handle notifications, and sign offers | [Read it](src/Enjna.AppStoreServerLibrary/README.md) |
+| [`Enjna.AppStoreServerLibrary`](https://www.nuget.org/packages/Enjna.AppStoreServerLibrary) | The [App Store Server API](https://developer.apple.com/documentation/appstoreserverapi), [App Store Server Notifications](https://developer.apple.com/documentation/appstoreservernotifications), the [Retention Messaging API](https://developer.apple.com/documentation/retentionmessaging), and the [Advanced Commerce API](https://developer.apple.com/documentation/advancedcommerceapi): look up and verify purchases, handle notifications, and sign offers | [Read it](src/Enjna.AppStoreServerLibrary/README.md) |
 | [`Enjna.AppStoreConnectApi`](https://www.nuget.org/packages/Enjna.AppStoreConnectApi) | The [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi): manage apps, in-app purchases, subscriptions, TestFlight, customer reviews and reports | [Read it](src/Enjna.AppStoreConnectApi/README.md) |
 
 ```bash

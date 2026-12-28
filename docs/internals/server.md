@@ -18,6 +18,12 @@ An In-App Purchase key works for every app in the account, so the client is not 
 
 Everything the package signs for StoreKit is a JWS from a `JWSSignatureCreator`, except the original promotional offers. Those are a bare ECDSA signature over fields joined by an invisible separator, which is why `PromotionalOfferSignatureCreator` stands alone.
 
+## Advanced Commerce versions
+
+Most Advanced Commerce requests have two versions. When Apple added version 2, it gave it the plain names and renamed version 1, so its `SubscriptionCreateRequest` became `SubscriptionCreateRequestV1`. Callers already used our plain names, so here version 1 keeps them and version 2 ends in `V2`. [`coverage.server.json`](../../spec/coverage.server.json) maps the two.
+
+Apple gives some fields a meaning when they are absent, so these types leave an unset optional field out of the request. The other requests write it as `null`, and so do the version 1 in-app requests. When you add an optional field to one of those, leave it out when it's null, or every existing caller starts sending it.
+
 ## Enums
 
 String enums use `JsonEnumMemberConverter`. One that Apple can send us starts with `_Unmapped`, which is what a value it added later reads as. One we only send, such as `SortOrder`, has no need of it. Integer enums use neither, because an unknown number survives the cast on its own.

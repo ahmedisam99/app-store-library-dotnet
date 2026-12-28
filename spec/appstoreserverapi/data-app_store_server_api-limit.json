@@ -1,0 +1,78 @@
+{
+  "id": "data:app_store_server_api:limit",
+  "title": "limit",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/limit",
+  "slug": "appstoreserverapi/limit",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The maximum number of group members to return in a single response.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 limit",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [
+    {
+      "kind": "maximum",
+      "value": "100",
+      "values": null
+    }
+  ],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Use this optional query parameter with the `Get-Group-Members` endpoint to control the size of each page of results. The maximum value is `100`; a request with a greater value fails with an `InvalidLimitError`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/InvalidLimitError"
+          ]
+        },
+        {
+          "text": "If the group has more members than the response contains, the `hasMore` field is `true`. Call the endpoint again with the `paginationToken` from the response to get the next set of members.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/hasMore",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/paginationToken"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Group membership",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupMemberEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/role"
+      ]
+    }
+  ]
+}

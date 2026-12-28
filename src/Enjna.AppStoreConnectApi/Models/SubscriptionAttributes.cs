@@ -54,4 +54,18 @@ public sealed class SubscriptionAttributes
     /// </summary>
     [JsonPropertyName("groupLevel")]
     public int? GroupLevel { get; set; }
+
+    /// <summary>
+    /// The markets that offer the subscription for multiseat purchase. It only has an effect while
+    /// <see cref="MultiSeatStatus"/> is enabled.
+    /// </summary>
+    [JsonPropertyName("marketSettings")]
+    public SubscriptionMarket[]? MarketSettings { get; set; }
+
+    /// <summary>
+    /// Whether customers can buy several seats of the subscription. Turning on Family Sharing
+    /// disables it.
+    /// </summary>
+    [JsonPropertyName("multiSeatStatus")]
+    public SubscriptionMultiSeatStatus? MultiSeatStatus { get; set; }
 }

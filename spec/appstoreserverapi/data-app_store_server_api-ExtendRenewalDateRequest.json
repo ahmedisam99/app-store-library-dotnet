@@ -27,10 +27,15 @@
       "name": "extendByDays",
       "type": "extendByDays",
       "typeId": "data:app_store_server_api:extendByDays",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.1.0",
       "attributes": [
+        {
+          "kind": "minimum",
+          "value": "1",
+          "values": null
+        },
         {
           "kind": "maximum",
           "value": "90",
@@ -39,7 +44,7 @@
       ],
       "typeDetails": null,
       "abstract": {
-        "text": "**Required**. The number of days to extend the subscription renewal date.",
+        "text": "The number of days to extend the subscription renewal date.",
         "refs": []
       }
     },
@@ -48,13 +53,13 @@
       "name": "extendReasonCode",
       "type": "extendReasonCode",
       "typeId": "data:app_store_server_api:extendReasonCode",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.1.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**Required**. The reason code for the subscription date extension.",
+        "text": "The reason code for the subscription date extension.",
         "refs": []
       }
     },
@@ -63,7 +68,7 @@
       "name": "requestIdentifier",
       "type": "requestIdentifier",
       "typeId": "data:app_store_server_api:requestIdentifier",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.1.0",
       "attributes": [
@@ -75,7 +80,7 @@
       ],
       "typeDetails": null,
       "abstract": {
-        "text": "**Required**. A string that contains a value you provide to uniquely identify this renewal-date extension request.",
+        "text": "A string that contains a value you provide to uniquely identify this renewal-date extension request.",
         "refs": []
       }
     }

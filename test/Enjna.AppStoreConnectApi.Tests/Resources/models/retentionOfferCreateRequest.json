@@ -1,0 +1,45 @@
+{
+  "data": {
+    "type": "retentionOffers",
+    "attributes": {
+      "referenceName": "exa-winter-one-month-offer",
+      "offerId": "exa_winter_one_month",
+      "duration": "ONE_MONTH",
+      "offerMode": "PAY_UP_FRONT",
+      "periodCount": 1,
+      "customerEligibilityPaidSubscriptionDurationInMonths": 3,
+      "customerEligibilityWaitBetweenOffersInMonths": 6,
+      "targetSubscriptionPlanType": "UPFRONT"
+    },
+    "relationships": {
+      "subscription": {
+        "data": {
+          "type": "subscriptions",
+          "id": "6446671421"
+        }
+      },
+      "prices": {
+        "data": [
+          {
+            "type": "retentionOfferPrices",
+            "id": "${price1}"
+          }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "retentionOfferPrices",
+      "id": "${price1}",
+      "relationships": {
+        "subscriptionPricePoint": {
+          "data": {
+            "type": "subscriptionPricePoints",
+            "id": "eyJzIjoiNjQ0NjY3MTQyMSIsInQiOiJVU0EiLCJwIjoiMTAwMDEifQ"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "rest:advanced-commerce-api:get:advancedCommerce-v2-bundleItems-details-{}",
+  "title": "Bundle Items Details",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/Bundle-Items-Details",
+  "slug": "advancedcommerceapi/bundle-items-details",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "GET",
+      "baseUrl": "https://api.storekit.apple.com/",
+      "path": "advancedCommerce/v2/bundleItems/details/{transactionId}",
+      "parameters": [
+        "{transactionId}"
+      ]
+    },
+    {
+      "title": "Sandbox URL",
+      "method": "GET",
+      "baseUrl": "https://api.storekit-sandbox.apple.com/",
+      "path": "advancedCommerce/v2/bundleItems/details/{transactionId}",
+      "parameters": [
+        "{transactionId}"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "in": "Path Parameters",
+      "name": "transactionId",
+      "type": "string",
+      "typeId": null,
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "requestBody": null,
+  "responses": [
+    {
+      "status": 200,
+      "reason": "OK",
+      "mimeType": "application/json",
+      "type": "BundleItemsDetailsResponse",
+      "typeId": "data:advanced-commerce-api:BundleItemsDetailsResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "(InvalidTransactionIdError | TransactionIdMustBeBundleError | FamilyTransactionNotSupportedError)",
+      "typeId": "data:advanced-commerce-api:InvalidTransactionIdError|data:advanced-commerce-api:TransactionIdMustBeBundleError|data:advanced-commerce-api:FamilyTransactionNotSupportedError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": "application/json",
+      "type": "UnauthorizedError",
+      "typeId": "data:advanced-commerce-api:UnauthorizedError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "ForbiddenError",
+      "typeId": "data:advanced-commerce-api:ForbiddenError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 404,
+      "reason": "Not Found",
+      "mimeType": "application/json",
+      "type": "(NotFoundError | TransactionIdNotFoundError)",
+      "typeId": "data:advanced-commerce-api:NotFoundError|data:advanced-commerce-api:TransactionIdNotFoundError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "RateLimitExceededError",
+      "typeId": "data:advanced-commerce-api:RateLimitExceededError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 500,
+      "reason": "Internal Server Error",
+      "mimeType": "application/json",
+      "type": "(GeneralInternalError | GeneralInternalRetryableError)",
+      "typeId": "data:advanced-commerce-api:GeneralInternalError|data:advanced-commerce-api:GeneralInternalRetryableError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": null,
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Bundle items details from the server",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsDetailsResponse",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsDetailsItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsDetailsBundleItem"
+      ]
+    }
+  ]
+}

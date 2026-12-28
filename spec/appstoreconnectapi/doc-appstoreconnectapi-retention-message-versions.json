@@ -1,0 +1,129 @@
+{
+  "id": "doc:appstoreconnectapi/retention-message-versions",
+  "title": "Retention message versions",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/retention-message-versions",
+  "slug": "appstoreconnectapi/retention-message-versions",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Create versions of a retention message’s content and track their progress through App Review.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " You can’t modify or delete a retention message version after you create it.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `retentionMessageVersions` resource represents a version of a retention message’s content that you submit to App Review. A version contains localized header and body text, and can include an image from your app’s asset library. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "To add localized text to a version, see `retention-message-localizations`. To submit a version for review, add it to a review submission as a review submission item. For more information, see `review-submission-items`. The `state` attribute of `RetentionMessageVersion` tracks its progress through review.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-localizations",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/review-submission-items",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersion"
+          ]
+        },
+        {
+          "text": "For information about choosing retention messages in real time from your server, see `RetentionMessaging`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/RetentionMessaging"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n>  You can’t modify or delete a retention message version after you create it.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read a retention message version, including its review state, localizations, and image placement.",
+          "refs": []
+        },
+        {
+          "text": "Create a new version of a retention message.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Getting retention message versions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessageVersions-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessageVersions-_id_-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessageVersions-_id_-relationships-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessageVersions-_id_-placement",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessageVersions-_id_-relationships-placement"
+      ]
+    },
+    {
+      "title": "Creating retention message versions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-retentionMessageVersions"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersion",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersionCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersionResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageLocalizationsResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersionLocalizationsLinkagesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersionPlacementLinkageResponse"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Managing retention messaging",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-messages",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-offers"
+      ]
+    }
+  ]
+}

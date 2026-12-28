@@ -32,7 +32,18 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": "Use only allowed Unicode characters in the string. If it contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+        "refs": [
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+        ]
+      }
+    }
+  ],
   "tables": [],
   "article": [
     {
@@ -40,9 +51,20 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "The bullet point text is one element of a `BulletPoint`.",
+          "text": "Provide the `bulletPointText` as a UTF-8-encoded string with a maximum length of 66 characters.",
+          "refs": []
+        },
+        {
+          "text": "This text is one element of a `BulletPoint`.",
           "refs": [
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BulletPoint"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n> Use only allowed Unicode characters in the string. If it contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
           ]
         }
       ],

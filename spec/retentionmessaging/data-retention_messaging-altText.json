@@ -32,7 +32,18 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": "Use only allowed Unicode characters in the string. If it contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+        "refs": [
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+        ]
+      }
+    }
+  ],
   "tables": [],
   "article": [
     {
@@ -40,8 +51,15 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "Provide the `altText` as a UTF-8-encoded string. The maximum string length for `altText` is `150`.",
+          "text": "Provide the `altText` as a UTF-8-encoded string with a maximum length of 150 characters.",
           "refs": []
+        },
+        {
+          "text": "> **Note**\n>\n> Use only allowed Unicode characters in the string. If it contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+          ]
         }
       ],
       "listItems": []

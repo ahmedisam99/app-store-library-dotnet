@@ -1,0 +1,120 @@
+{
+  "id": "data:app_store_server_api:TransactionNotDevManagedGroupError",
+  "title": "TransactionNotDevManagedGroupError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/TransactionNotDevManagedGroupError",
+  "slug": "appstoreserverapi/transactionnotdevmanagedgrouperror",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the transaction isn’t for a subscription that uses developer-hosted invitations.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object TransactionNotDevManagedGroupError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "int64",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000273"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request. The transaction doesn't represent a developer-managed group subscription."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A request returns this error if you call the `Get-Seat-Info`, `Claim-Seat`, `Unclaim-Seat`, or `Associate-Seat` endpoint with an original transaction identifier for a subscription that doesn’t use developer-hosted invitations. This includes a multiseat subscription with an `invitationManagement` value of `APPLE`, and a subscription that isn’t a multiseat purchase.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement"
+          ]
+        },
+        {
+          "text": "Before you call these endpoints, check that the `TransactionMultiSeatInfo` in the latest transaction for the subscription has an `invitationManagement` value of `DEVELOPER`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management errors",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AppTransactionIdNotFoundError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/BundleTransactionIdNotSupportedError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/NoAvailableSeatsError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SeatClaimIdNotFoundError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SubscriptionNotActiveError"
+      ]
+    }
+  ]
+}

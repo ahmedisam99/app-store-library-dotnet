@@ -6,7 +6,7 @@
   "framework": "advancedcommerceapi",
   "path": "/documentation/AdvancedCommerceAPI/SubscriptionReactivateInAppRequest",
   "slug": "advancedcommerceapi/subscriptionreactivateinapprequest",
-  "introducedAt": "1.0",
+  "introducedAt": "1.3",
   "deprecated": null,
   "beta": false,
   "abstract": {
@@ -24,27 +24,12 @@
   "properties": [
     {
       "in": null,
-      "name": "items",
-      "type": "[SubscriptionReactivateItem]",
-      "typeId": "data:advanced-commerce-api:SubscriptionReactivateItem",
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
       "name": "operation",
       "type": "string",
       "typeId": null,
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "allowedValues",
@@ -67,7 +52,7 @@
       "typeId": "data:advanced-commerce-api:RequestInfo",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -82,7 +67,7 @@
       "typeId": "data:advanced-commerce-api:storefront",
       "required": false,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -97,7 +82,7 @@
       "typeId": "data:advanced-commerce-api:transactionId",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -112,7 +97,7 @@
       "typeId": "data:advanced-commerce-api:version",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -127,7 +112,19 @@
   "responses": null,
   "notes": [],
   "tables": [],
-  "article": null,
+  "article": [
+    {
+      "level": 3,
+      "heading": "Example: Reactivate a subscription that has automatic renewal turned off",
+      "paragraphs": [
+        {
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"REACTIVATE_SUBSCRIPTION\",\n    \"version\": \"2\", \n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"e2a88501-25ba-403a-9c46-d7b8eecc56ba\"\n    },\n    \"storefront\": \"USA\"\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
   "topics": [],
   "seeAlso": [
     {
@@ -137,7 +134,8 @@
         "refs": []
       },
       "members": [
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionReactivateItem"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionReactivateItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionReactivateInAppRequestV1"
       ]
     }
   ]

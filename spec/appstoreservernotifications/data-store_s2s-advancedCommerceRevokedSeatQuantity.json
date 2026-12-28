@@ -1,0 +1,81 @@
+{
+  "id": "data:store_s2s:advancedCommerceRevokedSeatQuantity",
+  "title": "advancedCommerceRevokedSeatQuantity",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/advancedCommerceRevokedSeatQuantity",
+  "slug": "appstoreservernotifications/advancedcommercerevokedseatquantity",
+  "introducedAt": "2.25",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The number of seats that a refund revoked from an Advanced Commerce subscription.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 advancedCommerceRevokedSeatQuantity",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `revokedSeatQuantity` field of `advancedCommerceRefund` uses this type. It’s present when a refund revokes some, but not all, of the seats of a subscription that a customer buys as a multiseat purchase.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceRefund"
+          ]
+        },
+        {
+          "text": "To revoke seats, call the `Revoke-Subscription` endpoint and specify the `revokeSeatQuantity`. The App Store then sends a `REFUND` `notificationType`. If the subscription remains active with its remaining seats, the notification has a subtype of `SEATS`. If the request revokes every seat, the notification has no subtype.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AdvancedCommerceAPI/Revoke-Subscription",
+            "doc://com.apple.documentation/documentation/AdvancedCommerceAPI/revokeSeatQuantity",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceConsistencyToken",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceDescription",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceDisplayName",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceEstimatedTax",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceMaximumSeatQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceOfferPeriod",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceOfferPrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartnerId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartnerName",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartners",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePeriod",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePeriodCount",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoDependentSKU",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoPrice"
+      ]
+    }
+  ]
+}

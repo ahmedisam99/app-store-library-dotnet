@@ -1,0 +1,218 @@
+{
+  "id": "rest:app_store_server_api:get:groups-v1-currentGroups-{}",
+  "title": "Get Customer Groups",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/Get-Customer-Groups",
+  "slug": "appstoreserverapi/get-customer-groups",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Get the groups that a customer belongs to, and their role in each group.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "GET",
+      "baseUrl": "https://api.storekit.apple.com/",
+      "path": "groups/v1/currentGroups/{anyTransactionId}",
+      "parameters": [
+        "{anyTransactionId}"
+      ]
+    },
+    {
+      "title": "Sandbox URL",
+      "method": "GET",
+      "baseUrl": "https://api.storekit-sandbox.apple.com/",
+      "path": "groups/v1/currentGroups/{anyTransactionId}",
+      "parameters": [
+        "{anyTransactionId}"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "in": "Path Parameters",
+      "name": "anyTransactionId",
+      "type": "anyTransactionId",
+      "typeId": "data:app_store_server_api:anyTransactionId",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Any `originalTransactionId`, `transactionId`, or `appTransactionId` that belongs to the customer for your app.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId",
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/transactionId",
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/appTransactionId"
+        ]
+      }
+    }
+  ],
+  "requestBody": null,
+  "responses": [
+    {
+      "status": 200,
+      "reason": "OK",
+      "mimeType": "application/json",
+      "type": "GetCustomerGroupsResponse",
+      "typeId": "data:app_store_server_api:GetCustomerGroupsResponse",
+      "abstract": {
+        "text": "Request succeeded.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "InvalidTransactionIdError",
+      "typeId": "data:app_store_server_api:InvalidTransactionIdError",
+      "abstract": {
+        "text": "Invalid request.",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": null,
+      "type": null,
+      "typeId": null,
+      "abstract": {
+        "text": "The JSON Web Token (JWT) in the authorization header is invalid. For more information, see `generating-json-web-tokens-for-api-requests`.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/generating-json-web-tokens-for-api-requests"
+        ]
+      }
+    },
+    {
+      "status": 404,
+      "reason": "Not Found",
+      "mimeType": "application/json",
+      "type": "TransactionIdNotFoundError",
+      "typeId": "data:app_store_server_api:TransactionIdNotFoundError",
+      "abstract": {
+        "text": "The transaction identifier doesn’t exist.",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "RateLimitExceededError",
+      "typeId": "data:app_store_server_api:RateLimitExceededError",
+      "abstract": {
+        "text": "The request exceeded the rate limit.",
+        "refs": []
+      }
+    },
+    {
+      "status": 500,
+      "reason": "Internal Server Error",
+      "mimeType": "application/json",
+      "type": "GeneralInternalError",
+      "typeId": "data:app_store_server_api:GeneralInternalError",
+      "abstract": {
+        "text": "Server error. Try again later.",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Call this endpoint to determine whether a customer has access to your app or its in-app purchases through an organization or group, and what role they hold in it. A *group* consists of customers whose access is purchased and managed centrally by a single account, rather than individually. Groups come from multiseat purchases: an organization buys seats through Volume Purchasing, or a subscriber buys seats through Group Purchases and invites others to join.",
+          "refs": []
+        },
+        {
+          "text": "Use this endpoint only if your app offers a group experience where a customer’s group or role changes what you present — for example, exposing extra controls to a customer with the `ADMIN` `role`, or grouping members into that administrator’s shared workspace. Group membership is separate from entitlement. To unlock content for a customer, read their transactions; don’t depend on group membership.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/role"
+          ]
+        },
+        {
+          "text": "Provide any transaction identifier that belongs to the customer for your app. The response, `GetCustomerGroupsResponse`, contains a `GroupEntry` for each group the customer currently belongs to. Each entry identifies the group with a `groupId` and indicates the kind of group with a `groupType`. For a group with a `groupType` of `ORGANIZATION`, the entry also lists the customer’s role for each of your products in a `RoleEntry` array. If the customer doesn’t belong to any group, the response contains an empty `groups` array.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetCustomerGroupsResponse",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry"
+          ]
+        },
+        {
+          "text": "A customer can belong to more than one group, and can hold a different role in each.",
+          "refs": []
+        },
+        {
+          "text": "To list the members of a group, call the `Get-Group-Members` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Test in the sandbox environment",
+      "paragraphs": [
+        {
+          "text": "In the sandbox environment, if the customer doesn’t belong to any groups with a `groupType` of `CONSUMER`, this endpoint returns a placeholder group with a `groupType` of `ORGANIZATION`:",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"groups\": [\n    {\n      \"groupId\": \"900000000000000000\",\n      \"groupType\": \"ORGANIZATION\",\n      \"roles\": [\n        {\n          \"productId\": \"example.productId.one\",\n          \"role\": \"ADMIN\"\n        },\n        {\n          \"productId\": \"example.productId.two\",\n          \"role\": \"NONE\"\n        }\n      ]\n    }\n  ]\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "Send the placeholder `groupId` of `900000000000000000` to the `Get-Group-Members` endpoint to get its corresponding placeholder response.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members"
+          ]
+        },
+        {
+          "text": "For more information about configuring your subscription for multiseat purchases, see `https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-purchase-options-for-auto-renewable-subscriptions`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-purchase-options-for-auto-renewable-subscriptions"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetCustomerGroupsResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse"
+      ]
+    }
+  ]
+}

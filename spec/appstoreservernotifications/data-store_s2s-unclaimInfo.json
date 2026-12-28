@@ -1,0 +1,164 @@
+{
+  "id": "data:store_s2s:unclaimInfo",
+  "title": "unclaimInfo",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/unclaimInfo",
+  "slug": "appstoreservernotifications/unclaiminfo",
+  "introducedAt": "2.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The payload data that identifies the seat claims the App Store unclaimed in a group subscription that uses developer-hosted invitations.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object unclaimInfo",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "appAppleId",
+      "type": "appAppleId",
+      "typeId": "data:store_s2s:appAppleId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "2.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The unique identifier of the app that the notification applies to.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleId",
+      "type": "bundleId",
+      "typeId": "data:store_s2s:bundleId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "2.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The bundle identifier of the app.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "environment",
+      "type": "environment",
+      "typeId": "data:store_s2s:environment",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "2.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The server environment that the notification applies to, either sandbox or production.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "originalTransactionId",
+      "type": "originalTransactionId",
+      "typeId": "data:store_s2s:originalTransactionId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "2.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The original transaction identifier of the group purchaser’s subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "unclaimSeatIds",
+      "type": "unclaimSeatIds",
+      "typeId": "data:store_s2s:unclaimSeatIds",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "2.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "An array of the identifiers of the seat claims that the App Store unclaimed.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `responseBodyV2DecodedPayload` contains an `unclaimInfo` object when the `notificationType` is `UNCLAIM_SEATS`. This notification applies only to subscriptions with an `invitationManagement` value of `DEVELOPER`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/responseBodyV2DecodedPayload",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/invitationManagement"
+          ]
+        },
+        {
+          "text": "The App Store already unclaimed the seats that the `unclaimSeatIds` array identifies. Each identifier is a seat claim identifier that the `Claim-Seat` endpoint returned to you. When you receive this notification, revoke access for the customers you assigned to those seats.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerAPI/Claim-Seat"
+          ]
+        },
+        {
+          "text": "The following example shows the decoded payload of an `UNCLAIM_SEATS` notification:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"notificationType\": \"UNCLAIM_SEATS\",\n  \"notificationUUID\": \"3e7d9a4c-0b6f-4c9b-9a4e-6d2f1c8b5a70\",\n  \"unclaimInfo\": {\n    \"appAppleId\": 1234567890,\n    \"bundleId\": \"com.example\",\n    \"environment\": \"Production\",\n    \"originalTransactionId\": \"12345\",\n    \"unclaimSeatIds\": [\n      \"8a1f3c2e-5b7d-4e9a-b6c4-2d8f0e1a3b5c\",\n      \"c4e6a8b0-2d4f-4a6c-8e0b-1a3c5e7f9b2d\"\n    ]\n  },\n  \"version\": \"2.0\",\n  \"signedDate\": 1735718400000\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [
+    {
+      "title": "Seat identifiers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/unclaimInfo/unclaimSeatIds"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Response objects for in-app purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/summary",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/data",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/appData"
+      ]
+    }
+  ]
+}

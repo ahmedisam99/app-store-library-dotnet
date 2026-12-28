@@ -43,4 +43,22 @@ public sealed class AdvancedCommerceRenewalItem
     /// </summary>
     [JsonPropertyName("priceIncreaseInfo")]
     public AdvancedCommercePriceIncreaseInfo? PriceIncreaseInfo { get; set; }
+
+    /// <summary>
+    /// The individual item, when the subscription is part of a bundle.
+    /// </summary>
+    [JsonPropertyName("bundleItem")]
+    public AdvancedCommerceBundleItem? BundleItem { get; set; }
+
+    /// <summary>
+    /// The mini app partners associated with the item.
+    /// </summary>
+    [JsonPropertyName("partners")]
+    public AdvancedCommercePartner[]? Partners { get; set; }
+
+    /// <summary>
+    /// The price tiers that apply to the seats of the item at the next renewal.
+    /// </summary>
+    [JsonPropertyName("seatRenewalPriceTiers")]
+    public AdvancedCommerceSeatPriceTier[]? SeatRenewalPriceTiers { get; set; }
 }

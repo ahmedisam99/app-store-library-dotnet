@@ -1,0 +1,117 @@
+{
+  "id": "data:store_s2s:bundleOriginalTransactionId",
+  "title": "bundleOriginalTransactionId",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/bundleOriginalTransactionId",
+  "slug": "appstoreservernotifications/bundleoriginaltransactionid",
+  "introducedAt": "2.26",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The transaction identifier of the original purchase of the bundle that includes this product.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string bundleOriginalTransactionId",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " A customer gets a new original transaction identifier when they move into or out of a bundle, because the bundle and your product’s standalone subscription are in different subscription groups, and each has its own original transaction identifier. The identifier for the subscription they leave doesn’t change; the subscription they move to has a new one. If your server keys subscriber records on the original transaction identifier, follow `previousOriginalTransactionId` to link the two records. This doesn’t apply to a subscription suite, which has no standalone counterpart to move into or out of.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/previousOriginalTransactionId"
+        ]
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "`originalTransactionId` is the original transaction identifier of your product’s subscription, which is what the notification describes, and isn’t shared with any other product in the bundle. `bundleOriginalTransactionId` is the original transaction identifier of the subscription to the bundle, and every product in the same Apple developer account reports the same value. Because it stays the same across the bundle’s renewals, it’s the value to group a bundle subscription’s transactions on, in the same way you group your product’s subscription on `originalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "The App Store sends notifications for each subscription — that is, for each `originalTransactionId`. If you own more than one product in the same bundle, you receive a separate notification for each of those subscriptions, and `bundleOriginalTransactionId` is what identifies them as parts of one bundle purchase.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "Group a subscription suite’s transactions on `bundleOriginalTransactionId` in the same way, and read `bundleProductId` to identify the suite the customer purchased.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId"
+          ]
+        },
+        {
+          "text": "This field is omitted when the customer purchases the product on its own, outside a bundle or a suite.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Understand the scope of the identifier",
+      "paragraphs": [
+        {
+          "text": "This identifier is scoped to your Apple developer account. Every product in the bundle that belongs to the same account shares one value, and products that belong to a different account have a value of their own.",
+          "refs": []
+        },
+        {
+          "text": "Consider a bundle that includes three subscriptions, A, B, and C, where A and B belong to one Apple developer account and C belongs to another. The transactions for A and B carry the same `bundleOriginalTransactionId`, and the transaction for C carries a different one. If you own the apps that contribute A and B, a single value groups both of their transactions for the same customer, and you never see C’s value.",
+          "refs": []
+        },
+        {
+          "text": "The same scoping applies to a subscription suite.",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  A customer gets a new original transaction identifier when they move into or out of a bundle, because the bundle and your product’s standalone subscription are in different subscription groups, and each has its own original transaction identifier. The identifier for the subscription they leave doesn’t change; the subscription they move to has a new one. If your server keys subscriber records on the original transaction identifier, follow `previousOriginalTransactionId` to link the two records. This doesn’t apply to a subscription suite, which has no standalone counterpart to move into or out of.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/previousOriginalTransactionId"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Transaction identifiers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/transactionId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/webOrderLineItemId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/previousOriginalTransactionId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleTransactionId"
+      ]
+    }
+  ]
+}

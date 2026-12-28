@@ -1,0 +1,122 @@
+{
+  "id": "data:advanced-commerce-api:AddSeatsRequiresImmediateEffectiveError",
+  "title": "AddSeatsRequiresImmediateEffectiveError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/AddSeatsRequiresImmediateEffectiveError",
+  "slug": "advancedcommerceapi/addseatsrequiresimmediateeffectiveerror",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates a request to add seats doesn’t take effect immediately.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object AddSeatsRequiresImmediateEffectiveError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "number",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000285"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request. Adding seats must take effect immediately."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A `SubscriptionModifyInAppRequest` returns this error if a change item raises the `finalQuantity` to add seats, and the request’s `effective` value isn’t `IMMEDIATELY`. Seats you add take effect immediately.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/finalQuantity",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/effective"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Error codes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ACAPriceIncreaseIsNotCurrentlySupportedInIndiaError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsMustBeSoleChangeError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AlreadyRefundedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppAppleIdRequiresAppleProductIdError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppTransactionIdNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneItemError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneOfDisplayNameOrDescriptionError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BillingCycleResetWithEffectiveLaterError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemAdditionRequiresImmediatelyError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemPreviousTransactionIdIsBundleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemRemovalRequiresNextBillCycleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsOnNonBundleParentError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateSkuMismatchError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleTransactionIdNotSupportedError"
+      ]
+    }
+  ]
+}

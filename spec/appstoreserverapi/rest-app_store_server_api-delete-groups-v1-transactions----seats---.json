@@ -1,0 +1,217 @@
+{
+  "id": "rest:app_store_server_api:delete:groups-v1-transactions-{}-seats-{}",
+  "title": "Unclaim Seat",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/Unclaim-Seat",
+  "slug": "appstoreserverapi/unclaim-seat",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Release a claimed seat in a group subscription that uses developer-hosted invitations.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "DELETE",
+      "baseUrl": "https://api.storekit.apple.com/",
+      "path": "groups/v1/transactions/{originalTransactionId}/seats/{seatClaimId}",
+      "parameters": [
+        "{originalTransactionId}",
+        "{seatClaimId}"
+      ]
+    },
+    {
+      "title": "Sandbox URL",
+      "method": "DELETE",
+      "baseUrl": "https://api.storekit-sandbox.apple.com/",
+      "path": "groups/v1/transactions/{originalTransactionId}/seats/{seatClaimId}",
+      "parameters": [
+        "{originalTransactionId}",
+        "{seatClaimId}"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "in": "Path Parameters",
+      "name": "originalTransactionId",
+      "type": "originalTransactionId",
+      "typeId": "data:app_store_server_api:originalTransactionId",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The original transaction identifier of the group purchaser’s subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Path Parameters",
+      "name": "seatClaimId",
+      "type": "seatClaimId",
+      "typeId": "data:app_store_server_api:seatClaimId",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The identifier of the seat claim, which the `Claim-Seat` endpoint returns.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat"
+        ]
+      }
+    }
+  ],
+  "requestBody": null,
+  "responses": [
+    {
+      "status": 200,
+      "reason": "OK",
+      "mimeType": null,
+      "type": null,
+      "typeId": null,
+      "abstract": {
+        "text": "Request succeeded.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "(InvalidTransactionIdError | AppTransactionIdNotSupportedError | FamilyTransactionNotSupportedError | BundleTransactionIdNotSupportedError | TransactionNotDevManagedGroupError)",
+      "typeId": "data:app_store_server_api:InvalidTransactionIdError|data:app_store_server_api:AppTransactionIdNotSupportedError|data:app_store_server_api:FamilyTransactionNotSupportedError|data:app_store_server_api:BundleTransactionIdNotSupportedError|data:app_store_server_api:TransactionNotDevManagedGroupError",
+      "abstract": {
+        "text": "Invalid request. See the error code for more information.",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": null,
+      "type": null,
+      "typeId": null,
+      "abstract": {
+        "text": "The JSON Web Token (JWT) in the authorization header is invalid. For more information, see `generating-json-web-tokens-for-api-requests`.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/generating-json-web-tokens-for-api-requests"
+        ]
+      }
+    },
+    {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "SubscriptionNotActiveError",
+      "typeId": "data:app_store_server_api:SubscriptionNotActiveError",
+      "abstract": {
+        "text": "The subscription isn’t active.",
+        "refs": []
+      }
+    },
+    {
+      "status": 404,
+      "reason": "Not Found",
+      "mimeType": "application/json",
+      "type": "(OriginalTransactionIdNotFoundError | SeatClaimIdNotFoundError)",
+      "typeId": "data:app_store_server_api:OriginalTransactionIdNotFoundError|data:app_store_server_api:SeatClaimIdNotFoundError",
+      "abstract": {
+        "text": "The original transaction identifier or the seat claim identifier wasn’t found.",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "RateLimitExceededError",
+      "typeId": "data:app_store_server_api:RateLimitExceededError",
+      "abstract": {
+        "text": "The request exceeded the rate limit.",
+        "refs": []
+      }
+    },
+    {
+      "status": 500,
+      "reason": "Internal Server Error",
+      "mimeType": "application/json",
+      "type": "(GeneralInternalError | GeneralInternalRetryableError)",
+      "typeId": "data:app_store_server_api:GeneralInternalError|data:app_store_server_api:GeneralInternalRetryableError",
+      "abstract": {
+        "text": "Server error. Try again later.",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Call this endpoint only for an active group subscription that uses developer-hosted invitations, where the `invitationManagement` value in the purchaser’s transaction is `DEVELOPER`. Unclaim a seat when a member leaves the group or the group purchaser removes them, and revoke that member’s access in your system. If the number of claimed seats is then lower than the `totalSeatCount`, a seat becomes available to claim.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/totalSeatCount"
+          ]
+        },
+        {
+          "text": "When the group purchaser reduces the number of seats, the change takes effect at the next renewal date. Outside of a refund, the number of seats doesn’t go down during a subscription period. The App Store doesn’t unclaim any seats when the subscription renews. If the number of claimed seats exceeds the number of seats in the subscription after it renews, call this endpoint to release the excess seats.",
+          "refs": []
+        },
+        {
+          "text": "When you receive a `DID_CHANGE_RENEWAL_PREF` notification with a `subtype` of `DECREASE_QUANTITY`, compare its `renewalQuantity` with the number of claimed seats. If more seats are claimed than renew, ask the group purchaser before the renewal date which members to remove, and then unclaim those seats on or after the renewal date.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/renewalQuantity"
+          ]
+        },
+        {
+          "text": "To get the identifiers of the active seat claims, call the `Get-Seat-Info` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info"
+          ]
+        },
+        {
+          "text": "The App Store can unclaim seats in response to a customer event. When it does, you receive an `UNCLAIM_SEATS` notification that identifies the seats. For more information, see `unclaimInfo`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerNotifications/unclaimInfo"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatRequest",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AssociateSeatRequest"
+      ]
+    }
+  ]
+}

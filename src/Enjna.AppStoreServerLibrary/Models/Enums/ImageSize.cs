@@ -25,5 +25,11 @@ public enum ImageSize
     /// An image used as a bullet point.
     /// </summary>
     [EnumMember(Value = "BULLET_POINT")]
-    BulletPoint
+    BulletPoint,
+
+    /// <summary>
+    /// A universal asset image, which is 5244 by 2950 pixels.
+    /// </summary>
+    [EnumMember(Value = "UNIVERSAL_ASSET")]
+    UniversalAsset
 }

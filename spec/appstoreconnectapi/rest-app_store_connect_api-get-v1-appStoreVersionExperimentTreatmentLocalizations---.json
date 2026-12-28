@@ -116,7 +116,8 @@
             "locale",
             "appStoreVersionExperimentTreatment",
             "appScreenshotSets",
-            "appPreviewSets"
+            "appPreviewSets",
+            "placements"
           ]
         }
       ],
@@ -141,7 +142,8 @@
           "values": [
             "appStoreVersionExperimentTreatment",
             "appScreenshotSets",
-            "appPreviewSets"
+            "appPreviewSets",
+            "placements"
           ]
         }
       ],
@@ -195,6 +197,42 @@
     },
     {
       "in": "Query Parameters",
+      "name": "fields[appAssetLibraryPlacements]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "mediaType",
+            "placementType",
+            "placementGroup",
+            "createdDate",
+            "lastModifiedDate",
+            "state",
+            "stateDetails",
+            "image",
+            "video",
+            "appEventLocalization",
+            "appStoreVersionLocalization",
+            "appCustomProductPageLocalization",
+            "appStoreVersionExperimentTreatmentLocalization",
+            "retentionMessageVersion"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
       "name": "fields[appStoreVersionExperimentTreatments]",
       "type": "[string]",
       "typeId": null,
@@ -214,6 +252,27 @@
             "appStoreVersionExperimentV2",
             "appStoreVersionExperimentTreatmentLocalizations"
           ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit[placements]",
+      "type": "integer",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "50",
+          "values": null
         }
       ],
       "typeDetails": null,
@@ -309,7 +368,9 @@
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appStoreVersionExperimentTreatmentLocalizations-_id_-relationships-appPreviewSets",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appStoreVersionExperimentTreatmentLocalizations-_id_-relationships-appScreenshotSets",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appStoreVersionExperimentTreatmentLocalizations",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appStoreVersionExperimentTreatmentLocalizations-_id_"
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appStoreVersionExperimentTreatmentLocalizations-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appStoreVersionExperimentTreatmentLocalizations-_id_-placements",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appStoreVersionExperimentTreatmentLocalizations-_id_-relationships-placements"
       ]
     }
   ]

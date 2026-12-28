@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Enjna.AppStoreServerLibrary.Models;
 
 /// <summary>
@@ -6,4 +8,9 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionrevokeresponse"/>
 public sealed class AdvancedCommerceSubscriptionRevokeResponse : AdvancedCommerceResponse
 {
+    /// <summary>
+    /// The transactions of the items, for a bundle.
+    /// </summary>
+    [JsonPropertyName("transactions")]
+    public AdvancedCommerceTransaction[]? Transactions { get; set; }
 }

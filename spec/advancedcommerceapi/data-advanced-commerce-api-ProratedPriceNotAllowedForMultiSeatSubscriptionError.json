@@ -1,0 +1,120 @@
+{
+  "id": "data:advanced-commerce-api:ProratedPriceNotAllowedForMultiSeatSubscriptionError",
+  "title": "ProratedPriceNotAllowedForMultiSeatSubscriptionError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/ProratedPriceNotAllowedForMultiSeatSubscriptionError",
+  "slug": "advancedcommerceapi/proratedpricenotallowedformultiseatsubscriptionerror",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the request includes a prorated price for a multiseat purchase.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object ProratedPriceNotAllowedForMultiSeatSubscriptionError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "number",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000301"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request. proratedPrice isn't supported for a multiseat subscription."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A `SubscriptionModifyInAppRequest` returns this error if it includes a `proratedPrice` for a subscription that a customer buys as a multiseat purchase. The App Store prices a multiseat subscription from its `seatPriceTiers`, so omit `proratedPrice`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Error codes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ACAPriceIncreaseIsNotCurrentlySupportedInIndiaError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsMustBeSoleChangeError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsRequiresImmediateEffectiveError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AlreadyRefundedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppAppleIdRequiresAppleProductIdError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppTransactionIdNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneItemError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneOfDisplayNameOrDescriptionError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BillingCycleResetWithEffectiveLaterError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemAdditionRequiresImmediatelyError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemPreviousTransactionIdIsBundleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemRemovalRequiresNextBillCycleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsOnNonBundleParentError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateSkuMismatchError"
+      ]
+    }
+  ]
+}

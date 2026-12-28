@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "A string that contains a unique identifier you provide to track each subscription-renewal-date extension request.",
+    "text": "A string that contains a unique identifier you provide to track a request, such as a subscription-renewal-date extension or a seat claim.",
     "refs": []
   },
   "declaration": {
@@ -51,14 +51,15 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "You provide a `requestIdentifier` in the request body when you call the `Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers` and `Extend-a-Subscription-Renewal-Date` endpoints.",
+          "text": "You provide a `requestIdentifier` in the request body when you call the `Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers`, `Extend-a-Subscription-Renewal-Date`, and `Claim-Seat` endpoints.",
           "refs": [
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers",
-            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Extend-a-Subscription-Renewal-Date"
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Extend-a-Subscription-Renewal-Date",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat"
           ]
         },
         {
-          "text": "The API returns the same request identifier in its response, so you can match your request with the related response. The `App-Store-Server-Notifications-V2` also include this request identifier in notifications related to the `Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers` endpoint. For more information, see the `RENEWAL_EXTENSION` `notificationType`.",
+          "text": "For the subscription-renewal-date extension endpoints, the API returns the same request identifier in its response, so you can match your request with the related response. The `App-Store-Server-Notifications-V2` also include this request identifier in notifications related to the `Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers` endpoint. For more information, see the `RENEWAL_EXTENSION` `notificationType`.",
           "refs": [
             "doc://com.apple.documentation/documentation/AppStoreServerNotifications/App-Store-Server-Notifications-V2",
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers",
@@ -66,8 +67,10 @@
           ]
         },
         {
-          "text": "To resend the same request due to a timeout or other error, use the same request identifier. Otherwise, create a unique request identifer for each different subscription-renewal-date extension request.",
-          "refs": []
+          "text": "For the `Claim-Seat` endpoint, generate a new `requestIdentifier` for each claim, and save it before you call the endpoint. If you retry a request with the same `requestIdentifier` and the original request claimed a seat, the endpoint returns that seat claim rather than claiming another seat.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat"
+          ]
         },
         {
           "text": "> **Important**\n>\n>  Provide a `UUID` value for the `requestIdentifier` when calling the `Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers` endpoint.",
@@ -78,6 +81,10 @@
         },
         {
           "text": "The maximum string length is 128 characters.",
+          "refs": []
+        },
+        {
+          "text": "To resend a request after a timeout or other error, use the same request identifier. Otherwise, create a unique request identifier for each request.",
           "refs": []
         }
       ],

@@ -6,7 +6,7 @@
   "framework": "advancedcommerceapi",
   "path": "/documentation/AdvancedCommerceAPI/SubscriptionCreateRequest",
   "slug": "advancedcommerceapi/subscriptioncreaterequest",
-  "introducedAt": "1.0",
+  "introducedAt": "1.3",
   "deprecated": null,
   "beta": false,
   "abstract": {
@@ -29,7 +29,7 @@
       "typeId": "data:advanced-commerce-api:currency",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -39,13 +39,19 @@
     },
     {
       "in": null,
-      "name": "descriptors",
-      "type": "Descriptors",
-      "typeId": "data:advanced-commerce-api:Descriptors",
-      "required": true,
+      "name": "displayName",
+      "type": "displayName",
+      "typeId": "data:advanced-commerce-api:displayName",
+      "required": false,
       "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "maximumLength",
+          "value": "30",
+          "values": null
+        }
+      ],
       "typeDetails": null,
       "abstract": {
         "text": "",
@@ -59,7 +65,7 @@
       "typeId": "data:advanced-commerce-api:SubscriptionCreateItem",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -74,7 +80,7 @@
       "typeId": null,
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "allowedValues",
@@ -95,24 +101,24 @@
       "name": "period",
       "type": "period",
       "typeId": "data:advanced-commerce-api:period",
-      "required": true,
+      "required": false,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "",
+        "text": "The renewal period of the subscription. Provide it here or in the item’s `period`.",
         "refs": []
       }
     },
     {
       "in": null,
-      "name": "previousTransactionId",
-      "type": "transactionId",
-      "typeId": "data:advanced-commerce-api:transactionId",
+      "name": "principalAppAppleId",
+      "type": "int64",
+      "typeId": null,
       "required": false,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -127,7 +133,7 @@
       "typeId": "data:advanced-commerce-api:RequestInfo",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -142,7 +148,7 @@
       "typeId": "data:advanced-commerce-api:storefront",
       "required": false,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -155,13 +161,13 @@
       "name": "taxCode",
       "type": "taxCode",
       "typeId": "data:advanced-commerce-api:taxCode",
-      "required": true,
+      "required": false,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "",
+        "text": "The tax code for the subscription. Provide it here or in the item’s `taxCode`.",
         "refs": []
       }
     },
@@ -172,7 +178,7 @@
       "typeId": "data:advanced-commerce-api:version",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -190,10 +196,10 @@
   "article": [
     {
       "level": 3,
-      "heading": "Example: subscription with a single item",
+      "heading": "Example: Create a subscription",
       "paragraphs": [
         {
-          "text": "**Request**\n\n```json\n{\n    \"operation\": \"CREATE_SUBSCRIPTION\",\n    \"version\": \"1\", \n    \"requestInfo\": {\n        \"requestReferenceId\": \"74ad2401-488d-4e1a-9c9d-80cdf0efed67\"\n    },\n    \"currency\": \"USD\", \n    \"taxCode\": \"C003-00-1\", \n    \"descriptors\": {\n        \"displayName\": \"Anne's Game Stream\",\n        \"description\": \"Streaming Service for Anne's Game\"\n    },\n    \"period\": \"P1M\",\n    \"storefront\": \"USA\",\n    \"items\": [ \n        {\n            \"SKU\": \"ANNES_GOLD_TIER_1M\",\n            \"displayName\": \"Gold Tier\",                        \n            \"description\": \"Access to Anne's Game Stream\",\n            \"price\": 7990\n        }\n    ]\n}\n```",
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"CREATE_SUBSCRIPTION\",\n    \"version\": \"2\", \n    \"requestInfo\": {\n        \"requestReferenceId\": \"74ad2401-488d-4e1a-9c9d-80cdf0efed67\"\n    },\n    \"currency\": \"USD\", \n    \"taxCode\": \"C003-00-1\", \n    \"storefront\": \"USA\",\n    \"items\": [ \n        {\n            \"SKU\": \"ANNES_GOLD_TIER_1M\",\n            \"displayName\": \"Gold Tier\",                        \n            \"description\": \"Access to Anne's Game Stream\",\n            \"period\": \"P1M\",\n            \"price\": 7990\n        }\n    ]\n}\n```",
           "refs": []
         }
       ],
@@ -201,14 +207,79 @@
     },
     {
       "level": 3,
-      "heading": "Example: subscription with multiple items and an offer",
+      "heading": "Example: Create a group subscription with per-seat pricing",
       "paragraphs": [
         {
-          "text": "**Request**\n\n```json\n{\n    \"operation\": \"CREATE_SUBSCRIPTION\",\n    \"version\": \"1\", \n    \"requestInfo\": {\n        \"requestReferenceId\": \"74ad2401-488d-4e1a-9c9d-80cdf0efed67\"\n    },\n    \"currency\": \"USD\", \n    \"taxCode\": \"C003-00-1\", \n    \"descriptors\": {\n        \"displayName\": \"Streaming Pass\",\n        \"description\": \"Streaming pass with multiple items\"\n    },\n    \"period\": \"P1M\",\n    \"storefront\": \"USA\",\n    \"items\": [ \n        {\n            \"SKU\": \"LIVE_SPORTS\",\n            \"displayName\": \"Live Sports\",                        \n            \"description\": \"Streaming for sports events\",\n            \"price\": 40000\n        },\n        {\n            \"SKU\": \"SATURDAY_MORNING_CARTOONS\",\n            \"displayName\": \"Saturday Morning Cartoons\",\n            \"description\": \"Streaming for animated series\",\n            \"price\": 11000,\n            \"offer\": {\n                \"price\": 2990, \n                \"period\": \"P1M\",\n                \"periodCount\": 3,\n                \"reason\": \"ACQUISITION\"\n            }\n        }\n    ]\n}\n```",
+          "text": "In the following request:",
+          "refs": []
+        },
+        {
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"CREATE_SUBSCRIPTION\",\n    \"version\": \"2\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"3f8b2c1d-6e4a-4b7f-9d2e-1a5c8b0f4e62\"\n    },\n    \"currency\": \"USD\",\n    \"taxCode\": \"C003-00-1\",\n    \"storefront\": \"USA\",\n    \"items\": [\n        {\n            \"SKU\": \"GROUP_PRO_1M\",\n            \"displayName\": \"Group Pro\",\n            \"description\": \"Shared access for your group\",\n            \"period\": \"P1M\",\n            \"seatPriceTiers\": [\n                { \"price\": 9990 }\n            ],\n            \"finalQuantity\": 3\n        }\n    ]\n}\n```\n\n**Decoded signed transaction**\n\n```json\n{\n    \"transactionId\": \"12345\",\n    \"originalTransactionId\": \"12345\",\n    \"webOrderLineItemId\": \"23456\",\n    \"bundleId\": \"com.example\",\n    \"productId\": \"com.example.base\",\n    \"subscriptionGroupIdentifier\": \"34567\",\n    \"purchaseDate\": 1735718400000,\n    \"originalPurchaseDate\": 1735718400000,\n    \"expiresDate\": 1738396800000,\n    \"quantity\": 3,\n    \"type\": \"Auto-Renewable Subscription\",\n    \"inAppOwnershipType\": \"PURCHASED\",\n    \"signedDate\": 1735718400000,\n    \"environment\": \"Production\",\n    \"transactionReason\": \"PURCHASE\",\n    \"storefront\": \"USA\",\n    \"storefrontId\": \"143441\",\n    \"price\": 9990,\n    \"currency\": \"USD\",\n    \"appTransactionId\": \"45678\",\n    \"multiSeatInfo\": {\n        \"invitationManagement\": \"APPLE\",\n        \"priceTiers\": [\n            { \"price\": 9990, \"quantity\": 3 }\n        ]\n    },\n    \"advancedCommerceInfo\": {\n        \"taxCode\": \"C003-00-1\",\n        \"items\": [\n            {\n                \"SKU\": \"GROUP_PRO_1M\",\n                \"displayName\": \"Group Pro\",\n                \"description\": \"Shared access for your group\",\n                \"price\": 9990,\n                \"seatPriceTiers\": [\n                    { \"price\": 9990 }\n                ]\n            }\n        ],\n        \"requestReferenceId\": \"3f8b2c1d-6e4a-4b7f-9d2e-1a5c8b0f4e62\",\n        \"period\": \"P1M\"\n    }\n}\n```",
           "refs": []
         }
       ],
-      "listItems": []
+      "listItems": [
+        {
+          "text": "The group purchaser buys 3 seats of a group subscription with per-seat pricing, where every seat has the same price.",
+          "refs": []
+        },
+        {
+          "text": "The item’s `seatPriceTiers` array contains a single tier, which doesn’t include a `maximumSeatQuantity`. The item doesn’t include a `price`.",
+          "refs": []
+        },
+        {
+          "text": "The `finalQuantity` is `3`, the number of seats the group purchaser buys.",
+          "refs": []
+        },
+        {
+          "text": "The decoded signed transaction reports the number of seats in `quantity`, and `multiSeatInfo.priceTiers` reports the 3 seats at the tier’s price.",
+          "refs": []
+        },
+        {
+          "text": "The example doesn’t include optional fields in `requestInfo` or the tax fields in `advancedCommerceInfo`.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "Example: Create a group subscription with volume discount pricing",
+      "paragraphs": [
+        {
+          "text": "In the following request:",
+          "refs": []
+        },
+        {
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"CREATE_SUBSCRIPTION\",\n    \"version\": \"2\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34\"\n    },\n    \"currency\": \"USD\",\n    \"taxCode\": \"C003-00-1\",\n    \"storefront\": \"USA\",\n    \"items\": [\n        {\n            \"SKU\": \"GROUP_PRO_1M\",\n            \"displayName\": \"Group Pro\",\n            \"description\": \"Shared access for your group\",\n            \"period\": \"P1M\",\n            \"seatPriceTiers\": [\n                { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                { \"price\": 5990 }\n            ],\n            \"finalQuantity\": 8\n        }\n    ]\n}\n```\n\n**Decoded signed transaction**\n\n```json\n{\n    \"transactionId\": \"12345\",\n    \"originalTransactionId\": \"12345\",\n    \"webOrderLineItemId\": \"23456\",\n    \"bundleId\": \"com.example\",\n    \"productId\": \"com.example.base\",\n    \"subscriptionGroupIdentifier\": \"34567\",\n    \"purchaseDate\": 1735718400000,\n    \"originalPurchaseDate\": 1735718400000,\n    \"expiresDate\": 1738396800000,\n    \"quantity\": 8,\n    \"type\": \"Auto-Renewable Subscription\",\n    \"inAppOwnershipType\": \"PURCHASED\",\n    \"signedDate\": 1735718400000,\n    \"environment\": \"Production\",\n    \"transactionReason\": \"PURCHASE\",\n    \"storefront\": \"USA\",\n    \"storefrontId\": \"143441\",\n    \"price\": 9240,\n    \"currency\": \"USD\",\n    \"appTransactionId\": \"45678\",\n    \"multiSeatInfo\": {\n        \"invitationManagement\": \"APPLE\",\n        \"priceTiers\": [\n            { \"price\": 9990, \"quantity\": 5 },\n            { \"price\": 7990, \"quantity\": 3 }\n        ]\n    },\n    \"advancedCommerceInfo\": {\n        \"taxCode\": \"C003-00-1\",\n        \"items\": [\n            {\n                \"SKU\": \"GROUP_PRO_1M\",\n                \"displayName\": \"Group Pro\",\n                \"description\": \"Shared access for your group\",\n                \"price\": 9240,\n                \"seatPriceTiers\": [\n                    { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                    { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                    { \"price\": 5990 }\n                ]\n            }\n        ],\n        \"requestReferenceId\": \"9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34\",\n        \"period\": \"P1M\"\n    }\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "The group purchaser buys 8 seats of a group subscription with volume discount pricing, where the price per seat decreases as the number of seats increases.",
+          "refs": []
+        },
+        {
+          "text": "The item’s `seatPriceTiers` array contains three tiers, from the most expensive to the least expensive. The first two tiers each cover 5 seats, and the last tier covers every seat after the tenth.",
+          "refs": []
+        },
+        {
+          "text": "The purchase includes 5 seats at the first tier’s price and 3 seats at the second tier’s price. The request still includes the last tier.",
+          "refs": []
+        },
+        {
+          "text": "The item doesn’t include a `price`, and its `finalQuantity` is `8`.",
+          "refs": []
+        },
+        {
+          "text": "In the decoded signed transaction, `multiSeatInfo.priceTiers` lists the seats the purchase includes at each price, and `price` is the average price per seat.",
+          "refs": []
+        },
+        {
+          "text": "The example doesn’t include optional fields in `requestInfo` or the tax fields in `advancedCommerceInfo`.",
+          "refs": []
+        }
+      ]
     }
   ],
   "topics": [],
@@ -220,7 +291,10 @@
         "refs": []
       },
       "members": [
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateItem"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateItemV1"
       ]
     }
   ]

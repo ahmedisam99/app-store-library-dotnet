@@ -156,6 +156,55 @@
         "text": "",
         "refs": []
       }
+    },
+    {
+      "in": null,
+      "name": "marketSettings",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "APPLE_SCHOOL",
+            "APP_STORE",
+            "APPLE_BUSINESS"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The markets in which the subscription is available for multiseat purchase.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "multiSeatStatus",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The status that indicates whether the subscription supports multiple seats for organizations. Turning on Family Sharing for the subscription automatically sets this value to DISABLED.",
+        "refs": []
+      }
     }
   ],
   "endpoints": null,

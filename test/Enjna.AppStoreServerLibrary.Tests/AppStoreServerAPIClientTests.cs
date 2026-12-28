@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using Enjna.AppStoreServerLibrary.Models;
@@ -1118,5 +1119,542 @@ public class AppStoreServerAPIClientTests
         Assert.Equal("Point 1", bullets[0].GetProperty("text").GetString());
         Assert.Equal("img-1", bullets[0].GetProperty("imageIdentifier").GetString());
         Assert.Equal("Bullet image 1", bullets[0].GetProperty("altText").GetString());
+    }
+
+    [Fact]
+    public async Task GetCustomerGroups()
+    {
+        var (client, handler) = GetClientWithBody("models.getCustomerGroupsResponse.json", HttpStatusCode.OK);
+
+        var response = await client.GetCustomerGroupsAsync("12345", BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
+        Assert.Equal("/groups/v1/currentGroups/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        Assert.Null(handler.CapturedRequestBody);
+        Assert.NotNull(response.Groups);
+        var group = Assert.Single(response.Groups);
+        Assert.Equal("900000000000000000", group.GroupId);
+        Assert.Equal(GroupType.Organization, group.GroupType);
+        Assert.NotNull(group.Roles);
+        Assert.Equal(2, group.Roles.Length);
+        Assert.Equal("example.productId.one", group.Roles[0].ProductId);
+        Assert.Equal(GroupRole.Admin, group.Roles[0].Role);
+        Assert.Equal("example.productId.two", group.Roles[1].ProductId);
+        Assert.Equal(GroupRole.None, group.Roles[1].Role);
+    }
+
+    [Fact]
+    public async Task GetGroupMembers()
+    {
+        var (client, handler) = GetClientWithBody("models.getGroupMembersResponse.json", HttpStatusCode.OK);
+
+        var response = await client.GetGroupMembersAsync("900000000000000000", BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
+        Assert.Equal("/groups/v1/group/900000000000000000", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        Assert.Null(handler.CapturedRequestBody);
+        Assert.NotNull(response.Members);
+        Assert.Equal("700000000000000000", Assert.Single(response.Members).AppTransactionId);
+        Assert.Equal("57715481-805a-4283-8499-1c19b5d6b20a", response.PaginationToken);
+        Assert.True(response.HasMore);
+    }
+
+    [Fact]
+    public async Task GetGroupMembers_NextPage()
+    {
+        var (client, handler) = GetClientWithBody("models.getGroupMembersResponse.json", HttpStatusCode.OK);
+
+        var response = await client.GetGroupMembersAsync("900000000000000000", BundleId, "a_token", 50,
+            TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
+        Assert.Equal("/groups/v1/group/900000000000000000?paginationToken=a_token&limit=50", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        Assert.Null(handler.CapturedRequestBody);
+        Assert.NotNull(response.Members);
+    }
+
+    [Fact]
+    public async Task GetSeatInfo()
+    {
+        var (client, handler) = GetClientWithBody("models.getSeatInfoResponse.json", HttpStatusCode.OK);
+
+        var response = await client.GetSeatInfoAsync("12345", BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
+        Assert.Equal("/groups/v1/transactions/12345/seats", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        Assert.Null(handler.CapturedRequestBody);
+        Assert.Equal(3, response.AvailableSeatCount);
+        Assert.Equal(8, response.TotalSeatCount);
+        Assert.NotNull(response.AssignedSeatClaimIds);
+        Assert.Equal(["0b9a5a3e-7c1d-4c55-8a53-2f1f8f4e6d10", "6f2c1f0e-93b8-4b7c-9a0f-1d6f3f0a7c22"], response.AssignedSeatClaimIds);
+    }
+
+    [Fact]
+    public async Task ClaimSeat()
+    {
+        var (client, handler) = GetClientWithBody("models.claimSeatResponse.json", HttpStatusCode.OK);
+
+        var request = new ClaimSeatRequest { RequestIdentifier = "claim-1", AppTransactionId = "45678" };
+
+        var response = await client.ClaimSeatAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/groups/v1/transactions/12345/seats", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody("""{"requestIdentifier":"claim-1","appTransactionId":"45678"}""", handler);
+        Assert.Equal("0b9a5a3e-7c1d-4c55-8a53-2f1f8f4e6d10", response.SeatClaimId);
+    }
+
+    [Fact]
+    public async Task ClaimSeat_WithoutAppTransactionId()
+    {
+        var (client, handler) = GetClientWithBody("models.claimSeatResponse.json", HttpStatusCode.OK);
+
+        var request = new ClaimSeatRequest { RequestIdentifier = "claim-1" };
+
+        var response = await client.ClaimSeatAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/groups/v1/transactions/12345/seats", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody("""{"requestIdentifier":"claim-1"}""", handler);
+        Assert.NotNull(response.SeatClaimId);
+    }
+
+    [Fact]
+    public async Task UnclaimSeat()
+    {
+        var (client, handler) = GetClientWithBody(null, HttpStatusCode.OK);
+
+        await client.UnclaimSeatAsync("12345", "0b9a5a3e-7c1d-4c55-8a53-2f1f8f4e6d10", BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Delete, handler.CapturedRequest!.Method);
+        Assert.Equal("/groups/v1/transactions/12345/seats/0b9a5a3e-7c1d-4c55-8a53-2f1f8f4e6d10", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        Assert.Null(handler.CapturedRequestBody);
+    }
+
+    [Fact]
+    public async Task AssociateSeat()
+    {
+        var (client, handler) = GetClientWithBody(null, HttpStatusCode.OK);
+
+        var request = new AssociateSeatRequest { AppTransactionId = "45678" };
+
+        await client.AssociateSeatAsync("12345", "0b9a5a3e-7c1d-4c55-8a53-2f1f8f4e6d10", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/groups/v1/transactions/12345/seats/0b9a5a3e-7c1d-4c55-8a53-2f1f8f4e6d10/associate", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody("""{"appTransactionId":"45678"}""", handler);
+    }
+
+    [Fact]
+    public async Task CancelSubscription()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = new AdvancedCommerceSubscriptionCancelRequest
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "932c6903-0ab8-4469-9f21-015f6fab013c" },
+            Storefront = "USA"
+        };
+
+        var response = await client.CancelSubscriptionAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v1/subscription/cancel/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody("""{"requestInfo":{"requestReferenceId":"932c6903-0ab8-4469-9f21-015f6fab013c"},"storefront":"USA"}""", handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+        Assert.NotNull(response.Transactions);
+        Assert.Equal(2, response.Transactions.Length);
+        Assert.Equal("item_signed_renewal_info", response.Transactions[0].SignedRenewalInfo);
+        Assert.Equal("item_signed_transaction_info", response.Transactions[0].SignedTransactionInfo);
+        Assert.Null(response.Transactions[1].SignedRenewalInfo);
+    }
+
+    [Fact]
+    public async Task RevokeSubscription()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = new AdvancedCommerceSubscriptionRevokeRequest
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "912c6903-0ab8-4469-9f21-015f6fab013c" },
+            RefundReason = AdvancedCommerceRefundReason.FulfillmentIssue,
+            RefundRiskingPreference = true,
+            RefundType = AdvancedCommerceRefundType.Full,
+            Storefront = "USA"
+        };
+
+        var response = await client.RevokeSubscriptionAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v1/subscription/revoke/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody("""
+                   {
+                     "requestInfo": { "requestReferenceId": "912c6903-0ab8-4469-9f21-015f6fab013c" },
+                     "refundReason": "FULFILLMENT_ISSUE",
+                     "refundRiskingPreference": true,
+                     "refundType": "FULL",
+                     "storefront": "USA"
+                   }
+                   """, handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+        Assert.NotNull(response.Transactions);
+        Assert.Equal(2, response.Transactions.Length);
+        Assert.Equal("item_signed_renewal_info", response.Transactions[0].SignedRenewalInfo);
+        Assert.Equal("item_signed_transaction_info", response.Transactions[0].SignedTransactionInfo);
+        Assert.Null(response.Transactions[1].SignedRenewalInfo);
+    }
+
+    [Fact]
+    public async Task RevokeSubscription_Seats()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = new AdvancedCommerceSubscriptionRevokeRequest
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "1c80bb86-f892-4b21-a919-1357811d6c4f" },
+            RefundReason = AdvancedCommerceRefundReason.Other,
+            RefundRiskingPreference = false,
+            RefundType = AdvancedCommerceRefundType.Prorated,
+            RevokeSeatQuantity = 2
+        };
+
+        var response = await client.RevokeSubscriptionAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v1/subscription/revoke/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        using var body = JsonDocument.Parse(handler.CapturedRequestBody!);
+        Assert.Equal(2, body.RootElement.GetProperty("revokeSeatQuantity").GetInt32());
+        Assert.NotNull(response.SignedTransactionInfo);
+    }
+
+    [Fact]
+    public async Task ChangeSubscriptionMetadataV2()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = new AdvancedCommerceSubscriptionChangeMetadataRequestV2
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "1c80bb86-f892-4b21-a919-1357811d6c4f" },
+            Effective = AdvancedCommerceEffective.Immediately,
+            Items =
+            [
+                new AdvancedCommerceSubscriptionChangeMetadataItemV2
+                {
+                    CurrentSku = "BASIC_TIER_1M",
+                    Sku = "BASIC_PLAN_1M",
+                    DisplayName = "Basic Plan"
+                }
+            ]
+        };
+
+        var response = await client.ChangeSubscriptionMetadataV2Async("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v2/subscription/changeMetadata/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody(TestUtilities.ReadResourceAsString("models.advancedCommerceSubscriptionChangeMetadataRequestV2.json"), handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+        Assert.NotNull(response.Transactions);
+        Assert.Equal(2, response.Transactions.Length);
+        Assert.Equal("item_signed_renewal_info", response.Transactions[0].SignedRenewalInfo);
+        Assert.Equal("item_signed_transaction_info", response.Transactions[0].SignedTransactionInfo);
+        Assert.Null(response.Transactions[1].SignedRenewalInfo);
+    }
+
+    [Fact]
+    public async Task ChangeSubscriptionPriceV2()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = new AdvancedCommerceSubscriptionPriceChangeRequestV2
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "4b6e9d1f-2a7c-4e3b-8f5a-6c1d0e9b2a47" },
+            Currency = "USD",
+            Storefront = "USA",
+            Items =
+            [
+                new AdvancedCommerceSubscriptionPriceChangeItemV2
+                {
+                    Sku = "GROUP_PRO_1M",
+                    SeatPriceTiers =
+                    [
+                        new AdvancedCommerceSeatPriceTier { MaximumSeatQuantity = 5, Price = 9990 },
+                        new AdvancedCommerceSeatPriceTier { MaximumSeatQuantity = 5, Price = 6990 },
+                        new AdvancedCommerceSeatPriceTier { Price = 4990 }
+                    ]
+                }
+            ]
+        };
+
+        var response = await client.ChangeSubscriptionPriceV2Async("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v2/subscription/changePrice/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody(TestUtilities.ReadResourceAsString("models.advancedCommerceSubscriptionPriceChangeRequestV2.json"), handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+        Assert.NotNull(response.Transactions);
+        Assert.Equal(2, response.Transactions.Length);
+        Assert.Equal("item_signed_renewal_info", response.Transactions[0].SignedRenewalInfo);
+        Assert.Equal("item_signed_transaction_info", response.Transactions[0].SignedTransactionInfo);
+        Assert.Null(response.Transactions[1].SignedRenewalInfo);
+    }
+
+    [Fact]
+    public async Task MigrateSubscriptionToAdvancedCommerceV2()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = new AdvancedCommerceSubscriptionMigrateRequestV2
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "1c80bb86-f892-4b21-a919-1357811d6c4f" },
+            TargetProductId = "com.example.genericsku",
+            TaxCode = "C003-00-1",
+            Items =
+            [
+                new AdvancedCommerceSubscriptionMigrateItemV2
+                {
+                    Sku = "ANNES_GOLD_TIER_1M",
+                    DisplayName = "Gold Tier",
+                    Description = "Access to Anne's Game Stream"
+                }
+            ]
+        };
+
+        var response = await client.MigrateSubscriptionToAdvancedCommerceV2Async("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v2/subscription/migrate/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody("""
+                   {
+                     "requestInfo": { "requestReferenceId": "1c80bb86-f892-4b21-a919-1357811d6c4f" },
+                     "targetProductId": "com.example.genericsku",
+                     "taxCode": "C003-00-1",
+                     "items": [
+                       {
+                         "SKU": "ANNES_GOLD_TIER_1M",
+                         "displayName": "Gold Tier",
+                         "description": "Access to Anne's Game Stream"
+                       }
+                     ]
+                   }
+                   """, handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+        Assert.NotNull(response.Transactions);
+        Assert.Equal(2, response.Transactions.Length);
+        Assert.Equal("item_signed_renewal_info", response.Transactions[0].SignedRenewalInfo);
+        Assert.Equal("item_signed_transaction_info", response.Transactions[0].SignedTransactionInfo);
+        Assert.Null(response.Transactions[1].SignedRenewalInfo);
+    }
+
+    [Fact]
+    public async Task RequestTransactionRefundV2()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = new AdvancedCommerceRequestRefundRequestV2
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "1c80bb86-f892-4b21-a919-1357811d6c4f" },
+            Currency = "USD",
+            RefundItem = new AdvancedCommerceRequestRefundItem
+            {
+                Sku = "GROUP_PRO_1M",
+                RefundAmount = 1990,
+                RefundReason = AdvancedCommerceRefundReason.Other,
+                RefundType = AdvancedCommerceRefundType.Custom,
+                Revoke = false
+            },
+            RefundRiskingPreference = false
+        };
+
+        var response = await client.RequestTransactionRefundV2Async("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v2/transaction/requestRefund/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody("""
+                   {
+                     "requestInfo": { "requestReferenceId": "1c80bb86-f892-4b21-a919-1357811d6c4f" },
+                     "currency": "USD",
+                     "refundItem": {
+                       "SKU": "GROUP_PRO_1M",
+                       "refundAmount": 1990,
+                       "refundReason": "OTHER",
+                       "refundType": "CUSTOM",
+                       "revoke": false
+                     },
+                     "refundRiskingPreference": false
+                   }
+                   """, handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+        Assert.NotNull(response.Transactions);
+        Assert.Equal(2, response.Transactions.Length);
+        Assert.Equal("item_signed_renewal_info", response.Transactions[0].SignedRenewalInfo);
+        Assert.Equal("item_signed_transaction_info", response.Transactions[0].SignedTransactionInfo);
+        Assert.Null(response.Transactions[1].SignedRenewalInfo);
+    }
+
+    [Fact]
+    public async Task ChangeSubscriptionMetadata()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = JsonSerializer.Deserialize<AdvancedCommerceSubscriptionChangeMetadataRequest>(
+            TestUtilities.ReadResourceAsString("models.advancedCommerceSubscriptionChangeMetadataRequest.json"))!;
+
+        var response = await client.ChangeSubscriptionMetadataAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v1/subscription/changeMetadata/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody(TestUtilities.ReadResourceAsString("models.advancedCommerceSubscriptionChangeMetadataRequest.json"), handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+    }
+
+    [Fact]
+    public async Task ChangeSubscriptionPrice()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = JsonSerializer.Deserialize<AdvancedCommerceSubscriptionPriceChangeRequest>(
+            TestUtilities.ReadResourceAsString("models.advancedCommerceSubscriptionPriceChangeRequest.json"))!;
+
+        var response = await client.ChangeSubscriptionPriceAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v1/subscription/changePrice/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody(TestUtilities.ReadResourceAsString("models.advancedCommerceSubscriptionPriceChangeRequest.json"), handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+    }
+
+    [Fact]
+    public async Task MigrateSubscriptionToAdvancedCommerce()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = JsonSerializer.Deserialize<AdvancedCommerceSubscriptionMigrateRequest>(
+            TestUtilities.ReadResourceAsString("models.advancedCommerceSubscriptionMigrateRequest.json"))!;
+
+        var response = await client.MigrateSubscriptionToAdvancedCommerceAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v1/subscription/migrate/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody(TestUtilities.ReadResourceAsString("models.advancedCommerceSubscriptionMigrateRequest.json"), handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+    }
+
+    [Fact]
+    public async Task RequestTransactionRefund()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceTransactionsResponse.json", HttpStatusCode.OK);
+
+        var request = JsonSerializer.Deserialize<AdvancedCommerceRequestRefundRequest>(
+            TestUtilities.ReadResourceAsString("models.advancedCommerceRequestRefundRequest.json"))!;
+
+        var response = await client.RequestTransactionRefundAsync("12345", request, BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v1/transaction/requestRefund/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        AssertBody(TestUtilities.ReadResourceAsString("models.advancedCommerceRequestRefundRequest.json"), handler);
+        Assert.Equal("signed_renewal_info", response.SignedRenewalInfo);
+        Assert.Equal("signed_transaction_info", response.SignedTransactionInfo);
+    }
+
+    [Fact]
+    public async Task GetBundleItemsDetails()
+    {
+        var (client, handler) = GetClientWithBody("models.advancedCommerceBundleItemsDetailsResponse.json", HttpStatusCode.OK);
+
+        var response = await client.GetBundleItemsDetailsAsync("12345", BundleId,
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        AssertCommonHeaders(handler);
+        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
+        Assert.Equal("/advancedCommerce/v2/bundleItems/details/12345", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        Assert.Null(handler.CapturedRequestBody);
+        Assert.NotNull(response.Items);
+        var bundle = Assert.Single(response.Items);
+        Assert.Equal("BUNDLE_1M", bundle.Sku);
+        Assert.True(bundle.IsUnbundleable);
+        Assert.NotNull(bundle.BundleItems);
+        Assert.Equal(2, bundle.BundleItems.Length);
+        var item = bundle.BundleItems[0];
+        Assert.Equal("MUSIC_1M", item.Sku);
+        Assert.Equal(41234L, item.AppAppleId);
+        Assert.Equal("com.example.music", item.AppleProductId);
+        Assert.Equal("Music streaming", item.Description);
+        Assert.Equal("Music", item.DisplayName);
+        Assert.Equal(4990L, item.Price);
+        Assert.Equal("C003-00-1", item.TaxCode);
+        Assert.Null(bundle.BundleItems[1].AppAppleId);
+    }
+
+    // Codes that only the Advanced Commerce, group and Retention Messaging endpoints return.
+    [Theory]
+    [InlineData(4000298, APIError.SubsForGroupsRequiresLatestVersion)]
+    [InlineData(4000105, APIError.NullSku)]
+    [InlineData(4000251, APIError.NoAvailableSeats)]
+    [InlineData(4030036, APIError.ForbiddenAppNotBundlePrincipalApp)]
+    public async Task ApiError_NewCodes(long code, APIError expected)
+    {
+        var handler = new TestHttpMessageHandler(HttpStatusCode.BadRequest, $$"""{"errorCode":{{code}},"errorMessage":"Message."}""");
+        var client = new AppStoreServerAPIClient(TestUtilities.GetSigningKey(), KeyId, IssuerId,
+            AppStoreEnvironment.LocalTesting, new HttpClient(handler));
+
+        var ex = await Assert.ThrowsAsync<APIException>(() =>
+            client.GetSeatInfoAsync("12345", BundleId, cancellationToken: TestContext.Current.CancellationToken));
+
+        Assert.Equal(expected, ex.ApiError);
+        Assert.Equal(code, ex.RawApiError);
+    }
+
+    private static void AssertBody(string expectedJson, TestHttpMessageHandler handler)
+    {
+        Assert.NotNull(handler.CapturedRequestBody);
+        Assert.True(
+            JsonNode.DeepEquals(JsonNode.Parse(expectedJson), JsonNode.Parse(handler.CapturedRequestBody)),
+            $"Expected {expectedJson}, but the client sent {handler.CapturedRequestBody}");
     }
 }

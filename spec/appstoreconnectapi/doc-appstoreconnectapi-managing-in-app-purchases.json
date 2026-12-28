@@ -1,6 +1,6 @@
 {
   "id": "doc:appstoreconnectapi/managing-in-app-purchases",
-  "title": "Managing in-app purchases",
+  "title": "Managing In-App Purchases",
   "kind": "article",
   "role": "article",
   "framework": "appstoreconnectapi",
@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "Create in-app purchases, configure their metadata and pricing, submit them for review, and promote them with the App Store Connect API.",
+    "text": "Create In-App Purchases, configure their metadata and pricing, submit them for review, and promote them with the App Store Connect API.",
     "refs": []
   },
   "declaration": null,
@@ -25,7 +25,7 @@
     {
       "style": "note",
       "prose": {
-        "text": " The `familySharable` field is editable only for auto-renewable subscriptions and non-consumable in-app purchases.",
+        "text": " The `familySharable` field is editable only for auto-renewable subscriptions and non-consumable In-App Purchases.",
         "refs": []
       }
     },
@@ -41,7 +41,7 @@
     {
       "style": "important",
       "prose": {
-        "text": " Submit your first in-app purchase together with an app binary submission through `https://appstoreconnect.apple.com`. The review-submission API calls below don’t apply to that first submission. For subsequent in-app purchases, submit using the API endpoints below without an associated app binary submission.",
+        "text": " Submit your first In-App Purchase together with an app binary submission through `https://appstoreconnect.apple.com`. The review-submission API calls below don’t apply to that first submission. For subsequent In-App Purchases, submit using the API endpoints below without an associated app binary submission.",
         "refs": [
           "https://appstoreconnect.apple.com"
         ]
@@ -55,7 +55,7 @@
       "heading": "Overview",
       "paragraphs": [
         {
-          "text": "The App Store Connect API lets you create and configure in-app purchases for your app. After you create an in-app purchase, you can add metadata, such as a display name and description, and choose your in-app purchase pricing. Once your app is fully configured, you’re able to submit your in-app purchase for review. After approval, you can also schedule pricing changes and edit some metadata for your in-app purchases.",
+          "text": "The App Store Connect API lets you create and configure In-App Purchases for your app. After you create an In-App Purchase, you can add metadata, such as a display name and description, and choose your In-App Purchase pricing. After your app is fully configured, you’re able to submit your In-App Purchase for review. After approval, you can also schedule pricing changes and edit some metadata for your In-App Purchases.",
           "refs": []
         }
       ],
@@ -66,13 +66,15 @@
       "heading": "Review App Store Connect API usage",
       "paragraphs": [
         {
-          "text": "To manage in-app purchases with the App Store Connect API, you need to understand key concepts for using the API. If you’re new to using the App Store Connect API, make sure to read the documentation in the Essentials section of `https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/schedule-price-changes` and learn how to create API keys, generate JWTs, identify rate limits, and more.",
+          "text": "If you’re new to the App Store Connect API, start with `creating-api-keys-for-app-store-connect-api`, `generating-tokens-for-api-requests`, and `identifying-rate-limits`.",
           "refs": [
-            "https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/schedule-price-changes"
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/creating-api-keys-for-app-store-connect-api",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/generating-tokens-for-api-requests",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/identifying-rate-limits"
           ]
         },
         {
-          "text": "To create and manage in-app purchases, be sure you have one of the following user roles:",
+          "text": "To create and manage In-App Purchases, be sure you have one of the following user roles:",
           "refs": []
         },
         {
@@ -100,10 +102,10 @@
     },
     {
       "level": 3,
-      "heading": "Create your in-app purchase",
+      "heading": "Create your In-App Purchase",
       "paragraphs": [
         {
-          "text": "To create an in-app purchase, use `POST /v2/inAppPurchases` (`POST-v2-inAppPurchases`) with a payload that contains the required information, including an internal name, a product ID, the in-app purchase type, and a review note. Additionally, supply the Apple ID of the app that contains this in-app purchase.",
+          "text": "To create an In-App Purchase, use `POST /v2/inAppPurchases` (`POST-v2-inAppPurchases`) with a payload that contains the required information, including an internal name, a product ID, the In-App Purchase type, and a review note. Additionally, supply the Apple ID of the app that contains this In-App Purchase.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v2-inAppPurchases"
           ]
@@ -125,7 +127,7 @@
           "refs": []
         },
         {
-          "text": "Make note of the `id` in the response because you use this ID to look up or edit the in-app purchase in the future.",
+          "text": "Make note of the `id` in the response because you use this ID to look up or edit the In-App Purchase in the future.",
           "refs": []
         },
         {
@@ -133,21 +135,21 @@
           "refs": []
         },
         {
-          "text": "To look up a specific in-app purchase, use the `id` with `GET /v2/inAppPurchases/{id}` (`GET-v2-inAppPurchases-_id_`). You can also look up all in-app purchases for an app using `GET /v1/apps/{id}/inAppPurchasesV2` (`GET-v1-apps-_id_-inAppPurchasesV2`). Note that this is a `v1` endpoint.",
+          "text": "To look up a specific In-App Purchase, use the `id` with `GET /v2/inAppPurchases/{id}` (`GET-v2-inAppPurchases-_id_`). You can also look up all In-App Purchases for an app using `GET /v1/apps/{id}/inAppPurchasesV2` (`GET-v1-apps-_id_-inAppPurchasesV2`). Note that this is a `v1` endpoint.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v2-inAppPurchases-_id_",
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_-inAppPurchasesV2"
           ]
         },
         {
-          "text": "Editing an in-app purchase is similar, but you use `PATCH /v2/inAppPurchases/{id}` (`PATCH-v2-inAppPurchases-_id_`). The editable fields are `name`, `reviewNote`, and `familySharable`. To control territory availability, use the in-app purchase availability resource — see `in-app-purchase-availability`.",
+          "text": "Editing an In-App Purchase is similar, but you use `PATCH /v2/inAppPurchases/{id}` (`PATCH-v2-inAppPurchases-_id_`). The editable fields are `name`, `reviewNote`, and `familySharable`. To control territory availability, use the In-App Purchase availability resource — see `in-app-purchase-availability`.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v2-inAppPurchases-_id_",
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/in-app-purchase-availability"
           ]
         },
         {
-          "text": "> **Note**\n>\n>  The `familySharable` field is editable only for auto-renewable subscriptions and non-consumable in-app purchases.",
+          "text": "> **Note**\n>\n>  The `familySharable` field is editable only for auto-renewable subscriptions and non-consumable In-App Purchases.",
           "refs": []
         }
       ],
@@ -155,16 +157,16 @@
     },
     {
       "level": 3,
-      "heading": "Localize metadata for your in-app purchase",
+      "heading": "Localize metadata for your In-App Purchase",
       "paragraphs": [
         {
-          "text": "Localized display names and descriptions live on an *in-app purchase version* — a draft container for the metadata and review images that go through App Review together. Create a version first, then attach localizations to it. The pre-4.4.1 workflow that posts localizations directly to the in-app purchase (`POST /v1/inAppPurchaseLocalizations`) is deprecated as of 4.4.1 but remains available for existing integrations. For guidance on moving to the version-based workflow, see `migrating-in-app-purchase-metadata-to-v2`.",
+          "text": "Localized display names and descriptions live on an *In-App Purchase version* — a draft container for the metadata and review images that go through App Review together. Create a version first, then attach localizations to it. The pre-4.4.1 workflow that posts localizations directly to the In-App Purchase (`POST /v1/inAppPurchaseLocalizations`) is deprecated as of 4.4.1 but remains available for existing integrations. For guidance on moving to the version-based workflow, see `migrating-in-app-purchase-metadata-to-v2`.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-in-app-purchase-metadata-to-v2"
           ]
         },
         {
-          "text": "Create a draft version with `POST /v1/inAppPurchaseVersions` (`POST-v1-inAppPurchaseVersions`), relating it to the in-app purchase you created above:",
+          "text": "Create a draft version with `POST /v1/inAppPurchaseVersions` (`POST-v1-inAppPurchaseVersions`), relating it to the In-App Purchase you created above:",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-inAppPurchaseVersions"
           ]
@@ -182,7 +184,7 @@
           "refs": []
         },
         {
-          "text": "Add a localization by calling `POST /v2/inAppPurchaseLocalizations` (`POST-v2-inAppPurchaseLocalizations`). The payload specifies the locale, the display name, and the description, and relates the localization to the *version* — not the parent in-app purchase:",
+          "text": "Add a localization by calling `POST /v2/inAppPurchaseLocalizations` (`POST-v2-inAppPurchaseLocalizations`). The payload specifies the locale, the display name, and the description, and relates the localization to the *version* — not the parent In-App Purchase:",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v2-inAppPurchaseLocalizations"
           ]
@@ -192,7 +194,7 @@
           "refs": []
         },
         {
-          "text": "To read all localizations attached to a version, use `GET /v1/inAppPurchaseVersions/{id}/localizations` (`GET-v1-inAppPurchaseVersions-_id_-localizations`). To list every version on the parent in-app purchase, use `GET /v2/inAppPurchases/{id}/versions` (`GET-v2-inAppPurchases-_id_-versions`). For the full version lifecycle, see `working-with-in-app-purchase-versions`.",
+          "text": "To read all localizations attached to a version, use `GET /v1/inAppPurchaseVersions/{id}/localizations` (`GET-v1-inAppPurchaseVersions-_id_-localizations`). To list every version on the parent In-App Purchase, use `GET /v2/inAppPurchases/{id}/versions` (`GET-v2-inAppPurchases-_id_-versions`). For the full version lifecycle, see `working-with-in-app-purchase-versions`.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-inAppPurchaseVersions-_id_-localizations",
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v2-inAppPurchases-_id_-versions",
@@ -204,10 +206,10 @@
     },
     {
       "level": 3,
-      "heading": "Manage pricing for your in-app purchase",
+      "heading": "Manage pricing for your In-App Purchase",
       "paragraphs": [
         {
-          "text": "To set a price point for your in-app purchase, look up the `id` of the price point you want to assign to the in-app purchase. The following example uses the price point `4.99`.",
+          "text": "To set a price point for your In-App Purchase, look up the `id` of the price point you want to assign to the In-App Purchase. The following example uses the price point `4.99`.",
           "refs": []
         },
         {
@@ -237,7 +239,7 @@
           "refs": []
         },
         {
-          "text": "To add a price point to an in-app purchase, use `POST /v1/inAppPurchasePriceSchedules` (`POST-v1-inAppPurchasePriceSchedules`). The first ID is the ID of the in-app purchase, and the final ID is that of the price point.",
+          "text": "To add a price point to an In-App Purchase, use `POST /v1/inAppPurchasePriceSchedules` (`POST-v1-inAppPurchasePriceSchedules`). The first ID is the ID of the In-App Purchase, and the final ID is that of the price point.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-inAppPurchasePriceSchedules"
           ]
@@ -261,10 +263,10 @@
     },
     {
       "level": 3,
-      "heading": "Submit your in-app purchase",
+      "heading": "Submit your In-App Purchase",
       "paragraphs": [
         {
-          "text": "After you configure an in-app purchase and populate its version with localizations, submit it for App Review. The first step is to upload a screenshot to show what the in-app purchase looks like to people.",
+          "text": "After you configure an In-App Purchase and populate its version with localizations, submit it for App Review. The first step is to upload a screenshot to show what the In-App Purchase looks like to people.",
           "refs": []
         },
         {
@@ -272,7 +274,7 @@
           "refs": []
         },
         {
-          "text": "In the case of the in-app purchase screenshot, you submit a single image using the following steps:",
+          "text": "In the case of the In-App Purchase screenshot, you submit a single image using the following steps:",
           "refs": []
         },
         {
@@ -282,13 +284,13 @@
           ]
         },
         {
-          "text": "> **Important**\n>\n>  Submit your first in-app purchase together with an app binary submission through `https://appstoreconnect.apple.com`. The review-submission API calls below don’t apply to that first submission. For subsequent in-app purchases, submit using the API endpoints below without an associated app binary submission.",
+          "text": "> **Important**\n>\n>  Submit your first In-App Purchase together with an app binary submission through `https://appstoreconnect.apple.com`. The review-submission API calls below don’t apply to that first submission. For subsequent In-App Purchases, submit using the API endpoints below without an associated app binary submission.",
           "refs": [
             "https://appstoreconnect.apple.com"
           ]
         },
         {
-          "text": "Submit a subsequent in-app purchase version using the review submissions workflow. This is the current, non-deprecated path.",
+          "text": "Submit a subsequent In-App Purchase version using the review submissions workflow. This is the current, non-deprecated path.",
           "refs": []
         },
         {
@@ -302,7 +304,7 @@
           "refs": []
         },
         {
-          "text": "Next, add the in-app purchase version as an item on that review submission with `POST /v1/reviewSubmissionItems` (`POST-v1-reviewSubmissionItems`):",
+          "text": "Next, add the In-App Purchase version as an item on that review submission with `POST /v1/reviewSubmissionItems` (`POST-v1-reviewSubmissionItems`):",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-reviewSubmissionItems"
           ]
@@ -328,7 +330,7 @@
           ]
         },
         {
-          "text": "The `POST /v1/inAppPurchaseSubmissions` (`POST-v1-inAppPurchaseSubmissions`) endpoint is deprecated as of 4.4.1. Existing integrations that submit an in-app purchase directly by its `id` continue to work, but new integrations use the review submissions workflow described above. For guidance on moving to the version-based workflow, see `migrating-in-app-purchase-metadata-to-v2`.",
+          "text": "The `POST /v1/inAppPurchaseSubmissions` (`POST-v1-inAppPurchaseSubmissions`) endpoint is deprecated as of 4.4.1. Existing integrations that submit an In-App Purchase directly by its `id` continue to work, but new integrations use the review submissions workflow described above. For guidance on moving to the version-based workflow, see `migrating-in-app-purchase-metadata-to-v2`.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-inAppPurchaseSubmissions",
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-in-app-purchase-metadata-to-v2"
@@ -362,10 +364,10 @@
     },
     {
       "level": 3,
-      "heading": "Promote your in-app purchase",
+      "heading": "Promote your In-App Purchase",
       "paragraphs": [
         {
-          "text": "After your in-app purchase gets approved, you can promote it to people who visit your app listing in the App Store. To accomplish this task, use `POST /v1/promotedPurchases` (`POST-v1-promotedPurchases`) with a payload that includes your Apple ID and the ID for your in-app purchase. The response confirms the state is `\"Waiting for Review\"`. You can also look up the state of a specific promoted purchase by using `GET /v2/inAppPurchases/{id}/promotedPurchase` (`GET-v2-inAppPurchases-_id_-promotedPurchase`), or look up the status of all your promoted purchases by using `GET /v1/apps/{id}/promotedPurchases` (`GET-v1-apps-_id_-promotedPurchases`).",
+          "text": "After your In-App Purchase gets approved, you can promote it to people who visit your app listing in the App Store. To accomplish this task, use `POST /v1/promotedPurchases` (`POST-v1-promotedPurchases`) with a payload that includes your Apple ID and the ID for your In-App Purchase. The response confirms the state is `\"Waiting for Review\"`. You can also look up the state of a specific promoted purchase by using `GET /v2/inAppPurchases/{id}/promotedPurchase` (`GET-v2-inAppPurchases-_id_-promotedPurchase`), or look up the status of all your promoted purchases by using `GET /v1/apps/{id}/promotedPurchases` (`GET-v1-apps-_id_-promotedPurchases`).",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-promotedPurchases",
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v2-inAppPurchases-_id_-promotedPurchase",
@@ -391,14 +393,14 @@
     },
     {
       "level": 3,
-      "heading": "Update in-app purchase prices",
+      "heading": "Update In-App Purchase prices",
       "paragraphs": [
         {
-          "text": "At some point, you might want to change the price of your in-app purchase. Use one of these two methods:",
+          "text": "At some point, you might want to change the price of your In-App Purchase. Use one of these two methods:",
           "refs": []
         },
         {
-          "text": "To perform either type of price change, you use a process similar to setting the initial price. First, look up your current price point using `GET /v1/inAppPurchasePriceSchedules/{id}/manualPrices` (`GET-v1-inAppPurchasePriceSchedules-_id_-manualPrices`) — where `id` is the in-app purchase ID — to determine the desired price point. The following screenshot shows what the current pricing looks like in App Store Connect for the in-app purchase.",
+          "text": "To perform either type of price change, you use a process similar to setting the initial price. First, look up your current price point using `GET /v1/inAppPurchasePriceSchedules/{id}/manualPrices` (`GET-v1-inAppPurchasePriceSchedules-_id_-manualPrices`) — where `id` is the In-App Purchase ID — to determine the desired price point. The following screenshot shows what the current pricing looks like in App Store Connect for the In-App Purchase.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-inAppPurchasePriceSchedules-_id_-manualPrices"
           ]
@@ -436,7 +438,7 @@
           "refs": []
         },
         {
-          "text": "The second portion of the response is shown below. This portion shows another `inAppPurchasePrices` with `id`, but the `startDate` attribute is an ISO 8601 formatted date that shows the date the price of the in-app purchase changes. This portion of the response also has a different `inAppPurchasePricePoints` `id`, showing a change of price.",
+          "text": "The second portion of the response is shown below. This portion shows another `inAppPurchasePrices` with `id`, but the `startDate` attribute is an ISO 8601 formatted date that shows the date the price of the In-App Purchase changes. This portion of the response also has a different `inAppPurchasePricePoints` `id`, showing a change of price.",
           "refs": []
         },
         {
@@ -482,7 +484,7 @@
           "refs": []
         },
         {
-          "text": "For more information on creating and editing in-app purchases, see `https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases` in App Store Connect for iPhone and iPad.",
+          "text": "For more information on creating and editing In-App Purchases, see `https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases` in App Store Connect for iPhone and iPad.",
           "refs": [
             "https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases",
             "https://developer.apple.com/help/app-store-connect/"

@@ -5,7 +5,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The request your app provides to reactivate a subscription that has automatic renewal turned off.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionreactivateinapprequest"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceSubscriptionReactivateInAppRequestV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionreactivateinapprequestv1"/>
 public sealed class AdvancedCommerceSubscriptionReactivateInAppRequest : AdvancedCommerceInAppRequest
 {
     /// <summary>

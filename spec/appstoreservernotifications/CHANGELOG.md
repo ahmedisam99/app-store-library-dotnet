@@ -12,6 +12,63 @@ App Store Server Notifications has two versions of notifications. Version 1 noti
 
 To set up your server to receive notifications, see `enabling-app-store-server-notifications`. Use this changelog to learn about feature updates, version information, deprecations, and removals for App Store Server Notifications.
 
+### December 16, 2026
+
+**New features**
+
+- Added the `bundleTransactionId`, `bundleOriginalTransactionId`, `bundleProductId`, and `bundleSubscriptionGroupIdentifier` fields to the `JWSTransactionDecodedPayload` and the `JWSRenewalInfoDecodedPayload`, to support subscription bundles and suites.
+- Added the `willUnbundle` field to the `JWSRenewalInfoDecodedPayload`, which indicates whether the subscription leaves the bundle at the next renewal and renews as a standalone subscription. This field doesn’t apply to subscription suites.
+- Updated `previousOriginalTransactionId` to also identify the subscription that a customer replaces when they upgrade a standalone subscription into a subscription bundle, and when they leave a bundle and return to a standalone subscription.
+- Added the value `2` to `revocationReason`, for a transaction the App Store revokes because the customer upgraded to a subscription bundle, and the value `6` to `expirationIntent`, for a subscription that expires because the customer left a bundle. Neither value applies to subscription suites.
+- Added the `BUNDLE_PLAN_CHANGE` value to `subtype`, which can appear in notifications with the `SUBSCRIBED`, `REFUND`, `DID_CHANGE_RENEWAL_STATUS`, and `EXPIRED` `notificationType` values, for a subscription that moves into or out of a subscription bundle. This subtype doesn’t apply to subscription suites.
+- The `DID_CHANGE_RENEWAL_PREF` `notificationType`, with an `UPGRADE` or `DOWNGRADE` `subtype`, now also reports a customer’s change of plan between two subscription bundles, or between two subscription suites, that share a `bundleSubscriptionGroupIdentifier`. The `bundleProductId` in the `JWSRenewalInfoDecodedPayload` identifies the bundle or suite that the subscription renews into.
+- The `SUBSCRIBED` `notificationType`, with an `INITIAL_BUY` or `RESUBSCRIBE` `subtype`, now also reports a subscription bundle or subscription suite purchase. The App Store sends this notification for each subscription the bundle or suite includes, each reporting that subscription’s own `productId`.
+
+### November 17, 2026
+
+**New features**
+
+- Added the `advancedCommerceSeatPriceTiers` array, which contains `advancedCommerceSeatPriceTier` objects, to `advancedCommerceTransactionItem` and `advancedCommerceRenewalItem` to support multiseat subscriptions in the `AdvancedCommerceAPI`. Each tier includes the `advancedCommerceMaximumSeatQuantity` and `advancedCommerceTierPrice` fields.
+- Added the `advancedCommerceRevokedSeatQuantity` field to `advancedCommerceRefund`.
+- Added the `advancedCommercePartners` array, which contains `advancedCommercePartner` objects, to `advancedCommerceTransactionItem` and `advancedCommerceRenewalItem` to provide partner attribution for an item. Each partner includes the `advancedCommercePartnerId` and `advancedCommercePartnerName` fields.
+- Added the `advancedCommerceBundleItem` object to `advancedCommerceTransactionItem` and `advancedCommerceRenewalItem` to describe the individual item in a bundle subscription.
+
+### November 4, 2026
+
+**New features**
+
+- Added the value `5` to `offerType` to indicate a retention offer.
+
+### November 3, 2026
+
+**New features**
+
+- Added the `UNCLAIM_SEATS` value to `notificationType`, and the `unclaimInfo` field to `responseBodyV2DecodedPayload`, with the `unclaimSeatIds` field, to support Group Purchases subscriptions with developer-hosted invitations.
+- Added the `INCREASE_QUANTITY` and `DECREASE_QUANTITY` values to `subtype` for the `DID_CHANGE_RENEWAL_PREF` notification type, and the `SEATS` value for the `REFUND` notification type, to report changes to the number of seats in a multiseat purchase.
+- Added the `multiSeatInfo` and `additionalTransactionReason` fields to the `JWSTransactionDecodedPayload`, and the `multiSeatInfo` and `renewalQuantity` fields to the `JWSRenewalInfoDecodedPayload`, to describe the seats in a multiseat purchase.
+- Added the `TransactionMultiSeatInfo`, `RenewalMultiSeatInfo`, and `MultiSeatPriceTier` data types, and the `invitationManagement`, `tierPrice`, `tierQuantity`, and `revokedSeatQuantity` fields.
+- The App Store also sends a `REVOKE` notification when a customer loses access to a subscription that they have through a group.
+
+### October 23, 2026
+
+**New features**
+
+- The `ASSIGNED` value of `inAppOwnershipType` and the `ASSIGNMENT_REVOKE` value of `revocationType` are now available in both the sandbox and production environments, for subscriptions that organizations assign to customers.
+
+### October 1, 2026
+
+**New features**
+
+- Updated `tokenType` to include the `CORE_TECHNOLOGY` token type.
+
+### September 28, 2026
+
+**New features**
+
+- Added the `ASSIGNED` value to `inAppOwnershipType`, and the `ASSIGNMENT_REVOKE` value to `revocationType`, to support multiseat purchases, which let organizations and groups buy your subscriptions in bulk. These values are only available in the sandbox environment.
+- The App Store sends a `REVOKE` notification when an organization removes a subscription that it assigned to a customer. In this case, the `revocationType` in the transaction is `ASSIGNMENT_REVOKE`.
+- The `quantity` field also reports the number of seats for a subscription that a customer buys as a multiseat purchase.
+
 ### April 27, 2026
 
 **New features**

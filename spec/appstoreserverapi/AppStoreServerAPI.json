@@ -100,6 +100,14 @@
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-App-Transaction-Info",
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Set-App-Account-Token"
           ]
+        },
+        {
+          "text": "**Multiseat purchases.** Call `Get-Customer-Groups` to find out whether a customer has access to your app through an organization or group, and what role they hold. Call `Get-Group-Members` to list that group’s members. In the production environment, these endpoints support only groups with a `groupType` of `ORGANIZATION`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType"
+          ]
         }
       ]
     },
@@ -254,6 +262,36 @@
       ]
     },
     {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetCustomerGroupsResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse"
+      ]
+    },
+    {
+      "title": "Seat management",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatRequest",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AssociateSeatRequest"
+      ]
+    },
+    {
       "title": "App Account Token",
       "abstract": {
         "text": "",
@@ -391,6 +429,16 @@
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Transaction-History-V1",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Refund-History-V1",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RefundLookupResponse"
+      ]
+    },
+    {
+      "title": "Dictionaries",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceBundleItem"
       ]
     }
   ],

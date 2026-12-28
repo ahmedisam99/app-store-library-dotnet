@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 
@@ -31,18 +32,21 @@ public enum SalesReportSubType
     /// <summary>
     /// Totals broken out by install type.
     /// </summary>
+    [Obsolete("Apple deprecated this sub type with the installs report, the only one that uses it, in App Store Connect API 4.6.")]
     [EnumMember(Value = "SUMMARY_INSTALL_TYPE")]
     SummaryInstallType,
 
     /// <summary>
     /// Totals broken out by territory.
     /// </summary>
+    [Obsolete("Apple deprecated this sub type with the installs report, the only one that uses it, in App Store Connect API 4.6.")]
     [EnumMember(Value = "SUMMARY_TERRITORY")]
     SummaryTerritory,
 
     /// <summary>
     /// Totals broken out by distribution channel.
     /// </summary>
+    [Obsolete("Apple deprecated this sub type with the installs report, the only one that uses it, in App Store Connect API 4.6.")]
     [EnumMember(Value = "SUMMARY_CHANNEL")]
     SummaryChannel
 }

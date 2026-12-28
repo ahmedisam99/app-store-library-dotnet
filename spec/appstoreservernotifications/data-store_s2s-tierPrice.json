@@ -1,0 +1,86 @@
+{
+  "id": "data:store_s2s:tierPrice",
+  "title": "tierPrice",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/tierPrice",
+  "slug": "appstoreservernotifications/tierprice",
+  "introducedAt": "2.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The price per seat, in milliunits, for a price tier of a subscription that a customer buys as a multiseat purchase.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int64 tierPrice",
+    "baseType": "int64",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " Don’t use this value or the `currency` for revenue reconciliation or recognition. App Store Connect reporting is your source of record for financial and accounting purposes. For more information, see `https://developer.apple.com/help/app-store-connect/getting-paid/download-financial-reports` and `https://developer.apple.com/help/app-store-connect/measure-app-performance/overview-of-reporting-tools`.",
+        "refs": [
+          "https://developer.apple.com/help/app-store-connect/getting-paid/download-financial-reports",
+          "https://developer.apple.com/help/app-store-connect/measure-app-performance/overview-of-reporting-tools"
+        ]
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This value represents the price per seat, in milliunits of the `currency`, for the seats in a `MultiSeatPriceTier`. One unit of the currency equals 1000 milliunits. For examples, see `price`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/currency",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/MultiSeatPriceTier",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/price"
+          ]
+        },
+        {
+          "text": "> **Important**\n>\n>  Don’t use this value or the `currency` for revenue reconciliation or recognition. App Store Connect reporting is your source of record for financial and accounting purposes. For more information, see `https://developer.apple.com/help/app-store-connect/getting-paid/download-financial-reports` and `https://developer.apple.com/help/app-store-connect/measure-app-performance/overview-of-reporting-tools`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/getting-paid/download-financial-reports",
+            "https://developer.apple.com/help/app-store-connect/measure-app-performance/overview-of-reporting-tools"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/invitationManagement",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/additionalTransactionReason",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/MultiSeatPriceTier",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revokedSeatQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/RenewalMultiSeatInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalQuantity"
+      ]
+    }
+  ]
+}

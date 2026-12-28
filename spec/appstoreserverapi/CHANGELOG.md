@@ -10,6 +10,59 @@ Learn about new features and updates in the App Store Server API.
 
 Use this changelog to learn about feature updates, deprecations, and removals for the App Store Server API.
 
+### 1.26 - 2026/12/16
+
+**New features**
+
+- Added the `bundleTransactionId`, `bundleOriginalTransactionId`, `bundleProductId`, and `bundleSubscriptionGroupIdentifier` fields to the `JWSTransactionDecodedPayload` and the `JWSRenewalInfoDecodedPayload`, to support subscription bundles and suites.
+- Updated `previousOriginalTransactionId` to also identify the subscription that a customer replaces when they upgrade a standalone subscription into a subscription bundle, and when they leave a bundle and return to a standalone subscription.
+- Added the `willUnbundle` field to the `JWSRenewalInfoDecodedPayload`, which indicates that the leaf product leaves its bundle at the next renewal and renews as a standalone subscription.
+- Added the value `2` to `revocationReason`, for a transaction the App Store revokes because the customer upgraded to a subscription bundle, and the value `6` to `expirationIntent`, for a subscription that expires because the customer unbundled.
+
+### Server update — 2026/12/14
+
+The `Get-Seat-Info`, `Claim-Seat`, `Unclaim-Seat`, and `Associate-Seat` endpoints are now available in the production environment. In the production environment, the `Get-Customer-Groups` and `Get-Group-Members` endpoints now also return groups with a `groupType` of `CONSUMER`.
+
+### 1.25 - 2026/11/17
+
+**New features**
+
+- Added the `advancedCommerceBundleItem` object, and the `bundleItem` field to the `advancedCommerceTransactionItem` and `advancedCommerceRenewalItem` objects, to describe the individual item in a bundle subscription.
+- Added the `advancedCommerceSeatPriceTiers` and `advancedCommerceSeatPriceTier` data types, and the `advancedCommerceMaximumSeatQuantity` and `advancedCommerceTierPrice` fields, to support multiseat subscriptions. The `advancedCommerceTransactionItem` includes these as `seatPriceTiers`, and the `advancedCommerceRenewalItem` includes them as `seatRenewalPriceTiers`.
+- Added the `advancedCommerceRevokedSeatQuantity` field to the `advancedCommerceRefund` object.
+- Added the `advancedCommercePartners` and `advancedCommercePartner` data types, and the `advancedCommercePartnerId` and `advancedCommercePartnerName` fields, to the `advancedCommerceTransactionItem` and `advancedCommerceRenewalItem` objects to identify the partner or creator for an item.
+
+### 1.24 - 2026/11/04
+
+**New features**
+
+- Added the value `5` to `offerType` to indicate a retention offer.
+
+### 1.23 - 2026/11/03
+
+**New features**
+
+- Added the `Get-Seat-Info`, `Claim-Seat`, `Unclaim-Seat`, and `Associate-Seat` endpoints, and the `GetSeatInfoResponse`, `ClaimSeatRequest`, `ClaimSeatResponse`, and `AssociateSeatRequest` data types, to support Group Purchases subscriptions with developer-hosted invitations. These endpoints are only available in the sandbox environment.
+- Added the `seatClaimId`, `totalSeatCount`, and `availableSeatCount` fields.
+- Added the `multiSeatInfo` and `additionalTransactionReason` fields to the `JWSTransactionDecodedPayload`, and the `multiSeatInfo` and `renewalQuantity` fields to the `JWSRenewalInfoDecodedPayload`, to describe the seats in a multiseat purchase.
+- Added the `TransactionMultiSeatInfo`, `RenewalMultiSeatInfo`, and `MultiSeatPriceTier` data types, and the `invitationManagement`, `tierPrice`, `tierQuantity`, and `revokedSeatQuantity` fields.
+- Added the `BundleTransactionIdNotSupportedError`, `NoAvailableSeatsError`, `TransactionNotDevManagedGroupError`, `AppTransactionIdNotFoundError`, `SeatClaimIdNotFoundError`, and `SubscriptionNotActiveError` error codes.
+
+### Server update — 2026/10/23
+
+The `Get-Customer-Groups` and `Get-Group-Members` endpoints are now available in the production environment for groups with a `groupType` of `ORGANIZATION`.
+
+### 1.22 - 2026/09/28
+
+**New features**
+
+- Added the `Get-Customer-Groups` and `Get-Group-Members` endpoints, and the `GetCustomerGroupsResponse` and `GetGroupMembersResponse` data types, to support multiseat purchases, which let organizations and groups buy your subscriptions in bulk. These endpoints are only available in the sandbox environment.
+- Added the `GroupEntry`, `GroupMemberEntry`, and `RoleEntry` data types, and the `groupId`, `groupType`, `role`, and `limit` fields.
+- Added the `ASSIGNED` value to `inAppOwnershipType`, and the `ASSIGNMENT_REVOKE` value to `revocationType`.
+- Added the `storeType` field to the `JWSAppTransactionDecodedPayload`.
+- The `quantity` field also reports the number of seats for a subscription that a customer buys as a multiseat purchase.
+- Added the `GroupNotFoundError`, `InvalidGroupIdError`, `InvalidLimitError`, `InvalidAssignedTransactionNotSupportedError`, and `AssignedSubscriptionExtensionIneligibleError` error codes.
+
 ### Server update  — 2026/05/05
 
 Updated recommended domain from `api.storekit.itunes.apple.com` to `api.storekit.apple.com`, and `api.storekit-sandbox.itunes.apple.com` to `api.storekit-sandbox.apple.com`. The previous domains will continue to be supported.

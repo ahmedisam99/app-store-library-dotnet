@@ -7,7 +7,15 @@
   "path": "/documentation/AppStoreConnectAPI/GET-v1-appStoreVersionLocalizations-_id_-appPreviewSets",
   "slug": "appstoreconnectapi/get-v1-appstoreversionlocalizations-_id_-apppreviewsets",
   "introducedAt": "1.2",
-  "deprecated": null,
+  "deprecated": {
+    "at": "4.5",
+    "summary": {
+      "text": "This relationship is deprecated. Use the `AppAssetLibraryPlacement` relationship instead.",
+      "refs": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacement"
+      ]
+    }
+  },
   "beta": false,
   "abstract": {
     "text": "List all app preview sets for a specific localization.",
@@ -261,7 +269,8 @@
             "appCustomProductPageVersion",
             "appScreenshotSets",
             "appPreviewSets",
-            "searchKeywords"
+            "searchKeywords",
+            "placements"
           ]
         }
       ],
@@ -287,7 +296,8 @@
             "locale",
             "appStoreVersionExperimentTreatment",
             "appScreenshotSets",
-            "appPreviewSets"
+            "appPreviewSets",
+            "placements"
           ]
         }
       ],
@@ -320,7 +330,8 @@
             "appStoreVersion",
             "appScreenshotSets",
             "appPreviewSets",
-            "searchKeywords"
+            "searchKeywords",
+            "placements"
           ]
         }
       ],

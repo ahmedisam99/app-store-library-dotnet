@@ -32,7 +32,7 @@ public sealed class ResponseBodyV2DecodedPayload : DecodedSignedData
 
     /// <summary>
     /// The object that contains the app metadata and signed renewal and transaction information.
-    /// The data, summary, and externalPurchaseToken fields are mutually exclusive. The payload contains only one of these fields.
+    /// The data, appData, summary, externalPurchaseToken, and unclaimInfo fields are mutually exclusive. The payload contains only one of these fields.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreservernotifications/data"/>
     [JsonPropertyName("data")]
@@ -47,7 +47,7 @@ public sealed class ResponseBodyV2DecodedPayload : DecodedSignedData
 
     /// <summary>
     /// The summary data that appears when the App Store server completes your request to extend a subscription renewal date for eligible subscribers.
-    /// The data, summary, and externalPurchaseToken fields are mutually exclusive. The payload contains only one of these fields.
+    /// The data, appData, summary, externalPurchaseToken, and unclaimInfo fields are mutually exclusive. The payload contains only one of these fields.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreservernotifications/summary"/>
     [JsonPropertyName("summary")]
@@ -55,7 +55,7 @@ public sealed class ResponseBodyV2DecodedPayload : DecodedSignedData
 
     /// <summary>
     /// This field appears when the notificationType is EXTERNAL_PURCHASE_TOKEN.
-    /// The data, summary, and externalPurchaseToken fields are mutually exclusive. The payload contains only one of these fields.
+    /// The data, appData, summary, externalPurchaseToken, and unclaimInfo fields are mutually exclusive. The payload contains only one of these fields.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreservernotifications/externalpurchasetoken"/>
     [JsonPropertyName("externalPurchaseToken")]
@@ -68,4 +68,12 @@ public sealed class ResponseBodyV2DecodedPayload : DecodedSignedData
     /// <seealso href="https://developer.apple.com/documentation/appstoreservernotifications/appdata"/>
     [JsonPropertyName("appData")]
     public AppData? AppData { get; set; }
+
+    /// <summary>
+    /// The object that identifies the seats that the App Store unclaimed in a group subscription that uses developer-hosted invitations.
+    /// This field appears when the notificationType is UNCLAIM_SEATS.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreservernotifications/unclaiminfo"/>
+    [JsonPropertyName("unclaimInfo")]
+    public UnclaimInfo? UnclaimInfo { get; set; }
 }

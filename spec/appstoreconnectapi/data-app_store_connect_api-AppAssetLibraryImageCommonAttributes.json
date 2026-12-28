@@ -1,0 +1,216 @@
+{
+  "id": "data:app_store_connect_api:AppAssetLibraryImageCommonAttributes",
+  "title": "AppAssetLibraryImageCommonAttributes",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/AppAssetLibraryImageCommonAttributes",
+  "slug": "appstoreconnectapi/appassetlibraryimagecommonattributes",
+  "introducedAt": "4.5",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The attributes common to an app asset library image in any state.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object AppAssetLibraryImageCommonAttributes",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "category",
+      "type": "AppAssetLibraryAssetCategory",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryAssetCategory",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The category that determines how you can use the asset across your App Store content.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "createdDate",
+      "type": "date-time",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The date and time when App Store Connect created the resource.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "lastModifiedDate",
+      "type": "date-time",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The date and time when App Store Connect last modified the resource.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "fileName",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The name of the asset file you upload.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "fileSize",
+      "type": "int64",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "minimum",
+          "value": "1",
+          "values": null
+        },
+        {
+          "kind": "maximum",
+          "value": "9007199254740991",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The size, in bytes, of the asset file.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "imageAsset",
+      "type": "ImageAsset",
+      "typeId": "data:app_store_connect_api:ImageAsset",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The uploaded image, including its dimensions and the URLs for uploading and delivering the file.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "referenceName",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "A name that identifies the asset within its asset library.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "specId",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The identifier of the specification to which the asset conforms; App Store Connect populates this identifier after it validates the upload.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "state",
+      "type": "AppAssetLibraryAssetState",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryAssetState",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The current state of the resource in App Store Connect.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "stateDetails",
+      "type": "[StateDetail]",
+      "typeId": "data:app_store_connect_api:StateDetail",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Additional details about the current state, such as validation errors.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": null,
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Asset state attributes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageAwaitingUploadAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageUploadCompleteAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageReadyForReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageWaitingForReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageInReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageAcceptedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageApprovedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageRejectedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageFailedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageArchivedAttributes"
+      ]
+    }
+  ]
+}

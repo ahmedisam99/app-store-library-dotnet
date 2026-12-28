@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "The request body you provide to terminate a subscription and all its items immediately.",
+    "text": "The request body you provide to terminate a subscription and all its items immediately, or to revoke unclaimed seats from a multiseat purchase.",
     "refs": []
   },
   "declaration": {
@@ -93,6 +93,27 @@
     },
     {
       "in": null,
+      "name": "revokeSeatQuantity",
+      "type": "revokeSeatQuantity",
+      "typeId": "data:advanced-commerce-api:revokeSeatQuantity",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.1.0",
+      "attributes": [
+        {
+          "kind": "minimum",
+          "value": "1",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The number of unclaimed seats to revoke from a subscription that a customer buys as a multiseat purchase. Omit this value to revoke the entire subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "storefront",
       "type": "storefront",
       "typeId": "data:advanced-commerce-api:storefront",
@@ -122,6 +143,17 @@
           "text": "This is the request body for the `Revoke-Subscription` endpoint.",
           "refs": [
             "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Revoke-Subscription"
+          ]
+        },
+        {
+          "text": "The `refundType` of a revoke request is `FULL` or `PRORATED`.",
+          "refs": []
+        },
+        {
+          "text": "For a subscription that a customer buys as a multiseat purchase, provide a `revokeSeatQuantity` to revoke only some of its unclaimed seats. The subscription’s transaction remains valid for its remaining seats, and its automatic renewal status doesn’t change. For more information, see `creating-multiseat-purchases`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionRevokeRequest/revokeSeatQuantity",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-multiseat-purchases"
           ]
         }
       ],

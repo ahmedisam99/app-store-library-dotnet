@@ -1,3 +1,4 @@
+using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -130,12 +131,16 @@ public partial class AppStoreConnectAPIClient
     /// <summary>
     /// Lists the App Store territories an app tag applies in.
     /// </summary>
+    /// <remarks>
+    /// Apple deprecated this endpoint without naming a replacement.
+    /// </remarks>
     /// <param name="appTagId">The opaque resource ID of the app tag.</param>
     /// <param name="query">Optional query parameters such as fields and paging limits.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains a list of Territories resources.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
     /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apptags-_id_-territories"/>
+    [Obsolete("Apple deprecated this endpoint in App Store Connect API 4.5.")]
     public async Task<ResourceListResponse<Territory>> ListTerritoriesForAppTagAsync(
         string appTagId,
         AppStoreConnectQuery? query = null,

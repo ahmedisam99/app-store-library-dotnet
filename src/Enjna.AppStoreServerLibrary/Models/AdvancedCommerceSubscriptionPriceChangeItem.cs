@@ -5,7 +5,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The data your app provides to change a subscription price.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionpricechangeitem"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceSubscriptionPriceChangeItemV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionpricechangeitemv1"/>
 public sealed class AdvancedCommerceSubscriptionPriceChangeItem
 {
     /// <summary>
@@ -23,6 +26,7 @@ public sealed class AdvancedCommerceSubscriptionPriceChangeItem
     /// <summary>
     /// SKUs whose price change depends on this item.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("dependentSKUs")]
     public string[]? DependentSkus { get; set; }
 }

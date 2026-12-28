@@ -1,0 +1,121 @@
+{
+  "id": "doc:appstoreconnectapi/app-asset-library-placements",
+  "title": "App Asset Library placements",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/app-asset-library-placements",
+  "slug": "appstoreconnectapi/app-asset-library-placements",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Place library assets on your App Store surfaces.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `appAssetLibraryPlacements` resource represents a placement that positions a library asset on a specific App Store surface, such as an App Store version localization, an in-app event localization, or a custom product page localization. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "A placement is polymorphic by media type: an image placement relates to an `appAssetLibraryImages` resource, and a video placement relates to an `appAssetLibraryVideos` resource. The placement type, placement group, and target surface are fixed when you create the placement. To read the placements for a localization, use that localization’s `placements` relationship.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Create a placement for an image or video asset.",
+          "refs": []
+        },
+        {
+          "text": "Read a placement.",
+          "refs": []
+        },
+        {
+          "text": "Delete a placement.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Getting placement information",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryPlacements-_id_"
+      ]
+    },
+    {
+      "title": "Managing placements",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryPlacements",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appAssetLibraryPlacements-_id_"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacement",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementCommonAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementCommonRelationships",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementImageRelationships",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementVideoRelationships",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementVideoAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementsResponse"
+      ]
+    },
+    {
+      "title": "Data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementPlatform",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementState",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementType"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Placing assets",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-placement-ordering-requests"
+      ]
+    }
+  ]
+}

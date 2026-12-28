@@ -123,7 +123,8 @@
             "appStoreVersion",
             "appScreenshotSets",
             "appPreviewSets",
-            "searchKeywords"
+            "searchKeywords",
+            "placements"
           ]
         }
       ],
@@ -149,7 +150,8 @@
             "appStoreVersion",
             "appScreenshotSets",
             "appPreviewSets",
-            "searchKeywords"
+            "searchKeywords",
+            "placements"
           ]
         }
       ],
@@ -203,6 +205,42 @@
     },
     {
       "in": "Query Parameters",
+      "name": "fields[appAssetLibraryPlacements]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "mediaType",
+            "placementType",
+            "placementGroup",
+            "createdDate",
+            "lastModifiedDate",
+            "state",
+            "stateDetails",
+            "image",
+            "video",
+            "appEventLocalization",
+            "appStoreVersionLocalization",
+            "appCustomProductPageLocalization",
+            "appStoreVersionExperimentTreatmentLocalization",
+            "retentionMessageVersion"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
       "name": "fields[appStoreVersions]",
       "type": "[string]",
       "typeId": null,
@@ -239,6 +277,27 @@
             "customerReviews",
             "alternativeDistributionPackage"
           ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit[placements]",
+      "type": "integer",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "50",
+          "values": null
         }
       ],
       "typeDetails": null,

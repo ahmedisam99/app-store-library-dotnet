@@ -31,5 +31,12 @@ public enum RevocationType
     /// The transaction is revoked from Family Sharing.
     /// </summary>
     [EnumMember(Value = "FAMILY_REVOKE")]
-    FamilyRevoke
+    FamilyRevoke,
+
+    /// <summary>
+    /// The organization or group purchaser removed the transaction from the customer, the customer left the group,
+    /// or a refund removed their seat.
+    /// </summary>
+    [EnumMember(Value = "ASSIGNMENT_REVOKE")]
+    AssignmentRevoke
 }

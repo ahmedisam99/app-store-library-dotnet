@@ -387,6 +387,37 @@ public class ModelDeserializationTests
     }
 
     [Fact]
+    public async Task DecodeNotification_UnclaimSeats()
+    {
+        var verifier = TestUtilities.GetDefaultSignedPayloadVerifier();
+        var signed = TestUtilities.CreateSignedDataFromJson("models.signedUnclaimSeatsNotification.json");
+
+        var decoded = await verifier.VerifyAndDecodeNotificationAsync(signed, "com.example",
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(NotificationTypeV2.UnclaimSeats, decoded.NotificationType);
+        Assert.NotNull(decoded.UnclaimInfo);
+        Assert.Equal(41234L, decoded.UnclaimInfo.AppAppleId);
+        Assert.Equal("com.example", decoded.UnclaimInfo.BundleId);
+        Assert.Equal(AppStoreEnvironment.LocalTesting, decoded.UnclaimInfo.Environment);
+        Assert.Equal("12345", decoded.UnclaimInfo.OriginalTransactionId);
+        Assert.Equal(["0b9a5a3e-7c1d-4c55-8a53-2f1f8f4e6d10"], decoded.UnclaimInfo.UnclaimSeatIds!);
+    }
+
+    [Fact]
+    public async Task DecodeNotification_UnclaimSeats_ForAnotherApp()
+    {
+        var verifier = TestUtilities.GetDefaultSignedPayloadVerifier();
+        var signed = TestUtilities.CreateSignedDataFromJson("models.signedUnclaimSeatsNotification.json");
+
+        var ex = await Assert.ThrowsAsync<VerificationException>(() =>
+            verifier.VerifyAndDecodeNotificationAsync(signed, "com.example.other",
+                cancellationToken: TestContext.Current.CancellationToken));
+
+        Assert.Equal(VerificationStatus.InvalidBundleId, ex.Status);
+    }
+
+    [Fact]
     public void RevocationType_DeserializesFromString()
     {
         var json = """{"revocationType":"REFUND_FULL"}""";

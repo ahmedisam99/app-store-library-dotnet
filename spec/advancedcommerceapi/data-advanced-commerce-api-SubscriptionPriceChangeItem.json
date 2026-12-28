@@ -6,7 +6,7 @@
   "framework": "advancedcommerceapi",
   "path": "/documentation/AdvancedCommerceAPI/SubscriptionPriceChangeItem",
   "slug": "advancedcommerceapi/subscriptionpricechangeitem",
-  "introducedAt": "1.0",
+  "introducedAt": "1.3",
   "deprecated": null,
   "beta": false,
   "abstract": {
@@ -29,7 +29,7 @@
       "typeId": "data:advanced-commerce-api:SKU",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "maximumLength",
@@ -45,31 +45,31 @@
     },
     {
       "in": null,
-      "name": "dependentSKUs",
-      "type": "[dependentSKU]",
-      "typeId": "data:advanced-commerce-api:dependentSKU",
+      "name": "price",
+      "type": "price",
+      "typeId": "data:advanced-commerce-api:price",
       "required": false,
       "deprecated": false,
-      "introducedVersion": "1.2.0",
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "",
+        "text": "The new price of the item. Provide either `price` or `seatPriceTiers`.",
         "refs": []
       }
     },
     {
       "in": null,
-      "name": "price",
-      "type": "price",
-      "typeId": "data:advanced-commerce-api:price",
-      "required": true,
+      "name": "seatPriceTiers",
+      "type": "[SeatPriceTier]",
+      "typeId": "data:advanced-commerce-api:SeatPriceTier",
+      "required": false,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "",
+        "text": "The new volume price tiers for an item that a customer buys as a multiseat purchase, from the most expensive tier to the least expensive. Provide either `price` or `seatPriceTiers`.",
         "refs": []
       }
     }
@@ -80,7 +80,28 @@
   "responses": null,
   "notes": [],
   "tables": [],
-  "article": null,
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "To change the price of a subscription item that a customer buys as a multiseat purchase, provide the complete set of new `SeatPriceTier` objects in `seatPriceTiers` instead of a `price`; a request with a `price` fails with `SeatPriceTiersRequiredError`. The new tiers replace all of the item’s existing tiers. A price change doesn’t change the number of seats.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SeatPriceTier",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SeatPriceTiersRequiredError"
+          ]
+        },
+        {
+          "text": "Whether the change is a price increase depends on the change to the total price of the group purchaser’s seats, and the usual rules for price changes apply. For more information, see `handling-subscription-price-changes`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/handling-subscription-price-changes"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
   "topics": [],
   "seeAlso": [
     {
@@ -92,7 +113,10 @@
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Descriptors",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Offer",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/OfferV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Partner",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestInfo",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SeatPriceTier",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyAddItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyDescriptors",

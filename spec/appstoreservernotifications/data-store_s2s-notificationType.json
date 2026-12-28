@@ -24,7 +24,7 @@
     {
       "name": "CONSUMPTION_REQUEST",
       "abstract": {
-        "text": "A notification type that indicates that the customer initiated a refund request for a consumable In-App Purchase or auto-renewable subscription, and the App Store is requesting that you provide consumption data. For more information, see `Send-Consumption-Information`.",
+        "text": "A notification type that indicates that the customer initiated a refund request for any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription), and the App Store is requesting that you provide consumption data. For more information, see `Send-Consumption-Information`.",
         "refs": [
           "doc://com.apple.documentation/documentation/AppStoreServerAPI/Send-Consumption-Information"
         ]
@@ -35,9 +35,12 @@
     {
       "name": "DID_CHANGE_RENEWAL_PREF",
       "abstract": {
-        "text": "A notification type that, along with its `subtype`, indicates that the customer made a change to their subscription plan. If the `subtype` is `UPGRADE`, the customer upgraded their subscription. The upgrade goes into effect immediately, starting a new billing period, and the customer receives a prorated refund for the unused portion of the previous period. If the `subtype` is `DOWNGRADE`, the customer downgraded their subscription. Downgrades take effect at the next renewal date and don’t affect the currently active plan.\n\nIf the `subtype` is empty, the customer changed their renewal preference back to the current subscription, effectively canceling a downgrade.\n\nFor more information on subscription levels, see `https://developer.apple.com/app-store/subscriptions/#ranking`.",
+        "text": "A notification type that, along with its `subtype`, indicates that the customer made a change to their subscription plan. If the `subtype` is `UPGRADE`, the customer upgraded their subscription. The upgrade goes into effect immediately, starting a new billing period, and the customer receives a prorated refund for the unused portion of the previous period. If the `subtype` is `DOWNGRADE`, the customer downgraded their subscription. Downgrades take effect at the next renewal date and don’t affect the currently active plan.\n\nIf the `subtype` is empty, the customer changed their renewal preference back to the current subscription, effectively canceling a downgrade.\n\nFor a subscription that a customer buys as a multiseat purchase, the `subtype` can also indicate a change to the number of seats. If the `subtype` is `INCREASE_QUANTITY`, the group purchaser added seats, which takes effect immediately. If the `subtype` is `DECREASE_QUANTITY`, the group purchaser reduced the number of seats, or undid all or part of an earlier reduction. The change takes effect at the next renewal date. For the number of seats that renew, see `renewalQuantity`.\n\nA customer who subscribes through a subscription bundle or a subscription suite changes their plan within the bundle’s or the suite’s own subscription group. A move to a different bundle, or to a different suite, has a `subtype` of `UPGRADE` or `DOWNGRADE`, not `BUNDLE_PLAN_CHANGE`, and follows the same timing as any other plan change: the upgrade takes effect immediately, and the downgrade takes effect at the next renewal date. An empty `subtype` has the same meaning as it does for any other subscription, for a customer who returns to their current bundle or suite after scheduling a downgrade. The `bundleProductId` in the `JWSRenewalInfoDecodedPayload` identifies the bundle or suite that the subscription renews into.\n\nFor more information on subscription levels, see `https://developer.apple.com/app-store/subscriptions/#ranking`.",
         "refs": [
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalQuantity",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/JWSRenewalInfoDecodedPayload",
           "https://developer.apple.com/app-store/subscriptions/#ranking"
         ]
       },
@@ -47,9 +50,10 @@
     {
       "name": "DID_CHANGE_RENEWAL_STATUS",
       "abstract": {
-        "text": "A notification type that, along with its `subtype`, indicates that the customer made a change to the subscription renewal status. If the `subtype` is `AUTO_RENEW_ENABLED`, the customer reenabled subscription auto-renewal. If the `subtype` is `AUTO_RENEW_DISABLED`, the customer turned off subscription auto-renewal, or the App Store turned off subscription auto-renewal after the customer requested a refund.",
+        "text": "A notification type that, along with its `subtype`, indicates that the customer made a change to the subscription renewal status. If the `subtype` is `AUTO_RENEW_ENABLED`, the customer reenabled subscription auto-renewal. If the `subtype` is `AUTO_RENEW_DISABLED`, the customer turned off subscription auto-renewal, or the App Store turned off subscription auto-renewal after the customer requested a refund. If the `subtype` is `BUNDLE_PLAN_CHANGE`, the subscription’s renewal status changed because it’s scheduled to be removed from a bundle at the next renewal (`willUnbundle` is `true`).",
         "refs": [
-          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype"
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/willUnbundle"
         ]
       },
       "deprecated": false,
@@ -81,9 +85,10 @@
     {
       "name": "EXPIRED",
       "abstract": {
-        "text": "A notification type that, along with its `subtype`, indicates that a subscription expired. If the `subtype` is `VOLUNTARY`, the subscription expired after the customer turned off subscription renewal. If the `subtype` is `BILLING_RETRY`, the subscription expired because the billing retry period ended without a successful billing transaction. If the `subtype` is `PRICE_INCREASE`, the subscription expired because the customer didn’t consent to a price increase that requires customer consent. If the `subtype` is `PRODUCT_NOT_FOR_SALE`, the subscription expired because the product wasn’t available for purchase at the time the subscription attempted to renew.\n\nA notification without a subtype indicates that the subscription expired for some other reason.",
+        "text": "A notification type that, along with its `subtype`, indicates that a subscription expired. If the `subtype` is `VOLUNTARY`, the subscription expired after the customer turned off subscription renewal. If the `subtype` is `BILLING_RETRY`, the subscription expired because the billing retry period ended without a successful billing transaction. If the `subtype` is `PRICE_INCREASE`, the subscription expired because the customer didn’t consent to a price increase that requires customer consent. If the `subtype` is `PRODUCT_NOT_FOR_SALE`, the subscription expired because the product wasn’t available for purchase at the time the subscription attempted to renew. If the `subtype` is `BUNDLE_PLAN_CHANGE`, the subscription expired because it was removed from a bundle when the standalone subscription begins, and the `expirationIntent` is `6`.\n\nA notification without a subtype indicates that the subscription expired for some other reason.",
         "refs": [
-          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype"
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/expirationIntent"
         ]
       },
       "deprecated": false,
@@ -92,9 +97,10 @@
     {
       "name": "EXTERNAL_PURCHASE_TOKEN",
       "abstract": {
-        "text": "A notification type that applies only to apps that use the `external-purchase` API to provide alternative payment options. This notification can have a `subtype` of `CREATED`, `ACTIVE_TOKEN_REMINDER`, or `UNREPORTED`, and includes the external purchase token information, `externalPurchaseToken`.",
+        "text": "A notification type that applies only to apps that get tokens from the `external-purchase` or `TransactionReporting` APIs. This notification can have a `subtype` of `CREATED`, `ACTIVE_TOKEN_REMINDER`, or `UNREPORTED`, and includes the token information, `externalPurchaseToken`.",
         "refs": [
           "doc://com.apple.documentation/documentation/StoreKit/external-purchase",
+          "doc://com.apple.documentation/documentation/MarketplaceKit/TransactionReporting",
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype",
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/externalPurchaseToken"
         ]
@@ -191,12 +197,15 @@
     {
       "name": "REFUND",
       "abstract": {
-        "text": "A notification type that indicates that the App Store successfully refunded a transaction for a consumable In-App Purchase, a non-consumable In-App Purchase, an auto-renewable subscription, or a non-renewing subscription.\n\nThe `revocationDate` contains the timestamp of the refunded transaction. The `originalTransactionId` and `productId` identify the original transaction and product. The `revocationReason` contains the reason.\n\nTo request a list of all refunded transactions for a customer, see `Get-Refund-History` in the `AppStoreServerAPI`.",
+        "text": "A notification type that indicates that the App Store successfully refunded a transaction for a consumable In-App Purchase, a non-consumable In-App Purchase, an auto-renewable subscription, or a non-renewing subscription. If the `subtype` is `BUNDLE_PLAN_CHANGE`, the App Store refunded the transaction because the customer upgraded the subscription into a bundle, and the `revocationReason` is `2`.\n\nThe `revocationDate` contains the timestamp of the refunded transaction. The `originalTransactionId` and `productId` identify the original transaction and product. The `revocationReason` contains the reason.\n\nIf the `subtype` is `SEATS`, the App Store refunded some of the seats of a subscription that a customer buys as a multiseat purchase. The transaction remains valid for its remaining seats, and it contains a `revocationDate` only if every seat in the transaction is revoked. For the number of revoked seats, see `revokedSeatQuantity`. If the refunded seats belong to more than one transaction in the period, for example after the group purchaser added seats, you receive a notification for each transaction.\n\nA seat-based refund removes unoccupied seats first. If it refunds more seats than are unoccupied, it then removes the most recently assigned members. For a subscription with developer-hosted invitations, the App Store sends an `UNCLAIM_SEATS` notification that identifies the seats it unclaims; revoke access for the customers in those seats. For a subscription with Apple-hosted invitations, the App Store revokes the transaction of each member it removes and sends a `REVOKE` notification for it. The member’s transaction has a `revocationType` of `ASSIGNMENT_REVOKE`.\n\nTo request a list of all refunded transactions for a customer, see `Get-Refund-History` in the `AppStoreServerAPI`.",
         "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationReason",
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationDate",
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId",
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/productId",
-          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationReason",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revokedSeatQuantity",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationType",
           "doc://com.apple.documentation/documentation/AppStoreServerAPI/Get-Refund-History",
           "doc://com.apple.documentation/documentation/AppStoreServerAPI"
         ]
@@ -255,8 +264,10 @@
     {
       "name": "REVOKE",
       "abstract": {
-        "text": "A notification type that indicates that an In-App Purchase the customer was entitled to through Family Sharing is no longer available through sharing. The App Store sends this notification when a purchaser disables Family Sharing for their purchase, the purchaser (or family member) leaves the family group, or the purchaser receives a refund. Your app also receives a `paymentQueue(_:didRevokeEntitlementsForProductIdentifiers:)` call. Family Sharing applies to non-consumable In-App Purchases and auto-renewable subscriptions. For more information about Family Sharing, see Supporting Family Sharing in your app.",
-        "refs": []
+        "text": "A notification type that indicates that an In-App Purchase the customer was entitled to through Family Sharing, or through an organization or group, is no longer available. The App Store sends this notification when a purchaser disables Family Sharing for their purchase, the purchaser (or family member) leaves the family group, or the purchaser receives a refund. Your app also receives a `paymentQueue(_:didRevokeEntitlementsForProductIdentifiers:)` call. Family Sharing applies to non-consumable In-App Purchases and auto-renewable subscriptions. For more information about Family Sharing, see Supporting Family Sharing in your app. The App Store also sends this notification when a customer loses access to a subscription through an organization or group, because they left the group, the purchaser removed them, or a refund removed their seat. In this case, the `revocationType` in the transaction is `ASSIGNMENT_REVOKE`.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationType"
+        ]
       },
       "deprecated": false,
       "introducedVersion": null
@@ -264,10 +275,12 @@
     {
       "name": "SUBSCRIBED",
       "abstract": {
-        "text": "A notification type that, along with its subtype, indicates that the customer subscribed to an auto-renewable subscription.  If the subtype is `RESUBSCRIBE`, the customer resubscribed or received access through Family Sharing to the same subscription or to another subscription within the same subscription group. If the subtype is `INITIAL_BUY`, the customer either purchased or received access through Family Sharing to the subscription for the first time. To determine whether the customer redeemed an offer, check the `offerType` in the decoded payload, `JWSTransactionDecodedPayload`.\n\nFor notifications about other product type purchases, see the `ONE_TIME_CHARGE` notification type.",
+        "text": "A notification type that, along with its subtype, indicates that the customer subscribed to an auto-renewable subscription.  If the subtype is `RESUBSCRIBE`, the customer resubscribed, or received access to the same subscription or to another subscription within the same subscription group through Family Sharing, an organization, or a group. If the subtype is `INITIAL_BUY`, the customer purchased or received access to the subscription for the first time through Family Sharing, an organization, or a group. To determine whether the customer redeemed an offer, check the `offerType` in the decoded payload, `JWSTransactionDecodedPayload`. If the subtype is `BUNDLE_PLAN_CHANGE`, the customer’s subscription was added to a bundle, or the standalone subscription began at the renewal date after the customer left the bundle. The notification for the bundle subscription reports `bundleProductId`, and the notification for the standalone subscription omits it.\n\nWhen a customer purchases a subscription bundle or a subscription suite, the App Store sends this notification type for each subscription it includes, with a subtype of `INITIAL_BUY` or `RESUBSCRIBE`. Each notification reports that subscription’s own `productId`.\n\nFor notifications about other product type purchases, see the `ONE_TIME_CHARGE` notification type.",
         "refs": [
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/offerType",
-          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/JWSTransactionDecodedPayload"
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/JWSTransactionDecodedPayload",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/productId"
         ]
       },
       "deprecated": false,
@@ -284,6 +297,18 @@
       },
       "deprecated": false,
       "introducedVersion": null
+    },
+    {
+      "name": "UNCLAIM_SEATS",
+      "abstract": {
+        "text": "A notification type that indicates the App Store unclaimed one or more seats of a group subscription that uses developer-hosted invitations, where the `invitationManagement` value is `DEVELOPER`. The App Store unclaims a seat when a member removes themselves from the group, or when a refund removes claimed seats. The notification includes the `unclaimInfo` object, which identifies the subscription and the seats.\n\nRevoke access for the customers you assigned to the seats in the `unclaimSeatIds` array. The App Store no longer counts those seats as claimed.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/invitationManagement",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/unclaimInfo"
+        ]
+      },
+      "deprecated": false,
+      "introducedVersion": null
     }
   ],
   "properties": null,
@@ -291,7 +316,21 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " A subscription suite behaves the same way as an auto-renewable subscription, and the App Store sends the same notification types and subtypes for it. It sends them for each service-only subscription product in a suite, one per `originalTransactionId`. The suite-specific details arrive in the payloads you already handle:\n\n- `bundleProductId` identifies the suite the customer purchased\n- `bundleSubscriptionGroupIdentifier` identifies the suite’s subscription group\n- `bundleTransactionId` and `bundleOriginalTransactionId` group the notifications that come from one suite purchase\n\nThe `BUNDLE_PLAN_CHANGE` subtype doesn’t apply to a suite, and a plan change is only ever a move between two suites in the same suite subscription group.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleSubscriptionGroupIdentifier",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleTransactionId",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
+        ]
+      }
+    }
+  ],
   "tables": [
     {
       "headers": [
@@ -387,6 +426,45 @@
           "The system turned off auto-renew because the customer initiated a refund through your app using the refund request API.",
           "`DID_CHANGE_RENEWAL_STATUS`",
           "`AUTO_RENEW_DISABLED`"
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Event",
+        "Notification type",
+        "Notification subtype"
+      ],
+      "rows": [
+        [
+          "The group purchaser adds seats to the subscription.",
+          "`DID_CHANGE_RENEWAL_PREF`",
+          "`INCREASE_QUANTITY`"
+        ],
+        [
+          "The group purchaser reduces the number of seats that renew at the next renewal date, or undoes all or part of an earlier reduction.",
+          "`DID_CHANGE_RENEWAL_PREF`",
+          "`DECREASE_QUANTITY`"
+        ],
+        [
+          "Apple refunds some of the seats of the subscription.",
+          "`REFUND`",
+          "`SEATS`"
+        ],
+        [
+          "Apple unclaims seats of a group subscription that uses developer-hosted invitations.",
+          "`UNCLAIM_SEATS`",
+          ""
+        ],
+        [
+          "A member gets access to a group subscription.",
+          "`SUBSCRIBED`",
+          "`INITIAL_BUY` or `RESUBSCRIBE`"
+        ],
+        [
+          "A member loses access to a group subscription.",
+          "`REVOKE`",
+          ""
         ]
       ]
     },
@@ -520,12 +598,17 @@
           ""
         ],
         [
+          "Apple refunds some of the seats of a subscription that a customer buys as a multiseat purchase.",
+          "`REFUND`",
+          "`SEATS`"
+        ],
+        [
           "Apple reverses a previously granted refund due to a dispute that the customer raised.",
           "`REFUND_REVERSED`",
           ""
         ],
         [
-          "Apple declines a refund that the customer initiated in the app, using the request refund API.",
+          "Apple declines a refund.",
           "`REFUND_DECLINED`",
           ""
         ],
@@ -538,6 +621,80 @@
           "A family member loses access to the subscription through Family Sharing.",
           "`REVOKE`",
           ""
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Event",
+        "Notification type",
+        "Notification subtype"
+      ],
+      "rows": [
+        [
+          "Customer subscribes to a bundle for the first time.",
+          "`SUBSCRIBED`",
+          "`INITIAL_BUY`"
+        ],
+        [
+          "Customer turns off subscription auto-renewal for the bundle.",
+          "`DID_CHANGE_RENEWAL_STATUS`",
+          "`AUTO_RENEW_DISABLED`"
+        ],
+        [
+          "The bundle expires at the end of the billing period after the customer turns off subscription auto-renewal.",
+          "`EXPIRED`",
+          "`VOLUNTARY`"
+        ],
+        [
+          "The customer upgrades a standalone subscription into a bundle, and the notification reports `bundleProductId`.",
+          "`SUBSCRIBED`",
+          "`BUNDLE_PLAN_CHANGE`"
+        ],
+        [
+          "The App Store refunds a transaction because the subscription is added to a bundle, and the `revocationReason` is `2`.",
+          "`REFUND`",
+          "`BUNDLE_PLAN_CHANGE`"
+        ],
+        [
+          "Customer upgrades to a different bundle in the same bundle subscription group.",
+          "`DID_CHANGE_RENEWAL_PREF`",
+          "`UPGRADE`"
+        ],
+        [
+          "Customer downgrades to a different bundle in the same bundle subscription group.",
+          "`DID_CHANGE_RENEWAL_PREF`",
+          "`DOWNGRADE`"
+        ],
+        [
+          "Customer reverts to their current bundle, effectively canceling a scheduled downgrade.",
+          "`DID_CHANGE_RENEWAL_PREF`",
+          ""
+        ],
+        [
+          "The subscription’s renewal status changes because it’s scheduled to be removed from a bundle at the next renewal, and `willUnbundle` is `true`.",
+          "`DID_CHANGE_RENEWAL_STATUS`",
+          "`BUNDLE_PLAN_CHANGE`"
+        ],
+        [
+          "The standalone subscription begins at the renewal date after the customer leaves the bundle, and the notification omits `bundleProductId`.",
+          "`SUBSCRIBED`",
+          "`BUNDLE_PLAN_CHANGE`"
+        ],
+        [
+          "The subscription expires because it’s removed from a bundle when the standalone subscription begins, and the `expirationIntent` is `6`.",
+          "`EXPIRED`",
+          "`BUNDLE_PLAN_CHANGE`"
+        ],
+        [
+          "Customer remains on the bundle before the scheduled removal takes effect, which reenables auto-renew.",
+          "`DID_CHANGE_RENEWAL_STATUS`",
+          "`AUTO_RENEW_ENABLED`"
+        ],
+        [
+          "Customer resubscribes to the bundle after their bundle subscription expires.",
+          "`SUBSCRIBED`",
+          "`RESUBSCRIBE`"
         ]
       ]
     },
@@ -572,13 +729,14 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "The `notificationType appears` in the notification payload, `responseBodyV2DecodedPayload`. It describes the event that leads to the notification. Some notifications also have a `subtype` that further describes the event. See the `responseBodyV2DecodedPayload` for more information about the notification in the `data`, `summary`, or `externalPurchaseToken` object.",
+          "text": "The `notificationType` appears in the notification payload, `responseBodyV2DecodedPayload`. It describes the event that leads to the notification. Some notifications also have a `subtype` that further describes the event. See the `responseBodyV2DecodedPayload` for more information about the notification in the `data`, `summary`, `externalPurchaseToken`, or `unclaimInfo` object.",
           "refs": [
             "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/responseBodyV2DecodedPayload",
             "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype",
             "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/data",
             "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/summary",
-            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/externalPurchaseToken"
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/externalPurchaseToken",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/unclaimInfo"
           ]
         }
       ],
@@ -613,6 +771,14 @@
           "refs": []
         },
         {
+          "text": "Group purchasers changing the number of seats in a subscription that they buy as a multiseat purchase, the App Store refunding seats, and the App Store unclaiming seats, result in the following notifications:",
+          "refs": []
+        },
+        {
+          "text": "| Event | Notification type | Notification subtype |\n| --- | --- | --- |\n| The group purchaser adds seats to the subscription. | `DID_CHANGE_RENEWAL_PREF` | `INCREASE_QUANTITY` |\n| The group purchaser reduces the number of seats that renew at the next renewal date, or undoes all or part of an earlier reduction. | `DID_CHANGE_RENEWAL_PREF` | `DECREASE_QUANTITY` |\n| Apple refunds some of the seats of the subscription. | `REFUND` | `SEATS` |\n| Apple unclaims seats of a group subscription that uses developer-hosted invitations. | `UNCLAIM_SEATS` |  |\n| A member gets access to a group subscription. | `SUBSCRIBED` | `INITIAL_BUY` or `RESUBSCRIBE` |\n| A member loses access to a group subscription. | `REVOKE` |  |",
+          "refs": []
+        },
+        {
           "text": "Customers redeeming offers, such as promotional offers, win-back offers, or offer codes result in the following notifications:",
           "refs": []
         },
@@ -641,8 +807,28 @@
           "refs": []
         },
         {
-          "text": "| Event | Notification type | Notification subtype |\n| --- | --- | --- |\n| Apple refunds the transaction for a consumable or non-consumable In-App Purchase, a non-renewing subscription, or an auto-renewable subscription. | `REFUND` |  |\n| Apple reverses a previously granted refund due to a dispute that the customer raised. | `REFUND_REVERSED` |  |\n| Apple declines a refund that the customer initiated in the app, using the request refund API. | `REFUND_DECLINED` |  |\n| Apple requests consumption information for a refund request that a customer initiates. | `CONSUMPTION_REQUEST` |  |\n| A family member loses access to the subscription through Family Sharing. | `REVOKE` |  |",
+          "text": "| Event | Notification type | Notification subtype |\n| --- | --- | --- |\n| Apple refunds the transaction for a consumable or non-consumable In-App Purchase, a non-renewing subscription, or an auto-renewable subscription. | `REFUND` |  |\n| Apple refunds some of the seats of a subscription that a customer buys as a multiseat purchase. | `REFUND` | `SEATS` |\n| Apple reverses a previously granted refund due to a dispute that the customer raised. | `REFUND_REVERSED` |  |\n| Apple declines a refund. | `REFUND_DECLINED` |  |\n| Apple requests consumption information for a refund request that a customer initiates. | `CONSUMPTION_REQUEST` |  |\n| A family member loses access to the subscription through Family Sharing. | `REVOKE` |  |",
           "refs": []
+        },
+        {
+          "text": "A notification for a subscription that’s part of a bundle describes your product’s subscription, and `bundleProductId` identifies the bundle that includes it. A notification for a standalone subscription omits `bundleProductId`, even when the event moves the subscription into or out of a bundle. Most notifications for subscriptions in a bundle are the same as any other auto-renewable subscription. Life-cycle events for a subscription bundle, including a subscription being added to or removed from a bundle, result in the following notifications:",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId"
+          ]
+        },
+        {
+          "text": "| Event | Notification type | Notification subtype |\n| --- | --- | --- |\n| Customer subscribes to a bundle for the first time. | `SUBSCRIBED` | `INITIAL_BUY` |\n| Customer turns off subscription auto-renewal for the bundle. | `DID_CHANGE_RENEWAL_STATUS` | `AUTO_RENEW_DISABLED` |\n| The bundle expires at the end of the billing period after the customer turns off subscription auto-renewal. | `EXPIRED` | `VOLUNTARY` |\n| The customer upgrades a standalone subscription into a bundle, and the notification reports `bundleProductId`. | `SUBSCRIBED` | `BUNDLE_PLAN_CHANGE` |\n| The App Store refunds a transaction because the subscription is added to a bundle, and the `revocationReason` is `2`. | `REFUND` | `BUNDLE_PLAN_CHANGE` |\n| Customer upgrades to a different bundle in the same bundle subscription group. | `DID_CHANGE_RENEWAL_PREF` | `UPGRADE` |\n| Customer downgrades to a different bundle in the same bundle subscription group. | `DID_CHANGE_RENEWAL_PREF` | `DOWNGRADE` |\n| Customer reverts to their current bundle, effectively canceling a scheduled downgrade. | `DID_CHANGE_RENEWAL_PREF` |  |\n| The subscription’s renewal status changes because it’s scheduled to be removed from a bundle at the next renewal, and `willUnbundle` is `true`. | `DID_CHANGE_RENEWAL_STATUS` | `BUNDLE_PLAN_CHANGE` |\n| The standalone subscription begins at the renewal date after the customer leaves the bundle, and the notification omits `bundleProductId`. | `SUBSCRIBED` | `BUNDLE_PLAN_CHANGE` |\n| The subscription expires because it’s removed from a bundle when the standalone subscription begins, and the `expirationIntent` is `6`. | `EXPIRED` | `BUNDLE_PLAN_CHANGE` |\n| Customer remains on the bundle before the scheduled removal takes effect, which reenables auto-renew. | `DID_CHANGE_RENEWAL_STATUS` | `AUTO_RENEW_ENABLED` |\n| Customer resubscribes to the bundle after their bundle subscription expires. | `SUBSCRIBED` | `RESUBSCRIBE` |",
+          "refs": []
+        },
+        {
+          "text": "> **Note**\n>\n>  A subscription suite behaves the same way as an auto-renewable subscription, and the App Store sends the same notification types and subtypes for it. It sends them for each service-only subscription product in a suite, one per `originalTransactionId`. The suite-specific details arrive in the payloads you already handle:\n> \n> - `bundleProductId` identifies the suite the customer purchased\n> - `bundleSubscriptionGroupIdentifier` identifies the suite’s subscription group\n> - `bundleTransactionId` and `bundleOriginalTransactionId` group the notifications that come from one suite purchase\n> \n> The `BUNDLE_PLAN_CHANGE` subtype doesn’t apply to a suite, and a plan change is only ever a move between two suites in the same suite subscription group.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleSubscriptionGroupIdentifier",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleTransactionId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
+          ]
         },
         {
           "text": "Developers requesting subscription-renewal-date extensions result in the following notifications:",

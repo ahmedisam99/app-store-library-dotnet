@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "The request body for uploading a message, which includes the message text and an optional image reference and bullet points.",
+    "text": "The request body for uploading a retention message, which includes the message text and an optional image reference and bullet points.",
     "refs": []
   },
   "declaration": {
@@ -90,7 +90,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "An optional array of bullet points.",
+        "text": "An optional array of up to five bullet points.",
         "refs": []
       }
     },
@@ -114,7 +114,18 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": "All message text must be a UTF-8-encoded string that contains only allowed Unicode characters. If a text field contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+        "refs": [
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+        ]
+      }
+    }
+  ],
   "tables": [],
   "article": [
     {
@@ -138,7 +149,14 @@
         {
           "text": "All default retention messages require body text and header text, and may optionally include an image and bullet points. To place header text above an image, include an image, and set the value of `headerPosition` to `ABOVE_IMAGE`. Otherwise, the header text appears above the message body, which is below the image.",
           "refs": [
-            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/UploadMessageRequestBody/headerPosition"
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/headerPosition"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n> All message text must be a UTF-8-encoded string that contains only allowed Unicode characters. If a text field contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
           ]
         }
       ],

@@ -25,4 +25,11 @@ public sealed class AdvancedCommerceSubscriptionMigrateRenewalItem
     /// </summary>
     [JsonPropertyName("displayName")]
     public required string DisplayName { get; set; }
+
+    /// <summary>
+    /// The mini app partners to associate with the item.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("partners")]
+    public AdvancedCommercePartner[]? Partners { get; set; }
 }

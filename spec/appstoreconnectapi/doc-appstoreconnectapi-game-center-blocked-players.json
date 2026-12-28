@@ -1,0 +1,126 @@
+{
+  "id": "doc:appstoreconnectapi/game-center-blocked-players",
+  "title": "Game Center blocked players",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/game-center-blocked-players",
+  "slug": "appstoreconnectapi/game-center-blocked-players",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Block and unblock the Game Center players who can play your game.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "tip",
+      "prose": {
+        "text": " These endpoints require information from GameKit, specifically `gamePlayerID`.",
+        "refs": [
+          "doc://com.apple.documentation/documentation/GameKit/GKPlayer/gamePlayerID"
+        ]
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "Blocked players represent the Game Center players you block from playing a game. Blocking a player prevents that player from playing the game the Game Center detail belongs to, and unblocking reinstates access. Use this resource to:",
+          "refs": []
+        },
+        {
+          "text": "> **Tip**\n>\n>  These endpoints require information from GameKit, specifically `gamePlayerID`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/GameKit/GKPlayer/gamePlayerID"
+          ]
+        },
+        {
+          "text": "A `GameCenterDetailPlayer` uses the player’s game-scoped ID as its resource ID.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterDetailPlayer"
+          ]
+        },
+        {
+          "text": "For the equivalent workflow in App Store Connect, see `https://developer.apple.com/help/app-store-connect/configure-game-center/manage-scores-and-players/`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/configure-game-center/manage-scores-and-players/"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read the players you block for a game.",
+          "refs": []
+        },
+        {
+          "text": "Block or unblock a player for a game.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Reading blocked players",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-gameCenterDetails-_id_-blockedPlayers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-gameCenterDetails-_id_-relationships-blockedPlayers"
+      ]
+    },
+    {
+      "title": "Blocking and unblocking players",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-gameCenterDetailPlayers-_id_"
+      ]
+    },
+    {
+      "title": "Objects",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterDetailPlayer",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterDetailPlayerResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterDetailPlayerUpdateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterDetailPlayersResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterDetailBlockedPlayersLinkagesResponse"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Details and groups",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/game-center-details",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/game-center-groups"
+      ]
+    }
+  ]
+}

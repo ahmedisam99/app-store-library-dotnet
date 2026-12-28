@@ -32,4 +32,10 @@ public sealed class AdvancedCommerceRefund
     /// </summary>
     [JsonPropertyName("refundType")]
     public AdvancedCommerceRefundType? RefundType { get; set; }
+
+    /// <summary>
+    /// The number of seats that the refund revoked.
+    /// </summary>
+    [JsonPropertyName("revokedSeatQuantity")]
+    public int? RevokedSeatQuantity { get; set; }
 }

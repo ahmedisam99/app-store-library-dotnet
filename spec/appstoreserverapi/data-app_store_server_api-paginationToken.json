@@ -34,13 +34,35 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "A token you use in the `Get-Notification-History` endpoint to ask for the next set of up to 20 notification history entries. All responses include a `paginationToken`.",
+          "text": "Endpoints that paginate their results return a `paginationToken` when more results are available. Provide it on your next call to that endpoint to get the following page, and check `hasMore` to determine whether to keep requesting pages.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/hasMore"
+          ]
+        },
+        {
+          "text": "Each endpoint sets its own page size:",
+          "refs": []
+        },
+        {
+          "text": "Omit this parameter the first time you call an endpoint, and don’t change the rest of the request when you ask for subsequent pages.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "`Get-Notification-History` returns up to 20 notification history entries per page.",
           "refs": [
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Notification-History"
           ]
+        },
+        {
+          "text": "`Get-Group-Members` returns up to the number of members you request in the `limit` query parameter, to a maximum of 100 per page.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/limit"
+          ]
         }
-      ],
-      "listItems": []
+      ]
     }
   ],
   "topics": [],

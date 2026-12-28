@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "The reason for a revoked or refunded transaction.",
+    "text": "The reason that the App Store refunded the transaction or revoked it from Family Sharing.",
     "refs": []
   },
   "declaration": {
@@ -24,7 +24,7 @@
     {
       "name": "0",
       "abstract": {
-        "text": "The App Store refunded the transaction on behalf of the customer for other reasons, for example, an accidental purchase.",
+        "text": "The App Store refunded the transaction for other reasons, for example, an accidental purchase.",
         "refs": []
       },
       "deprecated": false,
@@ -33,7 +33,16 @@
     {
       "name": "1",
       "abstract": {
-        "text": "The App Store refunded the transaction on behalf of the customer due to an actual or perceived issue within your app.",
+        "text": "The App Store refunded the transaction due to an actual or perceived issue within your app.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    },
+    {
+      "name": "2",
+      "abstract": {
+        "text": "The App Store refunded the transaction because the customer upgraded to a subscription bundle that includes this product.",
         "refs": []
       },
       "deprecated": false,
@@ -45,7 +54,18 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " A revocation reason of `2` isn’t a refund the customer requested. A server that ends a customer’s access whenever it sees a transaction that has a `revocationDate` cuts off a customer who just upgraded. Check for revocation reason `2`, and keep the entitlement in place for the replacement transaction that reports `bundleProductId`.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationDate",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId"
+        ]
+      }
+    }
+  ],
   "tables": [],
   "article": [
     {
@@ -53,7 +73,39 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "For Family Sharing transactions, the revocation reason value is `0` if the customer leaves the family group or the owner stops sharing. If the purchaser of a Family Sharing transaction receives a refund, the revocation reason for Family Sharing transactions matches the value of the purchaser’s revocation reason.",
+          "text": "For Family Sharing transactions, the revocation reason value is `0` if the customer leaves the family group or the owner stops sharing. If the purchaser of a Family Sharing transaction receives a refund, the revocation reason for Family Sharing transactions matches the value of the purchaser’s revocation reason. For more information, see `supporting-family-sharing-in-your-app`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/StoreKit/supporting-family-sharing-in-your-app"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Recognize an upgrade into a bundle",
+      "paragraphs": [
+        {
+          "text": "When a customer who already subscribes to your auto-renewable subscription upgrades into a subscription bundle that includes it, the App Store refunds and revokes the transaction for the standalone purchase and sets a revocation reason of `2` on it. The App Store sends a `REFUND` notification with the `BUNDLE_PLAN_CHANGE` subtype for that revocation.",
+          "refs": []
+        },
+        {
+          "text": "The customer didn’t cancel and didn’t request a refund. A new transaction for the same `productId`, one that carries `bundleProductId`, replaces the revoked transaction, and the customer’s access continues without interruption. That transaction arrives in a `SUBSCRIBED` notification with the `BUNDLE_PLAN_CHANGE` subtype and reports the standalone subscription’s original transaction identifier in `previousOriginalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/productId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/previousOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "> **Important**\n>\n>  A revocation reason of `2` isn’t a refund the customer requested. A server that ends a customer’s access whenever it sees a transaction that has a `revocationDate` cuts off a customer who just upgraded. Check for revocation reason `2`, and keep the entitlement in place for the replacement transaction that reports `bundleProductId`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationDate",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId"
+          ]
+        },
+        {
+          "text": "A revocation reason of `2` applies to subscription bundles only. A subscription suite has no standalone counterpart for the customer to upgrade from, so a suite purchase never produces this revocation reason.",
           "refs": []
         }
       ],

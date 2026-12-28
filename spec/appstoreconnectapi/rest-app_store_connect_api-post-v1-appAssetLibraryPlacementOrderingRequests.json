@@ -1,0 +1,245 @@
+{
+  "id": "rest:app_store_connect_api:post:v1-appAssetLibraryPlacementOrderingRequests",
+  "title": "Create an app asset library placement ordering request",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryPlacementOrderingRequests",
+  "slug": "appstoreconnectapi/post-v1-appassetlibraryplacementorderingrequests",
+  "introducedAt": "4.5",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Create an app asset library placement ordering request.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "POST",
+      "baseUrl": "https://api.appstoreconnect.apple.com/",
+      "path": "v1/appAssetLibraryPlacementOrderingRequests",
+      "parameters": []
+    }
+  ],
+  "parameters": [
+    {
+      "in": "Query Parameters",
+      "name": "fields[appAssetLibraryPlacements]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "mediaType",
+            "placementType",
+            "placementGroup",
+            "createdDate",
+            "lastModifiedDate",
+            "state",
+            "stateDetails",
+            "image",
+            "video",
+            "appEventLocalization",
+            "appStoreVersionLocalization",
+            "appCustomProductPageLocalization",
+            "appStoreVersionExperimentTreatmentLocalization",
+            "retentionMessageVersion"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Additional fields to include for each app asset library placement resource returned by the response.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "include",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "orderedPlacements"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The relationship data to include in the response.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit[orderedPlacements]",
+      "type": "integer",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "50",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The maximum number of related ordered placement resources to return.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "fields[appAssetLibraryPlacementOrderingRequests]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "orderedPlacements"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Additional fields to include for each app asset library placement ordering request resource returned by the response.",
+        "refs": []
+      }
+    }
+  ],
+  "requestBody": {
+    "mimeType": "application/json",
+    "type": "AppAssetLibraryPlacementOrderingRequestCreateRequest",
+    "typeId": "data:app_store_connect_api:AppAssetLibraryPlacementOrderingRequestCreateRequest",
+    "abstract": {
+      "text": "The request body you use to create an app asset library placement ordering request.",
+      "refs": []
+    }
+  },
+  "responses": [
+    {
+      "status": 201,
+      "reason": "Created",
+      "mimeType": "application/json",
+      "type": "AppAssetLibraryPlacementOrderingRequestResponse",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryPlacementOrderingRequestResponse",
+      "abstract": {
+        "text": "The request completed successfully.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "An error occurred with your request.",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "Request not authorized.",
+        "refs": []
+      }
+    },
+    {
+      "status": 409,
+      "reason": "Conflict",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "The provided resource data is not valid.",
+        "refs": []
+      }
+    },
+    {
+      "status": 422,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Example Request and Response",
+      "paragraphs": [
+        {
+          "text": "**Request**\n\n```\nPOST https://api.appstoreconnect.apple.com/v1/appAssetLibraryPlacementOrderingRequests\n\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryPlacementOrderingRequests\",\n    \"attributes\": {\n      \"placementGroup\": \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\"\n    },\n    \"relationships\": {\n      \"orderedPlacements\": {\n        \"data\": [\n          {\n            \"type\": \"appAssetLibraryPlacements\",\n            \"id\": \"1e800005-e036-8f0b-8f37-9c5cc67e23a1\"\n          },\n          {\n            \"type\": \"appAssetLibraryPlacements\",\n            \"id\": \"2e000005-e036-8f0b-8f25-6dbc2baa784a\"\n          }\n        ]\n      },\n      \"appStoreVersionLocalization\": {\n        \"data\": {\n          \"type\": \"appStoreVersionLocalizations\",\n          \"id\": \"b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1\"\n        }\n      }\n    }\n  }\n}\n```\n\n**Response**\n\n```json\n{\n  \"data\" : {\n    \"type\" : \"appAssetLibraryPlacementOrderingRequests\",\n    \"id\" : \"24f44809-07db-497e-8ea9-153baedd0771\",\n    \"relationships\" : {\n      \"orderedPlacements\" : {\n        \"meta\" : {\n          \"paging\" : {\n            \"total\" : 2,\n            \"limit\" : 10\n          }\n        },\n        \"data\" : [ {\n          \"type\" : \"appAssetLibraryPlacements\",\n          \"id\" : \"1e800005-e036-8f0b-8f37-9c5cc67e23a1\"\n        }, {\n          \"type\" : \"appAssetLibraryPlacements\",\n          \"id\" : \"2e000005-e036-8f0b-8f25-6dbc2baa784a\"\n        } ]\n      }\n    },\n    \"links\" : {\n      \"self\" : \"https://api.appstoreconnect.apple.com/v1/appAssetLibraryPlacementOrderingRequests/24f44809-07db-497e-8ea9-153baedd0771\"\n    }\n  },\n  \"links\" : {\n    \"self\" : \"https://api.appstoreconnect.apple.com/v1/appAssetLibraryPlacementOrderingRequests\"\n  }\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": []
+}

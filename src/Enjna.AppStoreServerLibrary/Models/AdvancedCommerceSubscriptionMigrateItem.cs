@@ -5,7 +5,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The SKU, description, and display name to use for a migrated subscription item.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigrateitem"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceSubscriptionMigrateItemV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigrateitemv1"/>
 public sealed class AdvancedCommerceSubscriptionMigrateItem
 {
     /// <summary>
@@ -25,4 +28,11 @@ public sealed class AdvancedCommerceSubscriptionMigrateItem
     /// </summary>
     [JsonPropertyName("displayName")]
     public required string DisplayName { get; set; }
+
+    /// <summary>
+    /// The mini app partners to associate with the item.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("partners")]
+    public AdvancedCommercePartner[]? Partners { get; set; }
 }

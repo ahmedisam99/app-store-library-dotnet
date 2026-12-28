@@ -49,4 +49,22 @@ public sealed class AdvancedCommerceTransactionItem
     /// </summary>
     [JsonPropertyName("revocationDate")]
     public long? RevocationDate { get; set; }
+
+    /// <summary>
+    /// The individual item, when the subscription is part of a bundle.
+    /// </summary>
+    [JsonPropertyName("bundleItem")]
+    public AdvancedCommerceBundleItem? BundleItem { get; set; }
+
+    /// <summary>
+    /// The mini app partners associated with the item.
+    /// </summary>
+    [JsonPropertyName("partners")]
+    public AdvancedCommercePartner[]? Partners { get; set; }
+
+    /// <summary>
+    /// The price tiers that your app provided for the seats of the item.
+    /// </summary>
+    [JsonPropertyName("seatPriceTiers")]
+    public AdvancedCommerceSeatPriceTier[]? SeatPriceTiers { get; set; }
 }

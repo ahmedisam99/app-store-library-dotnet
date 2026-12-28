@@ -666,7 +666,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <summary>
     /// Configure a default message for a specific product in a specific locale.
     /// </summary>
-    /// <param name="productId">The product identifier for the default configuration.</param>
+    /// <param name="productId">The product identifier for the default configuration. It can also identify a subscription bundle or suite, if your app is its principal app.</param>
     /// <param name="locale">The locale for the default configuration.</param>
     /// <param name="request">The request body that includes the message identifier to configure as the default message.</param>
     /// <param name="bundleId">Your app's bundle ID.</param>
@@ -694,7 +694,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <summary>
     /// Delete a default message for a product in a locale.
     /// </summary>
-    /// <param name="productId">The product ID of the default message configuration.</param>
+    /// <param name="productId">The product ID of the default message configuration. It can also identify a subscription bundle or suite, if your app is its principal app.</param>
     /// <param name="locale">The locale of the default message configuration.</param>
     /// <param name="bundleId">Your app's bundle ID.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
@@ -769,7 +769,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <summary>
     /// Gets the default message for a specific product in a specific locale, if it's configured.
     /// </summary>
-    /// <param name="productId">The product identifier of the message.</param>
+    /// <param name="productId">The product identifier of the message. It can also identify a subscription bundle or suite, if your app is its principal app.</param>
     /// <param name="locale">The locale of the message.</param>
     /// <param name="bundleId">Your app's bundle ID.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
@@ -903,6 +903,490 @@ public class AppStoreServerAPIClient : IDisposable
     {
         return await MakeRequestAsync<PerformanceTestResultResponse>(
                 path: $"/inApps/v1/messaging/performanceTest/result/{requestId}",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Get the groups that a customer belongs to, and their role in each group.
+    /// </summary>
+    /// <remarks>
+    /// Group membership is separate from entitlement. To unlock content for a customer, read their transactions.
+    /// </remarks>
+    /// <param name="anyTransactionId">Any transactionId, originalTransactionId, or appTransactionId that belongs to the customer for your app.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the groups a customer belongs to, and their role in each group.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-customer-groups"/>
+    public async Task<GetCustomerGroupsResponse> GetCustomerGroupsAsync(
+        string anyTransactionId,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<GetCustomerGroupsResponse>(
+                path: $"/groups/v1/currentGroups/{anyTransactionId}",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Get a paginated list of the customers that belong to a group.
+    /// </summary>
+    /// <param name="groupId">The identifier of a group in your app, which you receive when you call <see cref="GetCustomerGroupsAsync"/>.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="paginationToken">An optional token you use to get the next set of members. Responses that have more members available include a paginationToken. Omit this parameter the first time you call this endpoint.</param>
+    /// <param name="limit">An optional maximum number of members to return in a single response, up to 100.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a page of the customers that belong to a group.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-group-members"/>
+    public async Task<GetGroupMembersResponse> GetGroupMembersAsync(
+        string groupId,
+        string bundleId,
+        string? paginationToken = null,
+        int? limit = null,
+        CancellationToken cancellationToken = default)
+    {
+        var queryParams = new Dictionary<string, string[]>();
+        if (paginationToken is not null)
+        {
+            queryParams["paginationToken"] = [paginationToken];
+        }
+
+        if (limit is not null)
+        {
+            queryParams["limit"] = [limit.Value.ToString()];
+        }
+
+        return await MakeRequestAsync<GetGroupMembersResponse>(
+                path: $"/groups/v1/group/{groupId}",
+                method: HttpMethod.Get,
+                queryParameters: queryParams,
+                body: null,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Get the seat counts and the seat claims of a group subscription that uses developer-hosted invitations.
+    /// </summary>
+    /// <param name="originalTransactionId">The original transaction identifier of the group purchaser's subscription.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the seat counts and the identifiers of the active seat claims.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-seat-info"/>
+    public async Task<GetSeatInfoResponse> GetSeatInfoAsync(
+        string originalTransactionId,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<GetSeatInfoResponse>(
+                path: $"/groups/v1/transactions/{originalTransactionId}/seats",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Claim a seat for a customer in a group subscription that uses developer-hosted invitations.
+    /// </summary>
+    /// <param name="originalTransactionId">The original transaction identifier of the group purchaser's subscription.</param>
+    /// <param name="request">The request body that contains a request identifier, and optionally, the app transaction identifier of the customer who occupies the seat.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the identifier of the seat claim. Store it, because you need it to unclaim the seat.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/claim-seat"/>
+    public async Task<ClaimSeatResponse> ClaimSeatAsync(
+        string originalTransactionId,
+        ClaimSeatRequest request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ClaimSeatResponse>(
+                path: $"/groups/v1/transactions/{originalTransactionId}/seats",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Release a claimed seat in a group subscription that uses developer-hosted invitations.
+    /// </summary>
+    /// <param name="originalTransactionId">The original transaction identifier of the group purchaser's subscription.</param>
+    /// <param name="seatClaimId">The identifier of the seat claim, which you receive when you call <see cref="ClaimSeatAsync"/>.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/unclaim-seat"/>
+    public async Task UnclaimSeatAsync(
+        string originalTransactionId,
+        string seatClaimId,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        await MakeRequestAsync<object?>(
+                path: $"/groups/v1/transactions/{originalTransactionId}/seats/{seatClaimId}",
+                method: HttpMethod.Delete,
+                queryParameters: null,
+                body: null,
+                parseResponse: false,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Associate a customer with a claimed seat in a group subscription that uses developer-hosted invitations.
+    /// </summary>
+    /// <remarks>
+    /// Call it only when you learn the customer's appTransactionId after you claimed the seat. Otherwise, include it in the <see cref="ClaimSeatRequest"/>.
+    /// </remarks>
+    /// <param name="originalTransactionId">The original transaction identifier of the group purchaser's subscription.</param>
+    /// <param name="seatClaimId">The identifier of the seat claim, which you receive when you call <see cref="ClaimSeatAsync"/>.</param>
+    /// <param name="request">The request body that contains the app transaction identifier of the customer who occupies the seat.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/associate-seat"/>
+    public async Task AssociateSeatAsync(
+        string originalTransactionId,
+        string seatClaimId,
+        AssociateSeatRequest request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        await MakeRequestAsync<object?>(
+                path: $"/groups/v1/transactions/{originalTransactionId}/seats/{seatClaimId}/associate",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: false,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Turn off automatic renewal to cancel a customer's Advanced Commerce subscription. The customer keeps access until the end of the current period.
+    /// </summary>
+    /// <param name="transactionId">The transaction identifier of the auto-renewable subscription to cancel.</param>
+    /// <param name="request">The request body that includes information about the subscription to cancel.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains signed renewal and transaction information.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/cancel-a-subscription"/>
+    public async Task<AdvancedCommerceSubscriptionCancelResponse> CancelSubscriptionAsync(
+        string transactionId,
+        AdvancedCommerceSubscriptionCancelRequest request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceSubscriptionCancelResponse>(
+                path: $"/advancedCommerce/v1/subscription/cancel/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Immediately cancel an Advanced Commerce subscription and all its items, or revoke unclaimed seats of a multiseat purchase, and request a full or prorated refund.
+    /// </summary>
+    /// <param name="transactionId">The transaction identifier of the auto-renewable subscription. Use the subscription's original transaction ID or any subsequent transaction ID of a transaction related to the subscription.</param>
+    /// <param name="request">The request body that includes the refund to request.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains signed renewal and transaction information.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/revoke-subscription"/>
+    public async Task<AdvancedCommerceSubscriptionRevokeResponse> RevokeSubscriptionAsync(
+        string transactionId,
+        AdvancedCommerceSubscriptionRevokeRequest request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceSubscriptionRevokeResponse>(
+                path: $"/advancedCommerce/v1/subscription/revoke/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Update the SKU, display name, and description associated with an Advanced Commerce subscription, without affecting the subscription's billing or its service.
+    /// </summary>
+    /// <param name="transactionId">The transaction identifier of the auto-renewable subscription. Use the subscription's original transaction ID or any subsequent transaction ID of a transaction related to the subscription.</param>
+    /// <param name="request">The request body that contains the metadata changes.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the transactions that the request affected.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata"/>
+    public async Task<AdvancedCommerceTransactionsResponse> ChangeSubscriptionMetadataV2Async(
+        string transactionId,
+        AdvancedCommerceSubscriptionChangeMetadataRequestV2 request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceTransactionsResponse>(
+                path: $"/advancedCommerce/v2/subscription/changeMetadata/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Update the SKU, display name, and description associated with an Advanced Commerce subscription, without affecting the subscription's billing or its service.
+    /// </summary>
+    /// <remarks>
+    /// This calls version 1 of the endpoint, which doesn't support multiseat purchases or bundles. Use <see cref="ChangeSubscriptionMetadataV2Async"/> for those.
+    /// </remarks>
+    /// <param name="transactionId">The transaction identifier of the auto-renewable subscription. Use the subscription's original transaction ID or any subsequent transaction ID of a transaction related to the subscription.</param>
+    /// <param name="request">The request body that contains the metadata changes.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains signed renewal and transaction information.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-metadata-v1"/>
+    public async Task<AdvancedCommerceSubscriptionChangeMetadataResponse> ChangeSubscriptionMetadataAsync(
+        string transactionId,
+        AdvancedCommerceSubscriptionChangeMetadataRequest request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceSubscriptionChangeMetadataResponse>(
+                path: $"/advancedCommerce/v1/subscription/changeMetadata/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Increase or decrease the price of an Advanced Commerce subscription at the next renewal.
+    /// </summary>
+    /// <param name="transactionId">The transaction identifier of the auto-renewable subscription. Use the subscription's original transaction ID or any subsequent transaction ID of a transaction related to the subscription.</param>
+    /// <param name="request">The request body that contains the details of the price change.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the transactions that the request affected.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price"/>
+    public async Task<AdvancedCommerceTransactionsResponse> ChangeSubscriptionPriceV2Async(
+        string transactionId,
+        AdvancedCommerceSubscriptionPriceChangeRequestV2 request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceTransactionsResponse>(
+                path: $"/advancedCommerce/v2/subscription/changePrice/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Increase or decrease the price of an Advanced Commerce subscription at the next renewal.
+    /// </summary>
+    /// <remarks>
+    /// This calls version 1 of the endpoint, which doesn't support multiseat purchases or bundles. Use <see cref="ChangeSubscriptionPriceV2Async"/> for those.
+    /// </remarks>
+    /// <param name="transactionId">The transaction identifier of the auto-renewable subscription. Use the subscription's original transaction ID or any subsequent transaction ID of a transaction related to the subscription.</param>
+    /// <param name="request">The request body that contains the details of the price change.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains signed renewal and transaction information.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/change-subscription-price-v1"/>
+    public async Task<AdvancedCommerceSubscriptionPriceChangeResponse> ChangeSubscriptionPriceAsync(
+        string transactionId,
+        AdvancedCommerceSubscriptionPriceChangeRequest request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceSubscriptionPriceChangeResponse>(
+                path: $"/advancedCommerce/v1/subscription/changePrice/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Migrate a subscription that a customer purchased through In-App Purchase to a subscription you manage using the Advanced Commerce API.
+    /// </summary>
+    /// <param name="transactionId">The transaction identifier of the auto-renewable subscription. Use the subscription's original transaction ID or any subsequent transaction ID of a transaction related to the subscription.</param>
+    /// <param name="request">The request body that contains the details for the migration.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the transactions that the request affected.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api"/>
+    public async Task<AdvancedCommerceTransactionsResponse> MigrateSubscriptionToAdvancedCommerceV2Async(
+        string transactionId,
+        AdvancedCommerceSubscriptionMigrateRequestV2 request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceTransactionsResponse>(
+                path: $"/advancedCommerce/v2/subscription/migrate/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Migrate a subscription that a customer purchased through In-App Purchase to a subscription you manage using the Advanced Commerce API.
+    /// </summary>
+    /// <remarks>
+    /// This calls version 1 of the endpoint, which doesn't support multiseat purchases or bundles. Use <see cref="MigrateSubscriptionToAdvancedCommerceV2Async"/> for those.
+    /// </remarks>
+    /// <param name="transactionId">The transaction identifier of the auto-renewable subscription. Use the subscription's original transaction ID or any subsequent transaction ID of a transaction related to the subscription.</param>
+    /// <param name="request">The request body that contains the details for the migration.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains signed renewal and transaction information.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api-v1"/>
+    public async Task<AdvancedCommerceSubscriptionMigrateResponse> MigrateSubscriptionToAdvancedCommerceAsync(
+        string transactionId,
+        AdvancedCommerceSubscriptionMigrateRequest request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceSubscriptionMigrateResponse>(
+                path: $"/advancedCommerce/v1/subscription/migrate/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Request a refund for an Advanced Commerce one-time charge or subscription transaction.
+    /// </summary>
+    /// <param name="transactionId">The transaction identifier for which you request a refund.</param>
+    /// <param name="request">The request body that contains the refund to request.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the transactions that the request affected.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund"/>
+    public async Task<AdvancedCommerceTransactionsResponse> RequestTransactionRefundV2Async(
+        string transactionId,
+        AdvancedCommerceRequestRefundRequestV2 request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceTransactionsResponse>(
+                path: $"/advancedCommerce/v2/transaction/requestRefund/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Request a refund for an Advanced Commerce one-time charge or subscription transaction.
+    /// </summary>
+    /// <remarks>
+    /// This calls version 1 of the endpoint, which doesn't support multiseat purchases or bundles. Use <see cref="RequestTransactionRefundV2Async"/> for those.
+    /// </remarks>
+    /// <param name="transactionId">The transaction identifier for which you request a refund.</param>
+    /// <param name="request">The request body that contains the refund to request.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains signed renewal and transaction information.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/request-transaction-refund-v1"/>
+    public async Task<AdvancedCommerceRequestRefundResponse> RequestTransactionRefundAsync(
+        string transactionId,
+        AdvancedCommerceRequestRefundRequest request,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceRequestRefundResponse>(
+                path: $"/advancedCommerce/v1/transaction/requestRefund/{transactionId}",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                bundleId: bundleId,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Get the bundles in an Advanced Commerce subscription, with the items of each.
+    /// </summary>
+    /// <param name="transactionId">The transaction identifier of a bundle.</param>
+    /// <param name="bundleId">Your app's bundle ID.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the bundles and their items.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/bundle-items-details"/>
+    public async Task<AdvancedCommerceBundleItemsDetailsResponse> GetBundleItemsDetailsAsync(
+        string transactionId,
+        string bundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<AdvancedCommerceBundleItemsDetailsResponse>(
+                path: $"/advancedCommerce/v2/bundleItems/details/{transactionId}",
                 method: HttpMethod.Get,
                 queryParameters: null,
                 body: null,

@@ -1,0 +1,153 @@
+{
+  "id": "rest:app_store_connect_api:post:v1-appAssetLibraryVideos",
+  "title": "Create an app asset library video",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryVideos",
+  "slug": "appstoreconnectapi/post-v1-appassetlibraryvideos",
+  "introducedAt": "4.5",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Create an app asset library video.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "POST",
+      "baseUrl": "https://api.appstoreconnect.apple.com/",
+      "path": "v1/appAssetLibraryVideos",
+      "parameters": []
+    }
+  ],
+  "parameters": null,
+  "requestBody": {
+    "mimeType": "application/json",
+    "type": "AppAssetLibraryVideoCreateRequest",
+    "typeId": "data:app_store_connect_api:AppAssetLibraryVideoCreateRequest",
+    "abstract": {
+      "text": "The request body you use to create an app asset library video.",
+      "refs": []
+    }
+  },
+  "responses": [
+    {
+      "status": 201,
+      "reason": "Created",
+      "mimeType": "application/json",
+      "type": "AppAssetLibraryVideoResponse",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryVideoResponse",
+      "abstract": {
+        "text": "The request completed successfully.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "An error occurred with your request.",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "Request not authorized.",
+        "refs": []
+      }
+    },
+    {
+      "status": 409,
+      "reason": "Conflict",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "The provided resource data is not valid.",
+        "refs": []
+      }
+    },
+    {
+      "status": 422,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Example Request and Response",
+      "paragraphs": [
+        {
+          "text": "**Request**\n\n```\nPOST https://api.appstoreconnect.apple.com/v1/appAssetLibraryVideos\n\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryVideos\",\n    \"attributes\": {\n      \"fileName\": \"app-preview-6-9.mp4\",\n      \"fileSize\": 31457280,\n      \"category\": \"APP_SCREENSHOTS_AND_PREVIEWS\",\n      \"previewFrameTimeCode\": \"00:00:03:00\",\n      \"referenceName\": \"Fall campaign preview\"\n    },\n    \"relationships\": {\n      \"assetLibrary\": {\n        \"data\": {\n          \"type\": \"appAssetLibraries\",\n          \"id\": \"1234567890\"\n        }\n      }\n    }\n  }\n}\n```\n\n**Response**\n\n```json\n{\n  \"data\" : {\n    \"type\" : \"appAssetLibraryVideos\",\n    \"id\" : \"3b100005-e036-8f0b-8021-77aa41c6b502\",\n    \"attributes\" : {\n      \"category\" : \"APP_SCREENSHOTS_AND_PREVIEWS\",\n      \"createdDate\" : \"2026-08-11T22:51:04Z\",\n      \"lastModifiedDate\" : \"2026-08-11T22:51:04Z\",\n      \"fileName\" : \"app-preview-6-9.mp4\",\n      \"fileSize\" : 31457280,\n      \"previewFrameImage\" : null,\n      \"previewFrameTimeCode\" : \"00:00:03:00\",\n      \"referenceName\" : \"Fall campaign preview\",\n      \"specId\" : null,\n      \"state\" : \"AWAITING_UPLOAD\",\n      \"stateDetails\" : null,\n      \"videoAsset\" : null,\n      \"uploadOperations\" : [ {\n        \"method\" : \"PUT\",\n        \"url\" : \"https://store-030.blobstore.apple.com/assets/PurpleSource112/v4/8c/be/40/8cbe4070-6a92-e2ac-c88b-65834bf2eab5?uploadId=2bd6bf70-95d6-11f1-b9d8-7e19c51190cb&partNumber=1&Expires=1786488251\",\n        \"length\" : 31457280,\n        \"offset\" : 0,\n        \"requestHeaders\" : [ {\n          \"name\" : \"Content-Type\",\n          \"value\" : \"video/mp4\"\n        } ]\n      } ]\n    },\n    \"links\" : {\n      \"self\" : \"https://api.appstoreconnect.apple.com/v1/appAssetLibraryVideos/3b100005-e036-8f0b-8021-77aa41c6b502\"\n    }\n  },\n  \"links\" : {\n    \"self\" : \"https://api.appstoreconnect.apple.com/v1/appAssetLibraryVideos\"\n  }\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Creating, modifying, and deleting videos",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appAssetLibraryVideos-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appAssetLibraryVideos-_id_"
+      ]
+    }
+  ]
+}

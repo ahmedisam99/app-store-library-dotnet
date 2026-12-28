@@ -1,0 +1,99 @@
+{
+  "id": "data:app_store_server_api:groupType",
+  "title": "groupType",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/groupType",
+  "slug": "appstoreserverapi/grouptype",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A string that describes the kind of multiseat purchase a customer’s access comes from.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string groupType",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": [
+    {
+      "name": "ORGANIZATION",
+      "abstract": {
+        "text": "An organization bought seats through Volume Purchasing and assigned one to the customer.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    },
+    {
+      "name": "CONSUMER",
+      "abstract": {
+        "text": "A subscriber bought seats through Group Purchases and invited the customer to join.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    }
+  ],
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Multiseat purchasing lets a customer buy your subscription in quantities greater than one. Each `GroupEntry` that the `Get-Customer-Groups` endpoint returns includes a `groupType`, which identifies which form of multiseat purchase the customer’s access comes from:",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
+          ]
+        },
+        {
+          "text": "For more information, see `https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-purchase-options-for-auto-renewable-subscriptions`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-purchase-options-for-auto-renewable-subscriptions"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "`ORGANIZATION` indicates Volume Purchasing. An organization that uses Apple Business or Apple School Manager bought your subscription and assigns seats using a device management provider.",
+          "refs": []
+        },
+        {
+          "text": "`CONSUMER` indicates Group Purchases. A subscriber bought multiple seats and invited others to join.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Group membership",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupMemberEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/role",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/limit"
+      ]
+    }
+  ]
+}

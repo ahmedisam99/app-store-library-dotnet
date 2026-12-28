@@ -39,7 +39,7 @@
       "heading": "Overview",
       "paragraphs": [
         {
-          "text": "The App Store server sends a request to your `Get Retention Message` endpoint in real time when a customer is viewing subscription details and can potentially cancel the subscription. In your response, you choose a retention message from messages you configure in advance. Use the information in the request body, `RealtimeRequestBody`, to help inform your choice. The system displays the retention message you choose to the customer. If your server response fails for any reason, the system displays a default retention message that you configure in advance.",
+          "text": "The App Store server sends a request to your `Get Retention Message` endpoint in real time when a customer is viewing subscription details and can potentially cancel the subscription. In your response, you choose a retention message from messages you configure in advance. Use the information in the request body, `RealtimeRequestBody`, to help inform your choice. The system displays the retention message you choose to the customer. If your server response fails for any reason, the system displays the retention message, including any retention offer, that you configured in App Store Connect for the subscription. Otherwise, the system uses the default retention message that you configure in advance.",
           "refs": [
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/RealtimeRequestBody"
           ]
@@ -112,7 +112,7 @@
           ]
         },
         {
-          "text": "If the request fails for any reason, the API uses the default message that you set up for the product ID and locale. For more information on default messages, see `setting-up-retention-messages`.",
+          "text": "If the request fails for any reason, the system uses the retention message and offer you configured in App Store Connect, if any. Otherwise, it uses the default message that you set up for the product ID and locale, or the next most relevant default message if none exists for the customer’s exact locale. For more information on default messages, see `setting-up-retention-messages`.",
           "refs": [
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/setting-up-retention-messages"
           ]

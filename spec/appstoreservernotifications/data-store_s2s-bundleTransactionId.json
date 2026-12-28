@@ -1,0 +1,95 @@
+{
+  "id": "data:store_s2s:bundleTransactionId",
+  "title": "bundleTransactionId",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/bundleTransactionId",
+  "slug": "appstoreservernotifications/bundletransactionid",
+  "introducedAt": "2.26",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The unique identifier of the transaction for the bundle that includes this product.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string bundleTransactionId",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A subscription bundle purchase creates a transaction for each product the bundle includes, not for the bundle itself. `transactionId` identifies the transaction for your product, and this field identifies the bundle purchase that the transaction belongs to. The two values refer to different things: one to your product, and one to the bundle that includes it.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/transactionId"
+          ]
+        },
+        {
+          "text": "Like `transactionId`, this identifier applies to a single billing period, because the App Store creates a new transaction each time the subscription renews. To identify a bundle subscription across its renewals, use `bundleOriginalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/transactionId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "A subscription suite populates this field the same way. The suite is the only product the customer can purchase, and one suite purchase produces a transaction in every participating app, each for that app’s own service-only product; every one of those transactions carries the same value for the suite purchase they belong to. `transactionId` identifies the transaction for your product, and `bundleProductId` and `bundleSubscriptionGroupIdentifier` identify the suite the customer purchased and the suite’s subscription group.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/transactionId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleSubscriptionGroupIdentifier"
+          ]
+        },
+        {
+          "text": "This field is omitted when the customer purchases the product on its own, outside a bundle.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Understand the scope of the identifier",
+      "paragraphs": [
+        {
+          "text": "This identifier is scoped to your Apple developer account. Every product in the bundle that belongs to the same account shares one value, and products that belong to a different account have a value of their own. The same scoping applies to a subscription suite. For an example, and for guidance on grouping a bundle subscription’s transactions across renewals, see `bundleOriginalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Transaction identifiers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/transactionId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/webOrderLineItemId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/previousOriginalTransactionId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
+      ]
+    }
+  ]
+}

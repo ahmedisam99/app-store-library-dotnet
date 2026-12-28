@@ -23,16 +23,19 @@
   "responses": null,
   "notes": [
     {
-      "style": "important",
+      "style": "note",
       "prose": {
-        "text": " You have limited time to complete the upload. In general, plan to finish an upload within a week of creating the asset reservation. See `Resolve failures due to an expired reservation` for more information.",
-        "refs": []
+        "text": " The app screenshot, app screenshot set, app preview, app preview set, and in-app event screenshot resources are deprecated. Manage screenshots, previews, and in-app event media with the App Asset Library and placements instead.",
+        "refs": [
+          "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library",
+          "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-placements"
+        ]
       }
     },
     {
-      "style": "note",
+      "style": "important",
       "prose": {
-        "text": " Once you commit the asset, you can no longer upload component parts. If you need to update your asset after committing it, you must delete it and create another upload, beginning with an asset reservation.",
+        "text": " You have limited time to complete the upload. In general, plan to finish an upload within a week of creating the asset reservation. See `Resolve failures due to an expired reservation` for more information.",
         "refs": []
       }
     }
@@ -73,11 +76,11 @@
           "`game-center-challenge-images`"
         ],
         [
-          "In-App purchase App Store review screenshots",
+          "In-App Purchase App Store review screenshots",
           "`in-app-purchase-app-store-review-screenshots`"
         ],
         [
-          "In-app purchase images",
+          "In-App Purchase images",
           "`in-app-purchase-images`"
         ],
         [
@@ -109,11 +112,18 @@
           "refs": []
         },
         {
+          "text": "> **Note**\n>\n>  The app screenshot, app screenshot set, app preview, app preview set, and in-app event screenshot resources are deprecated. Manage screenshots, previews, and in-app event media with the App Asset Library and placements instead.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-placements"
+          ]
+        },
+        {
           "text": "This workflow is the same for every asset type you manage and upload using the following API resources:",
           "refs": []
         },
         {
-          "text": "| Asset Type | API Resource |\n| --- | --- |\n| App Store screenshots | `app-screenshot-sets`\u00A0\u00A0\u00A0`app-screenshots` |\n| App event screenshots | `app-event-screenshots` |\n| App previews | `app-preview-sets`\u00A0\u00A0\u00A0`app-previews` |\n| App Clip card images | `app-clip-header-images`\u00A0\u00A0\u00A0`advanced-app-clip-experience-images` |\n| Attachments for the App Review team | `app-store-review-attachments` |\n| Game center activity images | `game-center-activity-images` |\n| Game center challenge images | `game-center-challenge-images` |\n| In-App purchase App Store review screenshots | `in-app-purchase-app-store-review-screenshots` |\n| In-app purchase images | `in-app-purchase-images` |\n| Subscription App Store review screenshots | `subscription-app-store-review-screenshots` |\n| Subscription images | `subscription-images` |\n| Routing app coverage files | `routing-app-coverages` |",
+          "text": "| Asset Type | API Resource |\n| --- | --- |\n| App Store screenshots | `app-screenshot-sets`\u00A0\u00A0\u00A0`app-screenshots` |\n| App event screenshots | `app-event-screenshots` |\n| App previews | `app-preview-sets`\u00A0\u00A0\u00A0`app-previews` |\n| App Clip card images | `app-clip-header-images`\u00A0\u00A0\u00A0`advanced-app-clip-experience-images` |\n| Attachments for the App Review team | `app-store-review-attachments` |\n| Game center activity images | `game-center-activity-images` |\n| Game center challenge images | `game-center-challenge-images` |\n| In-App Purchase App Store review screenshots | `in-app-purchase-app-store-review-screenshots` |\n| In-App Purchase images | `in-app-purchase-images` |\n| Subscription App Store review screenshots | `subscription-app-store-review-screenshots` |\n| Subscription images | `subscription-images` |\n| Routing app coverage files | `routing-app-coverages` |",
           "refs": []
         }
       ],
@@ -280,7 +290,7 @@
           "refs": []
         },
         {
-          "text": "> **Note**\n>\n>  Once you commit the asset, you can no longer upload component parts. If you need to update your asset after committing it, you must delete it and create another upload, beginning with an asset reservation.",
+          "text": "After you commit the asset, you can no longer upload component parts. To update your asset after committing it, delete it and create another upload, beginning with an asset reservation.",
           "refs": []
         }
       ],

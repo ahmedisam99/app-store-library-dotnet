@@ -1,0 +1,37 @@
+{
+  "data": {
+    "type": "subscriptionPriceTierEqualizations",
+    "attributes": {
+      "equalizedPrices": [
+        {
+          "territoryId": "CAN",
+          "basePricePointId": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJDQU4iLCJwIjoiMTAxNDIifQ",
+          "additionalPriceTiers": [
+            {
+              "minQuantity": 2,
+              "subscriptionPricePointId": "price-point-1"
+            },
+            {
+              "minQuantity": 10,
+              "subscriptionPricePointId": "price-point-2"
+            },
+            {
+              "minQuantity": 50,
+              "subscriptionPricePointId": "price-point-3"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "included": [
+    {
+      "type": "subscriptionPricePoints",
+      "id": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJDQU4iLCJwIjoiMTAxNDIifQ",
+      "attributes": {
+        "customerPrice": "12.99",
+        "proceeds": "9.09"
+      }
+    }
+  ]
+}

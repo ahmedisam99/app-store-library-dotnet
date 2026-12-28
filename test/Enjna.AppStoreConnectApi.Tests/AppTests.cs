@@ -294,4 +294,31 @@ public class AppTests
     {
         return Uri.UnescapeDataString(handler.CapturedRequest!.RequestUri!.Query);
     }
+
+    [Fact]
+    public async Task SendsAndDecodesTheInvitationMode()
+    {
+        var (client, handler) = TestUtilities.GetClientWithBody(
+            """{"data":{"type":"apps","id":"6446671400","attributes":{"groupPurchaseInvitationMode":"DEVELOPER_HOSTED"}}}""");
+
+        var response = await client.UpdateAppAsync(
+            "6446671400",
+            new AppUpdateRequest
+            {
+                Data = new AppUpdateRequestData
+                {
+                    Id = "6446671400",
+                    Attributes = new AppUpdateRequestDataAttributes
+                    {
+                        GroupPurchaseInvitationMode = GroupPurchaseInvitationMode.DeveloperHosted
+                    }
+                }
+            },
+            TestContext.Current.CancellationToken);
+
+        TestUtilities.AssertJsonEquivalent(
+            """{"data":{"type":"apps","id":"6446671400","attributes":{"groupPurchaseInvitationMode":"DEVELOPER_HOSTED"}}}""",
+            handler.CapturedRequestBody);
+        Assert.Equal(GroupPurchaseInvitationMode.DeveloperHosted, response.Data.Attributes!.GroupPurchaseInvitationMode);
+    }
 }

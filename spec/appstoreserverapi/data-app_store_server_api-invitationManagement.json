@@ -1,0 +1,103 @@
+{
+  "id": "data:app_store_server_api:invitationManagement",
+  "title": "invitationManagement",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/invitationManagement",
+  "slug": "appstoreserverapi/invitationmanagement",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A value that indicates whether Apple or your app hosts the invitations to the seats of a multiseat purchase.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string invitationManagement",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": [
+    {
+      "name": "APPLE",
+      "abstract": {
+        "text": "The subscription uses invitations that Apple hosts.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    },
+    {
+      "name": "DEVELOPER",
+      "abstract": {
+        "text": "The subscription uses invitations that your app hosts.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    }
+  ],
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "When a customer buys your subscription through Group Purchases, the group purchaser invites others to join the group. In App Store Connect, you choose whether Apple or your app hosts these invitations. The `invitationManagement` value of a subscription transaction reflects the setting at the time of purchase. If you change the setting, the change applies to new subscriptions and resubscribes only; existing active subscriptions keep the value they have.",
+          "refs": []
+        },
+        {
+          "text": "The value determines how members get access:",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "For a subscription with a value of `APPLE`, Apple hosts the invitations and manages the group’s membership. Each member receives their own transaction, with an `inAppOwnershipType` of `ASSIGNED`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/inAppOwnershipType"
+          ]
+        },
+        {
+          "text": "For a subscription with a value of `DEVELOPER`, your app hosts the invitations and manages the group’s membership. The purchaser is the only member who receives a transaction, so your server keeps the record of other members who have access. Use the `Get-Seat-Info`, `Claim-Seat`, `Unclaim-Seat`, and `Associate-Seat` endpoints to report and look up which seats are occupied.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/additionalTransactionReason",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/MultiSeatPriceTier",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revokedSeatQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RenewalMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/renewalQuantity"
+      ]
+    }
+  ]
+}

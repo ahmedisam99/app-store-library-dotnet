@@ -1,0 +1,117 @@
+{
+  "id": "data:app_store_server_api:NoAvailableSeatsError",
+  "title": "NoAvailableSeatsError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/NoAvailableSeatsError",
+  "slug": "appstoreserverapi/noavailableseatserror",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the subscription has no seats available to claim.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object NoAvailableSeatsError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "int64",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000251"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request. No available seats to claim on this subscription."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A request returns this error if you call the `Claim-Seat` endpoint when every seat in the subscription is claimed.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat"
+          ]
+        },
+        {
+          "text": "The number of claimed seats can exceed the number of seats in the subscription after it renews with fewer seats, because the App Store doesn’t unclaim seats when the subscription renews. In that case, call the `Unclaim-Seat` endpoint to release seats until the number of claimed seats is lower than the number of seats in the subscription. To get the seat counts and the claimed seats, call the `Get-Seat-Info` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management errors",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AppTransactionIdNotFoundError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/BundleTransactionIdNotSupportedError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SeatClaimIdNotFoundError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SubscriptionNotActiveError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionNotDevManagedGroupError"
+      ]
+    }
+  ]
+}

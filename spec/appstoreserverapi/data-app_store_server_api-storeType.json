@@ -1,0 +1,79 @@
+{
+  "id": "data:app_store_server_api:storeType",
+  "title": "storeType",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/storeType",
+  "slug": "appstoreserverapi/storetype",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A string that describes the store the customer obtained the app from.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string storeType",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": [
+    {
+      "name": "CONSUMER",
+      "abstract": {
+        "text": "The customer obtained the app from the App Store.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    }
+  ],
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This field appears in the `JWSAppTransactionDecodedPayload`. The only possible value is `CONSUMER`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/JWSAppTransactionDecodedPayload"
+          ]
+        },
+        {
+          "text": "For the full set of values, see `StoreType-swift.struct` in StoreKit.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/StoreKit/AppTransaction/StoreType-swift.struct"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "App information",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/appAppleId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalApplicationVersion",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalPlatform",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/preorderDate"
+      ]
+    }
+  ]
+}

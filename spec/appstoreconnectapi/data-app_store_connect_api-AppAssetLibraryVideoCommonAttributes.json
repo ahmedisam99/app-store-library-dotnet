@@ -1,0 +1,246 @@
+{
+  "id": "data:app_store_connect_api:AppAssetLibraryVideoCommonAttributes",
+  "title": "AppAssetLibraryVideoCommonAttributes",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/AppAssetLibraryVideoCommonAttributes",
+  "slug": "appstoreconnectapi/appassetlibraryvideocommonattributes",
+  "introducedAt": "4.5",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The attributes common to an app asset library video in any state.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object AppAssetLibraryVideoCommonAttributes",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "category",
+      "type": "AppAssetLibraryAssetCategory",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryAssetCategory",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The category that determines how you can use the asset across your App Store content.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "createdDate",
+      "type": "date-time",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The date and time when App Store Connect created the resource.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "lastModifiedDate",
+      "type": "date-time",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The date and time when App Store Connect last modified the resource.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "fileName",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The name of the asset file you upload.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "fileSize",
+      "type": "int64",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "minimum",
+          "value": "1",
+          "values": null
+        },
+        {
+          "kind": "maximum",
+          "value": "9007199254740991",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The size, in bytes, of the asset file.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "previewFrameImage",
+      "type": "PreviewFrameImage",
+      "typeId": "data:app_store_connect_api:PreviewFrameImage",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The still image that represents the video before playback.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "previewFrameTimeCode",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The timecode of the video frame to use as the preview image.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "referenceName",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "A name that identifies the asset within its asset library.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "specId",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The identifier of the specification to which the asset conforms; App Store Connect populates this identifier after it validates the upload.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "state",
+      "type": "AppAssetLibraryAssetState",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryAssetState",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The current state of the resource in App Store Connect.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "stateDetails",
+      "type": "[StateDetail]",
+      "typeId": "data:app_store_connect_api:StateDetail",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Additional details about the current state, such as validation errors.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "videoAsset",
+      "type": "uri",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The URL for uploading or downloading the video file.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": null,
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Asset state attributes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoAwaitingUploadAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoUploadCompleteAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoReadyForReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoWaitingForReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoInReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoAcceptedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoApprovedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoRejectedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoFailedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoArchivedAttributes"
+      ]
+    }
+  ]
+}

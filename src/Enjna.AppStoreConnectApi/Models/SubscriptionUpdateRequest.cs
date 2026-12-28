@@ -18,8 +18,9 @@ public sealed class SubscriptionUpdateRequest
     /// Related resources to create in the same request, which the relationships of
     /// <see cref="Data"/> then point at by their client-assigned IDs. Every entry is a
     /// <see cref="SubscriptionPriceInlineCreate"/>, a
+    /// <see cref="SubscriptionPriceTierInlineCreate"/>, a
     /// <see cref="SubscriptionIntroductoryOfferInlineCreate"/>, or a
-    /// <see cref="SubscriptionPromotionalOfferInlineCreate"/>, the three types Apple allows here,
+    /// <see cref="SubscriptionPromotionalOfferInlineCreate"/>, the four types Apple allows here,
     /// so the array is heterogeneous and every entry serializes by its own runtime type.
     /// </summary>
     [JsonPropertyName("included")]

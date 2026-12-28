@@ -11,6 +11,7 @@ public sealed class AdvancedCommerceRequestInfo
     /// <summary>
     /// A UUID that represents an app account token, to associate with the transaction in the request.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("appAccountToken")]
     public string? AppAccountToken { get; set; }
 
@@ -18,6 +19,7 @@ public sealed class AdvancedCommerceRequestInfo
     /// The value of the advancedCommerceConsistencyToken that you receive in the JWSRenewalInfo renewal information for a subscription.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/AppStoreServerAPI/advancedCommerceConsistencyToken"/>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("consistencyToken")]
     public string? ConsistencyToken { get; set; }
 

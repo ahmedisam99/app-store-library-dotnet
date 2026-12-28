@@ -7,7 +7,15 @@
   "path": "/documentation/AppStoreConnectAPI/GET-v1-appScreenshotSets-_id_",
   "slug": "appstoreconnectapi/get-v1-appscreenshotsets-_id_",
   "introducedAt": "1.2",
-  "deprecated": null,
+  "deprecated": {
+    "at": "4.5",
+    "summary": {
+      "text": "This endpoint is deprecated. Use `GET-v1-appAssetLibraryPlacements-_id_` instead.",
+      "refs": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryPlacements-_id_"
+      ]
+    }
+  },
   "beta": false,
   "abstract": {
     "text": "Get an app screenshot set including its display target, language, and the screenshot it contains.",
@@ -169,7 +177,8 @@
             "appCustomProductPageVersion",
             "appScreenshotSets",
             "appPreviewSets",
-            "searchKeywords"
+            "searchKeywords",
+            "placements"
           ]
         }
       ],
@@ -195,7 +204,8 @@
             "locale",
             "appStoreVersionExperimentTreatment",
             "appScreenshotSets",
-            "appPreviewSets"
+            "appPreviewSets",
+            "placements"
           ]
         }
       ],
@@ -228,7 +238,8 @@
             "appStoreVersion",
             "appScreenshotSets",
             "appPreviewSets",
-            "searchKeywords"
+            "searchKeywords",
+            "placements"
           ]
         }
       ],

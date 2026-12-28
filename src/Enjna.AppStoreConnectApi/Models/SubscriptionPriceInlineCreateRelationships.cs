@@ -26,4 +26,12 @@ public sealed class SubscriptionPriceInlineCreateRelationships
     /// </summary>
     [JsonPropertyName("subscriptionPricePoint")]
     public RelationshipDeclaration? SubscriptionPricePoint { get; set; }
+
+    /// <summary>
+    /// The price tiers after the first one, up to four of them, of type
+    /// <c>subscriptionPriceTiers</c>. Point at the IDs you gave the tiers in the request's
+    /// <c>included</c> array. Only a price for the up-front plan can have them.
+    /// </summary>
+    [JsonPropertyName("additionalPriceTiers")]
+    public RelationshipDeclarationList? AdditionalPriceTiers { get; set; }
 }

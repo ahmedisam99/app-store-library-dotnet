@@ -21,7 +21,17 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": "V1 and V2 endpoints in Advanced Commerce API support the `Partner` object.",
+        "refs": [
+          "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Partner"
+        ]
+      }
+    }
+  ],
   "tables": [
     {
       "headers": [
@@ -92,8 +102,17 @@
           "refs": []
         },
         {
-          "text": "You determine the names and concatenate them to create the display names and SKUs, as specified in the one-time or subscription purchase instructions below, when you use the Advanced Commerce APIs to initiate purchases.",
-          "refs": []
+          "text": "> **Important**\n>\n> V1 and V2 endpoints in Advanced Commerce API support the `Partner` object.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Partner"
+          ]
+        },
+        {
+          "text": "To learn more about eligibility and apply for access to the Advanced Commerce API, see `https://developer.apple.com/in-app-purchase/advanced-commerce-api/`. For more about eligibility and to apply for access to the Mini Apps Partner Program, see `https://developer.apple.com/programs/mini-apps-partner/`.",
+          "refs": [
+            "https://developer.apple.com/in-app-purchase/advanced-commerce-api/",
+            "https://developer.apple.com/programs/mini-apps-partner/"
+          ]
         }
       ],
       "listItems": []
@@ -113,11 +132,11 @@
           "refs": []
         },
         {
-          "text": "```\nitem.displayName = \"Anne’s Game - Boost Pack\"\n```",
+          "text": "```\nitems.displayName = \"Anne’s Game - Boost Pack\"\n```",
           "refs": []
         },
         {
-          "text": "Create the `item.SKU` using the format `[Mini App SKU Identifier]|[Mini App Partner Name]|[Mini App Partner ID]`",
+          "text": "Create the `items.SKU` using the `[Mini App SKU Identifier]` value.",
           "refs": []
         },
         {
@@ -125,7 +144,19 @@
           "refs": []
         },
         {
-          "text": "```\nitem.SKU = \"boost_pack_id |Apple_Seed|WC123\"\n```",
+          "text": "```\nitems.SKU = \"boost_pack_id\"\n```",
+          "refs": []
+        },
+        {
+          "text": "Provide `[Mini App Partner Name]` and `[Mini App Partner ID]` for the purchase associated with the Mini App.",
+          "refs": []
+        },
+        {
+          "text": "```\npartners.id = \"WC123\"\n```",
+          "refs": []
+        },
+        {
+          "text": "```\npartners.name = \"Apple Seed\"\n```",
           "refs": []
         }
       ],
@@ -135,18 +166,21 @@
           "refs": []
         },
         {
-          "text": "The two elements are separated by the ‘-’ character, with a single space on either side of the ‘-’ character.",
-          "refs": []
-        },
-        {
           "text": "The SKU value needs to be unique within your app and can use a maximum of 128 characters.",
-          "refs": []
-        },
-        {
-          "text": "All three elements are separated by the ‘|’ character and all three elements must be present.",
           "refs": []
         }
       ]
+    },
+    {
+      "level": 3,
+      "heading": "Example: Create a one-time charge",
+      "paragraphs": [
+        {
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"CREATE_ONE_TIME_CHARGE\",\n    \"version\": \"2\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"f55df048-4cd8-4261-b404-b6f813ff70e5\"\n    },\n    \"currency\": \"USD\",\n    \"taxCode\": \"C003-00-2\",\n    \"storefront\": \"USA\",\n    \"items\":[{\n        \"SKU\": \"boost_pack_id\",\n        \"displayName\": \"Anne’s Game - Boost Pack\",\n        \"description\": \"Boost Pack for Anne's Game\",\n        \"price\": 4990,\n        \"partners\": [\n            {\n                \"id\": \"WC123\",\n                \"name\": \"Apple Seed\"\n            }\n        ]\n    }]\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
     },
     {
       "level": 2,
@@ -181,15 +215,34 @@
           "refs": []
         },
         {
-          "text": "The SKU value needs to be unique within your app and can use a maximum of 128 characters and follows this format: items.SKU = `[Mini App SKU Identifier]|[Mini App Partner Name]|[Mini App Partner ID]`, for example",
+          "text": "The SKU value needs to be unique within your app, can use a maximum of 128 characters, and follows this format: `items.SKU` = `[Mini App SKU Identifier]`; for example:",
           "refs": []
         },
         {
-          "text": "```\nitems.SKU = \"pro_monthly_id|Apple_Seed|WC123\"\n```",
+          "text": "```\nitems.SKU = \"pro_monthly_id\"\n```",
           "refs": []
         },
         {
-          "text": "All three elements are separated by the ‘|’ character and all three elements must be present.",
+          "text": "Provide `[Mini App Partner Name]` and `[Mini App Partner ID]` for the purchase associated with the Mini App.",
+          "refs": []
+        },
+        {
+          "text": "```\npartners.id = \"WC123\"\n```",
+          "refs": []
+        },
+        {
+          "text": "```\npartners.name = \"Apple Seed\"\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Example: Request a subscription purchase",
+      "paragraphs": [
+        {
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"CREATE_SUBSCRIPTION\", \n    \"version\": \"2\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"f55df048-4cd8-4261-b404-b6f813ff70e5\"\n    },\n    \"storefront\": \"USA\",\n    \"currency\": \"USD\",\n    \"taxCode\": \"C003-00-1\",\n    \"displayName\": \"Anne's Game\",\n    \"period\": \"P1M\",\n    \"items\": [\n        {\n            \"SKU\": \"pro_monthly_id\",\n            \"displayName\": \"Pro Monthly\",\n            \"description\": \"Subscription for Anne's Game\",\n            \"price\": 6990,\n            \"partners\": [{\n                \"id\": \"WC123\",\n                \"name\": \"Apple Seed\"\n            }]\n        }\n    ]\n}\n```",
           "refs": []
         }
       ],
@@ -206,7 +259,8 @@
       },
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/setting-up-generic-product-identifiers",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-your-purchases"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-your-purchases",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-multiseat-purchases"
       ]
     }
   ]

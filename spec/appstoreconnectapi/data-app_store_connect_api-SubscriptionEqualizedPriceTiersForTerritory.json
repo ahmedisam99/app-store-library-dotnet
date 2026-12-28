@@ -1,0 +1,94 @@
+{
+  "id": "data:app_store_connect_api:SubscriptionEqualizedPriceTiersForTerritory",
+  "title": "SubscriptionEqualizedPriceTiersForTerritory",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/SubscriptionEqualizedPriceTiersForTerritory",
+  "slug": "appstoreconnectapi/subscriptionequalizedpricetiersforterritory",
+  "introducedAt": "4.6.1",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The equalized volume pricing tiers for a single territory.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object SubscriptionEqualizedPriceTiersForTerritory",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "territoryId",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The three-letter code of the territory.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "basePricePointId",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The ID of the price point that sets the single-seat price in the territory.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "additionalPriceTiers",
+      "type": "[ProposedSubscriptionPriceTier]",
+      "typeId": "data:app_store_connect_api:ProposedSubscriptionPriceTier",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The equalized tiers for the territory, each with a minimum seat count and a price point.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": null,
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceTierEqualization",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceTierEqualizationCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceTierEqualizationResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/ProposedSubscriptionPriceTier"
+      ]
+    }
+  ]
+}

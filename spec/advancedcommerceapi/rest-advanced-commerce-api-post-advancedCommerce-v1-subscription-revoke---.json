@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "Immediately cancel a customer’s subscription and all the items that are included in the subscription, and request a full or prorated refund.",
+    "text": "Immediately cancel a subscription and all its items, or revoke unclaimed seats of a multiseat purchase, and request a full or prorated refund.",
     "refs": []
   },
   "declaration": null,
@@ -21,7 +21,7 @@
     {
       "title": "URL",
       "method": "POST",
-      "baseUrl": "https://api.storekit.itunes.apple.com/",
+      "baseUrl": "https://api.storekit.apple.com/",
       "path": "advancedCommerce/v1/subscription/revoke/{transactionId}",
       "parameters": [
         "{transactionId}"
@@ -30,7 +30,7 @@
     {
       "title": "Sandbox URL",
       "method": "POST",
-      "baseUrl": "https://api.storekit-sandbox.itunes.apple.com/",
+      "baseUrl": "https://api.storekit-sandbox.apple.com/",
       "path": "advancedCommerce/v1/subscription/revoke/{transactionId}",
       "parameters": [
         "{transactionId}"
@@ -79,8 +79,8 @@
       "status": 400,
       "reason": "Bad Request",
       "mimeType": "application/json",
-      "type": "(RepeatedRequestReferenceIdError | NullRequestInfoError | InvalidAppAccountTokenError | NullRequestReferenceIDError | InvalidRequestReferenceIDError | InvalidConsistencyTokenError | InvalidStorefrontError | MismatchedStorefrontError | MismatchedStorefrontError | OperationNotAllowedError | MalformedPayloadError | SimulateRefundDeclineOnlyInSandboxError | RefundAmountWithoutCustomError | NullRefundRiskingError | InvalidRefundTypeError | InvalidRefundReasonError | NegativeRefundAmountError | NullRefundAmountError | NullRefundReasonError | NullRefundTypeError | PendingRefundError | RevokeOnInactiveSubscriptionError)",
-      "typeId": "data:advanced-commerce-api:RepeatedRequestReferenceIdError|data:advanced-commerce-api:NullRequestInfoError|data:advanced-commerce-api:InvalidAppAccountTokenError|data:advanced-commerce-api:NullRequestReferenceIDError|data:advanced-commerce-api:InvalidRequestReferenceIDError|data:advanced-commerce-api:InvalidConsistencyTokenError|data:advanced-commerce-api:InvalidStorefrontError|data:advanced-commerce-api:MismatchedStorefrontError|data:advanced-commerce-api:MismatchedStorefrontError|data:advanced-commerce-api:OperationNotAllowedError|data:advanced-commerce-api:MalformedPayloadError|data:advanced-commerce-api:SimulateRefundDeclineOnlyInSandboxError|data:advanced-commerce-api:RefundAmountWithoutCustomError|data:advanced-commerce-api:NullRefundRiskingError|data:advanced-commerce-api:InvalidRefundTypeError|data:advanced-commerce-api:InvalidRefundReasonError|data:advanced-commerce-api:NegativeRefundAmountError|data:advanced-commerce-api:NullRefundAmountError|data:advanced-commerce-api:NullRefundReasonError|data:advanced-commerce-api:NullRefundTypeError|data:advanced-commerce-api:PendingRefundError|data:advanced-commerce-api:RevokeOnInactiveSubscriptionError",
+      "type": "(RepeatedRequestReferenceIdError | NullRequestInfoError | InvalidAppAccountTokenError | NullRequestReferenceIDError | InvalidRequestReferenceIDError | InvalidConsistencyTokenError | InvalidStorefrontError | MismatchedStorefrontError | OperationNotAllowedError | MalformedPayloadError | SimulateRefundDeclineOnlyInSandboxError | RefundAmountWithoutCustomError | NullRefundRiskingError | InvalidRefundTypeError | InvalidRefundReasonError | NegativeRefundAmountError | NullRefundAmountError | NullRefundReasonError | NullRefundTypeError | PendingRefundError | RevokeOnInactiveSubscriptionError | FamilyTransactionNotSupportedError | InvalidTransactionIdError | InvalidRevokeSeatQuantityError | RevokeSeatQuantityRequiresMultiSeatSubscriptionError | ProratedOnlyLatestTransactionError)",
+      "typeId": "data:advanced-commerce-api:RepeatedRequestReferenceIdError|data:advanced-commerce-api:NullRequestInfoError|data:advanced-commerce-api:InvalidAppAccountTokenError|data:advanced-commerce-api:NullRequestReferenceIDError|data:advanced-commerce-api:InvalidRequestReferenceIDError|data:advanced-commerce-api:InvalidConsistencyTokenError|data:advanced-commerce-api:InvalidStorefrontError|data:advanced-commerce-api:MismatchedStorefrontError|data:advanced-commerce-api:OperationNotAllowedError|data:advanced-commerce-api:MalformedPayloadError|data:advanced-commerce-api:SimulateRefundDeclineOnlyInSandboxError|data:advanced-commerce-api:RefundAmountWithoutCustomError|data:advanced-commerce-api:NullRefundRiskingError|data:advanced-commerce-api:InvalidRefundTypeError|data:advanced-commerce-api:InvalidRefundReasonError|data:advanced-commerce-api:NegativeRefundAmountError|data:advanced-commerce-api:NullRefundAmountError|data:advanced-commerce-api:NullRefundReasonError|data:advanced-commerce-api:NullRefundTypeError|data:advanced-commerce-api:PendingRefundError|data:advanced-commerce-api:RevokeOnInactiveSubscriptionError|data:advanced-commerce-api:FamilyTransactionNotSupportedError|data:advanced-commerce-api:InvalidTransactionIdError|data:advanced-commerce-api:InvalidRevokeSeatQuantityError|data:advanced-commerce-api:RevokeSeatQuantityRequiresMultiSeatSubscriptionError|data:advanced-commerce-api:ProratedOnlyLatestTransactionError",
       "abstract": {
         "text": "",
         "refs": []
@@ -89,9 +89,9 @@
     {
       "status": 401,
       "reason": "Unauthorized",
-      "mimeType": null,
-      "type": null,
-      "typeId": null,
+      "mimeType": "application/json",
+      "type": "UnauthorizedError",
+      "typeId": "data:advanced-commerce-api:UnauthorizedError",
       "abstract": {
         "text": "The JSON Web Token (JWT) in the authorization header is invalid. For more information, see `authorizing-server-calls`.",
         "refs": [
@@ -103,8 +103,8 @@
       "status": 403,
       "reason": "Forbidden",
       "mimeType": "application/json",
-      "type": "(SubscriptionDoesNotExistError | SubscriptionNotEligibleError | ProductNotOwnedError | InsufficientFundsError | AlreadyRefundedError | TransactionNotRefundableError)",
-      "typeId": "data:advanced-commerce-api:SubscriptionDoesNotExistError|data:advanced-commerce-api:SubscriptionNotEligibleError|data:advanced-commerce-api:ProductNotOwnedError|data:advanced-commerce-api:InsufficientFundsError|data:advanced-commerce-api:AlreadyRefundedError|data:advanced-commerce-api:TransactionNotRefundableError",
+      "type": "(SubscriptionDoesNotExistError | SubscriptionNotEligibleError | ProductNotOwnedError | InsufficientFundsError | AlreadyRefundedError | TransactionNotRefundableError | ForbiddenError | RevokeOfBundleItemNotAllowedError | InactiveACASubError)",
+      "typeId": "data:advanced-commerce-api:SubscriptionDoesNotExistError|data:advanced-commerce-api:SubscriptionNotEligibleError|data:advanced-commerce-api:ProductNotOwnedError|data:advanced-commerce-api:InsufficientFundsError|data:advanced-commerce-api:AlreadyRefundedError|data:advanced-commerce-api:TransactionNotRefundableError|data:advanced-commerce-api:ForbiddenError|data:advanced-commerce-api:RevokeOfBundleItemNotAllowedError|data:advanced-commerce-api:InactiveACASubError",
       "abstract": {
         "text": "",
         "refs": []
@@ -114,8 +114,8 @@
       "status": 404,
       "reason": "Not Found",
       "mimeType": "application/json",
-      "type": "TransactionIdNotFoundError",
-      "typeId": "data:advanced-commerce-api:TransactionIdNotFoundError",
+      "type": "(TransactionIdNotFoundError | NotFoundError)",
+      "typeId": "data:advanced-commerce-api:TransactionIdNotFoundError|data:advanced-commerce-api:NotFoundError",
       "abstract": {
         "text": "",
         "refs": []
@@ -164,7 +164,7 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "When this endpoint succeeds, the system sets the subscription’s auto-renew status to `false`, and revokes the subscription with a full or prorated refund. The App Store Server Notifications sends a `REFUND`  `notificationType` to your `App-Store-Server-Notifications-V2` endpoint. Check the `revocationDate` property in the notification’s  `JWSTransactionDecodedPayload`. Turn off service for the subscription and its items as of the revocation date. Don’t turn off service to the subscription until you receive the notification.",
+          "text": "When this endpoint succeeds in revoking the entire subscription, the system sets the subscription’s auto-renew status to `false`, and revokes the subscription with a full or prorated refund. The App Store Server Notifications sends a `REFUND`  `notificationType` to your `App-Store-Server-Notifications-V2` endpoint. Check the `revocationDate` property in the notification’s  `JWSTransactionDecodedPayload`. Turn off service for the subscription and its items as of the revocation date. Don’t turn off service to the subscription until you receive the notification.",
           "refs": [
             "doc://com.apple.documentation/documentation/AppStoreServerNotifications/notificationType",
             "doc://com.apple.documentation/documentation/AppStoreServerNotifications/App-Store-Server-Notifications-V2",
@@ -189,6 +189,39 @@
             "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Cancel-a-Subscription",
             "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Request-Transaction-Refund"
           ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Revoke seats from a multiseat purchase",
+      "paragraphs": [
+        {
+          "text": "For a subscription that a customer buys as a multiseat purchase, you can revoke some of its unclaimed seats instead of the entire subscription. Provide the number of seats to revoke in the `revokeSeatQuantity` field of the `SubscriptionRevokeRequest`. You can revoke only unclaimed seats, which are seats that no member occupies, and the App Store revokes them from the least expensive tier first.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/revokeSeatQuantity",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionRevokeRequest"
+          ]
+        },
+        {
+          "text": "The subscription’s transaction remains valid for its remaining seats, its automatic renewal status doesn’t change, and the refund information in the transaction reports the number of seats it revoked. The App Store Server Notifications sends a `REFUND` `notificationType` with a `SEATS` `subtype` to your server. Omit `revokeSeatQuantity` to revoke the entire subscription, including claimed seats. For more information, see `creating-multiseat-purchases`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerNotifications/notificationType",
+            "doc://com.apple.documentation/documentation/AppStoreServerNotifications/subtype",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-multiseat-purchases"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Example request",
+      "paragraphs": [
+        {
+          "text": "**Request**\n\n```json\n{\n    \"requestInfo\": {\n        \"requestReferenceId\": \"912c6903-0ab8-4469-9f21-015f6fab013c\"\n    },\n    \"refundReason\": \"FULFILLMENT_ISSUE\",\n    \"refundRiskingPreference\": true,\n    \"refundType\": \"FULL\",\n    \"storefront\": \"USA\"  \n}\n```",
+          "refs": []
         }
       ],
       "listItems": []

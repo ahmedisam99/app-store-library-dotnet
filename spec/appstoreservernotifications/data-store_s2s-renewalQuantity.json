@@ -1,0 +1,70 @@
+{
+  "id": "data:store_s2s:renewalQuantity",
+  "title": "renewalQuantity",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/renewalQuantity",
+  "slug": "appstoreservernotifications/renewalquantity",
+  "introducedAt": "2.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The number of seats in the next renewal of an auto-renewable subscription.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 renewalQuantity",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The group purchaser chooses the number of seats that renew. Seats that the group purchaser adds take effect immediately, and the subscription renews with the new number of seats. When the group purchaser reduces the number of seats, or undoes all or part of an earlier reduction, the change takes effect at the next renewal date.",
+          "refs": []
+        },
+        {
+          "text": "For information about the notifications the App Store sends when the number of seats changes, see the `INCREASE_QUANTITY` and `DECREASE_QUANTITY` values of `subtype`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/invitationManagement",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/additionalTransactionReason",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/MultiSeatPriceTier",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierPrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revokedSeatQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/RenewalMultiSeatInfo"
+      ]
+    }
+  ]
+}

@@ -27,13 +27,13 @@
       "name": "startDate",
       "type": "startDate",
       "typeId": "data:app_store_server_api:startDate",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.5.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "Required. The start date of the timespan for the requested App Store Server Notification history records. The `startDate` needs to precede the `endDate`. Choose a `startDate` that’s within the past 180 days. In the sandbox environment, choose a `startDate` that’s within the past 30 days.",
+        "text": "The start date of the timespan for the requested App Store Server Notification history records. The `startDate` needs to precede the `endDate`. Choose a `startDate` that’s within the past 180 days. In the sandbox environment, choose a `startDate` that’s within the past 30 days.",
         "refs": []
       }
     },
@@ -42,13 +42,13 @@
       "name": "endDate",
       "type": "endDate",
       "typeId": "data:app_store_server_api:endDate",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.5.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "Required. The end date of the timespan for the requested App Store Server Notification history records. Choose an `endDate` that’s later than the `startDate`. If you choose an `endDate` in the future, the endpoint automatically uses the current date as the `endDate`.",
+        "text": "The end date of the timespan for the requested App Store Server Notification history records. Choose an `endDate` that’s later than the `startDate`. If you choose an `endDate` in the future, the endpoint automatically uses the current date as the `endDate`.",
         "refs": []
       }
     },
@@ -63,7 +63,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "Optional. A notification type. Provide this field to limit the notification history records to those with this one notification type. For a list of notifications types, see `notificationType`.\n\nNote: You may include either the `transactionId` or the `notificationType` property (or neither) in your query, but not both.",
+        "text": "A notification type. Provide this field to limit the notification history records to those with this one notification type. For a list of notification types, see `notificationType`.\n\nNote: You may include either the `transactionId` or the `notificationType` property (or neither) in your query, but not both.",
         "refs": [
           "doc://com.apple.documentation/documentation/AppStoreServerNotifications/notificationType"
         ]
@@ -80,7 +80,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "Optional. A notification subtype. Provide this field to limit the notification history records to those with this one notification subtype. For a list of subtypes, see `subtype`. If you specify a `notificationSubtype`, you need to also specify its related `notificationType`.",
+        "text": "A notification subtype. Provide this field to limit the notification history records to those with this one notification subtype. For a list of subtypes, see `subtype`. If you specify a `notificationSubtype`, you need to also specify its related `notificationType`.",
         "refs": [
           "doc://com.apple.documentation/documentation/AppStoreServerNotifications/subtype"
         ]
@@ -97,7 +97,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "Optional. A Boolean value you set to `true` to request only the notifications that haven’t reached your server successfully. The response also includes notifications that the App Store server is currently retrying to send to your server.",
+        "text": "A Boolean value you set to `true` to request only the notifications that haven’t reached your server successfully. The response also includes notifications that the App Store server is currently retrying to send to your server.",
         "refs": []
       }
     },
@@ -112,7 +112,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "Optional. The transaction identifier, which may be an original transaction identifier, of any transaction belonging to the customer. Provide this field to limit the notification history request to this one customer.\n\nNote: You may include either the `transactionId` or the `notificationType` property (or neither) in your query, but not both.",
+        "text": "The transaction identifier, which may be an original transaction identifier, of any transaction belonging to the customer. Provide this field to limit the notification history request to this one customer.\n\nNote: You may include either the `transactionId` or the `notificationType` property (or neither) in your query, but not both.",
         "refs": []
       }
     },

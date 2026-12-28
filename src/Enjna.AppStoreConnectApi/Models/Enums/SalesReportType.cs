@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 
@@ -58,8 +59,10 @@ public enum SalesReportType
     SubscriptionOfferCodeRedemption,
 
     /// <summary>
-    /// The installs of your apps, broken out by the install type and the source.
+    /// The installs of your apps, broken out by the install type and the source. Apple stopped
+    /// generating this report on November 4, 2026. You can still download the ones from before.
     /// </summary>
+    [Obsolete("Apple deprecated this report type in App Store Connect API 4.6 and no longer generates new reports.")]
     [EnumMember(Value = "INSTALLS")]
     Installs,
 

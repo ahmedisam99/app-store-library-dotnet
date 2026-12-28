@@ -15,8 +15,9 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    3. [Paging](#paging)
    4. [Updating resources](#updating-resources)
    5. [Submitting in-app purchases for review](#submitting-in-app-purchases-for-review)
-   6. [Deprecated endpoints](#deprecated-endpoints)
-   7. [Error Handling](#error-handling)
+   6. [Retention messages](#retention-messages)
+   7. [Deprecated endpoints](#deprecated-endpoints)
+   8. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -220,6 +221,56 @@ await client.UpdateReviewSubmissionAsync(submission.Data.Id, new ReviewSubmissio
 
 Poll `GetInAppPurchaseVersionAsync` to follow the version from `WAITING_FOR_REVIEW` through `IN_REVIEW` to `APPROVED` or `REJECTED`. The first in-app purchase of an app has to go to App Review with a new app version, through the App Store Connect website; the review submission flow above is for the ones after it. The App Review screenshot still belongs to the in-app purchase rather than the version, so upload it with `CreateInAppPurchaseAppStoreReviewScreenshotAsync`.
 
+### Retention messages
+
+A retention message is what people see when they start to cancel a subscription. The message belongs to the app, its content goes through App Review as a version, and it appears once you assign it to a subscription.
+
+```csharp
+var message = await client.CreateRetentionMessageAsync(new RetentionMessageCreateRequest
+{
+    Data = new RetentionMessageCreateRequestData
+    {
+        Attributes = new RetentionMessageCreateRequestDataAttributes { ReferenceName = "Stay with us" },
+        Relationships = new RetentionMessageCreateRequestDataRelationships
+        {
+            App = RelationshipDeclaration.To("apps", appId)
+        }
+    }
+});
+
+var version = await client.CreateRetentionMessageVersionAsync(new RetentionMessageVersionCreateRequest
+{
+    Data = new RetentionMessageVersionCreateRequestData
+    {
+        Relationships = new RetentionMessageVersionCreateRequestDataRelationships
+        {
+            RetentionMessage = RelationshipDeclaration.To("retentionMessages", message.Data.Id)
+        }
+    }
+});
+
+await client.CreateRetentionMessageLocalizationAsync(new RetentionMessageLocalizationCreateRequest
+{
+    Data = new RetentionMessageLocalizationCreateRequestData
+    {
+        Attributes = new RetentionMessageLocalizationCreateRequestDataAttributes
+        {
+            Locale = "en-US",
+            Header = "Your coffee is waiting",
+            Body = "Stay subscribed and keep it coming."
+        },
+        Relationships = new RetentionMessageLocalizationCreateRequestDataRelationships
+        {
+            RetentionMessageVersion = RelationshipDeclaration.To("retentionMessageVersions", version.Data.Id)
+        }
+    }
+});
+
+await client.ReplaceRetentionMessageForSubscriptionAsync(subscriptionId, message.Data.Id);
+```
+
+Submit the version for review as above, through the item's `RetentionMessageVersion`. To show a discount with the message, create it with `CreateRetentionOfferAsync`, then add it with `AddRetentionMessageOffersToSubscriptionAsync`.
+
 ### Deprecated endpoints
 
 When Apple deprecates an endpoint or a type, this library keeps it working and marks it `[Obsolete]`, with a message that names the replacement wherever Apple gives one. A build that uses one shows a CS0618 warning.
@@ -234,7 +285,11 @@ When Apple deprecates an endpoint or a type, this library keeps it working and m
 | `CreateInAppPurchaseSubmissionAsync`, `CreateSubscriptionSubmissionAsync`, `CreateSubscriptionGroupSubmissionAsync` | A review submission, as above |
 | `CreateSubscriptionAvailabilityAsync`, `GetSubscriptionAvailabilityAsync`, `ListAvailableTerritoriesForSubscriptionAvailabilityAsync`, `GetAvailabilityForSubscriptionAsync` | The `SubscriptionPlanAvailability` methods, such as `CreateSubscriptionPlanAvailabilityAsync` and `ListPlanAvailabilitiesForSubscriptionAsync` |
 
-Apple also deprecated the `betaTester` relationship of a beta tester invitation without naming a replacement, so `BetaTesterInvitationCreateRequestDataRelationships.BetaTester` is marked the same way.
+Apple named no replacement for these, which are marked the same way:
+
+- `BetaTesterInvitationCreateRequestDataRelationships.BetaTester`.
+- `ListTerritoriesForAppTagAsync`.
+- `SalesReportType.Installs`, and the sub types only it uses: `SummaryInstallType`, `SummaryTerritory` and `SummaryChannel`. Apple stopped generating this report on November 4, 2026, and you can still download the ones from before.
 
 ### Error Handling
 
@@ -299,6 +354,6 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 ## Coverage
 
-Built against the App Store Connect API specification 4.4.1.
+Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing, review submissions, offer codes, customer reviews, analytics reports, and TestFlight builds and beta groups. Not covered: Game Center, Xcode Cloud, provisioning, and App Store versions and release management. A review submission can still carry an App Store version you created on the website, by its ID.
+Covered today: apps, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, review submissions, offer codes, customer reviews, analytics reports, and TestFlight builds and beta groups. Not covered: the App Asset Library, Game Center, Xcode Cloud, provisioning, and App Store versions and release management. A review submission can still carry an App Store version you created on the website, by its ID.

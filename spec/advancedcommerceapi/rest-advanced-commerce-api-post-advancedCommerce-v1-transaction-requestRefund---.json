@@ -1,16 +1,16 @@
 {
   "id": "rest:advanced-commerce-api:post:advancedCommerce-v1-transaction-requestRefund-{}",
-  "title": "Request Transaction Refund",
+  "title": "Request Transaction Refund V1",
   "kind": "httpRequest",
   "role": "symbol",
   "framework": "advancedcommerceapi",
-  "path": "/documentation/AdvancedCommerceAPI/Request-Transaction-Refund",
-  "slug": "advancedcommerceapi/request-transaction-refund",
+  "path": "/documentation/AdvancedCommerceAPI/Request-Transaction-Refund-V1",
+  "slug": "advancedcommerceapi/request-transaction-refund-v1",
   "introducedAt": "1.0",
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "Request a refund for a one-time charge or subscription transaction.",
+    "text": "",
     "refs": []
   },
   "declaration": null,
@@ -21,7 +21,7 @@
     {
       "title": "URL",
       "method": "POST",
-      "baseUrl": "https://api.storekit.itunes.apple.com/",
+      "baseUrl": "https://api.storekit.apple.com/",
       "path": "advancedCommerce/v1/transaction/requestRefund/{transactionId}",
       "parameters": [
         "{transactionId}"
@@ -30,7 +30,7 @@
     {
       "title": "Sandbox URL",
       "method": "POST",
-      "baseUrl": "https://api.storekit-sandbox.itunes.apple.com/",
+      "baseUrl": "https://api.storekit-sandbox.apple.com/",
       "path": "advancedCommerce/v1/transaction/requestRefund/{transactionId}",
       "parameters": [
         "{transactionId}"
@@ -49,17 +49,17 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The transaction identifier for which you request a refund.",
+        "text": "",
         "refs": []
       }
     }
   ],
   "requestBody": {
     "mimeType": "application/json",
-    "type": "RequestRefundRequest",
-    "typeId": "data:advanced-commerce-api:RequestRefundRequest",
+    "type": "RequestRefundRequestV1",
+    "typeId": "data:advanced-commerce-api:RequestRefundRequestV1",
     "abstract": {
-      "text": "The request body.",
+      "text": "",
       "refs": []
     }
   },
@@ -71,7 +71,7 @@
       "type": "RequestRefundResponse",
       "typeId": "data:advanced-commerce-api:RequestRefundResponse",
       "abstract": {
-        "text": "Request succeeded.",
+        "text": "",
         "refs": []
       }
     },
@@ -79,8 +79,8 @@
       "status": 400,
       "reason": "Bad Request",
       "mimeType": "application/json",
-      "type": "(RepeatedRequestReferenceIdError | NullRequestInfoError | InvalidAppAccountTokenError | NullRequestReferenceIDError | InvalidRequestReferenceIDError | InvalidConsistencyTokenError | InvalidStorefrontError | MismatchedStorefrontError | MismatchedStorefrontError | OperationNotAllowedError | MalformedPayloadError | SimulateRefundDeclineOnlyInSandboxError | RefundAmountWithoutCustomError | NullRefundRiskingError | InvalidRefundTypeError | InvalidRefundReasonError | NegativeRefundAmountError | NullRefundAmountError | NullRefundReasonError | NullRefundTypeError | RemovalAllNotAllowedError | PendingRefundError | ProratedOnlyLatestTransactionError | PartialSimulateRefundDeclineError)",
-      "typeId": "data:advanced-commerce-api:RepeatedRequestReferenceIdError|data:advanced-commerce-api:NullRequestInfoError|data:advanced-commerce-api:InvalidAppAccountTokenError|data:advanced-commerce-api:NullRequestReferenceIDError|data:advanced-commerce-api:InvalidRequestReferenceIDError|data:advanced-commerce-api:InvalidConsistencyTokenError|data:advanced-commerce-api:InvalidStorefrontError|data:advanced-commerce-api:MismatchedStorefrontError|data:advanced-commerce-api:MismatchedStorefrontError|data:advanced-commerce-api:OperationNotAllowedError|data:advanced-commerce-api:MalformedPayloadError|data:advanced-commerce-api:SimulateRefundDeclineOnlyInSandboxError|data:advanced-commerce-api:RefundAmountWithoutCustomError|data:advanced-commerce-api:NullRefundRiskingError|data:advanced-commerce-api:InvalidRefundTypeError|data:advanced-commerce-api:InvalidRefundReasonError|data:advanced-commerce-api:NegativeRefundAmountError|data:advanced-commerce-api:NullRefundAmountError|data:advanced-commerce-api:NullRefundReasonError|data:advanced-commerce-api:NullRefundTypeError|data:advanced-commerce-api:RemovalAllNotAllowedError|data:advanced-commerce-api:PendingRefundError|data:advanced-commerce-api:ProratedOnlyLatestTransactionError|data:advanced-commerce-api:PartialSimulateRefundDeclineError",
+      "type": "(RepeatedRequestReferenceIdError | NullRequestInfoError | InvalidAppAccountTokenError | NullRequestReferenceIDError | InvalidRequestReferenceIDError | InvalidConsistencyTokenError | InvalidStorefrontError | MismatchedStorefrontError | OperationNotAllowedError | MalformedPayloadError | SimulateRefundDeclineOnlyInSandboxError | RefundAmountWithoutCustomError | NullRefundRiskingError | InvalidRefundTypeError | InvalidRefundReasonError | NegativeRefundAmountError | NullRefundAmountError | NullRefundReasonError | NullRefundTypeError | RemovalAllNotAllowedError | PendingRefundError | ProratedOnlyLatestTransactionError | PartialSimulateRefundDeclineError | CustomRefundWithRevokeNotAllowedForMultiSeatSubscriptionError)",
+      "typeId": "data:advanced-commerce-api:RepeatedRequestReferenceIdError|data:advanced-commerce-api:NullRequestInfoError|data:advanced-commerce-api:InvalidAppAccountTokenError|data:advanced-commerce-api:NullRequestReferenceIDError|data:advanced-commerce-api:InvalidRequestReferenceIDError|data:advanced-commerce-api:InvalidConsistencyTokenError|data:advanced-commerce-api:InvalidStorefrontError|data:advanced-commerce-api:MismatchedStorefrontError|data:advanced-commerce-api:OperationNotAllowedError|data:advanced-commerce-api:MalformedPayloadError|data:advanced-commerce-api:SimulateRefundDeclineOnlyInSandboxError|data:advanced-commerce-api:RefundAmountWithoutCustomError|data:advanced-commerce-api:NullRefundRiskingError|data:advanced-commerce-api:InvalidRefundTypeError|data:advanced-commerce-api:InvalidRefundReasonError|data:advanced-commerce-api:NegativeRefundAmountError|data:advanced-commerce-api:NullRefundAmountError|data:advanced-commerce-api:NullRefundReasonError|data:advanced-commerce-api:NullRefundTypeError|data:advanced-commerce-api:RemovalAllNotAllowedError|data:advanced-commerce-api:PendingRefundError|data:advanced-commerce-api:ProratedOnlyLatestTransactionError|data:advanced-commerce-api:PartialSimulateRefundDeclineError|data:advanced-commerce-api:CustomRefundWithRevokeNotAllowedForMultiSeatSubscriptionError",
       "abstract": {
         "text": "",
         "refs": []
@@ -93,10 +93,8 @@
       "type": null,
       "typeId": null,
       "abstract": {
-        "text": "The JSON Web Token (JWT) in the authorization header is invalid. For more information, see `authorizing-server-calls`.",
-        "refs": [
-          "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/authorizing-server-calls"
-        ]
+        "text": "",
+        "refs": []
       }
     },
     {
@@ -128,10 +126,8 @@
       "type": "RateLimitExceededError",
       "typeId": "data:advanced-commerce-api:RateLimitExceededError",
       "abstract": {
-        "text": "The request exceeded the rate limit. For more information, see `ratelimits`.",
-        "refs": [
-          "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ratelimits"
-        ]
+        "text": "",
+        "refs": []
       }
     },
     {
@@ -141,58 +137,14 @@
       "type": "(GeneralInternalError | GeneralInternalRetryableError)",
       "typeId": "data:advanced-commerce-api:GeneralInternalError|data:advanced-commerce-api:GeneralInternalRetryableError",
       "abstract": {
-        "text": "Server error. Try again later.",
-        "refs": []
-      }
-    }
-  ],
-  "notes": [
-    {
-      "style": "note",
-      "prose": {
-        "text": "To use the `Request Transaction Refund` endpoint, your membership Account Holder must sign the Advanced Commerce API Addendum, and you must meet certain eligibility requirements. For more information, see `https://developer.apple.com/in-app-purchase/advanced-commerce-api/`. If the most recent version of this agreement isn’t yet accepted, you can’t call this endpoint, and it returns an error.",
-        "refs": [
-          "https://developer.apple.com/in-app-purchase/advanced-commerce-api/"
-        ]
-      }
-    }
-  ],
-  "tables": [],
-  "article": [
-    {
-      "level": 2,
-      "heading": "Discussion",
-      "paragraphs": [
-        {
-          "text": "> **Note**\n>\n> To use the `Request Transaction Refund` endpoint, your membership Account Holder must sign the Advanced Commerce API Addendum, and you must meet certain eligibility requirements. For more information, see `https://developer.apple.com/in-app-purchase/advanced-commerce-api/`. If the most recent version of this agreement isn’t yet accepted, you can’t call this endpoint, and it returns an error.",
-          "refs": [
-            "https://developer.apple.com/in-app-purchase/advanced-commerce-api/"
-          ]
-        },
-        {
-          "text": "Refer to the Advanced Commerce API Addendum to learn the use cases for the `Cancel-a-Subscription`, `Revoke-Subscription`, and `Request Transaction Refund` APIs.",
-          "refs": [
-            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Cancel-a-Subscription",
-            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Revoke-Subscription"
-          ]
-        }
-      ],
-      "listItems": []
-    }
-  ],
-  "topics": [],
-  "seeAlso": [
-    {
-      "title": "Refund request from the server",
-      "abstract": {
         "text": "",
         "refs": []
-      },
-      "members": [
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundRequest",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundResponse",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundItem"
-      ]
+      }
     }
-  ]
+  ],
+  "notes": [],
+  "tables": [],
+  "article": null,
+  "topics": [],
+  "seeAlso": []
 }

@@ -1,0 +1,245 @@
+{
+  "id": "rest:app_store_server_api:get:groups-v1-group-{}",
+  "title": "Get Group Members",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/Get-Group-Members",
+  "slug": "appstoreserverapi/get-group-members",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Get a paginated list of the customers that belong to a group.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "GET",
+      "baseUrl": "https://api.storekit.apple.com/",
+      "path": "groups/v1/group/{groupId}",
+      "parameters": [
+        "{groupId}"
+      ]
+    },
+    {
+      "title": "Sandbox URL",
+      "method": "GET",
+      "baseUrl": "https://api.storekit-sandbox.apple.com/",
+      "path": "groups/v1/group/{groupId}",
+      "parameters": [
+        "{groupId}"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "in": "Path Parameters",
+      "name": "groupId",
+      "type": "groupId",
+      "typeId": "data:app_store_server_api:groupId",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The identifier of a group in your app, which the `Get-Customer-Groups` endpoint returns.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
+        ]
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "paginationToken",
+      "type": "paginationToken",
+      "typeId": "data:app_store_server_api:paginationToken",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "An optional token you use to get the next set of members. Responses that have more members available include a `paginationToken`.\n\nNote: Omit this parameter the first time you call this endpoint.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit",
+      "type": "limit",
+      "typeId": "data:app_store_server_api:limit",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "100",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "An optional maximum number of members to return in a single response.",
+        "refs": []
+      }
+    }
+  ],
+  "requestBody": null,
+  "responses": [
+    {
+      "status": 200,
+      "reason": "OK",
+      "mimeType": "application/json",
+      "type": "GetGroupMembersResponse",
+      "typeId": "data:app_store_server_api:GetGroupMembersResponse",
+      "abstract": {
+        "text": "Request succeeded.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "(InvalidGroupIdError | InvalidLimitError | InvalidPaginationTokenError)",
+      "typeId": "data:app_store_server_api:InvalidGroupIdError|data:app_store_server_api:InvalidLimitError|data:app_store_server_api:InvalidPaginationTokenError",
+      "abstract": {
+        "text": "Invalid request.",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": null,
+      "type": null,
+      "typeId": null,
+      "abstract": {
+        "text": "The JSON Web Token (JWT) in the authorization header is invalid. For more information, see `generating-json-web-tokens-for-api-requests`.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/generating-json-web-tokens-for-api-requests"
+        ]
+      }
+    },
+    {
+      "status": 404,
+      "reason": "Not Found",
+      "mimeType": "application/json",
+      "type": "GroupNotFoundError",
+      "typeId": "data:app_store_server_api:GroupNotFoundError",
+      "abstract": {
+        "text": "The group doesn’t exist.",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "RateLimitExceededError",
+      "typeId": "data:app_store_server_api:RateLimitExceededError",
+      "abstract": {
+        "text": "The request exceeded the rate limit.",
+        "refs": []
+      }
+    },
+    {
+      "status": 500,
+      "reason": "Internal Server Error",
+      "mimeType": "application/json",
+      "type": "GeneralInternalError",
+      "typeId": "data:app_store_server_api:GeneralInternalError",
+      "abstract": {
+        "text": "Server error. Try again later.",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Call this endpoint to enumerate the customers that belong to a group. Get the `groupId` for a group by calling the `Get-Customer-Groups` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
+          ]
+        },
+        {
+          "text": "The response, `GetGroupMembersResponse`, contains a `GroupMemberEntry` for each member. Each entry identifies the member by their `appTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupMemberEntry",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/appTransactionId"
+          ]
+        },
+        {
+          "text": "Each response returns at most the number of members you request in the `limit` query parameter. If the `hasMore` field in the response is `true`, more members are available: call the endpoint again with the `paginationToken` from the previous response to get the next set.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/hasMore",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members/paginationToken"
+          ]
+        },
+        {
+          "text": "The following request gets the first 50 members of a group:",
+          "refs": []
+        },
+        {
+          "text": "```javascript\nGET https://api.storekit.apple.com/groups/v1/group/{groupId}?limit=50\n```",
+          "refs": []
+        },
+        {
+          "text": "Group membership is separate from any transaction information. To unlock content for a customer, read their transactions; don’t depend on this endpoint. For more information, see `Get-Customer-Groups`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Test in the sandbox environment",
+      "paragraphs": [
+        {
+          "text": "In the sandbox environment, this endpoint returns a placeholder response when you send the placeholder `groupId` of `900000000000000000` that the `Get-Customer-Groups` endpoint returns:",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members/groupId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"members\": [\n    {\n      \"appTransactionId\": \"700000000000000000\"\n    }\n  ],\n  \"hasMore\": false\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetCustomerGroupsResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse"
+      ]
+    }
+  ]
+}

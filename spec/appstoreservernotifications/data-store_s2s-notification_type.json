@@ -41,7 +41,7 @@
     {
       "name": "CONSUMPTION_REQUEST",
       "abstract": {
-        "text": "Indicates that the customer initiated a refund request for a consumable in-app purchase, and the App Store is requesting that you provide consumption data. For more information, see `Send-Consumption-Information`.",
+        "text": "Indicates that the customer initiated a refund request for any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription), and the App Store is requesting that you provide consumption data. For more information, see `Send-Consumption-Information`.",
         "refs": [
           "doc://com.apple.documentation/documentation/AppStoreServerAPI/Send-Consumption-Information"
         ]
@@ -246,7 +246,7 @@
           "`REVOKE`"
         ],
         [
-          "The customer initiated a refund request for a consumable in-app purchase",
+          "The customer initiated a refund request for any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription)",
           "`CONSUMPTION_REQUEST`"
         ]
       ]
@@ -356,7 +356,7 @@
           "refs": []
         },
         {
-          "text": "| Subscription or in-app purchase event | Notification types |\n| --- | --- |\n| Customer completed an initial purchase of a subscription | `INITIAL_BUY` |\n| Subscription is active; customer upgraded to another SKU | `DID_CHANGE_RENEWAL_STATUS`, `INTERACTIVE_RENEWAL` |\n| Subscription is active; customer downgraded to another SKU | `DID_CHANGE_RENEWAL_PREF` |\n| Subscription has expired; customer resubscribed to the same SKU | `DID_CHANGE_RENEWAL_STATUS` |\n| Subscription has expired; customer resubscribed to another SKU (upgrade or downgrade) | `INTERACTIVE_RENEWAL`, `DID_CHANGE_RENEWAL_STATUS` |\n| Customer canceled the subscription from the App Store Subscriptions settings page. Their subscription will not auto-renew and will expire on the `expires_date` | `DID_CHANGE_RENEWAL_STATUS` |\n| Customer previously canceled the subscription, but now resubscribed to same product before the subscription expired. The subscription will auto-renew on the `expires_date` | `DID_CHANGE_RENEWAL_STATUS` |\n| AppleCare refunded a subscription | `CANCEL`, `DID_CHANGE_RENEWAL_STATUS` |\n| Subscription failed to renew because of a billing issue | `DID_FAIL_TO_RENEW` |\n| Expired subscription recovered by App Store through a billing retry | `DID_RECOVER` |\n| Subscription churned after failed billing retry attempts | `DID_CHANGE_RENEWAL_STATUS` |\n| AppleCare successfully refunded the transaction for a consumable, non-consumable, or a non-renewing subscription | `REFUND` |\n| You’ve increased the price of an auto-renewable subscription and the price increase requires customer consent before the subscription auto-renews | `PRICE_INCREASE_CONSENT` |\n| Subscription successfully auto-renewed | `DID_RENEW` |\n| A purchaser disabled Family Sharing for a product, the purchaser (or family member) left the family group, or the purchaser asked for and received a refund | `REVOKE` |\n| The customer initiated a refund request for a consumable in-app purchase | `CONSUMPTION_REQUEST` |",
+          "text": "| Subscription or in-app purchase event | Notification types |\n| --- | --- |\n| Customer completed an initial purchase of a subscription | `INITIAL_BUY` |\n| Subscription is active; customer upgraded to another SKU | `DID_CHANGE_RENEWAL_STATUS`, `INTERACTIVE_RENEWAL` |\n| Subscription is active; customer downgraded to another SKU | `DID_CHANGE_RENEWAL_PREF` |\n| Subscription has expired; customer resubscribed to the same SKU | `DID_CHANGE_RENEWAL_STATUS` |\n| Subscription has expired; customer resubscribed to another SKU (upgrade or downgrade) | `INTERACTIVE_RENEWAL`, `DID_CHANGE_RENEWAL_STATUS` |\n| Customer canceled the subscription from the App Store Subscriptions settings page. Their subscription will not auto-renew and will expire on the `expires_date` | `DID_CHANGE_RENEWAL_STATUS` |\n| Customer previously canceled the subscription, but now resubscribed to same product before the subscription expired. The subscription will auto-renew on the `expires_date` | `DID_CHANGE_RENEWAL_STATUS` |\n| AppleCare refunded a subscription | `CANCEL`, `DID_CHANGE_RENEWAL_STATUS` |\n| Subscription failed to renew because of a billing issue | `DID_FAIL_TO_RENEW` |\n| Expired subscription recovered by App Store through a billing retry | `DID_RECOVER` |\n| Subscription churned after failed billing retry attempts | `DID_CHANGE_RENEWAL_STATUS` |\n| AppleCare successfully refunded the transaction for a consumable, non-consumable, or a non-renewing subscription | `REFUND` |\n| You’ve increased the price of an auto-renewable subscription and the price increase requires customer consent before the subscription auto-renews | `PRICE_INCREASE_CONSENT` |\n| Subscription successfully auto-renewed | `DID_RENEW` |\n| A purchaser disabled Family Sharing for a product, the purchaser (or family member) left the family group, or the purchaser asked for and received a refund | `REVOKE` |\n| The customer initiated a refund request for any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription) | `CONSUMPTION_REQUEST` |",
           "refs": []
         }
       ],
@@ -379,7 +379,7 @@
           "refs": []
         },
         {
-          "text": "The `CONSUMPTION_REQUEST` notification applies to consumable in-app purchases, which aren’t eligible for Family Sharing.",
+          "text": "The `CONSUMPTION_REQUEST` notification applies to any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription). The App Store sends it only for the purchaser who initiates the refund request.",
           "refs": []
         }
       ],

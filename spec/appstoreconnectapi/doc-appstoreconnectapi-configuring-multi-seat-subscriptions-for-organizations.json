@@ -1,0 +1,317 @@
+{
+  "id": "doc:appstoreconnectapi/configuring-multi-seat-subscriptions-for-organizations",
+  "title": "Configuring multiseat subscriptions for organizations",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations",
+  "slug": "appstoreconnectapi/configuring-multi-seat-subscriptions-for-organizations",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Control whether organizations can purchase an auto-renewable subscription for multiple people, which markets offer it, and who hosts seat invitations.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " Turning on Family Sharing for a subscription automatically sets `multiSeatStatus` to `DISABLED`. If you turn multiseat purchasing back on for a family-shareable subscription, Family Sharing only applies when the a single seat is purchased.",
+        "refs": []
+      }
+    },
+    {
+      "style": "important",
+      "prose": {
+        "text": " `marketSettings` only has an effect while `multiSeatStatus` is `ENABLED`. If `multiSeatStatus` is `DISABLED`, the subscription isn’t available for multiseat purchase in any market, regardless of which values you set in `marketSettings`.",
+        "refs": []
+      }
+    },
+    {
+      "style": "important",
+      "prose": {
+        "text": " If you set `DEVELOPER_HOSTED`, your app is responsible for verifying the age of invited members and getting any required parental consent before they accept an invitation. To learn more, see `https://developer.apple.com/documentation/declaredagerange`.",
+        "refs": [
+          "https://developer.apple.com/documentation/declaredagerange"
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Value",
+        "Description"
+      ],
+      "rows": [
+        [
+          "`ENABLED`",
+          "An organization can purchase the subscription in quantities greater than one. This is the default for every auto-renewable subscription."
+        ],
+        [
+          "`DISABLED`",
+          "Restricts the subscription to single-seat (quantity of one) purchases. New multiseat purchases stop, and Apple Business Manager and Apple School Manager no longer offer the SKU. Existing multiseat subscribers keep renewing at their current seat count but can’t add seats."
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Value",
+        "Description"
+      ],
+      "rows": [
+        [
+          "`APP_STORE`",
+          "The subscription is available for multiseat purchase directly on the App Store."
+        ],
+        [
+          "`APPLE_BUSINESS`",
+          "The subscription is available for purchase in quantity through Apple Business Manager, for enterprise organizations."
+        ],
+        [
+          "`APPLE_SCHOOL`",
+          "The subscription is available for purchase in quantity through Apple School Manager, for education institutions."
+        ]
+      ]
+    },
+    {
+      "headers": [
+        "Value",
+        "Description"
+      ],
+      "rows": [
+        [
+          "`APPLE_HOSTED`",
+          "Apple sends seat invitations and manages how members accept them. This is the default for every app."
+        ],
+        [
+          "`DEVELOPER_HOSTED`",
+          "Your app hosts its own invitation and seat acceptance flow. The flow can run outside Apple platforms, such as on the web, and members don’t need an Apple Account to accept a seat."
+        ]
+      ]
+    }
+  ],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "Organizations can buy your auto-renewable subscriptions in quantities greater than one through `https://support.apple.com/guide/apple-business-manager/` (Enterprise) and `https://support.apple.com/guide/apple-school-manager/` (Education). To learn more, see `apple-school-and-business-manager-api`. Use the `multiSeatStatus` and `marketSettings` attributes on the subscriptions resource to control whether a subscription supports these multiseat purchases and which markets offer it. Both attributes apply only to auto-renewable subscriptions; updating them on any other in-app purchase type returns an error. To choose whether Apple or your app hosts seat invitations for multiseat purchases on the App Store, use the `groupPurchaseInvitationMode` attribute on the apps resource.",
+          "refs": [
+            "https://support.apple.com/guide/apple-business-manager/",
+            "https://support.apple.com/guide/apple-school-manager/",
+            "doc://com.apple.documentation/documentation/apple-school-and-business-manager-api"
+          ]
+        },
+        {
+          "text": "Before you configure multiseat settings, create an auto-renewable subscription as described in `managing-auto-renewable-subscriptions`. To update these attributes, be sure you have one of the following user roles:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/managing-auto-renewable-subscriptions"
+          ]
+        },
+        {
+          "text": "API keys with the `MARKETING` role have read-only access to all three attributes.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "`ACCOUNT_HOLDER`",
+          "refs": []
+        },
+        {
+          "text": "`ADMIN`",
+          "refs": []
+        },
+        {
+          "text": "`APP_MANAGER`",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "Turn multiseat purchasing on or off",
+      "paragraphs": [
+        {
+          "text": "Every auto-renewable subscription defaults to `multiSeatStatus` of `ENABLED`, so you only need to set this attribute when you want to change a subscription’s current state. To update it, use `PATCH-v1-subscriptions-_id_` with a payload that sets the `multiSeatStatus`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-subscriptions-_id_"
+          ]
+        },
+        {
+          "text": "Here’s an example payload that turns multiseat purchasing on for a subscription:",
+          "refs": []
+        },
+        {
+          "text": "```other\n{\n  \"data\": {\n    \"type\": \"subscriptions\",\n    \"id\": \"6446671421\",\n    \"attributes\": {\n      \"multiSeatStatus\": \"ENABLED\"\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "The `multiSeatStatus` attribute accepts the following values:",
+          "refs": []
+        },
+        {
+          "text": "| Value | Description |\n| --- | --- |\n| `ENABLED` | An organization can purchase the subscription in quantities greater than one. This is the default for every auto-renewable subscription. |\n| `DISABLED` | Restricts the subscription to single-seat (quantity of one) purchases. New multiseat purchases stop, and Apple Business Manager and Apple School Manager no longer offer the SKU. Existing multiseat subscribers keep renewing at their current seat count but can’t add seats. |",
+          "refs": []
+        },
+        {
+          "text": "> **Note**\n>\n>  Turning on Family Sharing for a subscription automatically sets `multiSeatStatus` to `DISABLED`. If you turn multiseat purchasing back on for a family-shareable subscription, Family Sharing only applies when the a single seat is purchased.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Choose which markets offer multiseat purchases",
+      "paragraphs": [
+        {
+          "text": "After you turn on multiseat purchasing, use the `marketSettings` attribute to choose which markets support multiseat purchases of the subscription. Update it with the same `PATCH /v1/subscriptions/{id}` (`PATCH-v1-subscriptions-_id_`) endpoint, providing an array of markets.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-subscriptions-_id_"
+          ]
+        },
+        {
+          "text": "Here’s an example payload that makes a subscription available for multiseat purchase on the App Store and through Apple Business Manager, but not Apple School Manager:",
+          "refs": []
+        },
+        {
+          "text": "```other\n{\n  \"data\": {\n    \"type\": \"subscriptions\",\n    \"id\": \"6446671421\",\n    \"attributes\": {\n      \"marketSettings\": [\n        \"APP_STORE\",\n        \"APPLE_BUSINESS\"\n      ]\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "`marketSettings` accepts an array containing any of the following values:",
+          "refs": []
+        },
+        {
+          "text": "| Value | Description |\n| --- | --- |\n| `APP_STORE` | The subscription is available for multiseat purchase directly on the App Store. |\n| `APPLE_BUSINESS` | The subscription is available for purchase in quantity through Apple Business Manager, for enterprise organizations. |\n| `APPLE_SCHOOL` | The subscription is available for purchase in quantity through Apple School Manager, for education institutions. |",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  `marketSettings` only has an effect while `multiSeatStatus` is `ENABLED`. If `multiSeatStatus` is `DISABLED`, the subscription isn’t available for multiseat purchase in any market, regardless of which values you set in `marketSettings`.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Choose who hosts seat invitations",
+      "paragraphs": [
+        {
+          "text": "When a customer buys multiple seats of a subscription on the App Store, they invite other people to use those seats. The `groupPurchaseInvitationMode` attribute on the apps resource controls who hosts those invitations. You set it once for your app, and it applies to every multiseat subscription in the app. It doesn’t affect single-seat purchases or seats that organizations assign through Apple Business Manager and Apple School Manager.",
+          "refs": [
+            "https://support.apple.com/guide/apple-business-manager/",
+            "https://support.apple.com/guide/apple-school-manager/"
+          ]
+        },
+        {
+          "text": "`groupPurchaseInvitationMode` accepts the following values:",
+          "refs": []
+        },
+        {
+          "text": "| Value | Description |\n| --- | --- |\n| `APPLE_HOSTED` | Apple sends seat invitations and manages how members accept them. This is the default for every app. |\n| `DEVELOPER_HOSTED` | Your app hosts its own invitation and seat acceptance flow. The flow can run outside Apple platforms, such as on the web, and members don’t need an Apple Account to accept a seat. |",
+          "refs": []
+        },
+        {
+          "text": "To change it, use `PATCH /v1/apps/{id}` (`PATCH-v1-apps-_id_`). Here’s an example payload that switches an app to developer-hosted invitations:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-apps-_id_"
+          ]
+        },
+        {
+          "text": "```other\n{\n  \"data\": {\n    \"type\": \"apps\",\n    \"id\": \"6446671400\",\n    \"attributes\": {\n      \"groupPurchaseInvitationMode\": \"DEVELOPER_HOSTED\"\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "A change applies only to multiseat purchases made after you save it. Existing subscriptions keep the invitation mode that was in effect when the customer bought them. Changing the mode doesn’t require App Review, and you can switch back at any time.",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  If you set `DEVELOPER_HOSTED`, your app is responsible for verifying the age of invited members and getting any required parental consent before they accept an invitation. To learn more, see `https://developer.apple.com/documentation/declaredagerange`.",
+          "refs": [
+            "https://developer.apple.com/documentation/declaredagerange"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Verify your configuration",
+      "paragraphs": [
+        {
+          "text": "To confirm the current settings, use `GET /v1/subscriptions/{id}` (`GET-v1-subscriptions-_id_`) and check the `multiSeatStatus` and `marketSettings` values in the response.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_"
+          ]
+        },
+        {
+          "text": "For example:",
+          "refs": []
+        },
+        {
+          "text": "```other\nGET /v1/subscriptions/6446671421\n```",
+          "refs": []
+        },
+        {
+          "text": "Here’s the example response, truncated for clarity:",
+          "refs": []
+        },
+        {
+          "text": "```other\n{\n  \"data\" : {\n    \"type\" : \"subscriptions\",\n    \"id\" : \"6446671421\",\n    \"attributes\" : {\n      \"multiSeatStatus\" : \"ENABLED\",\n      \"marketSettings\" : [ \"APP_STORE\", \"APPLE_BUSINESS\" ]\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "To confirm the invitation mode, use `GET /v1/apps/{id}` (`GET-v1-apps-_id_`) and check the `groupPurchaseInvitationMode` value in the response:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_"
+          ]
+        },
+        {
+          "text": "```other\nGET /v1/apps/6446671400?fields[apps]=groupPurchaseInvitationMode\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Managing Auto-Renewable Subscriptions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/managing-auto-renewable-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/working-with-subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/querying-adjusted-subscription-price-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations-v1",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-points-and-subscription-prices",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tiers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tier-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-change-previews",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images"
+      ]
+    }
+  ]
+}

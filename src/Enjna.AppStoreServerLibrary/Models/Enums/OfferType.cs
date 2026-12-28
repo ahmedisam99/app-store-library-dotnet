@@ -9,5 +9,6 @@ public enum OfferType
     IntroductoryOffer = 1,
     PromotionalOffer = 2,
     OfferCode = 3,
-    WinBackOffer = 4
+    WinBackOffer = 4,
+    RetentionOffer = 5
 }

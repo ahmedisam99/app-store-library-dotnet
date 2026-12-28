@@ -6,7 +6,7 @@
   "framework": "advancedcommerceapi",
   "path": "/documentation/AdvancedCommerceAPI/Offer",
   "slug": "advancedcommerceapi/offer",
-  "introducedAt": "1.0",
+  "introducedAt": "1.3",
   "deprecated": null,
   "beta": false,
   "abstract": {
@@ -29,7 +29,7 @@
       "typeId": null,
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "allowedValues",
@@ -60,7 +60,7 @@
       "typeId": null,
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "minimum",
@@ -86,36 +86,11 @@
       "typeId": "data:advanced-commerce-api:price",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
         "text": "The offer price, in milliunits.",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
-      "name": "reason",
-      "type": "string",
-      "typeId": null,
-      "required": true,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [
-        {
-          "kind": "allowedValues",
-          "value": null,
-          "values": [
-            "ACQUISITION",
-            "WIN_BACK",
-            "RETENTION"
-          ]
-        }
-      ],
-      "typeDetails": null,
-      "abstract": {
-        "text": "The reason for the offer.",
         "refs": []
       }
     }
@@ -137,7 +112,10 @@
       },
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Descriptors",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/OfferV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Partner",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestInfo",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SeatPriceTier",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyAddItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyDescriptors",

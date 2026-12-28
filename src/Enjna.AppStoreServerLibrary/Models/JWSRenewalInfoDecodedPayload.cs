@@ -137,6 +137,8 @@ public sealed class JWSRenewalInfoDecodedPayload : DecodedSignedData
 
     /// <summary>
     /// The renewal price, in milliunits, of the auto-renewable subscription that renews at the next billing period.
+    /// For a multiseat purchase, it's the average price per seat. For the price of each seat, use <see cref="MultiSeatInfo"/>.
+    /// While the subscription renews as part of a bundle, it's the price of the bundle.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/renewalprice"/>
     [JsonPropertyName("renewalPrice")]
@@ -197,4 +199,53 @@ public sealed class JWSRenewalInfoDecodedPayload : DecodedSignedData
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/renewalbillingplantype"/>
     [JsonPropertyName("renewalBillingPlanType")]
     public RenewalBillingPlanType? RenewalBillingPlanType { get; set; }
+
+    /// <summary>
+    /// Information about the seats in the next renewal. It's present only if the subscription renews as a multiseat purchase.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/renewalmultiseatinfo"/>
+    [JsonPropertyName("multiSeatInfo")]
+    public RenewalMultiSeatInfo? MultiSeatInfo { get; set; }
+
+    /// <summary>
+    /// The number of seats that renew at the next renewal date.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/renewalquantity"/>
+    [JsonPropertyName("renewalQuantity")]
+    public int? RenewalQuantity { get; set; }
+
+    /// <summary>
+    /// Whether the subscription leaves its bundle at the next renewal and renews as a standalone subscription.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/willunbundle"/>
+    [JsonPropertyName("willUnbundle")]
+    public bool? WillUnbundle { get; set; }
+
+    /// <summary>
+    /// The transaction identifier of the original purchase of the bundle that includes this product.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/bundleoriginaltransactionid"/>
+    [JsonPropertyName("bundleOriginalTransactionId")]
+    public string? BundleOriginalTransactionId { get; set; }
+
+    /// <summary>
+    /// The unique identifier of the transaction for the bundle that includes this product.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/bundletransactionid"/>
+    [JsonPropertyName("bundleTransactionId")]
+    public string? BundleTransactionId { get; set; }
+
+    /// <summary>
+    /// The product identifier of the bundle that includes this product.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/bundleproductid"/>
+    [JsonPropertyName("bundleProductId")]
+    public string? BundleProductId { get; set; }
+
+    /// <summary>
+    /// The subscription group identifier of the bundle that includes this product.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/bundlesubscriptiongroupidentifier"/>
+    [JsonPropertyName("bundleSubscriptionGroupIdentifier")]
+    public string? BundleSubscriptionGroupIdentifier { get; set; }
 }

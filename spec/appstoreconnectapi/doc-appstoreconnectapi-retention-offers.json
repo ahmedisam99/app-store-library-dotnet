@@ -1,0 +1,155 @@
+{
+  "id": "doc:appstoreconnectapi/retention-offers",
+  "title": "Retention offers",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/retention-offers",
+  "slug": "appstoreconnectapi/retention-offers",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Create and manage the discounted offers you present to people who start to cancel an auto-renewable subscription.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " Creating a retention offer doesn’t present it to people. To present an offer with a subscription’s retention message, add the offer to the subscription’s retention message offers.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `retentionOffers` resource represents a discounted offer for an auto-renewable subscription that you present alongside a retention message. You configure the offer’s duration, payment mode, eligibility rules, and a price for each territory. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "Each retention offer has an offer identifier that you define, which identifies the offer in StoreKit. To create the message that accompanies an offer, see `retention-messages`. For information about choosing retention messages and offers in real time from your server, see `RetentionMessaging`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-messages",
+            "doc://com.apple.documentation/documentation/RetentionMessaging"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n>  Creating a retention offer doesn’t present it to people. To present an offer with a subscription’s retention message, add the offer to the subscription’s retention message offers.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read retention offer information, including its prices.",
+          "refs": []
+        },
+        {
+          "text": "Create a retention offer for a subscription.",
+          "refs": []
+        },
+        {
+          "text": "Update an offer’s customer eligibility rules.",
+          "refs": []
+        },
+        {
+          "text": "Delete a retention offer you no longer need.",
+          "refs": []
+        },
+        {
+          "text": "Choose which offers to present with a subscription’s retention message.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Getting retention offers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionOffers-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionOffers-_id_-prices",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionOffers-_id_-relationships-prices",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_-retentionOffers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_-relationships-retentionOffers"
+      ]
+    },
+    {
+      "title": "Managing retention offers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-retentionOffers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-retentionOffers-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-retentionOffers-_id_"
+      ]
+    },
+    {
+      "title": "Choosing offers for a retention message",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_-retentionMessageOffers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_-relationships-retentionMessageOffers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptions-_id_-relationships-retentionMessageOffers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-subscriptions-_id_-relationships-retentionMessageOffers"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOffer",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOfferCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOfferUpdateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOfferResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOffersResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOfferPrice",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOfferPriceInlineCreate",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOfferPricesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionOfferPricesLinkagesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionRetentionOffersLinkagesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionRetentionMessageOffersLinkagesRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionRetentionMessageOffersLinkagesResponse"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Managing retention messaging",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-messages",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-localizations"
+      ]
+    }
+  ]
+}

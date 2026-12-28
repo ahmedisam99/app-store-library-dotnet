@@ -21,10 +21,87 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " App Store Connect doesn’t support volume pricing. After you add volume pricing tiers to a subscription, you can manage that subscription’s prices, including its single-seat price, only through the App Store Connect API. To manage its prices in App Store Connect again, remove every additional tier in every territory so that only the single-seat price remains. For a live subscription, removing tiers is a scheduled price change, so you can use App Store Connect again after the change takes effect. Because customers with multiple seats lose their volume discount, the change can raise their price, and you can choose whether to preserve their current price. If you never added volume pricing through the API, you can keep managing the subscription’s prices in App Store Connect.",
+        "refs": []
+      }
+    }
+  ],
   "tables": [],
-  "article": null,
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "You can delete a scheduled price, but not one that’s already in effect. To remove tiers from a price that’s in effect, see `removing-price-preservation-after-volume-pricing-takes-effect`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "A subscription’s price in a territory combines a price point, which is a specific price in that territory’s currency, with a start date. To set a price, find the price point you want, then create a price that references the subscription and the price point by using `POST-v1-subscriptionPrices`. Set a `startDate` to schedule the price to take effect on a future date. To cancel a scheduled price change before it takes effect, use `DELETE-v1-subscriptionPrices-_id_`. Before you schedule a change to a price that has subscribers, preview its effect on them. For a walkthrough of setting prices across territories, see `configuring-subscription-prices-across-territories`. To learn how price increases affect subscribers, see `understanding-price-increase-notice-and-consent`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-subscriptionPrices-_id_",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-price-increase-notice-and-consent"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Volume pricing",
+      "paragraphs": [
+        {
+          "text": "Volume pricing lets you charge less per seat as the number of seats in a subscription grows. When a group or organization buys your auto-renewable subscription for multiple people, you can add volume pricing tiers to the subscription’s price in each territory. Each tier covers a range of seats and has its own per-seat price, and each tier costs less per seat than the one before it. A subscription can have up to five tiers, counting the single-seat price as Tier 1. The single-seat price doesn’t change, so you add tiers only for quantities of 2 or more, and customers pay the price of the tier each seat falls into. The same tiers apply whether customers buy through the App Store, `https://support.apple.com/guide/apple-business-manager/`, or `https://support.apple.com/guide/apple-school-manager/`. Volume pricing tiers are optional.",
+          "refs": [
+            "https://support.apple.com/guide/apple-business-manager/",
+            "https://support.apple.com/guide/apple-school-manager/"
+          ]
+        },
+        {
+          "text": "Customers can use tiers only when they can buy more than one seat of your subscription. Multiseat purchasing is on by default for existing and newly created subscriptions, but you can opt out. You can add and edit tiers whether or not multiseat purchasing is on. If you turn it off, new customers can’t buy more than one seat, and existing multiseat subscribers keep renewing at their current seat count and tier prices. Volume pricing is available only for subscriptions billed up front. A Paid Monthly billing plan is available only for single-seat subscriptions. To turn multiseat purchasing on or off and choose the markets that offer it, see `configuring-multi-seat-subscriptions-for-organizations`. To add tiers to a price, see `configuring-volume-pricing-for-multi-seat-subscriptions`. For more information on configuring prices for your subscriptions, see `configuring-subscription-prices-across-territories`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories"
+          ]
+        },
+        {
+          "text": "> **Important**\n>\n>  App Store Connect doesn’t support volume pricing. After you add volume pricing tiers to a subscription, you can manage that subscription’s prices, including its single-seat price, only through the App Store Connect API. To manage its prices in App Store Connect again, remove every additional tier in every territory so that only the single-seat price remains. For a live subscription, removing tiers is a scheduled price change, so you can use App Store Connect again after the change takes effect. Because customers with multiple seats lose their volume discount, the change can raise their price, and you can choose whether to preserve their current price. If you never added volume pricing through the API, you can keep managing the subscription’s prices in App Store Connect.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
   "topics": [
+    {
+      "title": "Configuring prices and volume pricing",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-price-increase-notice-and-consent"
+      ]
+    },
     {
       "title": "Reading and managing subscription price points and prices",
       "abstract": {
@@ -68,16 +145,18 @@
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/managing-auto-renewable-subscriptions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/working-with-subscription-versions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/querying-adjusted-subscription-price-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-versions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscriptions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations-v1",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images-v1",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-availability",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-plan-availability",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/billing-grace-periods"
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tiers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tier-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-change-previews",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images"
       ]
     }
   ]

@@ -1,0 +1,93 @@
+{
+  "id": "data:store_s2s:revokedSeatQuantity",
+  "title": "revokedSeatQuantity",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/revokedSeatQuantity",
+  "slug": "appstoreservernotifications/revokedseatquantity",
+  "introducedAt": "2.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The number of seats in a transaction that a seat-based refund revoked.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 revokedSeatQuantity",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A seat-based refund revokes some of the seats in a subscription that a customer buys as a multiseat purchase, without revoking the transaction. The transaction remains valid for its remaining seats. When a seat-based refund applies to a transaction, the App Store sends a `REFUND` `notificationType` with a `subtype` of `SEATS`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subtype"
+          ]
+        },
+        {
+          "text": "Only the group purchaser’s transaction contains `revokedSeatQuantity`. Don’t revoke the group purchaser’s access because of this value. Revoke it only when every transaction in the period contains revocation fields, such as `revocationDate`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationDate"
+          ]
+        },
+        {
+          "text": "The `TransactionMultiSeatInfo` object contains this value when a seat-based refund applies to the transaction. If a refund covers seats from more than one transaction in the period, each of those transactions reports its own `revokedSeatQuantity`, and you receive a notification for each one. If every seat in the transaction is revoked, the transaction contains revocation fields, such as `revocationDate`, instead of `revokedSeatQuantity`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/TransactionMultiSeatInfo",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationDate"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "For a subscription with an `invitationManagement` value of `APPLE`, you don’t need to act on this value; the App Store reduces the number of seats the group purchaser can assign.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/invitationManagement"
+          ]
+        },
+        {
+          "text": "For a subscription with a value of `DEVELOPER`, use this value to update your record of the number of seats, or call the `Get-Seat-Info` endpoint to get the current `totalSeatCount`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerAPI/Get-Seat-Info"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/invitationManagement",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/additionalTransactionReason",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/MultiSeatPriceTier",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierPrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/RenewalMultiSeatInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalQuantity"
+      ]
+    }
+  ]
+}

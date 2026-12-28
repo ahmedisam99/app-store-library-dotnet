@@ -1,0 +1,96 @@
+{
+  "id": "data:app_store_server_api:GetCustomerGroupsResponse",
+  "title": "GetCustomerGroupsResponse",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/GetCustomerGroupsResponse",
+  "slug": "appstoreserverapi/getcustomergroupsresponse",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A response that contains the groups a customer belongs to, and their role in each group.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object GetCustomerGroupsResponse",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "groups",
+      "type": "[GroupEntry]",
+      "typeId": "data:app_store_server_api:GroupEntry",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "An array of groups that the customer belongs to. The array is empty if the customer doesn’t belong to any group.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This response contains information that you request by calling the `Get-Customer-Groups` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
+          ]
+        },
+        {
+          "text": "Each `GroupEntry` in the `groups` array identifies one group the customer belongs to. An entry for a group with a `groupType` of `ORGANIZATION` also contains the customer’s role for each of your products in that group.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [
+    {
+      "title": "Response data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse"
+      ]
+    }
+  ]
+}

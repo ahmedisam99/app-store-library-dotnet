@@ -1,0 +1,221 @@
+{
+  "id": "rest:advanced-commerce-api:post:advancedCommerce-v2-subscription-changeMetadata-{}",
+  "title": "Change Subscription Metadata",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/Change-Subscription-Metadata",
+  "slug": "advancedcommerceapi/change-subscription-metadata",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Update the SKU, display name, and description associated with a subscription, without affecting the subscription’s billing or its service.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "POST",
+      "baseUrl": "https://api.storekit.apple.com/",
+      "path": "advancedCommerce/v2/subscription/changeMetadata/{transactionId}",
+      "parameters": [
+        "{transactionId}"
+      ]
+    },
+    {
+      "title": "Sandbox URL",
+      "method": "POST",
+      "baseUrl": "https://api.storekit-sandbox.apple.com/",
+      "path": "advancedCommerce/v2/subscription/changeMetadata/{transactionId}",
+      "parameters": [
+        "{transactionId}"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "in": "Path Parameters",
+      "name": "transactionId",
+      "type": "string",
+      "typeId": null,
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The transaction identifier of the auto-renewable subscription to get changes to its metadata. Use the subscription’s original transaction ID or any subsequent transaction ID of a transaction related to the subscription.",
+        "refs": []
+      }
+    }
+  ],
+  "requestBody": {
+    "mimeType": "application/json",
+    "type": "SubscriptionChangeMetadataRequest",
+    "typeId": "data:advanced-commerce-api:SubscriptionChangeMetadataRequest",
+    "abstract": {
+      "text": "The request body that contains the metadata changes.",
+      "refs": []
+    }
+  },
+  "responses": [
+    {
+      "status": 200,
+      "reason": "OK",
+      "mimeType": "application/json",
+      "type": "TransactionsResponse",
+      "typeId": "data:advanced-commerce-api:TransactionsResponse",
+      "abstract": {
+        "text": "Request succeeded.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "(FamilyTransactionNotSupportedError | InvalidTransactionIdError | RepeatedRequestReferenceIdError | NullRequestInfoError | NullEffectiveError | InvalidAppAccountTokenError | NullRequestReferenceIDError | InvalidRequestReferenceIDError | InvalidConsistencyTokenError | InvalidStorefrontError | SKULengthExceededError | CurrentSKULengthExceededError | DescriptionLengthExceededError | DisplayNameLengthExceededError | InvalidSKUError | InvalidTaxProductCodeError | MismatchedStorefrontError | AtLeastOneOfDisplayNameOrDescriptionError | DuplicateSKUInRequestError | BundleItemsOnNonBundleParentError | NullItemsError | NullItemError | ProductAlreadyExistsError | MultipleOperationsOnSingleSKUError | ChangeItemNotFoundError | NullCurrentSKUError | InvalidOperationError | InvalidPartnerInfoError)",
+      "typeId": "data:advanced-commerce-api:FamilyTransactionNotSupportedError|data:advanced-commerce-api:InvalidTransactionIdError|data:advanced-commerce-api:RepeatedRequestReferenceIdError|data:advanced-commerce-api:NullRequestInfoError|data:advanced-commerce-api:NullEffectiveError|data:advanced-commerce-api:InvalidAppAccountTokenError|data:advanced-commerce-api:NullRequestReferenceIDError|data:advanced-commerce-api:InvalidRequestReferenceIDError|data:advanced-commerce-api:InvalidConsistencyTokenError|data:advanced-commerce-api:InvalidStorefrontError|data:advanced-commerce-api:SKULengthExceededError|data:advanced-commerce-api:CurrentSKULengthExceededError|data:advanced-commerce-api:DescriptionLengthExceededError|data:advanced-commerce-api:DisplayNameLengthExceededError|data:advanced-commerce-api:InvalidSKUError|data:advanced-commerce-api:InvalidTaxProductCodeError|data:advanced-commerce-api:MismatchedStorefrontError|data:advanced-commerce-api:AtLeastOneOfDisplayNameOrDescriptionError|data:advanced-commerce-api:DuplicateSKUInRequestError|data:advanced-commerce-api:BundleItemsOnNonBundleParentError|data:advanced-commerce-api:NullItemsError|data:advanced-commerce-api:NullItemError|data:advanced-commerce-api:ProductAlreadyExistsError|data:advanced-commerce-api:MultipleOperationsOnSingleSKUError|data:advanced-commerce-api:ChangeItemNotFoundError|data:advanced-commerce-api:NullCurrentSKUError|data:advanced-commerce-api:InvalidOperationError|data:advanced-commerce-api:InvalidPartnerInfoError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": "application/json",
+      "type": "UnauthorizedError",
+      "typeId": "data:advanced-commerce-api:UnauthorizedError",
+      "abstract": {
+        "text": "The JSON Web Token (JWT) in the authorization header is invalid. For more information, see `authorizing-server-calls`.",
+        "refs": [
+          "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/authorizing-server-calls"
+        ]
+      }
+    },
+    {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "(ForbiddenError | SubscriptionNotEligibleError | ChangeMetadataOfBundleItemNotAllowedError)",
+      "typeId": "data:advanced-commerce-api:ForbiddenError|data:advanced-commerce-api:SubscriptionNotEligibleError|data:advanced-commerce-api:ChangeMetadataOfBundleItemNotAllowedError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 404,
+      "reason": "Not Found",
+      "mimeType": "application/json",
+      "type": "(NotFoundError | TransactionIdNotFoundError)",
+      "typeId": "data:advanced-commerce-api:NotFoundError|data:advanced-commerce-api:TransactionIdNotFoundError",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "RateLimitExceededError",
+      "typeId": "data:advanced-commerce-api:RateLimitExceededError",
+      "abstract": {
+        "text": "The request exceeded the rate limit. For more information, see `ratelimits`.",
+        "refs": [
+          "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ratelimits"
+        ]
+      }
+    },
+    {
+      "status": 500,
+      "reason": "Internal Server Error",
+      "mimeType": "application/json",
+      "type": "(GeneralInternalError | GeneralInternalRetryableError)",
+      "typeId": "data:advanced-commerce-api:GeneralInternalError|data:advanced-commerce-api:GeneralInternalRetryableError",
+      "abstract": {
+        "text": "Server error. Try again later.",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Use this endpoint to update the display name and description of an auto-renewable subscription. Calling this endpoint doesn’t change the price, billing details, or the service. For example, you can call `Change Subscription Metadata` if a subscription’s display name changes due to a change in its branding.",
+          "refs": []
+        },
+        {
+          "text": "Don’t call this endpoint if a customer is changing subscriptions to receive a different service, such as upgrading, downgrading, or cross-grading. For such changes, use `SubscriptionModifyInAppRequest`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Example request and response",
+      "paragraphs": [
+        {
+          "text": "In the following request:",
+          "refs": []
+        },
+        {
+          "text": "**Request**\n\n```json\n{\n    \"requestInfo\": {\n        \"requestReferenceId\": \"1c80bb86-f892-4b21-a919-1357811d6c4f\"\n    },\n    \"effective\": \"IMMEDIATELY\",\n    \"items\": [\n        {  \n           \"currentSKU\": \"BASIC_TIER_1M\",\n           \"SKU\": \"BASIC_PLAN_1M\",\n           \"displayName\": \"Basic Plan\"\n        } \n    ]\n}\n```\n\n**Response (decoded signed transaction)**\n\n```json\n{\n    \"transactionId\": \"12345\",\n    \"originalTransactionId\": \"12345\",\n    \"webOrderLineItemId\": \"23456\",\n    \"bundleId\": \"com.example\",\n    \"productId\": \"com.example.base\",\n    \"subscriptionGroupIdentifier\": \"34567\",\n    \"purchaseDate\": 1735718400000,\n    \"originalPurchaseDate\": 1735718400000,\n    \"expiresDate\": 1738396800000,\n    \"quantity\": 1,\n    \"type\": \"Auto-Renewable Subscription\",\n    \"inAppOwnershipType\": \"PURCHASED\",\n    \"signedDate\": 1735718400000,\n    \"environment\": \"Production\",\n    \"transactionReason\": \"PURCHASE\",\n    \"storefront\": \"USA\",\n    \"storefrontId\": \"143441\",\n    \"price\": 12980,\n    \"currency\": \"USD\",\n    \"appTransactionId\": \"45678\",\n    \"appAccountToken\": \"3152947d-8f63-41c2-9a91-e92e45f145e9\",\n    \"advancedCommerceInfo\": {\n        \"estimatedTax\": 0,\n        \"taxRate\": \"0\",\n        \"taxCode\": \"C003-00-1\",\n        \"taxExclusivePrice\": 12980,\n        \"items\": [\n            {\n                \"SKU\": \"BASIC_TIER_1M\",\n                \"displayName\": \"Basic Tier\",                        \n                \"description\": \"Access to Game Stream\",\n                \"price\": 9990\n            }\n        ],\n        \"requestReferenceId\": \"932c6903-0ab8-4469-9f21-015f6fab013c\",\n        \"period\": \"P1M\"\n    }\n}\n```\n\n**Response (decoded signed renewal information)**\n\n```json\n{\n    \"originalTransactionId\": \"12345\",\n    \"autoRenewProductId\": \"com.example.base\",\n    \"productId\": \"com.example.base\",\n    \"autoRenewStatus\": 1,\n    \"signedDate\": 1735718400000,\n    \"environment\": \"Production\",\n    \"recentSubscriptionStartDate\": 1735718400000,\n    \"renewalDate\": 1738396800000,\n    \"advancedCommerceInfo\": {\n        \"taxCode\": \"C003-00-1\",\n        \"items\": [\n            {\n                \"SKU\": \"BASIC_PLAN_1M\",\n                \"displayName\": \"Basic Plan\",                        \n                \"description\": \"Access to Game Stream\",\n                \"price\": 9990\n            }\n        ],\n        \"requestReferenceId\": \"932c6903-0ab8-4469-9f21-015f6fab013c\",\n        \"consistencyToken\": \"1.12345.932c6903-0ab8-4469-9f21-015f6fab013c\",\n        \"period\": \"P1M\"\n    },\n    \"appTransactionId\": \"45678\",\n    \"appAccountToken\": \"3152947d-8f63-41c2-9a91-e92e45f145e9\"\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "The subscription item’s display name and SKU were previously “Basic Tier” and “BASIC_TIER_1M”.",
+          "refs": []
+        },
+        {
+          "text": "The change subscription metadata request updates the display name to “Basic Plan” and the SKU to “BASIC_PLAN_1M”.",
+          "refs": []
+        },
+        {
+          "text": "The decoded signed transaction shows previous display name “Basic Tier” that the customer purchased.",
+          "refs": []
+        },
+        {
+          "text": "The decoded signed renewal information shows the display name “Basic Plan” that the subscription renews with.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Subscription metadata changes from the server",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataRequest",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataResponse",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataDescriptors",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ChangeMetadataBundleItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataItemV1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "id": "doc:appstoreconnectapi/migrating-to-the-app-asset-library",
+  "title": "Migrating to the App Asset Library",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library",
+  "slug": "appstoreconnectapi/migrating-to-the-app-asset-library",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Move your screenshots, app previews, and in-app event media from the deprecated set-based resources to the asset library.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " Delete the placements first, then the asset. This reverses the previous deletion order, where you deleted a set and let its media go with it. Cleanup code that you carry over unchanged fails on the asset delete.",
+        "refs": []
+      }
+    },
+    {
+      "style": "note",
+      "prose": {
+        "text": " Migrate per app and verify before moving on. A partial migration leaves uploaded assets with no placements. That’s harmless, and because assets and placements are separate resources, you can resume by creating the missing placements rather than re-uploading.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Asset library",
+        "Deprecated resource"
+      ],
+      "rows": [
+        [
+          "Placement type and placement group on a placement",
+          "`app-screenshot-sets`"
+        ],
+        [
+          "`app-asset-library-images` plus a placement",
+          "`app-screenshots`"
+        ],
+        [
+          "Placement type and placement group on a placement",
+          "`app-preview-sets`"
+        ],
+        [
+          "`app-asset-library-videos` plus a placement",
+          "`app-previews`"
+        ],
+        [
+          "`app-asset-library-images` plus a placement",
+          "`app-event-screenshots`"
+        ],
+        [
+          "`app-asset-library-videos` plus a placement",
+          "`app-event-video-clips`"
+        ],
+        [
+          "Placement type and placement group on a placement",
+          "`app-custom-product-page-screenshot-sets`"
+        ],
+        [
+          "`app-asset-library-images` plus a placement",
+          "`app-custom-product-page-screenshots`"
+        ],
+        [
+          "Placement type and placement group on a placement",
+          "`app-custom-product-page-app-preview-sets`"
+        ],
+        [
+          "`app-asset-library-videos` plus a placement",
+          "`app-custom-product-page-app-previews`"
+        ]
+      ]
+    }
+  ],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The asset library replaces an approach where each App Store surface owned its own media. When you use the asset library, you upload each image or video once into a per-app library, then create placements that position it on surfaces.",
+          "refs": []
+        },
+        {
+          "text": "In the previous approach, you created an app screenshot set for a specific display target, uploaded screenshots into it, and repeated the whole process for every localization, every custom product page, and every in-app event. The same image uploaded ten times became ten separate records. This article maps the concepts from the new approach onto the previous one and walks through converting an existing integration.",
+          "refs": []
+        },
+        {
+          "text": "For more information about the App Asset Library, see `understanding-the-app-asset-library`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Compare the two models",
+      "paragraphs": [
+        {
+          "text": "The asset library replaces the set-based resources, which are deprecated:",
+          "refs": []
+        },
+        {
+          "text": "| Asset library | Deprecated resource |\n| --- | --- |\n| Placement type and placement group on a placement | `app-screenshot-sets` |\n| `app-asset-library-images` plus a placement | `app-screenshots` |\n| Placement type and placement group on a placement | `app-preview-sets` |\n| `app-asset-library-videos` plus a placement | `app-previews` |\n| `app-asset-library-images` plus a placement | `app-event-screenshots` |\n| `app-asset-library-videos` plus a placement | `app-event-video-clips` |\n| Placement type and placement group on a placement | `app-custom-product-page-screenshot-sets` |\n| `app-asset-library-images` plus a placement | `app-custom-product-page-screenshots` |\n| Placement type and placement group on a placement | `app-custom-product-page-app-preview-sets` |\n| `app-asset-library-videos` plus a placement | `app-custom-product-page-app-previews` |",
+          "refs": []
+        },
+        {
+          "text": "There are several conceptual shifts with the new asset library approach:",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "**Sets disappear.** A set existed to group media by display target within one localization. A placement carries its `placementType` and `placementGroup` directly, so there’s no container to create first. One fewer resource, one fewer round trip.",
+          "refs": []
+        },
+        {
+          "text": "**Assets are separate from their position.** Previously, a screenshot record *was* its position on a product page. Now, an asset lives in the library and a placement points at it, which makes reuse possible.",
+          "refs": []
+        },
+        {
+          "text": "**Display targets become placement groups.** Placement group identifiers that you read from the reference data replace the old display-type enumeration values.",
+          "refs": []
+        },
+        {
+          "text": "**Checksums go away.** Committing an upload takes `uploaded` alone. There’s no `sourceFileChecksum` to compute.",
+          "refs": []
+        },
+        {
+          "text": "**Ordering is explicit.** Instead of patching an ordered list of relationships on a set, post an ordering request naming the placements in sequence.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Rewrite the upload sequence",
+      "paragraphs": [
+        {
+          "text": "The new sequence removes the set and the checksum that the previous approach used. Previously, a screenshot upload took four resource-touching steps: find or create the screenshot set, reserve the screenshot against that set, upload the parts, then commit with a filename, size, and checksum.",
+          "refs": []
+        },
+        {
+          "text": "Now, the steps are:",
+          "refs": []
+        },
+        {
+          "text": "Steps 1 through 4 run once per distinct file. Step 5 repeats for each place the file appears, which is where the savings come from.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read the app’s asset library once with `GET /v1/apps/{id}/assetLibrary` (`GET-v1-apps-_id_-assetLibrary`). Cache the `id`; every asset you create relates to it. The library ID is stable for the life of the app.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_-assetLibrary"
+          ]
+        },
+        {
+          "text": "Reserve the asset with `POST /v1/appAssetLibraryImages` (`POST-v1-appAssetLibraryImages`) or `POST /v1/appAssetLibraryVideos` (`POST-v1-appAssetLibraryVideos`), relating it to the library rather than to a set.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryImages",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryVideos"
+          ]
+        },
+        {
+          "text": "Upload the parts exactly as before, using the returned `uploadOperations`.",
+          "refs": []
+        },
+        {
+          "text": "Commit with `uploaded: true`, and nothing else.",
+          "refs": []
+        },
+        {
+          "text": "Create a placement with `POST /v1/appAssetLibraryPlacements` (`POST-v1-appAssetLibraryPlacements`) naming the `placementType`, the `placementGroup`, the asset, and the target localization.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryPlacements"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Replace display targets with placement groups",
+      "paragraphs": [
+        {
+          "text": "One of the biggest changes with the asset library approach is that display-target constants become runtime lookups. Your code now reads `placementProfileGroups` and `placementTypes` from the reference data and maps a target device family to a placement group identifier such as `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE`; previously, it held a table of display types.",
+          "refs": []
+        },
+        {
+          "text": "Do this lookup rather than hard-coding the strings. Apple adds new device families to the reference data without an API version change, so an integration that reads the catalog picks them up and one that hard-codes it doesn’t.",
+          "refs": []
+        },
+        {
+          "text": "Specifications behave the same way. You no longer decide which specification a file satisfies; App Store Connect matches the file during processing and reports the result as `specId`. Read that value back and confirm it’s the specification you intended. For more information about specifications, see `discovering-asset-specifications`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Understand asset library deduplication",
+      "paragraphs": [
+        {
+          "text": "The asset library makes manual deduplication unnecessary: upload each file once, then create a placement per surface. You no longer need to hash each file or remember which localizations already have it, and you can skip redundant uploads.",
+          "refs": []
+        },
+        {
+          "text": "The practical consequence of the new approach is that your local bookkeeping changes shape. Instead of tracking “which screenshot record belongs to which set,” track “which library asset backs which placements.” Query it directly rather than storing it: `GET /v1/appAssetLibraryImages/{id}/placements` (`GET-v1-appAssetLibraryImages-_id_-placements`) returns every placement that uses an asset.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryImages-_id_-placements"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Watch the deletion order",
+      "paragraphs": [
+        {
+          "text": "Asset library deletes don’t cascade like set-based deletes do, where removing a screenshot set removed its screenshots. You can’t delete an asset that has placements; the request fails with the code `STATE_ERROR.ASSET_HAS_PLACEMENTS`.",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  Delete the placements first, then the asset. This reverses the previous deletion order, where you deleted a set and let its media go with it. Cleanup code that you carry over unchanged fails on the asset delete.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Plan the transition",
+      "paragraphs": [
+        {
+          "text": "A migration that runs in one pass per app works well:",
+          "refs": []
+        },
+        {
+          "text": "You can only create placements while the parent surface is editable, so migrate against an App Store version in `PREPARE_FOR_SUBMISSION` rather than one that’s already approved.",
+          "refs": []
+        },
+        {
+          "text": "> **Note**\n>\n>  Migrate per app and verify before moving on. A partial migration leaves uploaded assets with no placements. That’s harmless, and because assets and placements are separate resources, you can resume by creating the missing placements rather than re-uploading.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read the reference data and build your device-family-to-placement-group map.",
+          "refs": []
+        },
+        {
+          "text": "Read the app’s asset library ID.",
+          "refs": []
+        },
+        {
+          "text": "For each distinct source file, upload it once and record the returned asset ID against your own identifier for that file.",
+          "refs": []
+        },
+        {
+          "text": "Create a placement referring to the corresponding asset for each localization and display target you previously populated.",
+          "refs": []
+        },
+        {
+          "text": "Post an ordering request per placement group to restore the display order.",
+          "refs": []
+        },
+        {
+          "text": "Verify by reading each localization’s `placements` relationship with `sort=placementGroupPosition`.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Essentials",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "data:app_store_server_api:bundleSubscriptionGroupIdentifier",
+  "title": "bundleSubscriptionGroupIdentifier",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/bundleSubscriptionGroupIdentifier",
+  "slug": "appstoreserverapi/bundlesubscriptiongroupidentifier",
+  "introducedAt": "1.26",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The subscription group identifier of the bundle that includes this product.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string bundleSubscriptionGroupIdentifier",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " Determine entitlement and subscription status from `productId`. Read this field only to identify the bundle’s subscription group.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/productId"
+        ]
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A subscription bundle is a product in its own right, identified by `bundleProductId`, and it has a subscription group of its own that `bundleSubscriptionGroupIdentifier` reports. The leaf subscriptions, the individual auto-renewable subscriptions your app contributes to the bundle, belong to their own subscription groups, which `subscriptionGroupIdentifier` reports.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleProductId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleSubscriptionGroupIdentifier",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/subscriptionGroupIdentifier"
+          ]
+        },
+        {
+          "text": "This field is omitted when the customer purchases the product on its own, outside a bundle.",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  Determine entitlement and subscription status from `productId`. Read this field only to identify the bundle’s subscription group.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/productId"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Bundles and suites",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleProductId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/willUnbundle"
+      ]
+    }
+  ]
+}

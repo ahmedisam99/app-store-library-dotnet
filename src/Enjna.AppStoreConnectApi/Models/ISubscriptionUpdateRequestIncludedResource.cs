@@ -4,7 +4,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 
 /// <summary>
 /// One entry of the <c>included</c> array of a <see cref="SubscriptionUpdateRequest"/>. Apple
-/// allows three resource types there, and the three types listed below are the only ones that
+/// allows four resource types there, and the four types listed below are the only ones that
 /// implement this interface.
 /// </summary>
 /// <remarks>
@@ -19,6 +19,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 [JsonDerivedType(typeof(SubscriptionPromotionalOfferInlineCreate))]
 [JsonDerivedType(typeof(SubscriptionPriceInlineCreate))]
 [JsonDerivedType(typeof(SubscriptionIntroductoryOfferInlineCreate))]
+[JsonDerivedType(typeof(SubscriptionPriceTierInlineCreate))]
 public interface ISubscriptionUpdateRequestIncludedResource
 {
 }

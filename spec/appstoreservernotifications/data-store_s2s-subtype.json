@@ -87,12 +87,39 @@
       "introducedVersion": null
     },
     {
+      "name": "BUNDLE_PLAN_CHANGE",
+      "abstract": {
+        "text": "Applies to the `SUBSCRIBED`, `REFUND`, `DID_CHANGE_RENEWAL_STATUS`, and `EXPIRED` `notificationType` values. A notification with this subtype indicates that the event results from adding the subscription to, or removing it from, a subscription bundle. A field in the payload identifies which of those events a notification describes. A `SUBSCRIBED` notification that reports `bundleProductId` is for the bundle subscription that starts when the customer upgrades into the bundle, and one that omits it is for the standalone subscription that resumes when the customer leaves the bundle. A `REFUND` notification has a `revocationReason` of `2`, for the standalone transaction the App Store revokes when the customer upgrades into the bundle. A `DID_CHANGE_RENEWAL_STATUS` notification has `willUnbundle` set to `true`, for a subscription that leaves the bundle at the next renewal date. An `EXPIRED` notification with an `expirationIntent` of `6` is for the bundle subscription that expires when the customer leaves the bundle and the standalone subscription begins in its place. This subtype doesn’t apply to a subscription suite, because a suite has no standalone subscription for the customer to move to or from.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationReason",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/willUnbundle",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/expirationIntent"
+        ]
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    },
+    {
       "name": "CREATED",
       "abstract": {
         "text": "Applies to the `EXTERNAL_PURCHASE_TOKEN` `notificationType`. A notification with this subtype indicates that Apple created a custom link token for your app. For more information about custom link tokens, see `receiving-and-decoding-external-purchase-tokens`.",
         "refs": [
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType",
           "doc://com.apple.documentation/documentation/StoreKit/receiving-and-decoding-external-purchase-tokens"
+        ]
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    },
+    {
+      "name": "DECREASE_QUANTITY",
+      "abstract": {
+        "text": "Applies to the `DID_CHANGE_RENEWAL_PREF` `notificationType`. A notification with this `subtype` indicates that the group purchaser of a multiseat purchase reduced the number of seats, or undid all or part of an earlier reduction. The change takes effect at the next renewal date, so the number of seats that renew can equal the current number of seats. Read the number of seats that renew from `renewalQuantity` in each notification, rather than tracking the changes yourself.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalQuantity"
         ]
       },
       "deprecated": false,
@@ -135,9 +162,21 @@
       "introducedVersion": null
     },
     {
+      "name": "INCREASE_QUANTITY",
+      "abstract": {
+        "text": "Applies to the `DID_CHANGE_RENEWAL_PREF` `notificationType`. A notification with this `subtype` indicates that the group purchaser of a multiseat purchase added seats to the subscription. The added seats take effect immediately, and the App Store creates an additional transaction for them. For more information, see `additionalTransactionReason`.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/additionalTransactionReason"
+        ]
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    },
+    {
       "name": "INITIAL_BUY",
       "abstract": {
-        "text": "Applies to the `SUBSCRIBED` `notificationType`. A notification with this `subtype` indicates that the customer purchased the subscription for the first time or that the customer received access to the subscription through Family Sharing\u00A0for the first time.",
+        "text": "Applies to the `SUBSCRIBED` `notificationType`. A notification with this `subtype` indicates that the customer purchased the subscription for the first time, or received access to it for the first time through Family Sharing, an organization, or a group.",
         "refs": [
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType"
         ]
@@ -181,9 +220,22 @@
     {
       "name": "RESUBSCRIBE",
       "abstract": {
-        "text": "Applies to the `SUBSCRIBED` `notificationType`. A notification with this `subtype` indicates that the customer resubscribed or received access through Family Sharing to the same subscription or to another subscription within the same subscription group.",
+        "text": "Applies to the `SUBSCRIBED` `notificationType`. A notification with this `subtype` indicates that the customer resubscribed, or received access to the same subscription or to another subscription within the same subscription group through Family Sharing, an organization, or a group.",
         "refs": [
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType"
+        ]
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    },
+    {
+      "name": "SEATS",
+      "abstract": {
+        "text": "Applies to the `REFUND` `notificationType`. A notification with this `subtype` indicates that the App Store refunded some of the seats of a subscription that a customer buys as a multiseat purchase. The transaction remains valid for its remaining seats. The group purchaser keeps access while any transaction in the period has unrevoked seats. A transaction whose seats are all revoked contains a `revocationDate`. If the refunded seats belong to more than one transaction in the period, you receive a notification for each transaction. For the number of revoked seats, see `revokedSeatQuantity`. For information about members’ access, see the `REFUND` value of `notificationType`.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationDate",
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revokedSeatQuantity"
         ]
       },
       "deprecated": false,

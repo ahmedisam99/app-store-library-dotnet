@@ -43,4 +43,11 @@ public sealed class AdvancedCommerceSubscriptionModifyAddItem
     /// </summary>
     [JsonPropertyName("proratedPrice")]
     public long? ProratedPrice { get; set; }
+
+    /// <summary>
+    /// The mini app partners to associate with the item.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("partners")]
+    public AdvancedCommercePartner[]? Partners { get; set; }
 }

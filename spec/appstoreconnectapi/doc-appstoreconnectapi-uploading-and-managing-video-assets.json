@@ -1,0 +1,289 @@
+{
+  "id": "doc:appstoreconnectapi/uploading-and-managing-video-assets",
+  "title": "Uploading and managing video assets",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets",
+  "slug": "appstoreconnectapi/uploading-and-managing-video-assets",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Reserve, upload, and commit a video to your app’s asset library, set its preview frame, then update, archive, or delete it.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " Asset library commits take `uploaded` alone. Unlike the deprecated `appPreviews` flow, there’s no `sourceFileChecksum` attribute to send. App Store Connect validates the transfer against the `fileSize` you declared in the reservation, so the commit fails if the bytes received don’t match.",
+        "refs": []
+      }
+    },
+    {
+      "style": "important",
+      "prose": {
+        "text": " Deleting an asset doesn’t cascade to its placements. Delete every placement that uses the video first, or the request returns a 409 with the code `STATE_ERROR.ASSET_HAS_PLACEMENTS`.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "An asset library video is a reusable video, for example, an app preview, that you upload once and place across your App Store surfaces. Uploading a video follows the same reserve-upload-commit pattern as an image: you create a reservation that returns upload operations, transfer the bytes to those URLs, then commit the reservation so App Store Connect can process the file. Videos add one step: a preview frame that represents the video before it plays.",
+          "refs": []
+        },
+        {
+          "text": "For more information about the shared, four-step asset delivery model, see `uploading-assets-to-app-store-connect`. For the image walkthrough, which this article parallels closely, see `uploading-and-managing-image-assets`. For the broader concept, see `understanding-the-app-asset-library`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-assets-to-app-store-connect",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Confirm specifications before you begin",
+      "paragraphs": [
+        {
+          "text": "Find your app’s asset library and look up the video specifications for the placement types you’re targeting:",
+          "refs": []
+        },
+        {
+          "text": "Video specifications constrain more than images do. In addition to dimensions and formats, each specification states permitted frame-rate ranges in `frameRates`, a `duration` range as ISO 8601 durations, and whether an audio track is required:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"specId\": \"1861fdcb-eb99-59e6-8c6c-5a07479d9a84\",\n  \"shortName\": \"v1920x886f23~30t15~30u1\",\n  \"dimensions\": { \"minWidth\": 1920, \"maxWidth\": 1920, \"minHeight\": 886, \"maxHeight\": 886 },\n  \"aspectRatio\": \"13:6\",\n  \"compatiblePlacementTypes\": [\"APP_PREVIEW\"],\n  \"frameRates\": [{ \"minFps\": 23, \"maxFps\": 30 }],\n  \"duration\": { \"min\": \"PT15S\", \"max\": \"PT30S\" },\n  \"audioRequired\": true,\n  \"fileExtensions\": [\".mp4\", \".m4v\", \".mov\"],\n  \"mimeTypes\": [\"video/quicktime\", \"video/mp4\", \"video/x-m4v\"],\n  \"maxFileSize\": 524288000\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "Check your footage against all of these before you create the reservation. App Store Connect doesn’t validate the footage until after the upload, so a video that runs 12 seconds, or has no audio track where `audioRequired` is `true`, fails processing rather than being rejected up front.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read the library with `GET /v1/apps/{id}/assetLibrary` (`GET-v1-apps-_id_-assetLibrary`) and note the returned `appAssetLibraries` `id`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_-assetLibrary"
+          ]
+        },
+        {
+          "text": "Query the reference data with `GET /v1/appAssetLibraryRefData` (`GET-v1-appAssetLibraryRefData`) to read the valid `videoSpecs` for those placement types. For more information about specifications, see `discovering-asset-specifications`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Reserve the video",
+      "paragraphs": [
+        {
+          "text": "Reserving a video creates its record in your asset library and returns the upload operations you use to send the file. The video stays in `AWAITING_UPLOAD` until you commit the upload. Create the video with `POST /v1/appAssetLibraryVideos` (`POST-v1-appAssetLibraryVideos`). Supply the filename, the file size in bytes, and a category (`AppAssetLibraryAssetCategory`), and relate the video to your asset library. If you want, set `previewFrameTimeCode` to choose the frame that represents the video, and `referenceName` to identify the asset later.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryVideos",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryAssetCategory"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryVideos\",\n    \"attributes\": {\n      \"fileName\": \"ync-preview.mp4\",\n      \"fileSize\": 31457280,\n      \"category\": \"APP_SCREENSHOTS_AND_PREVIEWS\",\n      \"previewFrameTimeCode\": \"00:00:03:00\",\n      \"referenceName\": \"Fall campaign preview\"\n    },\n    \"relationships\": {\n      \"assetLibrary\": {\n        \"data\": {\n          \"type\": \"appAssetLibraries\",\n          \"id\": \"1234567890\"\n        }\n      }\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "A successful response returns the video `id`, a `state` of `AWAITING_UPLOAD`, and an `uploadOperations` array specifying the `method`, `url`, `length`, `offset`, and `requestHeaders` for each part. As with images, `videoAsset`, `previewFrameImage`, and `specId` are `null` until processing finishes.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Upload the video",
+      "paragraphs": [
+        {
+          "text": "Transfer the file to the URLs from `uploadOperations`. For each operation, make an HTTP request using the specified `method`, `url`, and `requestHeaders`, and send the bytes from the given `offset` and `length` in the request body. Because videos are large, expect multiple operations; upload the parts concurrently and in any order, and resend any part that fails before you commit. The upload URLs are unauthenticated and time-limited, so you don’t send a JSON Web Token (JWT), and you don’t share them.",
+          "refs": []
+        },
+        {
+          "text": "The video stays in `AWAITING_UPLOAD` while you transfer the parts.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Commit the upload",
+      "paragraphs": [
+        {
+          "text": "After every part uploads, commit the reservation with `PATCH /v1/appAssetLibraryVideos/{id}` (`PATCH-v1-appAssetLibraryVideos-_id_`) by setting `uploaded` to `true`:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appAssetLibraryVideos-_id_"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryVideos\",\n    \"id\": \"c2d3e4f5-6789-01ab-cdef-234567890abc\",\n    \"attributes\": {\n      \"uploaded\": true\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  Asset library commits take `uploaded` alone. Unlike the deprecated `appPreviews` flow, there’s no `sourceFileChecksum` attribute to send. App Store Connect validates the transfer against the `fileSize` you declared in the reservation, so the commit fails if the bytes received don’t match.",
+          "refs": []
+        },
+        {
+          "text": "The video moves to `UPLOAD_COMPLETE`, and processing begins.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Verify processing",
+      "paragraphs": [
+        {
+          "text": "Processing is asynchronous. Re-fetch the video with `GET /v1/appAssetLibraryVideos/{id}` (`GET-v1-appAssetLibraryVideos-_id_`) to check its `state`:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryVideos-_id_"
+          ]
+        },
+        {
+          "text": "When processing succeeds, read `specId` for the specification to which App Store Connect matched your file, and `videoAsset` for the processed asset URL. You never send `specId` yourself; compare the returned value against the reference data to confirm your file landed on the specification you intended.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "`UPLOAD_COMPLETE`: App Store Connect received the file and is processing it.",
+          "refs": []
+        },
+        {
+          "text": "`PREPARE_FOR_SUBMISSION`: Processing succeeded and the video is ready to place.",
+          "refs": []
+        },
+        {
+          "text": "`FAILED`: Processing didn’t succeed. Read `stateDetails` for the reason, then delete the video and start over with a new reservation.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Set or change the preview frame",
+      "paragraphs": [
+        {
+          "text": "The preview frame is the still image that represents the video before playback. Choose it by setting `previewFrameTimeCode` at creation, or by patching it later with `PATCH /v1/appAssetLibraryVideos/{id}` (`PATCH-v1-appAssetLibraryVideos-_id_`):",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appAssetLibraryVideos-_id_"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryVideos\",\n    \"id\": \"c2d3e4f5-6789-01ab-cdef-234567890abc\",\n    \"attributes\": {\n      \"previewFrameTimeCode\": \"00:00:05:00\"\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "Pick a timecode that falls inside the video’s duration. App Store Connect then generates the frame asynchronously. Read `previewFrameImage` on the video to check progress; it carries a nested `state` of `PROCESSING`, `COMPLETE`, or `FAILED`, plus `errors` and `warnings` arrays, and an `image` with the same `templateUrl`, `width`, and `height` shape an image asset uses.",
+          "refs": []
+        },
+        {
+          "text": "The preview frame belongs to the video, not to any one placement. Changing it changes what every placement of that video displays.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Update, archive, or delete a video",
+      "paragraphs": [
+        {
+          "text": "Use `PATCH /v1/appAssetLibraryVideos/{id}` (`PATCH-v1-appAssetLibraryVideos-_id_`) to change a video’s `referenceName` or `previewFrameTimeCode`, or to archive it by setting `archived` to `true`. Archiving works only on an approved asset; archiving one that’s still in `PREPARE_FOR_SUBMISSION` returns a 409 with the code `STATE_ERROR.INVALID_ASSET_STATE` and the detail `Only an approved asset can be archived.` The video binary is immutable after commit; to change the footage, upload a new asset and replace the placements that use it.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appAssetLibraryVideos-_id_"
+          ]
+        },
+        {
+          "text": "To remove a video entirely, use `DELETE /v1/appAssetLibraryVideos/{id}` (`DELETE-v1-appAssetLibraryVideos-_id_`), which returns `204 No Content` on success.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appAssetLibraryVideos-_id_"
+          ]
+        },
+        {
+          "text": "> **Important**\n>\n>  Deleting an asset doesn’t cascade to its placements. Delete every placement that uses the video first, or the request returns a 409 with the code `STATE_ERROR.ASSET_HAS_PLACEMENTS`.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Find video placements",
+      "paragraphs": [
+        {
+          "text": "To see the placements that reuse a video, use `GET /v1/appAssetLibraryVideos/{id}/placements` (`GET-v1-appAssetLibraryVideos-_id_-placements`), or fetch just the relationship linkages with `GET /v1/appAssetLibraryVideos/{id}/relationships/placements` (`GET-v1-appAssetLibraryVideos-_id_-relationships-placements`).",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryVideos-_id_-placements",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryVideos-_id_-relationships-placements"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "List the videos in your library",
+      "paragraphs": [
+        {
+          "text": "Read every video in the library with `GET /v1/appAssetLibraries/{id}/videos` (`GET-v1-appAssetLibraries-_id_-videos`). The same filters and sorts available for images apply: `filter[state]`, `filter[category]`, `filter[specId]`, `filter[referenceName]`, `filter[id]`, and `sort` by `createdDate`, `lastModifiedDate`, or `referenceName`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraries-_id_-videos"
+          ]
+        },
+        {
+          "text": "After your video reaches `PREPARE_FOR_SUBMISSION`, place it on a surface. For more information, see `placing-assets-on-your-app-store-surfaces`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Essentials",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library"
+      ]
+    }
+  ]
+}

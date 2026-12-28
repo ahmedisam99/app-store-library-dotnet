@@ -1,0 +1,279 @@
+{
+  "id": "doc:appstoreconnectapi/understanding-the-app-asset-library",
+  "title": "Understanding the App Asset Library",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/understanding-the-app-asset-library",
+  "slug": "appstoreconnectapi/understanding-the-app-asset-library",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Upload an image or video once, then reuse it across your app’s App Store surfaces with per-surface placements.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The App Asset Library gives your app a single, shared collection of marketing and product media. Instead of uploading the same screenshot or app preview separately to every App Store version, custom product page, and in-app event, you upload each asset once into the library and then create *placements* that position it on specific surfaces. One asset can back many placements at the same time.",
+          "refs": []
+        },
+        {
+          "text": "This article explains how the pieces fit together. For the step-by-step workflows, see `uploading-and-managing-image-assets`, `uploading-and-managing-video-assets`, and `placing-assets-on-your-app-store-surfaces`. For a comparison of the App Asset Library and the previous approach, see `migrating-to-the-app-asset-library`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Understand the model",
+      "paragraphs": [
+        {
+          "text": "The asset library is built from a small set of resources:",
+          "refs": []
+        },
+        {
+          "text": "- **Asset library** — The per-app container that holds every reusable asset. Each app has exactly one library, reachable through the app’s `assetLibrary` relationship. For more information, see `app-asset-libraries`.\n- **Image and video assets** — The reusable media you upload. You upload each `AppAssetLibraryImage` or `AppAssetLibraryVideo` once, and App Store Connect processes it once. The asset then lives in the library independently of where it appears. For more information, see `app-asset-library-images` and `app-asset-library-videos`.\n- **Placements** — A placement (`AppAssetLibraryPlacement`) positions one asset on one App Store surface: an App Store version localization, a custom product page localization, an in-app event localization, or an App Store version experiment treatment localization. For more information, see `app-asset-library-placements`.\n- **Ordering requests** — A single request that sets the display order of placements within one localization and placement group, such as the order of screenshots. For more information, see `app-asset-library-placement-ordering-requests`.\n- **Reference data** — A machine-readable catalog of valid specifications: dimensions, aspect ratios, file formats, placement groups, and per-placement limits. Query it instead of hard-coding requirements. For more information, see `app-asset-library-reference-data`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-libraries",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImage",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideo",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-images",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-videos",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacement",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-placements",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-placement-ordering-requests",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-reference-data"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Learn the vocabulary of a placement",
+      "paragraphs": [
+        {
+          "text": "Three values describe where an asset appears. You supply the first two when you create a placement, and App Store Connect provides the third:",
+          "refs": []
+        },
+        {
+          "text": "- **Placement type (`AppAssetLibraryPlacementType`)** — Names the kind of slot: `APP_SCREENSHOT`, `APP_PREVIEW`, `PRODUCT_PAGE_HEADER_ASSET`, `EVENT_CARD_ASSET`, and so on.\n- **Placement group** — Narrows that slot to a family of devices. Group identifiers are strings such as `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` or `MAC_PROFILE`, and the full list comes from the reference data. Each group maps to a platform (`AppAssetLibraryPlacementPlatform`) and a display class (`AppAssetLibraryDisplayClass`).\n- **Specification** — Describes the file itself: exact pixel dimensions, aspect ratio, formats, and maximum size. You don’t choose a specification; App Store Connect matches your uploaded file to one during processing and reports it back as the asset’s `specId`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementType",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementPlatform",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryDisplayClass"
+          ]
+        },
+        {
+          "text": "Placement group identifiers and their limits come from the reference data rather than an enumeration, so you need to read them at runtime. For more information, see `discovering-asset-specifications`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Follow the end-to-end workflow",
+      "paragraphs": [
+        {
+          "text": "A typical integration moves through these stages:",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "**Find the library.** Read the app’s asset library with `GET /v1/apps/{id}/assetLibrary` (`GET-v1-apps-_id_-assetLibrary`) and note its `id`. You relate every asset you upload to this library.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_-assetLibrary"
+          ]
+        },
+        {
+          "text": "**Check the specifications.** Query the reference data with `GET /v1/appAssetLibraryRefData` (`GET-v1-appAssetLibraryRefData`) to learn the dimensions, formats, placement groups, and limits that apply to the surfaces you’re targeting.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData"
+          ]
+        },
+        {
+          "text": "**Upload your assets.** Reserve, upload, and commit each image or video, then wait for processing. For more information, see `uploading-and-managing-image-assets` and `uploading-and-managing-video-assets`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets"
+          ]
+        },
+        {
+          "text": "**Place the assets.** Create placements that link each asset to a target localization, then set their order within each placement group. For more information, see `placing-assets-on-your-app-store-surfaces`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces"
+          ]
+        },
+        {
+          "text": "**Submit for review.** Placements travel through App Review as part of their parent surface. A placement’s state reflects the review state of that parent.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Track asset state",
+      "paragraphs": [
+        {
+          "text": "Every image and video reports a `state` (`AppAssetLibraryAssetState`). Reserving, uploading, and processing an asset moves it through:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryAssetState"
+          ]
+        },
+        {
+          "text": "`AWAITING_UPLOAD` → `UPLOAD_COMPLETE` → `PREPARE_FOR_SUBMISSION`",
+          "refs": []
+        },
+        {
+          "text": "After the asset reaches `PREPARE_FOR_SUBMISSION`, it’s processed and you can place it. Submitting the parent surface for review advances the asset through `READY_FOR_REVIEW`, `WAITING_FOR_REVIEW`, `IN_REVIEW`, `ACCEPTED`, and `APPROVED`.",
+          "refs": []
+        },
+        {
+          "text": "Three states sit outside that progression:",
+          "refs": []
+        },
+        {
+          "text": "- **`FAILED`** — Processing didn’t succeed. Read `stateDetails` for the reason.\n- **`REJECTED`** — App Review declined the asset.\n- **`ARCHIVED`** — You retired an approved asset from active use.",
+          "refs": []
+        },
+        {
+          "text": "Re-fetch an asset at any time to read its current `state` and `stateDetails`. Placements track their own `state` (`AppAssetLibraryPlacementState`), which mirrors the review state of the parent surface, from `ASSET_PROCESSING` through `PARENT_APPROVED`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementState"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Choose an asset category",
+      "paragraphs": [
+        {
+          "text": "When you create an asset, you assign it a category (`AppAssetLibraryAssetCategory`):",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryAssetCategory"
+          ]
+        },
+        {
+          "text": "- **`APP_SCREENSHOTS_AND_PREVIEWS`** — Screenshots and app previews for your product pages.\n- **`CREATIVE_ASSETS`** — Other marketing media, such as in-app event artwork and product page header assets.",
+          "refs": []
+        },
+        {
+          "text": "The category determines the placement types for which an asset is eligible. Each placement type in the reference data lists the categories it accepts in `acceptsAssetCategories`, and creating a placement with a category that doesn’t match that list returns an error.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Review roles and access",
+      "paragraphs": [
+        {
+          "text": "To manage the asset library with the App Store Connect API, you need one of the following user roles:",
+          "refs": []
+        },
+        {
+          "text": "For the full list of App Store Connect user roles, see `UserRole` and `https://developer.apple.com/support/roles`. If you’re new to the API, see `creating-api-keys-for-app-store-connect-api`, `generating-tokens-for-api-requests`, and `identifying-rate-limits`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/UserRole",
+            "https://developer.apple.com/support/roles",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/creating-api-keys-for-app-store-connect-api",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/generating-tokens-for-api-requests",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/identifying-rate-limits"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "`ACCOUNT_HOLDER`",
+          "refs": []
+        },
+        {
+          "text": "`ADMIN`",
+          "refs": []
+        },
+        {
+          "text": "`APP_MANAGER`",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Uploading assets",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets"
+      ]
+    },
+    {
+      "title": "Placing assets",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications"
+      ]
+    },
+    {
+      "title": "Migrating existing media",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Essentials",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library"
+      ]
+    }
+  ]
+}

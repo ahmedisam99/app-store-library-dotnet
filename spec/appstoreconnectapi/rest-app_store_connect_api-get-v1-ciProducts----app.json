@@ -65,7 +65,6 @@
             "brazilAgeRatingV2",
             "franceAgeRating",
             "koreaAgeRating",
-            "kidsAgeBand",
             "app",
             "ageRatingDeclaration",
             "appInfoLocalizations",
@@ -156,6 +155,7 @@
             "subscriptionStatusUrlVersionForSandbox",
             "contentRightsDeclaration",
             "streamlinedPurchasingEnabled",
+            "groupPurchaseInvitationMode",
             "accessibilityDeclarations",
             "appEncryptionDeclarations",
             "appStoreIcon",
@@ -177,7 +177,9 @@
             "appAvailabilityV2",
             "inAppPurchases",
             "subscriptionGroups",
+            "retentionMessages",
             "gameCenterEnabledVersions",
+            "performanceOverviews",
             "perfPowerMetrics",
             "appCustomProductPages",
             "inAppPurchasesV2",
@@ -194,6 +196,7 @@
             "marketplaceSearchDetail",
             "buildUploads",
             "backgroundAssets",
+            "assetLibrary",
             "betaFeedbackScreenshotSubmissions",
             "betaFeedbackCrashSubmissions",
             "searchKeywords",
@@ -446,6 +449,7 @@
             "endUserLicenseAgreement",
             "inAppPurchases",
             "subscriptionGroups",
+            "retentionMessages",
             "gameCenterEnabledVersions",
             "appCustomProductPages",
             "inAppPurchasesV2",
@@ -608,7 +612,7 @@
       ],
       "typeDetails": null,
       "abstract": {
-        "text": "The number of included Apps resources to return if the in-app purchases relationship is included.",
+        "text": "The number of included Apps resources to return if the In-App Purchases relationship is included.",
         "refs": []
       }
     },
@@ -1235,6 +1239,7 @@
             "challengeReleases",
             "leaderboardReleases",
             "leaderboardSetReleases",
+            "blockedPlayers",
             "challengesMinimumPlatformVersions"
           ]
         }
@@ -1298,6 +1303,52 @@
     {
       "in": "Query Parameters",
       "name": "limit[androidToIosAppMappingDetails]",
+      "type": "integer",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "50",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "fields[retentionMessages]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "referenceName",
+            "versions",
+            "subscriptions"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit[retentionMessages]",
       "type": "integer",
       "typeId": null,
       "required": false,

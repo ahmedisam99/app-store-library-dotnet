@@ -28,7 +28,40 @@
     "advancedcommerceapi": "AdvancedCommerce"
   },
   "types": {
-    "JWSAppTransactionDecodedPayload": "AppTransaction"
+    "BundleItem": "AdvancedCommerceCreateBundleItem",
+    "BundleTransaction": "AdvancedCommerceTransaction",
+    "JWSAppTransactionDecodedPayload": "AppTransaction",
+    "Offer": "AdvancedCommerceOfferV2",
+    "OfferV1": "AdvancedCommerceOffer",
+    "OneTimeChargeCreateRequest": "AdvancedCommerceOneTimeChargeCreateRequestV2",
+    "OneTimeChargeCreateRequestV1": "AdvancedCommerceOneTimeChargeCreateRequest",
+    "OneTimeChargeItem": "AdvancedCommerceOneTimeChargeItemV2",
+    "OneTimeChargeItemV1": "AdvancedCommerceOneTimeChargeItem",
+    "RefundItem": "AdvancedCommerceRequestRefundItem",
+    "RequestRefundRequest": "AdvancedCommerceRequestRefundRequestV2",
+    "RequestRefundRequestV1": "AdvancedCommerceRequestRefundRequest",
+    "SubscriptionChangeMetadataItem": "AdvancedCommerceSubscriptionChangeMetadataItemV2",
+    "SubscriptionChangeMetadataItemV1": "AdvancedCommerceSubscriptionChangeMetadataItem",
+    "SubscriptionChangeMetadataRequest": "AdvancedCommerceSubscriptionChangeMetadataRequestV2",
+    "SubscriptionChangeMetadataRequestV1": "AdvancedCommerceSubscriptionChangeMetadataRequest",
+    "SubscriptionCreateItem": "AdvancedCommerceSubscriptionCreateItemV2",
+    "SubscriptionCreateItemV1": "AdvancedCommerceSubscriptionCreateItem",
+    "SubscriptionCreateRequest": "AdvancedCommerceSubscriptionCreateRequestV2",
+    "SubscriptionCreateRequestV1": "AdvancedCommerceSubscriptionCreateRequest",
+    "SubscriptionMigrateItem": "AdvancedCommerceSubscriptionMigrateItemV2",
+    "SubscriptionMigrateItemV1": "AdvancedCommerceSubscriptionMigrateItem",
+    "SubscriptionMigrateRequest": "AdvancedCommerceSubscriptionMigrateRequestV2",
+    "SubscriptionMigrateRequestV1": "AdvancedCommerceSubscriptionMigrateRequest",
+    "SubscriptionModifyChangeItem": "AdvancedCommerceSubscriptionModifyChangeItemV2",
+    "SubscriptionModifyChangeItemV1": "AdvancedCommerceSubscriptionModifyChangeItem",
+    "SubscriptionModifyInAppRequest": "AdvancedCommerceSubscriptionModifyInAppRequestV2",
+    "SubscriptionModifyInAppRequestV1": "AdvancedCommerceSubscriptionModifyInAppRequest",
+    "SubscriptionPriceChangeItem": "AdvancedCommerceSubscriptionPriceChangeItemV2",
+    "SubscriptionPriceChangeItemV1": "AdvancedCommerceSubscriptionPriceChangeItem",
+    "SubscriptionPriceChangeRequest": "AdvancedCommerceSubscriptionPriceChangeRequestV2",
+    "SubscriptionPriceChangeRequestV1": "AdvancedCommerceSubscriptionPriceChangeRequest",
+    "SubscriptionReactivateInAppRequest": "AdvancedCommerceSubscriptionReactivateInAppRequestV2",
+    "SubscriptionReactivateInAppRequestV1": "AdvancedCommerceSubscriptionReactivateInAppRequest"
   },
   "enums": {
     "advancedCommerceReason": "AdvancedCommerceOfferReason",
@@ -36,7 +69,8 @@
     "commitmentRenewalBillingPlanType": "RenewalBillingPlanType",
     "environment": "AppStoreEnvironment",
     "notificationType": "NotificationTypeV2",
-    "originalPlatform": "PurchasePlatform"
+    "originalPlatform": "PurchasePlatform",
+    "role": "GroupRole"
   },
   "endpoints": {
     "GET /inApps/v1/history": "GetTransactionHistoryAsync",
@@ -45,39 +79,15 @@
   "ignore": [
     {
       "symbol": "appstoreserverapi/*Error",
-      "reason": "Apple documents one dictionary per error code, and all of them are the same two fields, errorCode and errorMessage. The library collapses them into APIException carrying an APIError enum, so that a caller matches on a code rather than on a type. Listing each by hand is how a baseline rots: there are 66 here and Apple adds more with every release."
+      "reason": "Apple documents one dictionary per error code, and all of them are the same two fields, errorCode and errorMessage. The library collapses them into APIException carrying an APIError enum, so that a caller matches on a code rather than on a type. Listing each by hand is how a baseline rots, since Apple adds more with every release."
     },
     {
       "symbol": "advancedcommerceapi/*Error",
-      "reason": "Same per-error-code dictionaries, 131 of them, collapsed the same way."
+      "reason": "Same per-error-code dictionaries, collapsed the same way."
     },
     {
       "symbol": "retentionmessaging/*Error",
-      "reason": "Same per-error-code dictionaries, 33 of them, collapsed the same way."
-    },
-    {
-      "symbol": "POST /advancedCommerce/v1/subscription/cancel",
-      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
-    },
-    {
-      "symbol": "POST /advancedCommerce/v1/subscription/changeMetadata",
-      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
-    },
-    {
-      "symbol": "POST /advancedCommerce/v1/subscription/changePrice",
-      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
-    },
-    {
-      "symbol": "POST /advancedCommerce/v1/subscription/migrate",
-      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
-    },
-    {
-      "symbol": "POST /advancedCommerce/v1/subscription/revoke",
-      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
-    },
-    {
-      "symbol": "POST /advancedCommerce/v1/transaction/requestRefund",
-      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
+      "reason": "Same per-error-code dictionaries, collapsed the same way."
     },
     {
       "symbol": "POST /v1",
@@ -113,7 +123,11 @@
     },
     {
       "symbol": "advancedcommerceapi/version",
-      "reason": "Documented as a one-value list, \"1\". The library carries it as AdvancedCommerceInAppRequest.Version, a plain string, so that a request signed against a future version does not need a new library."
+      "reason": "Documented as a one-value list, \"2\". The library carries it as AdvancedCommerceInAppRequest.Version, a plain string that each version 2 request type sets for itself, so that a request signed against a future version does not need a new library."
+    },
+    {
+      "symbol": "advancedcommerceapi/versionV1",
+      "reason": "The same field in version 1 of the requests, documented as a one-value list, \"1\". The version 1 types leave it to the caller."
     },
     {
       "symbol": "environment.Xcode",
@@ -171,7 +185,7 @@
     },
     {
       "name": "APIError",
-      "reason": "The error codes themselves. Apple publishes them as a table on the Error Codes page rather than as a value list on a symbol page, so the check cannot compare them value by value."
+      "reason": "The error codes themselves. Apple gives each one a page of its own, so the check compares them by number instead of matching this enum to a symbol."
     },
     {
       "name": "VerificationStatus",
@@ -203,15 +217,15 @@
     },
     {
       "name": "AdvancedCommerceRequest",
-      "reason": "The base carrying requestInfo for the seven Advanced Commerce request types. Apple repeats requestInfo on each request instead."
+      "reason": "The base carrying requestInfo for every Advanced Commerce request type. Apple repeats requestInfo on each request instead."
     },
     {
       "name": "AdvancedCommerceInAppRequest",
-      "reason": "The base carrying operation and version for the four in-app request types, and requestInfo one level above that."
+      "reason": "The base carrying operation and version for the in-app request types, and requestInfo one level above that."
     },
     {
       "name": "AdvancedCommerceResponse",
-      "reason": "The base carrying signedRenewalInfo and signedTransactionInfo for the six Advanced Commerce response types."
+      "reason": "The base carrying signedRenewalInfo and signedTransactionInfo for every Advanced Commerce response type."
     },
     {
       "name": "AdvancedCommerceReason",

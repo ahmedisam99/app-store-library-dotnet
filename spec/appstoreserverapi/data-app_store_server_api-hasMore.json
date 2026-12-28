@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "A Boolean value indicating whether the App Store has more transaction data.",
+    "text": "A Boolean value indicating whether the App Store has more data to return.",
     "refs": []
   },
   "declaration": {
@@ -34,23 +34,24 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "This value is `true` if the App Store has more transactions for the customer. Call the endpoint again, including the `revision` or `paginationToken` query parameter, to get the next set of transactions.",
+          "text": "This value is `true` if more results are available. Call the endpoint again, including the `revision` or `paginationToken` query parameter, to get the next set of results.",
           "refs": [
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revision",
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/paginationToken"
           ]
         },
         {
-          "text": "If this value is `false`, there aren’t any additional transactions.",
+          "text": "If this value is `false`, there aren’t any additional results.",
           "refs": []
         },
         {
-          "text": "The `hasMore` value appears in responses to endpoints that provide paginated results, such as `NotificationHistoryResponse`, `HistoryResponse`, and `RefundHistoryResponse`.",
+          "text": "The `hasMore` value appears in responses to endpoints that provide paginated results, such as `NotificationHistoryResponse`, `HistoryResponse`, `RefundHistoryResponse`, and `GetGroupMembersResponse`.",
           "refs": [
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/hasMore",
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/NotificationHistoryResponse",
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/HistoryResponse",
-            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RefundHistoryResponse"
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RefundHistoryResponse",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse"
           ]
         }
       ],

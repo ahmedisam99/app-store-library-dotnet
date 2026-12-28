@@ -1,0 +1,139 @@
+{
+  "id": "doc:appstoreconnectapi/app-asset-library-videos",
+  "title": "App Asset Library videos",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/app-asset-library-videos",
+  "slug": "appstoreconnectapi/app-asset-library-videos",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Upload and manage video assets in an app’s asset library.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `appAssetLibraryVideos` resource represents a video asset in an app’s asset library that you can reuse across App Store surfaces through placements. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "A video asset moves through a series of states as it uploads and goes through review. For video requirements, see `https://developer.apple.com/help/app-store-connect/reference/app-preview-specifications`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/reference/app-preview-specifications"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Upload a new video asset.",
+          "refs": []
+        },
+        {
+          "text": "Read a video asset and its review and processing state.",
+          "refs": []
+        },
+        {
+          "text": "Update a video asset.",
+          "refs": []
+        },
+        {
+          "text": "Delete a video asset.",
+          "refs": []
+        },
+        {
+          "text": "List the placements that reuse a video asset.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Getting videos and reading information",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryVideos-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryVideos-_id_-placements",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryVideos-_id_-relationships-placements"
+      ]
+    },
+    {
+      "title": "Creating, modifying, and deleting videos",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryVideos",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appAssetLibraryVideos-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appAssetLibraryVideos-_id_"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryMediaType",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideo",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoUpdateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoPlacementsLinkagesResponse"
+      ]
+    },
+    {
+      "title": "Asset state attributes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoCommonAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoAwaitingUploadAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoUploadCompleteAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoReadyForReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoWaitingForReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoInReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoAcceptedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoApprovedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoRejectedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoFailedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoArchivedAttributes"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Managing image and video assets",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-images"
+      ]
+    }
+  ]
+}
