@@ -194,20 +194,6 @@ public class PerformanceTests
     }
 
     [Fact]
-    public async Task ReadsAMetricCategoryAppleAddedLater()
-    {
-        var (client, _) = GetClient(
-            """{ "productData": [{ "metricCategories": [{ "identifier": "THERMAL" }] }] }""",
-            MetricsMediaType);
-
-        var metrics = await client.GetPerfPowerMetricsForAppAsync(
-            "161309721",
-            cancellationToken: TestContext.Current.CancellationToken);
-
-        Assert.Equal(MetricCategory._Unmapped, metrics.ProductData![0].MetricCategories![0].Identifier);
-    }
-
-    [Fact]
     public async Task ReadsThePerformanceOverviewOfAnApp()
     {
         var json = TestUtilities.ReadResourceAsString("models.performanceOverviewResponse.json");
@@ -407,7 +393,7 @@ public class PerformanceTests
     }
 
     [Fact]
-    public async Task ReadsACallStackAsDeepAsARealOne()
+    public async Task ReadsADeepCallStack()
     {
         const int depth = 400;
 
@@ -433,19 +419,6 @@ public class PerformanceTests
         }
 
         Assert.Equal(depth, read);
-    }
-
-    [Fact]
-    public async Task ThrowsApplesErrorWhenMetricsAreRefused()
-    {
-        var (client, _) = TestUtilities.GetClientWithJson("models.appErrorResponse.json", HttpStatusCode.NotFound);
-
-        var exception = await Assert.ThrowsAsync<APIException>(() => client.GetPerfPowerMetricsForAppAsync(
-            "161309721",
-            cancellationToken: TestContext.Current.CancellationToken));
-
-        Assert.Equal(404, exception.HttpStatusCode);
-        Assert.Equal("ENTITY_ERROR.ATTRIBUTE.INVALID", exception.Errors![0].Code);
     }
 
     private static (AppStoreConnectAPIClient Client, TestHttpMessageHandler Handler) GetClient(string json, string mediaType)

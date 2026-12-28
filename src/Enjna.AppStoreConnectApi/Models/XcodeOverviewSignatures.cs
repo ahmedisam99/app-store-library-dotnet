@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The code behind the worst performance problems of an app.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/signatures"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/signatures-data.dictionary"/>
 public sealed class XcodeOverviewSignatures
 {
     /// <summary>

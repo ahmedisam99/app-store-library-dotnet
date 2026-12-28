@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The share of a metric's value that one metric subtype contributes.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodemetrics/productdata/metriccategories/metrics/datasets/points/percentagebreakdown"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodemetrics/productdata-data.dictionary/metriccategories-data.dictionary/metrics-data.dictionary/datasets-data.dictionary/points-data.dictionary/percentagebreakdown-data.dictionary"/>
 public sealed class XcodeMetricsProductDataMetricCategoriesMetricsDatasetsPointsPercentageBreakdown
 {
     /// <summary>

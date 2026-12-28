@@ -5,24 +5,24 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The device type and percentile that a set of metric values belongs to.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/categories/sections/datasets/filtercriteria"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/categories-data.dictionary/sections-data.dictionary/datasets-data.dictionary/filtercriteria-data.dictionary"/>
 public sealed class XcodeOverviewCategoriesSectionsDatasetsFilterCriteria
 {
     /// <summary>
-    /// The percentile of people the values describe, such as <c>percentile.fifty</c> for a typical
-    /// experience, or <c>percentile.ninety</c> for the highest or lowest values.
+    /// The percentile of people the values describe. Apple doesn't document its values here, and they
+    /// may differ from those in <see cref="XcodeMetrics"/>.
     /// </summary>
     [JsonPropertyName("percentile")]
     public string? Percentile { get; set; }
 
     /// <summary>
-    /// The device type, such as <c>all_iphones</c>.
+    /// The device type.
     /// </summary>
     [JsonPropertyName("device")]
     public string? Device { get; set; }
 
     /// <summary>
-    /// The name to show for the device type, such as <c>All iPhones</c>.
+    /// The name to show for the device type.
     /// </summary>
     [JsonPropertyName("deviceMarketingName")]
     public string? DeviceMarketingName { get; set; }

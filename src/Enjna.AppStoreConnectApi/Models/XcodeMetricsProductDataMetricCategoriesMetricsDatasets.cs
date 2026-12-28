@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The values of a metric for each version of the app, for one device type and percentile.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodemetrics/productdata/metriccategories/metrics/datasets"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodemetrics/productdata-data.dictionary/metriccategories-data.dictionary/metrics-data.dictionary/datasets-data.dictionary"/>
 public sealed class XcodeMetricsProductDataMetricCategoriesMetricsDatasets
 {
     /// <summary>

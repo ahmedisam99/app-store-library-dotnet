@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// One metric, such as the launch time, with its measurements.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodemetrics/productdata/metriccategories/metrics"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodemetrics/productdata-data.dictionary/metriccategories-data.dictionary/metrics-data.dictionary"/>
 public sealed class XcodeMetricsProductDataMetricCategoriesMetrics
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// One diagnostic log: the call stacks the system captured, and where it captured them.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticlogs/productdata/diagnosticlogs"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticlogs/productdata-data.dictionary/diagnosticlogs-data.dictionary"/>
 public sealed class DiagnosticLogsProductDataDiagnosticLogs
 {
     /// <summary>

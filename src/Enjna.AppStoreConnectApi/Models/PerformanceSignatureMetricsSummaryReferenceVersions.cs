@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The value of a metric for a performance signature in one version of an app.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/performancesignature/metricssummary/referenceversions"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/performancesignature/metricssummary-data.dictionary/referenceversions-data.dictionary"/>
 public sealed class PerformanceSignatureMetricsSummaryReferenceVersions
 {
     /// <summary>

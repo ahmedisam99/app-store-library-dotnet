@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The change in a metric for one device type and percentile.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/metricsinsight/populations"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/metricsinsight/populations-data.dictionary"/>
 public sealed class MetricsInsightPopulations
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The impact of a diagnostic signature in one version of an app.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticinsight/referenceversions"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticinsight/referenceversions-data.dictionary"/>
 public sealed class DiagnosticInsightReferenceVersions
 {
     /// <summary>

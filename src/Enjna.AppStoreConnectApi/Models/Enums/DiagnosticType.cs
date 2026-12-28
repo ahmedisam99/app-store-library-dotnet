@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The kind of problem a diagnostic signature describes.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticsignature/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticsignature/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<DiagnosticType>))]
 public enum DiagnosticType
 {

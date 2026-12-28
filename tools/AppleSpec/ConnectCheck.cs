@@ -498,7 +498,9 @@ public static class ConnectCheck
             return renamed + nested;
         }
 
-        return RenamedTypes.ContainsValue(root) ? null : char.ToUpperInvariant(root[0]) + root[1..] + nested;
+        root = char.ToUpperInvariant(root[0]) + root[1..];
+
+        return RenamedTypes.ContainsValue(root) ? null : root + nested;
     }
 
     private static string Since(string? at) => at is null ? "" : $" in {at}";

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// One metric in a performance overview, with its measurements.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/categories/sections"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/categories-data.dictionary/sections-data.dictionary"/>
 public sealed class XcodeOverviewCategoriesSections
 {
     /// <summary>

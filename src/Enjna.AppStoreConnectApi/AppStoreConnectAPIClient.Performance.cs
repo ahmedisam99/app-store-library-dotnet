@@ -37,7 +37,7 @@ public partial class AppStoreConnectAPIClient
     /// behind the worst hangs, launches, and disk writes.
     /// </summary>
     /// <param name="appId">The opaque resource ID of the app.</param>
-    /// <param name="query">Optional query parameters such as <c>filter[deviceType]</c>.</param>
+    /// <param name="query">Optional query parameters. Apple documents only <c>filter[deviceType]</c>.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>The performance overview.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>

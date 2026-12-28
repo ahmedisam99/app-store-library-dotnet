@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The app a performance overview describes.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/appmetadata"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/appmetadata-data.dictionary"/>
 public sealed class XcodeOverviewAppMetadata
 {
     /// <summary>

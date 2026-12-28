@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// A known problem that Apple recognized in the logs of a diagnostic signature.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticlogs/productdata/diagnosticinsights"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticlogs/productdata-data.dictionary/diagnosticinsights-data.dictionary"/>
 public sealed class DiagnosticLogsProductDataDiagnosticInsights
 {
     /// <summary>

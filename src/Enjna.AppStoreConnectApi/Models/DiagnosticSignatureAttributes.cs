@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Diagnostic Signatures resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticsignature/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/diagnosticsignature/attributes-data.dictionary"/>
 public sealed class DiagnosticSignatureAttributes
 {
     /// <summary>

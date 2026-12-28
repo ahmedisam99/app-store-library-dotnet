@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The value of a metric for one version of the app.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/categories/sections/datasets/points"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/xcodeoverview/categories-data.dictionary/sections-data.dictionary/datasets-data.dictionary/points-data.dictionary"/>
 public sealed class XcodeOverviewCategoriesSectionsDatasetsPoints
 {
     /// <summary>
@@ -21,15 +21,14 @@ public sealed class XcodeOverviewCategoriesSectionsDatasetsPoints
     public double? Value { get; set; }
 
     /// <summary>
-    /// The estimated margin of error. It is present only when there is enough data to report the
-    /// metric, but not enough for it to be accurate.
+    /// The estimated margin of error.
     /// </summary>
     [JsonPropertyName("errorMargin")]
     public double? ErrorMargin { get; set; }
 
     /// <summary>
-    /// How much each metric subtype contributes to the value. Apple documents a single object here
-    /// and describes several, so this library reads either.
+    /// How much each metric subtype contributes to the value. This library reads a single object or a
+    /// list, as it does for the same property of <see cref="XcodeMetrics"/>.
     /// </summary>
     [JsonPropertyName("percentageBreakdown")]
     [JsonConverter(typeof(JsonSingleOrArrayConverter<XcodeOverviewCategoriesSectionsDatasetsPointsPercentageBreakdown>))]
