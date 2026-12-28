@@ -1,0 +1,87 @@
+{
+  "data": {
+    "type": "subscriptionPrices",
+    "attributes": {
+      "startDate": "2027-03-01",
+      "planType": "UPFRONT",
+      "preserveCurrentPrice": false
+    },
+    "relationships": {
+      "subscription": {
+        "data": {
+          "type": "subscriptions",
+          "id": "6447497832"
+        }
+      },
+      "subscriptionPricePoint": {
+        "data": {
+          "type": "subscriptionPricePoints",
+          "id": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMjcifQ"
+        }
+      },
+      "additionalPriceTiers": {
+        "data": [
+          {
+            "type": "subscriptionPriceTiers",
+            "id": "${tier-2}"
+          },
+          {
+            "type": "subscriptionPriceTiers",
+            "id": "${tier-10}"
+          },
+          {
+            "type": "subscriptionPriceTiers",
+            "id": "${tier-50}"
+          }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "subscriptionPriceTiers",
+      "id": "${tier-2}",
+      "attributes": {
+        "minQuantity": 2
+      },
+      "relationships": {
+        "subscriptionPricePoint": {
+          "data": {
+            "type": "subscriptionPricePoints",
+            "id": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMTUifQ"
+          }
+        }
+      }
+    },
+    {
+      "type": "subscriptionPriceTiers",
+      "id": "${tier-10}",
+      "attributes": {
+        "minQuantity": 10
+      },
+      "relationships": {
+        "subscriptionPricePoint": {
+          "data": {
+            "type": "subscriptionPricePoints",
+            "id": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMDMifQ"
+          }
+        }
+      }
+    },
+    {
+      "type": "subscriptionPriceTiers",
+      "id": "${tier-50}",
+      "attributes": {
+        "minQuantity": 50
+      },
+      "relationships": {
+        "subscriptionPricePoint": {
+          "data": {
+            "type": "subscriptionPricePoints",
+            "id": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAwOTEifQ"
+          }
+        }
+      }
+    }
+  ]
+}

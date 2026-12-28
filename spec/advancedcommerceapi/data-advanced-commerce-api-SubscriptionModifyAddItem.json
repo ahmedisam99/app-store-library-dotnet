@@ -88,11 +88,26 @@
     {
       "in": null,
       "name": "offer",
-      "type": "Offer",
-      "typeId": "data:advanced-commerce-api:Offer",
+      "type": "OfferV1",
+      "typeId": "data:advanced-commerce-api:OfferV1",
       "required": false,
       "deprecated": false,
       "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "partners",
+      "type": "[Partner]",
+      "typeId": "data:advanced-commerce-api:Partner",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -149,8 +164,11 @@
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ModifyBundleItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyRemoveItem",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyPeriodChange"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyPeriodChange",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItemV1"
       ]
     }
   ]

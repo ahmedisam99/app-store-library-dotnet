@@ -1,0 +1,161 @@
+{
+  "id": "doc:appstoreconnectapi/retention-messages",
+  "title": "Retention messages",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/retention-messages",
+  "slug": "appstoreconnectapi/retention-messages",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Create and manage the messages people see when they start to cancel an auto-renewable subscription.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " A subscription has at most one retention message. Assigning a retention message to a subscription replaces the subscription’s existing retention message.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `retentionMessages` resource represents a message that gives people a reason to stay subscribed when they start to cancel an auto-renewable subscription. Each retention message belongs to an app, and you assign it to one or more of the app’s subscriptions. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "A retention message holds its content in versions that you submit to App Review. To write the message content, see `retention-message-versions` and `retention-message-localizations`. To present a discount alongside the message, see `retention-offers`. To choose which message people see in real time from your server, see `RetentionMessaging`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-versions",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-localizations",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-offers",
+            "doc://com.apple.documentation/documentation/RetentionMessaging"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n>  A subscription has at most one retention message. Assigning a retention message to a subscription replaces the subscription’s existing retention message.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read retention message information, including its versions and the subscriptions that use it.",
+          "refs": []
+        },
+        {
+          "text": "Create a retention message for an app.",
+          "refs": []
+        },
+        {
+          "text": "Assign a retention message to a subscription.",
+          "refs": []
+        },
+        {
+          "text": "Delete a retention message you no longer need.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Essentials",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/setting-up-retention-messaging"
+      ]
+    },
+    {
+      "title": "Getting retention messages",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessages-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessages-_id_-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessages-_id_-relationships-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessages-_id_-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessages-_id_-relationships-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_-retentionMessages",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_-relationships-retentionMessages"
+      ]
+    },
+    {
+      "title": "Managing retention messages",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-retentionMessages",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-retentionMessages-_id_"
+      ]
+    },
+    {
+      "title": "Assigning retention messages to subscriptions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_-retentionMessage",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_-relationships-retentionMessage",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-subscriptions-_id_-relationships-retentionMessage"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessage",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessagesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersionsResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersionsLinkagesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageSubscriptionsLinkagesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppRetentionMessagesLinkagesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionRetentionMessageLinkageRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionRetentionMessageLinkageResponse"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Managing retention messaging",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-offers"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "id": "data:advanced-commerce-api:RefundItem",
+  "title": "RefundItem",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/RefundItem",
+  "slug": "advancedcommerceapi/refunditem",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Information about the item to refund, such as its SKU, the type of refund, and whether to revoke entitlement.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object RefundItem",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "SKU",
+      "type": "SKU",
+      "typeId": "data:advanced-commerce-api:SKU",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "maximumLength",
+          "value": "128",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "refundAmount",
+      "type": "refundAmount",
+      "typeId": "data:advanced-commerce-api:refundAmount",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "refundReason",
+      "type": "refundReason",
+      "typeId": "data:advanced-commerce-api:refundReason",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "refundType",
+      "type": "string",
+      "typeId": null,
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "FULL",
+            "PRORATED",
+            "CUSTOM"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "revoke",
+      "type": "boolean",
+      "typeId": null,
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "For a subscription that a customer buys as a multiseat purchase, you can’t combine a `refundType` of `CUSTOM` with a `revoke` value of `true`; the request fails with `CustomRefundWithRevokeNotAllowedForMultiSeatSubscriptionError`. Use a `refundType` of `FULL` or `PRORATED` to revoke a multiseat subscription. To revoke only some of its unclaimed seats, call the `Revoke-Subscription` endpoint with a `revokeSeatQuantity` instead.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/CustomRefundWithRevokeNotAllowedForMultiSeatSubscriptionError",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Revoke-Subscription",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/revokeSeatQuantity"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Refund request from the server",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Request-Transaction-Refund",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundRequest",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundResponse",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundRequestV1"
+      ]
+    }
+  ]
+}

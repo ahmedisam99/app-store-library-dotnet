@@ -1,0 +1,108 @@
+{
+  "id": "data:app_store_server_api:InvalidLimitError",
+  "title": "InvalidLimitError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/InvalidLimitError",
+  "slug": "appstoreserverapi/invalidlimiterror",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the request limit is invalid.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object InvalidLimitError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "int64",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000004"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request limit."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A request returns this error if you call the `Get-Group-Members` endpoint with a `limit` query parameter that’s outside the supported range. The maximum value is `100`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/limit"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Group membership errors",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupNotFoundError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/InvalidGroupIdError"
+      ]
+    }
+  ]
+}

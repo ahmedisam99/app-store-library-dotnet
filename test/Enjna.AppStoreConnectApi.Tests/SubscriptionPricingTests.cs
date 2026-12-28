@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Text.Json;
@@ -500,5 +501,358 @@ public class SubscriptionPricingTests
 
         Assert.Equal(174, response.Meta!.Paging.Total);
         Assert.NotNull(response.Links.Next);
+    }
+
+    [Fact]
+    public async Task SendsThePlanTypeThatAdjustedEqualizationsRequire()
+    {
+        var (client, handler) = TestUtilities.GetClientWithJson("models.subscriptionAdjustedEqualizationsResponse.json");
+        var query = new AppStoreConnectQuery().Filter("territory", "CAN");
+
+        await client.ListAdjustedEqualizationsForSubscriptionPricePointAsync(
+            "price-point",
+            SubscriptionPlanType.Monthly,
+            query,
+            TestContext.Current.CancellationToken);
+
+        var url = Uri.UnescapeDataString(handler.CapturedRequest!.RequestUri!.ToString());
+        Assert.StartsWith("https://api.appstoreconnect.apple.com/v1/subscriptionPricePoints/price-point/adjustedEqualizations?", url);
+        Assert.Contains("filter[planType]=MONTHLY", url);
+        Assert.Contains("filter[territory]=CAN", url);
+        Assert.Equal(["filter[territory]"], query.ToQueryParameters().Keys);
+    }
+
+    [Fact]
+    public async Task RejectsAQueryThatSetsADifferentPlanType()
+    {
+        var (client, handler) = TestUtilities.GetClientWithJson("models.subscriptionAdjustedEqualizationsResponse.json");
+
+        await Assert.ThrowsAsync<ArgumentException>(() => client.ListAdjustedEqualizationsForSubscriptionPricePointAsync(
+            "price-point",
+            SubscriptionPlanType.Monthly,
+            new AppStoreConnectQuery().Filter("planType", "UPFRONT"),
+            TestContext.Current.CancellationToken));
+
+        Assert.Null(handler.CapturedRequest);
+    }
+
+    // The request bodies below are the ones in Apple's article on volume pricing.
+    [Fact]
+    public async Task CreatesAPriceWithItsTiers()
+    {
+        var (client, handler) = TestUtilities.GetClientWithJson("models.subscriptionPriceCreateResponse.json", HttpStatusCode.Created);
+
+        await client.CreateSubscriptionPriceAsync(
+            new SubscriptionPriceCreateRequest
+            {
+                Data = new SubscriptionPriceCreateRequestData
+                {
+                    Attributes = new SubscriptionPriceCreateRequestDataAttributes
+                    {
+                        StartDate = new DateOnly(2027, 3, 1),
+                        PlanType = SubscriptionPlanType.Upfront,
+                        PreserveCurrentPrice = false
+                    },
+                    Relationships = new SubscriptionPriceCreateRequestDataRelationships
+                    {
+                        Subscription = RelationshipDeclaration.To("subscriptions", "6447497832"),
+                        SubscriptionPricePoint = RelationshipDeclaration.To(
+                            "subscriptionPricePoints",
+                            "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMjcifQ"),
+                        AdditionalPriceTiers = RelationshipDeclarationList.To(
+                            "subscriptionPriceTiers",
+                            "${tier-2}",
+                            "${tier-10}",
+                            "${tier-50}")
+                    }
+                },
+                Included =
+                [
+                    new SubscriptionPriceTierInlineCreate
+                    {
+                        Id = "${tier-2}",
+                        Attributes = new SubscriptionPriceTierInlineCreateAttributes { MinQuantity = 2 },
+                        Relationships = new SubscriptionPriceTierInlineCreateRelationships
+                        {
+                            SubscriptionPricePoint = RelationshipDeclaration.To("subscriptionPricePoints", "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMTUifQ")
+                        }
+                    },
+                    new SubscriptionPriceTierInlineCreate
+                    {
+                        Id = "${tier-10}",
+                        Attributes = new SubscriptionPriceTierInlineCreateAttributes { MinQuantity = 10 },
+                        Relationships = new SubscriptionPriceTierInlineCreateRelationships
+                        {
+                            SubscriptionPricePoint = RelationshipDeclaration.To("subscriptionPricePoints", "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMDMifQ")
+                        }
+                    },
+                    new SubscriptionPriceTierInlineCreate
+                    {
+                        Id = "${tier-50}",
+                        Attributes = new SubscriptionPriceTierInlineCreateAttributes { MinQuantity = 50 },
+                        Relationships = new SubscriptionPriceTierInlineCreateRelationships
+                        {
+                            SubscriptionPricePoint = RelationshipDeclaration.To("subscriptionPricePoints", "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAwOTEifQ")
+                        }
+                    }
+                ]
+            },
+            TestContext.Current.CancellationToken);
+
+        TestUtilities.AssertJsonEquivalent(
+            TestUtilities.ReadResourceAsString("models.subscriptionPriceWithTiersCreateRequest.json"),
+            handler.CapturedRequestBody);
+    }
+
+    [Fact]
+    public async Task EqualizesTiersAcrossTerritories()
+    {
+        var (client, handler) = TestUtilities.GetClientWithJson(
+            "models.subscriptionPriceTierEqualizationResponse.json",
+            HttpStatusCode.Created);
+
+        var response = await client.CreateSubscriptionPriceTierEqualizationAsync(
+            new SubscriptionPriceTierEqualizationCreateRequest
+            {
+                Data = new SubscriptionPriceTierEqualizationCreateRequestData
+                {
+                    Attributes = new SubscriptionPriceTierEqualizationCreateRequestDataAttributes
+                    {
+                        AdditionalPriceTiers =
+                        [
+                            new ProposedSubscriptionPriceTier { MinQuantity = 2, SubscriptionPricePointId = "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMTUifQ" },
+                            new ProposedSubscriptionPriceTier { MinQuantity = 10, SubscriptionPricePointId = "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMDMifQ" },
+                            new ProposedSubscriptionPriceTier { MinQuantity = 50, SubscriptionPricePointId = "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAwOTEifQ" }
+                        ]
+                    },
+                    Relationships = new SubscriptionPriceTierEqualizationCreateRequestDataRelationships
+                    {
+                        Subscription = RelationshipDeclaration.To("subscriptions", "6447497832"),
+                        BasePricePoint = RelationshipDeclaration.To(
+                            "subscriptionPricePoints",
+                            "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMjcifQ")
+                    }
+                }
+            },
+            new AppStoreConnectQuery().Include("priceTierPricePoints"),
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal(
+            "https://api.appstoreconnect.apple.com/v1/subscriptionPriceTierEqualizations?include=priceTierPricePoints",
+            handler.CapturedRequest.RequestUri!.ToString());
+        TestUtilities.AssertJsonEquivalent(
+            TestUtilities.ReadResourceAsString("models.subscriptionPriceTierEqualizationCreateRequest.json"),
+            handler.CapturedRequestBody);
+
+        var canada = Assert.Single(response.Data.Attributes!.EqualizedPrices!);
+        Assert.Equal("CAN", canada.TerritoryId);
+        Assert.Equal("eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJDQU4iLCJwIjoiMTAxNDIifQ", canada.BasePricePointId);
+        Assert.Equal([2, 10, 50], canada.AdditionalPriceTiers!.Select(tier => tier.MinQuantity));
+        Assert.All(canada.AdditionalPriceTiers!, tier => Assert.StartsWith("price-point-", tier.SubscriptionPricePointId));
+        Assert.True(response.TryGetIncluded<SubscriptionPricePoint>("subscriptionPricePoints", canada.BasePricePointId!, out var pricePoint));
+        Assert.Equal("12.99", pricePoint.Attributes!.CustomerPrice);
+    }
+
+    [Fact]
+    public async Task PreviewsAPriceChange()
+    {
+        var (client, handler) = TestUtilities.GetClientWithBody(
+            """
+            {"data":{"type":"subscriptionPriceChangePreviews","id":"1","attributes":{"changeResults":[
+            {"territoryId":"CAN","changeType":"INCREASE_PRESERVABLE"},{"territoryId":"USA","changeType":"DECREASE_NOT_PRESERVABLE"},
+            {"territoryId":"DEU","changeType":"MIXED_NOT_PRESERVABLE"},{"territoryId":"JPN","changeType":"NO_CHANGE"}]}}}
+            """,
+            HttpStatusCode.Created);
+
+        var expected = JsonDocument.Parse(TestUtilities.ReadResourceAsString("models.subscriptionPriceChangePreviewCreateRequest.json"));
+        var tierIds = expected.RootElement.GetProperty("data").GetProperty("attributes").GetProperty("proposedChanges")[0]
+            .GetProperty("additionalPriceTiers").EnumerateArray()
+            .Select(tier => tier.GetProperty("subscriptionPricePointId").GetString()!)
+            .ToArray();
+
+        var response = await client.CreateSubscriptionPriceChangePreviewAsync(
+            new SubscriptionPriceChangePreviewCreateRequest
+            {
+                Data = new SubscriptionPriceChangePreviewCreateRequestData
+                {
+                    Attributes = new SubscriptionPriceChangePreviewCreateRequestDataAttributes
+                    {
+                        ProposedChanges =
+                        [
+                            new SubscriptionPriceChangePreviewCreateRequestDataAttributesProposedChanges
+                            {
+                                TerritoryId = "CAN",
+                                StartDate = new DateOnly(2027, 3, 1),
+                                BasePricePointId = "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJDQU4iLCJwIjoiMTAxNDIifQ",
+                                AdditionalPriceTiers =
+                                [
+                                    new ProposedSubscriptionPriceTier { MinQuantity = 2, SubscriptionPricePointId = tierIds[0] },
+                                    new ProposedSubscriptionPriceTier { MinQuantity = 10, SubscriptionPricePointId = tierIds[1] },
+                                    new ProposedSubscriptionPriceTier { MinQuantity = 50, SubscriptionPricePointId = tierIds[2] }
+                                ]
+                            }
+                        ]
+                    },
+                    Relationships = new SubscriptionPriceChangePreviewCreateRequestDataRelationships
+                    {
+                        Subscription = RelationshipDeclaration.To("subscriptions", "6447497832")
+                    }
+                }
+            },
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal(
+            "https://api.appstoreconnect.apple.com/v1/subscriptionPriceChangePreviews",
+            handler.CapturedRequest.RequestUri!.ToString());
+        TestUtilities.AssertJsonEquivalent(expected.RootElement.GetRawText(), handler.CapturedRequestBody);
+
+        Assert.Equal(["CAN", "USA", "DEU", "JPN"], response.Data.Attributes!.ChangeResults!.Select(result => result.TerritoryId));
+        Assert.Equal(
+            [
+                SubscriptionPriceChangeType.IncreasePreservable,
+                SubscriptionPriceChangeType.DecreaseNotPreservable,
+                SubscriptionPriceChangeType.MixedNotPreservable,
+                SubscriptionPriceChangeType.NoChange
+            ],
+            response.Data.Attributes.ChangeResults!.Select(result => result.ChangeType!.Value));
+    }
+
+    [Fact]
+    public async Task ListsTheTiersOfASubscription()
+    {
+        var (client, handler) = TestUtilities.GetClientWithJson("models.subscriptionPriceTiersResponse.json");
+
+        var response = await client.ListSubscriptionPriceTiersAsync(
+            "6447497832",
+            new AppStoreConnectQuery().Filter("territory", "USA").Include("subscriptionPricePoint"),
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
+        var url = Uri.UnescapeDataString(handler.CapturedRequest.RequestUri!.ToString());
+        Assert.StartsWith("https://api.appstoreconnect.apple.com/v1/subscriptionPriceTiers?", url);
+        Assert.Contains("filter[subscription]=6447497832", url);
+        Assert.Contains("filter[territory]=USA", url);
+        Assert.Contains("include=subscriptionPricePoint", url);
+
+        var tier = Assert.Single(response.Data);
+        Assert.Equal(2, tier.Attributes!.MinQuantity);
+        Assert.Equal("eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMTUifQ", tier.Relationships!["subscriptionPricePoint"].ToOne()!.Id);
+    }
+
+    [Fact]
+    public async Task ListsTheTiersOfOnePrice()
+    {
+        var body = TestUtilities.ReadResourceAsString("models.subscriptionPriceTiersResponse.json");
+        var handler = new TestHttpMessageHandler().EnqueueJson(body).EnqueueJson(body);
+        var client = TestUtilities.CreateClient(handler);
+
+        await client.ListAdditionalPriceTiersForSubscriptionPriceAsync("price-1", cancellationToken: TestContext.Current.CancellationToken);
+        var ids = await client.ListAdditionalPriceTierIdsForSubscriptionPriceAsync(
+            "price-1",
+            cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(
+            [
+                "https://api.appstoreconnect.apple.com/v1/subscriptionPrices/price-1/additionalPriceTiers",
+                "https://api.appstoreconnect.apple.com/v1/subscriptionPrices/price-1/relationships/additionalPriceTiers"
+            ],
+            handler.CapturedRequests.Select(request => request.RequestUri!.ToString()));
+        Assert.All(handler.CapturedRequests, request => Assert.Equal(HttpMethod.Get, request.Method));
+        Assert.Equal("subscriptionPriceTiers", Assert.Single(ids.Data).Type);
+    }
+
+    // A tier has to serialize by its own type in the update request's mixed array too.
+    [Fact]
+    public async Task UpdatesASubscriptionWithTiersAndMultiSeatSettings()
+    {
+        var (client, handler) = TestUtilities.GetClientWithJson("models.subscriptionResponse.json");
+
+        await client.UpdateSubscriptionAsync(
+            "6446671421",
+            new SubscriptionUpdateRequest
+            {
+                Data = new SubscriptionUpdateRequestData
+                {
+                    Id = "6446671421",
+                    Attributes = new SubscriptionUpdateRequestDataAttributes
+                    {
+                        MarketSettings = [SubscriptionMarket.AppStore, SubscriptionMarket.AppleBusiness, SubscriptionMarket.AppleSchool],
+                        MultiSeatStatus = SubscriptionMultiSeatStatus.Enabled
+                    },
+                    Relationships = new SubscriptionUpdateRequestDataRelationships
+                    {
+                        RetentionMessage = RelationshipDeclaration.To("retentionMessages", "9137205548"),
+                        RetentionMessageOffers = RelationshipDeclarationList.To("retentionOffers", "7710428835")
+                    }
+                },
+                Included =
+                [
+                    new SubscriptionPriceInlineCreate
+                    {
+                        Id = "${price}",
+                        Relationships = new SubscriptionPriceInlineCreateRelationships
+                        {
+                            AdditionalPriceTiers = RelationshipDeclarationList.To("subscriptionPriceTiers", "${tier-2}")
+                        }
+                    },
+                    new SubscriptionPriceTierInlineCreate
+                    {
+                        Id = "${tier-2}",
+                        Attributes = new SubscriptionPriceTierInlineCreateAttributes { MinQuantity = 2 },
+                        Relationships = new SubscriptionPriceTierInlineCreateRelationships
+                        {
+                            SubscriptionPricePoint = RelationshipDeclaration.To("subscriptionPricePoints", "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMTUifQ")
+                        }
+                    }
+                ]
+            },
+            TestContext.Current.CancellationToken);
+
+        TestUtilities.AssertJsonEquivalent(
+            """
+            {
+              "data": {
+                "type": "subscriptions",
+                "id": "6446671421",
+                "attributes": { "marketSettings": ["APP_STORE", "APPLE_BUSINESS", "APPLE_SCHOOL"], "multiSeatStatus": "ENABLED" },
+                "relationships": {
+                  "retentionMessage": { "data": { "type": "retentionMessages", "id": "9137205548" } },
+                  "retentionMessageOffers": { "data": [{ "type": "retentionOffers", "id": "7710428835" }] }
+                }
+              },
+              "included": [
+                {
+                  "type": "subscriptionPrices",
+                  "id": "${price}",
+                  "relationships": { "additionalPriceTiers": { "data": [{ "type": "subscriptionPriceTiers", "id": "${tier-2}" }] } }
+                },
+                {
+                  "type": "subscriptionPriceTiers",
+                  "id": "${tier-2}",
+                  "attributes": { "minQuantity": 2 },
+                  "relationships": {
+                    "subscriptionPricePoint": {
+                      "data": { "type": "subscriptionPricePoints", "id": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMTUifQ" }
+                    }
+                  }
+                }
+              ]
+            }
+            """,
+            handler.CapturedRequestBody);
+    }
+
+    [Fact]
+    public async Task DecodesMultiSeatSettings()
+    {
+        var (client, _) = TestUtilities.GetClientWithBody(
+            """{"data":{"type":"subscriptions","id":"1","attributes":{"multiSeatStatus":"DISABLED","marketSettings":["APP_STORE","SOMETHING_NEW"]}}}""");
+
+        var response = await client.GetSubscriptionAsync("1", cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(SubscriptionMultiSeatStatus.Disabled, response.Data.Attributes!.MultiSeatStatus);
+        Assert.Equal([SubscriptionMarket.AppStore, SubscriptionMarket._Unmapped], response.Data.Attributes.MarketSettings!);
     }
 }

@@ -84,7 +84,18 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": "All message text must be a UTF-8-encoded string that contains only allowed Unicode characters. If a text field contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+        "refs": [
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+        ]
+      }
+    }
+  ],
   "tables": [],
   "article": [
     {
@@ -96,10 +107,17 @@
           "refs": []
         },
         {
-          "text": "Provide an array of `BulletPoint` objects in the `UploadMessageRequestBody`  when you call `Upload-Message`.",
+          "text": "Provide an array of `BulletPoint` objects in the `UploadMessageRequestBody` when you call `Upload-Message`.",
           "refs": [
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/UploadMessageRequestBody",
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n> All message text must be a UTF-8-encoded string that contains only allowed Unicode characters. If a text field contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
           ]
         }
       ],

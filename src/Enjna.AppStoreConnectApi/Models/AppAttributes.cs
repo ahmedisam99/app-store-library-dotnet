@@ -82,4 +82,10 @@ public sealed class AppAttributes
     /// </summary>
     [JsonPropertyName("streamlinedPurchasingEnabled")]
     public bool? StreamlinedPurchasingEnabled { get; set; }
+
+    /// <summary>
+    /// Who hosts the seat invitations for the multiseat purchases customers make in the app.
+    /// </summary>
+    [JsonPropertyName("groupPurchaseInvitationMode")]
+    public GroupPurchaseInvitationMode? GroupPurchaseInvitationMode { get; set; }
 }

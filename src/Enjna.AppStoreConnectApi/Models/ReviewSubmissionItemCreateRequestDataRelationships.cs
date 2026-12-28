@@ -108,4 +108,22 @@ public sealed class ReviewSubmissionItemCreateRequestDataRelationships
     /// </summary>
     [JsonPropertyName("subscriptionGroupVersion")]
     public RelationshipDeclaration? SubscriptionGroupVersion { get; set; }
+
+    /// <summary>
+    /// The retention message version to review, of type <c>retentionMessageVersions</c>.
+    /// </summary>
+    [JsonPropertyName("retentionMessageVersion")]
+    public RelationshipDeclaration? RetentionMessageVersion { get; set; }
+
+    /// <summary>
+    /// The asset library image to review, of type <c>appAssetLibraryImages</c>.
+    /// </summary>
+    [JsonPropertyName("appAssetLibraryImage")]
+    public RelationshipDeclaration? AppAssetLibraryImage { get; set; }
+
+    /// <summary>
+    /// The asset library video to review, of type <c>appAssetLibraryVideos</c>.
+    /// </summary>
+    [JsonPropertyName("appAssetLibraryVideo")]
+    public RelationshipDeclaration? AppAssetLibraryVideo { get; set; }
 }

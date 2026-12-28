@@ -127,4 +127,11 @@ public sealed class AppTransaction
     /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/originalplatform-4mogz"/>
     [JsonPropertyName("originalPlatform")]
     public PurchasePlatform? OriginalPlatform { get; set; }
+
+    /// <summary>
+    /// The store the customer obtained the app from.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/storetype"/>
+    [JsonPropertyName("storeType")]
+    public StoreType? StoreType { get; set; }
 }

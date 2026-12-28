@@ -1,0 +1,90 @@
+{
+  "id": "data:app_store_server_api:ClaimSeatResponse",
+  "title": "ClaimSeatResponse",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/ClaimSeatResponse",
+  "slug": "appstoreserverapi/claimseatresponse",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A response that contains the identifier of a seat claim.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object ClaimSeatResponse",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "seatClaimId",
+      "type": "seatClaimId",
+      "typeId": "data:app_store_server_api:seatClaimId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The identifier of the seat claim that the request created.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This response contains the `seatClaimId` of the claim you make by calling the `Claim-Seat` endpoint. This identifier belongs to a claim, not to a seat in the subscription. Every claim generates a new `seatClaimId`, even when you reassign a seat to another member.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatResponse/seatClaimId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat"
+          ]
+        },
+        {
+          "text": "Store the `seatClaimId` with your record of the member who occupies the seat. Use it to call the `Unclaim-Seat` and `Associate-Seat` endpoints.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatResponse/seatClaimId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatRequest",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AssociateSeatRequest"
+      ]
+    }
+  ]
+}

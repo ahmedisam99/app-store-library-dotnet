@@ -1,0 +1,105 @@
+{
+  "id": "data:store_s2s:advancedCommerceSeatPriceTier",
+  "title": "advancedCommerceSeatPriceTier",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/advancedCommerceSeatPriceTier",
+  "slug": "appstoreservernotifications/advancedcommerceseatpricetier",
+  "introducedAt": "2.25",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A price tier that your app provides for the seats of an Advanced Commerce subscription item.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object advancedCommerceSeatPriceTier",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "maximumSeatQuantity",
+      "type": "advancedCommerceMaximumSeatQuantity",
+      "typeId": "data:store_s2s:advancedCommerceMaximumSeatQuantity",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "2.25.0",
+      "attributes": [
+        {
+          "kind": "minimum",
+          "value": "1",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The number of seats in the tier. This field is absent for the last tier, which has no upper limit.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "price",
+      "type": "advancedCommerceTierPrice",
+      "typeId": "data:store_s2s:advancedCommerceTierPrice",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "2.25.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The price per seat, in milliunits of the currency, for the tier.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `advancedCommerceSeatPriceTiers` array contains these tiers.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceSeatPriceTiers"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Objects",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceDescriptors",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceOffer",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartner",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceRefund",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceRenewalInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceRenewalItem",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceTransactionInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceTransactionItem",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceBundleItem"
+      ]
+    }
+  ]
+}

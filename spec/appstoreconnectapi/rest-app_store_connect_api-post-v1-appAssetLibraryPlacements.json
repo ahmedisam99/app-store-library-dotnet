@@ -1,0 +1,152 @@
+{
+  "id": "rest:app_store_connect_api:post:v1-appAssetLibraryPlacements",
+  "title": "Create an app asset library placement",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryPlacements",
+  "slug": "appstoreconnectapi/post-v1-appassetlibraryplacements",
+  "introducedAt": "4.5",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Create an app asset library placement.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "POST",
+      "baseUrl": "https://api.appstoreconnect.apple.com/",
+      "path": "v1/appAssetLibraryPlacements",
+      "parameters": []
+    }
+  ],
+  "parameters": null,
+  "requestBody": {
+    "mimeType": "application/json",
+    "type": "AppAssetLibraryPlacementCreateRequest",
+    "typeId": "data:app_store_connect_api:AppAssetLibraryPlacementCreateRequest",
+    "abstract": {
+      "text": "The request body you use to create an app asset library placement.",
+      "refs": []
+    }
+  },
+  "responses": [
+    {
+      "status": 201,
+      "reason": "Created",
+      "mimeType": "application/json",
+      "type": "AppAssetLibraryPlacementResponse",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryPlacementResponse",
+      "abstract": {
+        "text": "The request completed successfully.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "An error occurred with your request.",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "Request not authorized.",
+        "refs": []
+      }
+    },
+    {
+      "status": 409,
+      "reason": "Conflict",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "The provided resource data is not valid.",
+        "refs": []
+      }
+    },
+    {
+      "status": 422,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Example Request and Response",
+      "paragraphs": [
+        {
+          "text": "**Request**\n\n```\nPOST https://api.appstoreconnect.apple.com/v1/appAssetLibraryPlacements\n\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryPlacements\",\n    \"attributes\": {\n      \"placementType\": \"APP_SCREENSHOT\",\n      \"placementGroup\": \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\"\n    },\n    \"relationships\": {\n      \"image\": {\n        \"data\": {\n          \"type\": \"appAssetLibraryImages\",\n          \"id\": \"f4000005-e036-8f0b-8018-d259974bee61\"\n        }\n      },\n      \"appStoreVersionLocalization\": {\n        \"data\": {\n          \"type\": \"appStoreVersionLocalizations\",\n          \"id\": \"b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1\"\n        }\n      }\n    }\n  }\n}\n```\n\n**Response**\n\n```json\n{\n  \"data\" : {\n    \"type\" : \"appAssetLibraryPlacements\",\n    \"id\" : \"2e000005-e036-8f0b-8f25-6dbc2baa784a\",\n    \"attributes\" : {\n      \"mediaType\" : \"IMAGE\",\n      \"placementType\" : \"APP_SCREENSHOT\",\n      \"placementGroup\" : \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\",\n      \"createdDate\" : \"2026-08-11T22:45:27Z\",\n      \"lastModifiedDate\" : \"2026-08-11T22:45:27Z\",\n      \"state\" : \"PARENT_PREPARE_FOR_SUBMISSION\",\n      \"stateDetails\" : null\n    },\n    \"relationships\" : {\n      \"image\" : {\n        \"data\" : {\n          \"type\" : \"appAssetLibraryImages\",\n          \"id\" : \"f4000005-e036-8f0b-8018-d259974bee61\"\n        }\n      }\n    },\n    \"links\" : {\n      \"self\" : \"https://api.appstoreconnect.apple.com/v1/appAssetLibraryPlacements/2e000005-e036-8f0b-8f25-6dbc2baa784a\"\n    }\n  },\n  \"links\" : {\n    \"self\" : \"https://api.appstoreconnect.apple.com/v1/appAssetLibraryPlacements\"\n  }\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Managing placements",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appAssetLibraryPlacements-_id_"
+      ]
+    }
+  ]
+}

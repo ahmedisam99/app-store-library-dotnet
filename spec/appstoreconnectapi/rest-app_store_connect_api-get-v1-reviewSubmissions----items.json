@@ -65,6 +65,8 @@
             "appStoreVersionExperiment",
             "appStoreVersionExperimentV2",
             "appEvent",
+            "appAssetLibraryImage",
+            "appAssetLibraryVideo",
             "backgroundAssetVersion",
             "gameCenterAchievementVersion",
             "gameCenterActivityVersion",
@@ -73,7 +75,8 @@
             "gameCenterLeaderboardVersion",
             "inAppPurchaseVersion",
             "subscriptionVersion",
-            "subscriptionGroupVersion"
+            "subscriptionGroupVersion",
+            "retentionMessageVersion"
           ]
         }
       ],
@@ -262,6 +265,8 @@
             "appStoreVersionExperiment",
             "appStoreVersionExperimentV2",
             "appEvent",
+            "appAssetLibraryImage",
+            "appAssetLibraryVideo",
             "backgroundAssetVersion",
             "gameCenterAchievementVersion",
             "gameCenterActivityVersion",
@@ -270,7 +275,78 @@
             "gameCenterLeaderboardVersion",
             "inAppPurchaseVersion",
             "subscriptionVersion",
-            "subscriptionGroupVersion"
+            "subscriptionGroupVersion",
+            "retentionMessageVersion"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "fields[appAssetLibraryImages]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "category",
+            "createdDate",
+            "lastModifiedDate",
+            "fileName",
+            "fileSize",
+            "imageAsset",
+            "referenceName",
+            "specId",
+            "state",
+            "stateDetails",
+            "uploadOperations",
+            "placements"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "fields[appAssetLibraryVideos]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "category",
+            "createdDate",
+            "lastModifiedDate",
+            "fileName",
+            "fileSize",
+            "previewFrameImage",
+            "previewFrameTimeCode",
+            "referenceName",
+            "specId",
+            "state",
+            "stateDetails",
+            "uploadOperations",
+            "videoAsset",
+            "placements"
           ]
         }
       ],
@@ -469,6 +545,32 @@
             "image",
             "images",
             "localizations"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "fields[retentionMessageVersions]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "state",
+            "retentionMessage",
+            "localizations",
+            "placement"
           ]
         }
       ],

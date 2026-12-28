@@ -24,21 +24,6 @@
   "properties": [
     {
       "in": null,
-      "name": "accessibilityUrl",
-      "type": "uri",
-      "typeId": null,
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
       "name": "bundleId",
       "type": "string",
       "typeId": null,
@@ -80,21 +65,6 @@
       "in": null,
       "name": "primaryLocale",
       "type": "string",
-      "typeId": null,
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
-      "name": "streamlinedPurchasingEnabled",
-      "type": "boolean",
       "typeId": null,
       "required": false,
       "deprecated": false,
@@ -156,6 +126,60 @@
       "name": "subscriptionStatusUrlVersionForSandbox",
       "type": "SubscriptionStatusUrlVersion",
       "typeId": "data:app_store_connect_api:SubscriptionStatusUrlVersion",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "groupPurchaseInvitationMode",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "APPLE_HOSTED",
+            "DEVELOPER_HOSTED"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Who hosts the seat invitations for multiseat subscription purchases that customers make in your app on the App Store. Use APPLE_HOSTED for Apple to send invitations and manage how members accept them, or DEVELOPER_HOSTED for your app to host its own invitation and seat acceptance flow. The default is APPLE_HOSTED.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "accessibilityUrl",
+      "type": "uri",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "streamlinedPurchasingEnabled",
+      "type": "boolean",
+      "typeId": null,
       "required": false,
       "deprecated": false,
       "introducedVersion": null,

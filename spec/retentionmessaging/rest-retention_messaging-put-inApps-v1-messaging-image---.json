@@ -178,6 +178,13 @@
     {
       "style": "note",
       "prose": {
+        "text": "This endpoint doesn’t share universal asset images with your Asset Library in App Store Connect.",
+        "refs": []
+      }
+    },
+    {
+      "style": "note",
+      "prose": {
         "text": "This endpoint isn’t idempotent. If you attempt to upload an image and reuse a previously configured `imageIdentifier`, the endpoint returns the `ImageAlreadyExistsError` response.",
         "refs": [
           "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/ImageAlreadyExistsError"
@@ -210,7 +217,7 @@
           ]
         },
         {
-          "text": "Use full-size images for a message, or the smaller bullet point-size images to use as bullet points.",
+          "text": "Use full-size or universal asset images for a message, or the smaller bullet point-size images to use as bullet points.",
           "refs": []
         }
       ],
@@ -239,6 +246,28 @@
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/UploadMessageImage"
           ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Upload universal asset images",
+      "paragraphs": [
+        {
+          "text": "Universal asset images are 5244 x 2950 pixels.",
+          "refs": []
+        },
+        {
+          "text": "Similar to full-size images, you can add alternative text for universal asset images when you call `Upload-Message` and associate an image with a message using `UploadMessageImage`.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/UploadMessageImage"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n> This endpoint doesn’t share universal asset images with your Asset Library in App Store Connect.",
+          "refs": []
         }
       ],
       "listItems": []

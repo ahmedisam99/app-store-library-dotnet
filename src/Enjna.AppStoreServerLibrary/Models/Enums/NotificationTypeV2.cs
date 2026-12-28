@@ -17,12 +17,14 @@ public enum NotificationTypeV2
 
     /// <summary>
     /// A notification type that, along with its <see cref="Subtype"/>, indicates that the customer subscribed to an auto-renewable subscription.
-    /// If the subtype is <see cref="Subtype.Resubscribe"/>, the customer resubscribed or received access through Family Sharing to the same
-    /// subscription or to another subscription within the same subscription group. If the subtype is <see cref="Subtype.InitialBuy"/>, the customer
-    /// either purchased or received access through Family Sharing to the subscription for the first time. To determine whether the customer
-    /// redeemed an offer, check the
+    /// If the subtype is <see cref="Subtype.Resubscribe"/>, the customer resubscribed, or received access to the same subscription or to
+    /// another one in the same subscription group. If the subtype is <see cref="Subtype.InitialBuy"/>, the customer purchased or received
+    /// access to the subscription for the first time. Access can come through Family Sharing, an organization, or a group. If the subtype is
+    /// <see cref="Subtype.BundlePlanChange"/>, the subscription joined a bundle, or continues by itself after the customer left the bundle.
+    /// To determine whether the customer redeemed an offer, check the
     /// <see href="https://developer.apple.com/documentation/appstoreservernotifications/offertype">offerType</see> in the decoded payload,
     /// <see cref="JWSTransactionDecodedPayload"/>.
+    /// <para>When a customer purchases a bundle, the App Store sends this notification for each subscription in it.</para>
     /// <para>For notifications about other product type purchases, see the <see cref="OneTimeCharge"/> notification type.</para>
     /// </summary>
     [EnumMember(Value = "SUBSCRIBED")]
@@ -35,6 +37,9 @@ public enum NotificationTypeV2
     /// is <see cref="Subtype.Downgrade"/>, the customer downgraded their subscription. Downgrades take effect at the next renewal date and don't
     /// affect the currently active plan.
     /// <para>If the subtype is empty, the customer changed their renewal preference back to the current subscription, effectively canceling a downgrade.</para>
+    /// <para>For a multiseat purchase, the subtype can also be <see cref="Subtype.IncreaseQuantity"/>, when the purchaser added seats, which takes
+    /// effect immediately, or <see cref="Subtype.DecreaseQuantity"/>, when they reduced the seats or undid a reduction, which takes effect at the
+    /// next renewal date.</para>
     /// <para>For more information on subscription levels, see
     /// <see href="https://developer.apple.com/app-store/subscriptions/#ranking">Ranking subscriptions within the group</see>.</para>
     /// </summary>
@@ -45,7 +50,8 @@ public enum NotificationTypeV2
     /// A notification type that, along with its <see cref="Subtype"/>, indicates that the customer made a change to the subscription renewal status.
     /// If the subtype is <see cref="Subtype.AutoRenewEnabled"/>, the customer reenabled subscription auto-renewal. If the subtype is
     /// <see cref="Subtype.AutoRenewDisabled"/>, the customer turned off subscription auto-renewal, or the App Store turned off subscription
-    /// auto-renewal after the customer requested a refund.
+    /// auto-renewal after the customer requested a refund. If the subtype is <see cref="Subtype.BundlePlanChange"/>, the subscription is
+    /// scheduled to leave a bundle at the next renewal.
     /// </summary>
     [EnumMember(Value = "DID_CHANGE_RENEWAL_STATUS")]
     DidChangeRenewalStatus,
@@ -81,7 +87,8 @@ public enum NotificationTypeV2
     /// <see cref="Subtype.BillingRetry"/>, the subscription expired because the billing retry period ended without a successful billing
     /// transaction. If the subtype is <see cref="Subtype.PriceIncrease"/>, the subscription expired because the customer didn't consent to a
     /// price increase that requires customer consent. If the subtype is <see cref="Subtype.ProductNotForSale"/>, the subscription expired because
-    /// the product wasn't available for purchase at the time the subscription attempted to renew.
+    /// the product wasn't available for purchase at the time the subscription attempted to renew. If the subtype is
+    /// <see cref="Subtype.BundlePlanChange"/>, the subscription left a bundle and a standalone one begins.
     /// <para>A notification without a subtype indicates that the subscription expired for some other reason.</para>
     /// </summary>
     [EnumMember(Value = "EXPIRED")]
@@ -134,6 +141,9 @@ public enum NotificationTypeV2
     /// transaction and product. The
     /// <see href="https://developer.apple.com/documentation/appstoreservernotifications/revocationreason">revocationReason</see> contains
     /// the reason.</para>
+    /// <para>If the subtype is <see cref="Subtype.Seats"/>, the App Store refunded only some seats of a multiseat purchase, and the transaction
+    /// remains valid for the others. It has a revocation date only when every seat is revoked. If the subtype is
+    /// <see cref="Subtype.BundlePlanChange"/>, the customer upgraded the subscription into a bundle.</para>
     /// <para>To request a list of all refunded transactions for a customer, see
     /// <see href="https://developer.apple.com/documentation/AppStoreServerAPI/Get-Refund-History">Get Refund History</see> in the
     /// <see href="https://developer.apple.com/documentation/AppStoreServerAPI">App Store Server API</see>.</para>
@@ -148,8 +158,8 @@ public enum NotificationTypeV2
     RefundDeclined,
 
     /// <summary>
-    /// A notification type that indicates that the customer initiated a refund request for a consumable In-App Purchase or auto-renewable
-    /// subscription, and the App Store is requesting that you provide consumption data. For more information, see
+    /// A notification type that indicates that the customer initiated a refund request for any product type, and the App Store is
+    /// requesting that you provide consumption data. For more information, see
     /// <see href="https://developer.apple.com/documentation/AppStoreServerAPI/Send-Consumption-Information">Send Consumption Information</see>.
     /// </summary>
     [EnumMember(Value = "CONSUMPTION_REQUEST")]
@@ -164,11 +174,14 @@ public enum NotificationTypeV2
     RenewalExtended,
 
     /// <summary>
-    /// A notification type that indicates that an In-App Purchase the customer was entitled to through Family Sharing is no longer available
-    /// through sharing. The App Store sends this notification when a purchaser disables Family Sharing for their purchase, the purchaser
+    /// A notification type that indicates that an In-App Purchase the customer was entitled to through Family Sharing, or through an
+    /// organization or group, is no longer available. The App Store sends this notification when a purchaser disables Family Sharing for their purchase, the purchaser
     /// (or family member) leaves the family group, or the purchaser receives a refund. Your app also receives a
     /// paymentQueue(_:didRevokeEntitlementsForProductIdentifiers:) call. Family Sharing applies to non-consumable In-App Purchases and
     /// auto-renewable subscriptions. For more information about Family Sharing, see Supporting Family Sharing in your app.
+    /// <para>The App Store also sends it when a customer loses access to a subscription through an organization or group, because they left
+    /// the group, the purchaser removed them, or a refund removed their seat. The transaction's revocation type is then
+    /// <see cref="RevocationType.AssignmentRevoke"/>.</para>
     /// </summary>
     [EnumMember(Value = "REVOKE")]
     Revoke,
@@ -256,5 +269,13 @@ public enum NotificationTypeV2
     /// <see href="https://developer.apple.com/documentation/AdvancedCommerceAPI">Advanced Commerce API</see>.
     /// </summary>
     [EnumMember(Value = "PRICE_CHANGE")]
-    PriceChange
+    PriceChange,
+
+    /// <summary>
+    /// A notification type that indicates the App Store unclaimed one or more seats of a group subscription that uses
+    /// developer-hosted invitations, because a member left the group or a refund removed claimed seats. Revoke access for the
+    /// customers in the seats that <see cref="ResponseBodyV2DecodedPayload.UnclaimInfo"/> identifies.
+    /// </summary>
+    [EnumMember(Value = "UNCLAIM_SEATS")]
+    UnclaimSeats
 }

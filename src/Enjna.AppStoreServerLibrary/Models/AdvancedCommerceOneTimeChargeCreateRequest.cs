@@ -5,7 +5,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The request data your app provides when a customer purchases a one-time-charge product.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/onetimechargecreaterequest"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceOneTimeChargeCreateRequestV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/onetimechargecreaterequestv1"/>
 public sealed class AdvancedCommerceOneTimeChargeCreateRequest : AdvancedCommerceInAppRequest
 {
     /// <summary>

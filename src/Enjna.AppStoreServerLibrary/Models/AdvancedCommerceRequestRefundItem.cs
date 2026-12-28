@@ -18,18 +18,21 @@ public sealed class AdvancedCommerceRequestRefundItem
     /// <summary>
     /// The refund amount you're requesting for the SKU, in milliunits of the currency.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("refundAmount")]
     public long? RefundAmount { get; set; }
 
     /// <summary>
-    /// The reason for the refund request.
+    /// The reason for the refund request. Apple requires this field.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("refundReason")]
     public AdvancedCommerceRefundReason? RefundReason { get; set; }
 
     /// <summary>
-    /// The type of refund requested.
+    /// The type of refund requested. Apple requires this field.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("refundType")]
     public AdvancedCommerceRefundType? RefundType { get; set; }
 

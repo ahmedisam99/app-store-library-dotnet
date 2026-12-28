@@ -11,6 +11,7 @@ public sealed class MassExtendRenewalDateRequest
 {
     /// <summary>
     /// The number of days to extend the subscription renewal date.
+    /// Apple requires this field.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/extendbydays"/>
     [JsonPropertyName("extendByDays")]
@@ -18,6 +19,7 @@ public sealed class MassExtendRenewalDateRequest
 
     /// <summary>
     /// The reason code for the subscription-renewal-date extension.
+    /// Apple requires this field.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/extendreasoncode"/>
     [JsonPropertyName("extendReasonCode")]
@@ -25,6 +27,7 @@ public sealed class MassExtendRenewalDateRequest
 
     /// <summary>
     /// A string that contains a unique identifier you provide to track each subscription-renewal-date extension request.
+    /// Apple requires this field.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/requestidentifier"/>
     [JsonPropertyName("requestIdentifier")]
@@ -39,6 +42,7 @@ public sealed class MassExtendRenewalDateRequest
 
     /// <summary>
     /// The unique identifier for the product, that you create in App Store Connect.
+    /// Apple requires this field.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/productid"/>
     [JsonPropertyName("productId")]

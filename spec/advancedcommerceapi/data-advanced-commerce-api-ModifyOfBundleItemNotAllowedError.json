@@ -1,0 +1,120 @@
+{
+  "id": "data:advanced-commerce-api:ModifyOfBundleItemNotAllowedError",
+  "title": "ModifyOfBundleItemNotAllowedError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/ModifyOfBundleItemNotAllowedError",
+  "slug": "advancedcommerceapi/modifyofbundleitemnotallowederror",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the request modifies an individual item of a bundle.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object ModifyOfBundleItemNotAllowedError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "number",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4030041"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "The subscription is part of a bundle and can't be modified individually; modify using the bundle transaction ID instead."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A `SubscriptionModifyInAppRequest` returns this error if its `transactionId` identifies a subscription that’s part of a bundle. Modify the subscription using the bundle’s transaction ID instead.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Error codes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ACAPriceIncreaseIsNotCurrentlySupportedInIndiaError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsMustBeSoleChangeError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsRequiresImmediateEffectiveError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AlreadyRefundedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppAppleIdRequiresAppleProductIdError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppTransactionIdNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneItemError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneOfDisplayNameOrDescriptionError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BillingCycleResetWithEffectiveLaterError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemAdditionRequiresImmediatelyError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemPreviousTransactionIdIsBundleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemRemovalRequiresNextBillCycleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsOnNonBundleParentError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateSkuMismatchError"
+      ]
+    }
+  ]
+}

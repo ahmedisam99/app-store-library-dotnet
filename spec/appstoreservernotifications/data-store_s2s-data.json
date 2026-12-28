@@ -78,7 +78,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The reason the customer requested the refund. This field appears only for `CONSUMPTION_REQUEST` notifications, which the server sends when a customer initiates a refund request for a consumable in-app purchase or auto-renewable subscription.",
+        "text": "The reason the customer requested the refund. This field appears only for `CONSUMPTION_REQUEST` notifications, which the server sends when a customer initiates a refund request for any product type (consumable, non-consumable, non-renewing subscription, or auto-renewable subscription).",
         "refs": []
       }
     },
@@ -220,7 +220,8 @@
       },
       "members": [
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/summary",
-        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/appData"
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/appData",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/unclaimInfo"
       ]
     }
   ]

@@ -55,7 +55,7 @@ public partial class AppStoreConnectAPIClient
 
     /// <summary>
     /// Updates an app's bundle ID, primary locale, subscription status URLs, content rights
-    /// declaration, or streamlined purchasing setting.
+    /// declaration, streamlined purchasing setting, or group purchase invitation mode.
     /// </summary>
     /// <param name="appId">The opaque resource ID of the app.</param>
     /// <param name="request">The request body that describes the changes to make.</param>

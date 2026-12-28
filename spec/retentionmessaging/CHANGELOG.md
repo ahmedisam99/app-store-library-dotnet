@@ -10,6 +10,28 @@ Learn about new features and updates in the Retention Messaging API.
 
 Use this changelog to learn about feature updates, deprecations, and removals for the Retention Messaging API.
 
+### 1.7 2026/12/16
+
+**New features**
+
+- Added the `ForbiddenAppNotBundlePrincipalAppError` error, which `Configure-Default-Message`, `Get-Default-Message`, and `Delete-Default-Message` return when the `productId` is for a subscription bundle or suite and the requesting app isn’t its principal app.
+
+**Updates**
+
+- The `productId` parameter of `Configure-Default-Message`, `Get-Default-Message`, and `Delete-Default-Message` can also identify a subscription bundle or suite. Only the principal app of the bundle or suite can call these endpoints for that product.
+
+### 1.6 2026/11/04
+
+**New features**
+
+- Added the `UNIVERSAL_ASSET` value to `imageSize` to support universal asset images in `Upload-Image`.
+- Added the `BadRequestInvalidTextFieldError` error, which `Upload-Message` returns when a text field in the request contains a disallowed character.
+
+**Updates**
+
+- The system now always sends a request to your real-time URL, whether or not you configure a default message. If your server doesn’t return a message, the system falls back to the message configured in App Store Connect, then to the default message you set with `Configure-Default-Message`. Default messages fall back to the next most relevant configured locale.
+- In a real-time response, `messageIdentifier` can also be the identifier of a retention message you configured in App Store Connect.
+
 ### Server update  — 2026/05/05
 
 Updated recommended domain from `api.storekit.itunes.apple.com` to `api.storekit.apple.com`, and `api.storekit-sandbox.itunes.apple.com` to `api.storekit-sandbox.apple.com`. The previous domains will continue to be supported.

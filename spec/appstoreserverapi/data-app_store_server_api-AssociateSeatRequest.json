@@ -1,0 +1,81 @@
+{
+  "id": "data:app_store_server_api:AssociateSeatRequest",
+  "title": "AssociateSeatRequest",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/AssociateSeatRequest",
+  "slug": "appstoreserverapi/associateseatrequest",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The request body that contains the app transaction identifier of the customer who occupies a claimed seat.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object AssociateSeatRequest",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "appTransactionId",
+      "type": "appTransactionId",
+      "typeId": "data:app_store_server_api:appTransactionId",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "**Required**. The app transaction identifier of the customer who occupies the seat.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This is the request body for the `Associate-Seat` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatRequest",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat"
+      ]
+    }
+  ]
+}

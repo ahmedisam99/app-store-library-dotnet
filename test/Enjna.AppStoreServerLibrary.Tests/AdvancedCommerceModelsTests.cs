@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Enjna.AppStoreServerLibrary.Models;
 using Enjna.AppStoreServerLibrary.Models.Enums;
 using Xunit;
@@ -407,5 +408,321 @@ public class AdvancedCommerceModelsTests
         Assert.Equal("description", model.Description);
         Assert.Equal("displayName", model.DisplayName);
         Assert.Equal(AdvancedCommerceEffective.NextBillCycle, model.Effective);
+    }
+
+    // The request of Apple's "Create a group subscription" example.
+    [Fact]
+    public void SerializesSubscriptionCreateRequestV2()
+    {
+        var request = new AdvancedCommerceSubscriptionCreateRequestV2
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34" },
+            Currency = "USD",
+            TaxCode = "C003-00-1",
+            Storefront = "USA",
+            Items =
+            [
+                new AdvancedCommerceSubscriptionCreateItemV2
+                {
+                    Sku = "GROUP_PRO_1M",
+                    DisplayName = "Group Pro",
+                    Description = "Shared access for your group",
+                    Period = AdvancedCommercePeriod.P1M,
+                    SeatPriceTiers =
+                    [
+                        new AdvancedCommerceSeatPriceTier { MaximumSeatQuantity = 5, Price = 9990 },
+                        new AdvancedCommerceSeatPriceTier { MaximumSeatQuantity = 5, Price = 7990 },
+                        new AdvancedCommerceSeatPriceTier { Price = 5990 }
+                    ],
+                    FinalQuantity = 8
+                }
+            ]
+        };
+
+        AssertJson("models.advancedCommerceSubscriptionCreateRequestV2.json", request);
+    }
+
+    // The request of Apple's "Add seats to a group subscription" example.
+    [Fact]
+    public void SerializesSubscriptionModifyInAppRequestV2()
+    {
+        var request = new AdvancedCommerceSubscriptionModifyInAppRequestV2
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36" },
+            TransactionId = "12345",
+            Currency = "USD",
+            Storefront = "USA",
+            Effective = AdvancedCommerceEffective.Immediately,
+            ChangeItems =
+            [
+                new AdvancedCommerceSubscriptionModifyChangeItemV2
+                {
+                    CurrentSku = "GROUP_PRO_1M",
+                    DisplayName = "Group Pro",
+                    Description = "Shared access for your group",
+                    Period = AdvancedCommercePeriod.P1M,
+                    SeatPriceTiers =
+                    [
+                        new AdvancedCommerceSeatPriceTier { MaximumSeatQuantity = 5, Price = 9990 },
+                        new AdvancedCommerceSeatPriceTier { MaximumSeatQuantity = 5, Price = 7990 },
+                        new AdvancedCommerceSeatPriceTier { Price = 5990 }
+                    ],
+                    FinalQuantity = 12,
+                    TransactionId = "12345",
+                    TaxCode = "C003-00-1"
+                }
+            ]
+        };
+
+        AssertJson("models.advancedCommerceSubscriptionModifyInAppRequestV2.json", request);
+    }
+
+    [Fact]
+    public void SerializesOneTimeChargeCreateRequestV2()
+    {
+        var request = new AdvancedCommerceOneTimeChargeCreateRequestV2
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34" },
+            Currency = "USD",
+            Items =
+            [
+                new AdvancedCommerceOneTimeChargeItemV2
+                {
+                    Sku = "COINS_100",
+                    DisplayName = "100 coins",
+                    Description = "A pack of coins",
+                    Price = 990,
+                    TaxCode = "C003-00-1",
+                    Partners = [new AdvancedCommercePartner { Id = "partner-1", Name = "Partner" }]
+                }
+            ]
+        };
+
+        AssertJsonText("""
+                       {
+                         "operation": "CREATE_ONE_TIME_CHARGE",
+                         "version": "2",
+                         "requestInfo": { "requestReferenceId": "9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34" },
+                         "currency": "USD",
+                         "items": [
+                           {
+                             "SKU": "COINS_100",
+                             "displayName": "100 coins",
+                             "description": "A pack of coins",
+                             "price": 990,
+                             "taxCode": "C003-00-1",
+                             "partners": [{ "id": "partner-1", "name": "Partner" }]
+                           }
+                         ]
+                       }
+                       """, request);
+    }
+
+    [Fact]
+    public void SerializesSubscriptionReactivateInAppRequestV2()
+    {
+        var request = new AdvancedCommerceSubscriptionReactivateInAppRequestV2
+        {
+            RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = "9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34" },
+            TransactionId = "12345"
+        };
+
+        AssertJsonText("""
+                       {
+                         "operation": "REACTIVATE_SUBSCRIPTION",
+                         "version": "2",
+                         "requestInfo": { "requestReferenceId": "9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34" },
+                         "transactionId": "12345"
+                       }
+                       """, request);
+    }
+
+    [Fact]
+    public void SerializesBundle()
+    {
+        var item = new AdvancedCommerceSubscriptionCreateItemV2
+        {
+            Sku = "BUNDLE_1M",
+            DisplayName = "Bundle",
+            Description = "Music and video",
+            Price = 9990,
+            IsUnbundleable = true,
+            Offer = new AdvancedCommerceOfferV2 { Period = AdvancedCommerceOfferPeriod.P1M, PeriodCount = 1, Price = 0 },
+            BundleItems =
+            [
+                new AdvancedCommerceCreateBundleItem
+                {
+                    Sku = "MUSIC_1M",
+                    AppAppleId = 41234,
+                    AppleProductId = "com.example.music",
+                    DisplayName = "Music",
+                    Description = "Music streaming",
+                    PreviousTransactionId = "12345",
+                    Price = 4990
+                }
+            ]
+        };
+
+        AssertJsonText("""
+                       {
+                         "SKU": "BUNDLE_1M",
+                         "displayName": "Bundle",
+                         "description": "Music and video",
+                         "price": 9990,
+                         "isUnbundleable": true,
+                         "offer": { "period": "P1M", "periodCount": 1, "price": 0 },
+                         "bundleItems": [
+                           {
+                             "SKU": "MUSIC_1M",
+                             "appAppleId": 41234,
+                             "appleProductId": "com.example.music",
+                             "displayName": "Music",
+                             "description": "Music streaming",
+                             "previousTransactionId": "12345",
+                             "price": 4990
+                           }
+                         ]
+                       }
+                       """, item);
+    }
+
+    // Callers who already sign version 1 requests must not start sending a field they never set.
+    [Fact]
+    public void LeavesUnsetPartnersOutOfVersion1Items()
+    {
+        var item = new AdvancedCommerceSubscriptionCreateItem
+        {
+            Sku = "sku",
+            DisplayName = "display name",
+            Description = "description",
+            Price = 9990
+        };
+
+        Assert.DoesNotContain("partners", JsonSerializer.Serialize(item));
+    }
+
+    [Fact]
+    public void DeserializesMultiSeatTransaction()
+    {
+        var model = Deserialize<JWSTransactionDecodedPayload>("models.multiSeatTransaction.json");
+
+        Assert.Equal(8, model.Quantity);
+        Assert.Null(model.AdditionalTransactionReason);
+        Assert.NotNull(model.MultiSeatInfo);
+        Assert.Equal(InvitationManagement.Apple, model.MultiSeatInfo.InvitationManagement);
+        Assert.NotNull(model.MultiSeatInfo.PriceTiers);
+        Assert.Equal(2, model.MultiSeatInfo.PriceTiers.Length);
+        Assert.Equal(7990L, model.MultiSeatInfo.PriceTiers[1].Price);
+        Assert.Equal(3, model.MultiSeatInfo.PriceTiers[1].Quantity);
+
+        var tiers = Assert.Single(model.AdvancedCommerceInfo!.Items!).SeatPriceTiers;
+        Assert.NotNull(tiers);
+        Assert.Equal(3, tiers.Length);
+        Assert.Equal(5, tiers[0].MaximumSeatQuantity);
+        Assert.Equal(9990L, tiers[0].Price);
+        Assert.Null(tiers[2].MaximumSeatQuantity);
+        Assert.Equal(5990L, tiers[2].Price);
+    }
+
+    [Fact]
+    public void DeserializesAddedSeatsTransaction()
+    {
+        var model = Deserialize<JWSTransactionDecodedPayload>("models.multiSeatAddedSeatsTransaction.json");
+
+        Assert.Equal(AdditionalTransactionReason.SeatAddition, model.AdditionalTransactionReason);
+        Assert.Equal(4, model.Quantity);
+    }
+
+    [Fact]
+    public void DeserializesMultiSeatRenewalInfo()
+    {
+        var model = Deserialize<JWSRenewalInfoDecodedPayload>("models.multiSeatRenewalInfo.json");
+
+        Assert.Equal(12, model.RenewalQuantity);
+        Assert.NotNull(model.MultiSeatInfo?.RenewalPriceTiers);
+        Assert.Equal(3, model.MultiSeatInfo.RenewalPriceTiers.Length);
+        Assert.Equal(5990L, model.MultiSeatInfo.RenewalPriceTiers[2].Price);
+        Assert.Equal(2, model.MultiSeatInfo.RenewalPriceTiers[2].Quantity);
+
+        var tiers = Assert.Single(model.AdvancedCommerceInfo!.Items!).SeatRenewalPriceTiers;
+        Assert.NotNull(tiers);
+        Assert.Equal(3, tiers.Length);
+    }
+
+    // Apple publishes no example of these fields, so the values are made up.
+    [Fact]
+    public void DeserializesBundleFields()
+    {
+        const string bundle = """
+                              "bundleOriginalTransactionId": "1", "bundleTransactionId": "2",
+                              "bundleProductId": "com.example.bundle", "bundleSubscriptionGroupIdentifier": "3"
+                              """;
+        const string item = """
+                            "bundleItem": { "SKU": "MUSIC_1M", "description": "Music streaming", "displayName": "Music", "price": 4990, "taxCode": "C003-00-1" },
+                            "partners": [{ "id": "partner-1", "name": "Partner" }]
+                            """;
+
+        var transaction = JsonSerializer.Deserialize<JWSTransactionDecodedPayload>(
+            $$"""{ {{bundle}}, "revocationReason": 2, "offerType": 5, "advancedCommerceInfo": { "items": [{ {{item}}, "refunds": [{ "revokedSeatQuantity": 2 }] }] } }""")!;
+        var renewal = JsonSerializer.Deserialize<JWSRenewalInfoDecodedPayload>(
+            $$"""{ {{bundle}}, "willUnbundle": true, "expirationIntent": 6, "advancedCommerceInfo": { "items": [{ {{item}} }] } }""")!;
+
+        Assert.Equal("1", transaction.BundleOriginalTransactionId);
+        Assert.Equal("2", transaction.BundleTransactionId);
+        Assert.Equal("com.example.bundle", transaction.BundleProductId);
+        Assert.Equal("3", transaction.BundleSubscriptionGroupIdentifier);
+        Assert.Equal(RevocationReason.UpgradedToBundle, transaction.RevocationReason);
+        Assert.Equal(OfferType.RetentionOffer, transaction.OfferType);
+        var transactionItem = Assert.Single(transaction.AdvancedCommerceInfo!.Items!);
+        Assert.Equal("MUSIC_1M", transactionItem.BundleItem!.Sku);
+        Assert.Equal("Music streaming", transactionItem.BundleItem.Description);
+        Assert.Equal("Music", transactionItem.BundleItem.DisplayName);
+        Assert.Equal(4990L, transactionItem.BundleItem.Price);
+        Assert.Equal("C003-00-1", transactionItem.BundleItem.TaxCode);
+        Assert.Equal("partner-1", Assert.Single(transactionItem.Partners!).Id);
+        Assert.Equal(2, Assert.Single(transactionItem.Refunds!).RevokedSeatQuantity);
+
+        Assert.Equal("1", renewal.BundleOriginalTransactionId);
+        Assert.Equal("2", renewal.BundleTransactionId);
+        Assert.Equal("com.example.bundle", renewal.BundleProductId);
+        Assert.Equal("3", renewal.BundleSubscriptionGroupIdentifier);
+        Assert.True(renewal.WillUnbundle);
+        Assert.Equal(ExpirationIntent.CustomerUnbundled, renewal.ExpirationIntent);
+        var renewalItem = Assert.Single(renewal.AdvancedCommerceInfo!.Items!);
+        Assert.Equal("MUSIC_1M", renewalItem.BundleItem!.Sku);
+        Assert.Equal("Partner", Assert.Single(renewalItem.Partners!).Name);
+    }
+
+    // Version 2 of the create request sends a display name without a description, and Apple's page for
+    // the decoded descriptors requires neither.
+    [Fact]
+    public void DeserializesDescriptorsWithoutDescription()
+    {
+        const string descriptors = """{"advancedCommerceInfo":{"descriptors":{"displayName":"Premium"}}}""";
+
+        var transaction = JsonSerializer.Deserialize<JWSTransactionDecodedPayload>(descriptors)!;
+        var renewal = JsonSerializer.Deserialize<JWSRenewalInfoDecodedPayload>(descriptors)!;
+
+        Assert.Equal("Premium", transaction.AdvancedCommerceInfo!.Descriptors!.DisplayName);
+        Assert.Null(transaction.AdvancedCommerceInfo.Descriptors.Description);
+        Assert.Equal("Premium", renewal.AdvancedCommerceInfo!.Descriptors!.DisplayName);
+        Assert.Null(renewal.AdvancedCommerceInfo.Descriptors.Description);
+    }
+
+    [Fact]
+    public void DeserializesStoreType()
+    {
+        Assert.Equal(StoreType.Consumer, JsonSerializer.Deserialize<AppTransaction>("""{"storeType":"CONSUMER"}""")!.StoreType);
+        Assert.Equal(StoreType._Unmapped, JsonSerializer.Deserialize<AppTransaction>("""{"storeType":"SOMETHING_NEW"}""")!.StoreType);
+    }
+
+    private static void AssertJson(string resourcePath, object request) =>
+        AssertJsonText(TestUtilities.ReadResourceAsString(resourcePath), request);
+
+    private static void AssertJsonText(string expected, object request)
+    {
+        var actual = JsonSerializer.Serialize(request, request.GetType());
+
+        Assert.True(JsonNode.DeepEquals(JsonNode.Parse(expected), JsonNode.Parse(actual)), $"Expected {expected}, but got {actual}");
     }
 }

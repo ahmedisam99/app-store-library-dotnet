@@ -12,6 +12,7 @@ public sealed class NotificationHistoryRequest
 {
     /// <summary>
     /// The start date of the timespan for the requested App Store Server Notification history records. The startDate needs to precede the endDate. Choose a startDate that's within the past 180 days from the current date.
+    /// Apple requires this field.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/startdate"/>
     [JsonPropertyName("startDate")]
@@ -19,6 +20,7 @@ public sealed class NotificationHistoryRequest
 
     /// <summary>
     /// The end date of the timespan for the requested App Store Server Notification history records. Choose an endDate that's later than the startDate. If you choose an endDate in the future, the endpoint automatically uses the current date as the endDate.
+    /// Apple requires this field.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/enddate"/>
     [JsonPropertyName("endDate")]

@@ -1,0 +1,63 @@
+{
+  "id": "data:app_store_server_api:availableSeatCount",
+  "title": "availableSeatCount",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/availableSeatCount",
+  "slug": "appstoreserverapi/availableseatcount",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The number of seats that are available to claim in a group subscription that uses developer-hosted invitations.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 availableSeatCount",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `Get-Seat-Info` endpoint returns this value in the `GetSeatInfoResponse`. If no seats are available, the `Claim-Seat` endpoint returns a `NoAvailableSeatsError`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/NoAvailableSeatsError"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/seatClaimId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/totalSeatCount"
+      ]
+    }
+  ]
+}

@@ -37,6 +37,278 @@
     },
     {
       "level": 3,
+      "heading": "1.26 - 2026/12/16",
+      "paragraphs": [
+        {
+          "text": "**New features**",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Added the `bundleTransactionId`, `bundleOriginalTransactionId`, `bundleProductId`, and `bundleSubscriptionGroupIdentifier` fields to the `JWSTransactionDecodedPayload` and the `JWSRenewalInfoDecodedPayload`, to support subscription bundles and suites.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleTransactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleProductId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleSubscriptionGroupIdentifier",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/JWSTransactionDecodedPayload",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/JWSRenewalInfoDecodedPayload"
+          ]
+        },
+        {
+          "text": "Updated `previousOriginalTransactionId` to also identify the subscription that a customer replaces when they upgrade a standalone subscription into a subscription bundle, and when they leave a bundle and return to a standalone subscription.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/previousOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "Added the `willUnbundle` field to the `JWSRenewalInfoDecodedPayload`, which indicates that the leaf product leaves its bundle at the next renewal and renews as a standalone subscription.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/willUnbundle",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/JWSRenewalInfoDecodedPayload"
+          ]
+        },
+        {
+          "text": "Added the value `2` to `revocationReason`, for a transaction the App Store revokes because the customer upgraded to a subscription bundle, and the value `6` to `expirationIntent`, for a subscription that expires because the customer unbundled.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revocationReason",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/expirationIntent"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "Server update — 2026/12/14",
+      "paragraphs": [
+        {
+          "text": "The `Get-Seat-Info`, `Claim-Seat`, `Unclaim-Seat`, and `Associate-Seat` endpoints are now available in the production environment. In the production environment, the `Get-Customer-Groups` and `Get-Group-Members` endpoints now also return groups with a `groupType` of `CONSUMER`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "1.25 - 2026/11/17",
+      "paragraphs": [
+        {
+          "text": "**New features**",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Added the `advancedCommerceBundleItem` object, and the `bundleItem` field to the `advancedCommerceTransactionItem` and `advancedCommerceRenewalItem` objects, to describe the individual item in a bundle subscription.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceBundleItem",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceTransactionItem",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRenewalItem"
+          ]
+        },
+        {
+          "text": "Added the `advancedCommerceSeatPriceTiers` and `advancedCommerceSeatPriceTier` data types, and the `advancedCommerceMaximumSeatQuantity` and `advancedCommerceTierPrice` fields, to support multiseat subscriptions. The `advancedCommerceTransactionItem` includes these as `seatPriceTiers`, and the `advancedCommerceRenewalItem` includes them as `seatRenewalPriceTiers`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceSeatPriceTiers",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceSeatPriceTier",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceMaximumSeatQuantity",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceTierPrice",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceTransactionItem",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRenewalItem"
+          ]
+        },
+        {
+          "text": "Added the `advancedCommerceRevokedSeatQuantity` field to the `advancedCommerceRefund` object.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRevokedSeatQuantity",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRefund"
+          ]
+        },
+        {
+          "text": "Added the `advancedCommercePartners` and `advancedCommercePartner` data types, and the `advancedCommercePartnerId` and `advancedCommercePartnerName` fields, to the `advancedCommerceTransactionItem` and `advancedCommerceRenewalItem` objects to identify the partner or creator for an item.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartners",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartner",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartnerId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartnerName",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceTransactionItem",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRenewalItem"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.24 - 2026/11/04",
+      "paragraphs": [
+        {
+          "text": "**New features**",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Added the value `5` to `offerType` to indicate a retention offer.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/offerType"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.23 - 2026/11/03",
+      "paragraphs": [
+        {
+          "text": "**New features**",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Added the `Get-Seat-Info`, `Claim-Seat`, `Unclaim-Seat`, and `Associate-Seat` endpoints, and the `GetSeatInfoResponse`, `ClaimSeatRequest`, `ClaimSeatResponse`, and `AssociateSeatRequest` data types, to support Group Purchases subscriptions with developer-hosted invitations. These endpoints are only available in the sandbox environment.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatRequest",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/ClaimSeatResponse",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AssociateSeatRequest"
+          ]
+        },
+        {
+          "text": "Added the `seatClaimId`, `totalSeatCount`, and `availableSeatCount` fields.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/seatClaimId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/totalSeatCount",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/availableSeatCount"
+          ]
+        },
+        {
+          "text": "Added the `multiSeatInfo` and `additionalTransactionReason` fields to the `JWSTransactionDecodedPayload`, and the `multiSeatInfo` and `renewalQuantity` fields to the `JWSRenewalInfoDecodedPayload`, to describe the seats in a multiseat purchase.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/additionalTransactionReason",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/JWSTransactionDecodedPayload",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/renewalQuantity",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/JWSRenewalInfoDecodedPayload"
+          ]
+        },
+        {
+          "text": "Added the `TransactionMultiSeatInfo`, `RenewalMultiSeatInfo`, and `MultiSeatPriceTier` data types, and the `invitationManagement`, `tierPrice`, `tierQuantity`, and `revokedSeatQuantity` fields.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RenewalMultiSeatInfo",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/MultiSeatPriceTier",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierPrice",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierQuantity",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revokedSeatQuantity"
+          ]
+        },
+        {
+          "text": "Added the `BundleTransactionIdNotSupportedError`, `NoAvailableSeatsError`, `TransactionNotDevManagedGroupError`, `AppTransactionIdNotFoundError`, `SeatClaimIdNotFoundError`, and `SubscriptionNotActiveError` error codes.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/BundleTransactionIdNotSupportedError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/NoAvailableSeatsError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionNotDevManagedGroupError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AppTransactionIdNotFoundError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SeatClaimIdNotFoundError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SubscriptionNotActiveError"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "Server update — 2026/10/23",
+      "paragraphs": [
+        {
+          "text": "The `Get-Customer-Groups` and `Get-Group-Members` endpoints are now available in the production environment for groups with a `groupType` of `ORGANIZATION`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "1.22 - 2026/09/28",
+      "paragraphs": [
+        {
+          "text": "**New features**",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Added the `Get-Customer-Groups` and `Get-Group-Members` endpoints, and the `GetCustomerGroupsResponse` and `GetGroupMembersResponse` data types, to support multiseat purchases, which let organizations and groups buy your subscriptions in bulk. These endpoints are only available in the sandbox environment.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetCustomerGroupsResponse",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse"
+          ]
+        },
+        {
+          "text": "Added the `GroupEntry`, `GroupMemberEntry`, and `RoleEntry` data types, and the `groupId`, `groupType`, `role`, and `limit` fields.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupMemberEntry",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/role",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/limit"
+          ]
+        },
+        {
+          "text": "Added the `ASSIGNED` value to `inAppOwnershipType`, and the `ASSIGNMENT_REVOKE` value to `revocationType`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/inAppOwnershipType",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revocationType"
+          ]
+        },
+        {
+          "text": "Added the `storeType` field to the `JWSAppTransactionDecodedPayload`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/storeType",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/JWSAppTransactionDecodedPayload"
+          ]
+        },
+        {
+          "text": "The `quantity` field also reports the number of seats for a subscription that a customer buys as a multiseat purchase.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/quantity"
+          ]
+        },
+        {
+          "text": "Added the `GroupNotFoundError`, `InvalidGroupIdError`, `InvalidLimitError`, `InvalidAssignedTransactionNotSupportedError`, and `AssignedSubscriptionExtensionIneligibleError` error codes.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupNotFoundError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/InvalidGroupIdError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/InvalidLimitError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/InvalidAssignedTransactionNotSupportedError",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AssignedSubscriptionExtensionIneligibleError"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
       "heading": "Server update  — 2026/05/05",
       "paragraphs": [
         {

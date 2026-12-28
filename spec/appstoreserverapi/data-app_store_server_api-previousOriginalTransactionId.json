@@ -1,0 +1,103 @@
+{
+  "id": "data:app_store_server_api:previousOriginalTransactionId",
+  "title": "previousOriginalTransactionId",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/previousOriginalTransactionId",
+  "slug": "appstoreserverapi/previousoriginaltransactionid",
+  "introducedAt": "1.0",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The previous subscription’s original transaction identifier, from before it migrated to the current subscription group.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string previousOriginalTransactionId",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "`originalTransactionId` stays the same for the life of a subscription. Some events don’t change that identifier — they create a *new* subscription in a different subscription group, and this field carries the previous subscription’s `originalTransactionId` so you can link the new one to the record you already have.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId"
+          ]
+        },
+        {
+          "text": "Because these are separate subscriptions, both can be active at the same time, or at different times.",
+          "refs": []
+        },
+        {
+          "text": "The App Store sets this field in several situations, including:",
+          "refs": []
+        },
+        {
+          "text": "In every case, use this field to connect the customer’s new subscription to their existing record instead of treating them as a new subscriber. For the identifiers of a bundle itself, see `bundleOriginalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "The App Store omits this field when there’s no previous subscription to link to.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "A customer upgrades a standalone subscription into a subscription bundle. The bundle subscription is new, and this field reports the standalone subscription’s `originalTransactionId`. See `bundleProductId`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleProductId"
+          ]
+        },
+        {
+          "text": "A customer unbundles. The standalone subscription that begins or resumes is separate from the bundle subscription, and this field reports the leaf subscription’s `originalTransactionId`. The leaf subscription is the individual auto-renewable subscription your app contributes to the bundle. See `willUnbundle`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/willUnbundle"
+          ]
+        },
+        {
+          "text": "A migration moves a subscription to a new subscription in a different subscription group. For more information, see `https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api`.",
+          "refs": [
+            "https://developer.apple.com/documentation/advancedcommerceapi/migrate-subscription-to-advanced-commerce-api"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Transaction identifiers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/transactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/webOrderLineItemId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/anyTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
+      ]
+    }
+  ]
+}

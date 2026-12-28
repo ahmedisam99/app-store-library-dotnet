@@ -1,0 +1,102 @@
+{
+  "id": "data:store_s2s:RenewalMultiSeatInfo",
+  "title": "RenewalMultiSeatInfo",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/RenewalMultiSeatInfo",
+  "slug": "appstoreservernotifications/renewalmultiseatinfo",
+  "introducedAt": "2.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Information about the seats in the next renewal of a subscription that renews as a multiseat purchase.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object RenewalMultiSeatInfo",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "renewalPriceTiers",
+      "type": "[MultiSeatPriceTier]",
+      "typeId": "data:store_s2s:MultiSeatPriceTier",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "2.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "An array of price tiers, each containing a price per seat and the number of seats at that price for the next renewal.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `JWSRenewalInfoDecodedPayload` contains a `multiSeatInfo` object only if the subscription renews as a multiseat purchase. The `renewalQuantity` field in the same payload contains the number of seats that renew.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/JWSRenewalInfoDecodedPayload",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalQuantity"
+          ]
+        },
+        {
+          "text": "Each `MultiSeatPriceTier` in the `renewalPriceTiers` array contains a price per seat and the number of seats at that price. To calculate a total from the tiers, multiply the price of each tier by its quantity, and then add the results. For a multiseat purchase, `renewalPrice` is the average price per seat.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/MultiSeatPriceTier",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalPrice"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [
+    {
+      "title": "Seat information",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/MultiSeatPriceTier",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalQuantity"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/invitationManagement",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/additionalTransactionReason",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/MultiSeatPriceTier",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierPrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/tierQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revokedSeatQuantity",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/renewalQuantity"
+      ]
+    }
+  ]
+}

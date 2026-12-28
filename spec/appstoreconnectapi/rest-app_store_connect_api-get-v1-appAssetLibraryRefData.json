@@ -1,0 +1,211 @@
+{
+  "id": "rest:app_store_connect_api:get:v1-appAssetLibraryRefData",
+  "title": "List app asset library ref data",
+  "kind": "httpRequest",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData",
+  "slug": "appstoreconnectapi/get-v1-appassetlibraryrefdata",
+  "introducedAt": "4.5",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "List app asset library reference data.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": [
+    {
+      "title": "URL",
+      "method": "GET",
+      "baseUrl": "https://api.appstoreconnect.apple.com/",
+      "path": "v1/appAssetLibraryRefData",
+      "parameters": []
+    }
+  ],
+  "parameters": [
+    {
+      "in": "Query Parameters",
+      "name": "filter[placementTypes]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Filter the returned app asset library reference data by placement types.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "filter[placementProfileGroups]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Filter the returned app asset library reference data by placement profile groups.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "filter[features]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Filter the returned app asset library reference data by features.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "filter[specs]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Filter the returned app asset library reference data by specification.",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "fields[appAssetLibraryRefData]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "features",
+            "placementProfileGroups",
+            "imageSpecs",
+            "videoSpecs",
+            "placementTypes",
+            "displayClasses"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Additional fields to include for each app asset library reference data resource returned by the response.",
+        "refs": []
+      }
+    }
+  ],
+  "requestBody": null,
+  "responses": [
+    {
+      "status": 200,
+      "reason": "OK",
+      "mimeType": "application/json",
+      "type": "AppAssetLibraryRefDataResponse",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryRefDataResponse",
+      "abstract": {
+        "text": "The request completed successfully.",
+        "refs": []
+      }
+    },
+    {
+      "status": 400,
+      "reason": "Bad Request",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "An error occurred with your request.",
+        "refs": []
+      }
+    },
+    {
+      "status": 401,
+      "reason": "Unauthorized",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "Request not authorized.",
+        "refs": []
+      }
+    },
+    {
+      "status": 429,
+      "reason": null,
+      "mimeType": "application/json",
+      "type": "ErrorResponse",
+      "typeId": "data:app_store_connect_api:ErrorResponse",
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Example Request and Response",
+      "paragraphs": [
+        {
+          "text": "**Request**\n\n```\nhttps://api.appstoreconnect.apple.com/v1/appAssetLibraryRefData?filter[features]=APP_STORE_VERSIONS\n```\n\n**Response**\n\n```json\n{\n  \"data\" : [ {\n    \"type\" : \"appAssetLibraryRefData\",\n    \"id\" : \"1\",\n    \"attributes\" : {\n      \"features\" : [ {\n        \"featureId\" : \"APP_STORE_VERSIONS\",\n        \"placementPolicies\" : [ {\n          \"placementType\" : \"APP_SCREENSHOT\",\n          \"groupLimits\" : [ {\n            \"groupIds\" : [ \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\", \"MAC_PROFILE\" ],\n            \"maxCount\" : 10\n          } ]\n        } ]\n      } ],\n      \"placementProfileGroups\" : [ {\n        \"placementProfileGroupId\" : \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\",\n        \"platform\" : \"IPHONE_APP_STORE\",\n        \"displayClassId\" : \"IPHONE_DYNAMIC_ISLAND_LARGE_DISPLAY\"\n      } ],\n      \"imageSpecs\" : [ {\n        \"specId\" : \"f56c777c-99ea-5760-97ae-27c5f8cbb884\",\n        \"shortName\" : \"i1290x2796a0\",\n        \"dimensions\" : {\n          \"minWidth\" : 1290,\n          \"maxWidth\" : 1290,\n          \"minHeight\" : 2796,\n          \"maxHeight\" : 2796\n        },\n        \"aspectRatio\" : \"6:13\",\n        \"compatiblePlacementTypes\" : [ \"APP_SCREENSHOT\", \"IMESSAGE_APP_SCREENSHOT\" ],\n        \"alphaAllowed\" : false,\n        \"fileExtensions\" : [ \".jpg\", \".jpeg\", \".png\" ],\n        \"maxFileSize\" : 524288000,\n        \"mimeTypes\" : [ \"image/jpeg\", \"image/png\" ],\n        \"universalAsset\" : false\n      } ],\n      \"videoSpecs\" : [ {\n        \"specId\" : \"1861fdcb-eb99-59e6-8c6c-5a07479d9a84\",\n        \"shortName\" : \"v886x1920f23~30t15~30u1\",\n        \"dimensions\" : {\n          \"minWidth\" : 886,\n          \"maxWidth\" : 886,\n          \"minHeight\" : 1920,\n          \"maxHeight\" : 1920\n        },\n        \"aspectRatio\" : \"6:13\",\n        \"compatiblePlacementTypes\" : [ \"APP_PREVIEW\" ],\n        \"frameRates\" : [ {\n          \"minFps\" : 23,\n          \"maxFps\" : 30\n        } ],\n        \"duration\" : {\n          \"min\" : \"PT15S\",\n          \"max\" : \"PT30S\"\n        },\n        \"audioRequired\" : true,\n        \"fileExtensions\" : [ \".mp4\", \".m4v\", \".mov\" ],\n        \"maxFileSize\" : 524288000,\n        \"mimeTypes\" : [ \"video/quicktime\", \"video/mp4\", \"video/x-m4v\" ],\n        \"universalAsset\" : false\n      } ],\n      \"placementTypes\" : [ {\n        \"placementTypeId\" : \"APP_SCREENSHOT\",\n        \"acceptsAssetCategories\" : [ \"APP_SCREENSHOTS_AND_PREVIEWS\" ],\n        \"specMappings\" : [ {\n          \"placementGroupId\" : \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\",\n          \"specs\" : [ \"f56c777c-99ea-5760-97ae-27c5f8cbb884\" ]\n        } ]\n      } ],\n      \"displayClasses\" : [ {\n        \"displayClassId\" : \"IPHONE_DYNAMIC_ISLAND_LARGE_DISPLAY\",\n        \"deviceFamily\" : \"IPHONE\",\n        \"screenDimensions\" : [ \"6.9\" ]\n      } ]\n    },\n    \"links\" : {\n      \"self\" : \"https://api.appstoreconnect.apple.com/v1/appAssetLibraryRefData/1\"\n    }\n  } ],\n  \"links\" : {\n    \"self\" : \"https://api.appstoreconnect.apple.com/v1/appAssetLibraryRefData\"\n  },\n  \"meta\" : {\n    \"paging\" : {\n      \"total\" : 1,\n      \"limit\" : 50\n    }\n  }\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Getting reference data",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData-_id_"
+      ]
+    }
+  ]
+}

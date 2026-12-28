@@ -1,0 +1,83 @@
+{
+  "id": "data:store_s2s:advancedCommerceMaximumSeatQuantity",
+  "title": "advancedCommerceMaximumSeatQuantity",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/advancedCommerceMaximumSeatQuantity",
+  "slug": "appstoreservernotifications/advancedcommercemaximumseatquantity",
+  "introducedAt": "2.25",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The number of seats in a price tier of an Advanced Commerce subscription item.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 advancedCommerceMaximumSeatQuantity",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [
+    {
+      "kind": "minimum",
+      "value": "1",
+      "values": null
+    }
+  ],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This value is the number of seats in the tier, not the position of the tier’s last seat. For example, two tiers that each have a `maximumSeatQuantity` of `5` cover seats 1 through 5 and seats 6 through 10.",
+          "refs": []
+        },
+        {
+          "text": "The last tier in an `advancedCommerceSeatPriceTiers` array doesn’t contain this value, because it has no upper limit.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceSeatPriceTiers"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceConsistencyToken",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceDescription",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceDisplayName",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceEstimatedTax",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceOfferPeriod",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceOfferPrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartnerId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartnerName",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartners",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePeriod",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePeriodCount",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoDependentSKU",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoPrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoStatus"
+      ]
+    }
+  ]
+}

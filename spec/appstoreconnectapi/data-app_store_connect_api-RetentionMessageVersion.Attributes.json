@@ -1,0 +1,76 @@
+{
+  "id": "data:app_store_connect_api:RetentionMessageVersion.Attributes",
+  "title": "RetentionMessageVersion.Attributes",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/RetentionMessageVersion/Attributes-data.dictionary",
+  "slug": "appstoreconnectapi/retentionmessageversion/attributes-data.dictionary",
+  "introducedAt": "4.6",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Attributes that describe a retention message version resource.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object RetentionMessageVersion.Attributes",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "state",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "PREPARE_FOR_SUBMISSION",
+            "READY_FOR_REVIEW",
+            "WAITING_FOR_REVIEW",
+            "IN_REVIEW",
+            "DEVELOPER_REJECTED",
+            "REJECTED",
+            "ACCEPTED",
+            "APPROVED"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The App Review state of the retention message version. A version moves through `PREPARE_FOR_SUBMISSION`, `READY_FOR_REVIEW`, `WAITING_FOR_REVIEW`, `IN_REVIEW`, `ACCEPTED` or `REJECTED`, and then `APPROVED`. If you withdraw a version from review, its state is `DEVELOPER_REJECTED`.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": null,
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Objects",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageVersion/Relationships-data.dictionary"
+      ]
+    }
+  ]
+}

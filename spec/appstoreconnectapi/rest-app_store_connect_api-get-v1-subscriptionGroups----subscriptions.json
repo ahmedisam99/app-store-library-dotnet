@@ -210,7 +210,8 @@
             "preserved",
             "planType",
             "territory",
-            "subscriptionPricePoint"
+            "subscriptionPricePoint",
+            "additionalPriceTiers"
           ]
         }
       ],
@@ -240,6 +241,8 @@
             "subscriptionPeriod",
             "reviewNote",
             "groupLevel",
+            "multiSeatStatus",
+            "marketSettings",
             "subscriptionLocalizations",
             "appStoreReviewScreenshot",
             "group",
@@ -253,7 +256,10 @@
             "winBackOffers",
             "images",
             "planAvailabilities",
-            "versions"
+            "versions",
+            "retentionOffers",
+            "retentionMessage",
+            "retentionMessageOffers"
           ]
         }
       ],
@@ -350,7 +356,10 @@
             "winBackOffers",
             "images",
             "planAvailabilities",
-            "versions"
+            "versions",
+            "retentionOffers",
+            "retentionMessage",
+            "retentionMessageOffers"
           ]
         }
       ],
@@ -597,6 +606,63 @@
     },
     {
       "in": "Query Parameters",
+      "name": "fields[retentionMessages]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "referenceName",
+            "versions",
+            "subscriptions"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "fields[retentionOffers]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "referenceName",
+            "offerId",
+            "duration",
+            "offerMode",
+            "periodCount",
+            "customerEligibilityPaidSubscriptionDurationInMonths",
+            "customerEligibilityWaitBetweenOffersInMonths",
+            "targetSubscriptionPlanType",
+            "subscription",
+            "prices"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
       "name": "fields[subscriptionImages]",
       "type": "[string]",
       "typeId": null,
@@ -738,6 +804,48 @@
     {
       "in": "Query Parameters",
       "name": "limit[planAvailabilities]",
+      "type": "integer",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "50",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit[retentionMessageOffers]",
+      "type": "integer",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "50",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit[retentionOffers]",
       "type": "integer",
       "typeId": null,
       "required": false,

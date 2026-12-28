@@ -1,0 +1,163 @@
+{
+  "id": "data:app_store_connect_api:AppAssetLibraryVideo",
+  "title": "AppAssetLibraryVideo",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/AppAssetLibraryVideo",
+  "slug": "appstoreconnectapi/appassetlibraryvideo",
+  "introducedAt": "4.5",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A video asset uploaded to an app’s asset library that you can reuse across App Store surfaces through placements.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object AppAssetLibraryVideo",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "type",
+      "type": "string",
+      "typeId": null,
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "appAssetLibraryVideos"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "id",
+      "type": "string",
+      "typeId": null,
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "attributes",
+      "type": "*",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedTypes",
+          "value": null,
+          "values": [
+            "AppAssetLibraryVideoAwaitingUploadAttributes",
+            "AppAssetLibraryVideoUploadCompleteAttributes",
+            "AppAssetLibraryVideoFailedAttributes",
+            "AppAssetLibraryVideoCommonAttributes",
+            "AppAssetLibraryVideoCommonAttributes",
+            "AppAssetLibraryVideoReadyForReviewAttributes",
+            "AppAssetLibraryVideoWaitingForReviewAttributes",
+            "AppAssetLibraryVideoInReviewAttributes",
+            "AppAssetLibraryVideoAcceptedAttributes",
+            "AppAssetLibraryVideoApprovedAttributes",
+            "AppAssetLibraryVideoRejectedAttributes",
+            "AppAssetLibraryVideoArchivedAttributes"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "relationships",
+      "type": "AppAssetLibraryVideo.Relationships",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryVideo.Relationships",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "links",
+      "type": "ResourceLinks",
+      "typeId": "data:app_store_connect_api:ResourceLinks",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": null,
+  "topics": [
+    {
+      "title": "Objects",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideo/Relationships-data.dictionary"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryMediaType",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoUpdateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideoPlacementsLinkagesResponse"
+      ]
+    }
+  ]
+}

@@ -83,4 +83,15 @@ public sealed class AppUpdateRequestDataAttributes : AttributeChangeSet
     /// </summary>
     [JsonPropertyName("streamlinedPurchasingEnabled")]
     public bool? StreamlinedPurchasingEnabled { get => Get<bool?>(); set => Set(value); }
+
+    /// <summary>
+    /// Who hosts the seat invitations for the multiseat purchases customers make in the app. A
+    /// change applies only to purchases made after it.
+    /// </summary>
+    /// <remarks>
+    /// Assigning <c>null</c> sends an explicit <c>null</c>, which asks Apple to clear the stored
+    /// value. Leave the property unassigned to keep it.
+    /// </remarks>
+    [JsonPropertyName("groupPurchaseInvitationMode")]
+    public GroupPurchaseInvitationMode? GroupPurchaseInvitationMode { get => Get<GroupPurchaseInvitationMode?>(); set => Set(value); }
 }

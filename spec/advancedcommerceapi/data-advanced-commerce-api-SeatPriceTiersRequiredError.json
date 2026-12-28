@@ -1,0 +1,121 @@
+{
+  "id": "data:advanced-commerce-api:SeatPriceTiersRequiredError",
+  "title": "SeatPriceTiersRequiredError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/SeatPriceTiersRequiredError",
+  "slug": "advancedcommerceapi/seatpricetiersrequirederror",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the request doesn’t include volume price tiers for an item that requires them.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object SeatPriceTiersRequiredError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "number",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000287"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request. seatPriceTiers must be provided when the subscription is priced by volume bands."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `Change-Subscription-Price` endpoint and `SubscriptionModifyInAppRequest` requests return this error if a request for a subscription item that a customer buys as a multiseat purchase provides a `price` instead of `seatPriceTiers`. A multiseat subscription keeps its tiers, so provide the complete set of tiers in the request.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Change-Subscription-Price",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Error codes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ACAPriceIncreaseIsNotCurrentlySupportedInIndiaError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsMustBeSoleChangeError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsRequiresImmediateEffectiveError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AlreadyRefundedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppAppleIdRequiresAppleProductIdError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppTransactionIdNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneItemError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneOfDisplayNameOrDescriptionError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BillingCycleResetWithEffectiveLaterError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemAdditionRequiresImmediatelyError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemPreviousTransactionIdIsBundleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemRemovalRequiresNextBillCycleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsOnNonBundleParentError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateSkuMismatchError"
+      ]
+    }
+  ]
+}

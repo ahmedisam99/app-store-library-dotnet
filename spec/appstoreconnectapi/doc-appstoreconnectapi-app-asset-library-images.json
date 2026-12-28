@@ -1,0 +1,139 @@
+{
+  "id": "doc:appstoreconnectapi/app-asset-library-images",
+  "title": "App Asset Library images",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/app-asset-library-images",
+  "slug": "appstoreconnectapi/app-asset-library-images",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Upload and manage image assets in an app’s asset library.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `appAssetLibraryImages` resource represents an image asset in an app’s asset library that you can reuse across App Store surfaces through placements. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "An image asset moves through a series of states as it uploads and goes through review. For image requirements, see `https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/reference/screenshot-specifications"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Upload a new image asset.",
+          "refs": []
+        },
+        {
+          "text": "Read an image asset and its review and processing state.",
+          "refs": []
+        },
+        {
+          "text": "Update an image asset.",
+          "refs": []
+        },
+        {
+          "text": "Delete an image asset.",
+          "refs": []
+        },
+        {
+          "text": "List the placements that reuse an image asset.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Getting images and reading information",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryImages-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryImages-_id_-placements",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryImages-_id_-relationships-placements"
+      ]
+    },
+    {
+      "title": "Creating, modifying, and deleting images",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryImages",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appAssetLibraryImages-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appAssetLibraryImages-_id_"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImage",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageUpdateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImagePlacementsLinkagesResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryMediaType"
+      ]
+    },
+    {
+      "title": "Asset state attributes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageCommonAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageAwaitingUploadAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageUploadCompleteAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageReadyForReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageWaitingForReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageInReviewAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageAcceptedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageApprovedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageRejectedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageFailedAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImageArchivedAttributes"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Managing image and video assets",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-videos"
+      ]
+    }
+  ]
+}

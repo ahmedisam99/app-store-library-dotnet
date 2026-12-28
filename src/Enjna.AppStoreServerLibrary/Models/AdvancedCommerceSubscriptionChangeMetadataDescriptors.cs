@@ -18,12 +18,14 @@ public sealed class AdvancedCommerceSubscriptionChangeMetadataDescriptors
     /// <summary>
     /// The new description for the subscription.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("description")]
     public string? Description { get; set; }
 
     /// <summary>
     /// The new display name for the subscription.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("displayName")]
     public string? DisplayName { get; set; }
 }

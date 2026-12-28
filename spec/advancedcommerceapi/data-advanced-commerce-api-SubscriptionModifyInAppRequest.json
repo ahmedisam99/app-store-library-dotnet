@@ -6,7 +6,7 @@
   "framework": "advancedcommerceapi",
   "path": "/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest",
   "slug": "advancedcommerceapi/subscriptionmodifyinapprequest",
-  "introducedAt": "1.0",
+  "introducedAt": "1.3",
   "deprecated": null,
   "beta": false,
   "abstract": {
@@ -24,27 +24,12 @@
   "properties": [
     {
       "in": null,
-      "name": "addItems",
-      "type": "[SubscriptionModifyAddItem]",
-      "typeId": "data:advanced-commerce-api:SubscriptionModifyAddItem",
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
       "name": "changeItems",
       "type": "[SubscriptionModifyChangeItem]",
       "typeId": "data:advanced-commerce-api:SubscriptionModifyChangeItem",
-      "required": false,
+      "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -57,9 +42,9 @@
       "name": "currency",
       "type": "currency",
       "typeId": "data:advanced-commerce-api:currency",
-      "required": false,
+      "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -69,12 +54,33 @@
     },
     {
       "in": null,
-      "name": "descriptors",
-      "type": "SubscriptionModifyDescriptors",
-      "typeId": "data:advanced-commerce-api:SubscriptionModifyDescriptors",
+      "name": "displayName",
+      "type": "displayName",
+      "typeId": "data:advanced-commerce-api:displayName",
       "required": false,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "maximumLength",
+          "value": "30",
+          "values": null
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "effective",
+      "type": "effective",
+      "typeId": "data:advanced-commerce-api:effective",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -89,7 +95,7 @@
       "typeId": null,
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [
         {
           "kind": "allowedValues",
@@ -107,57 +113,12 @@
     },
     {
       "in": null,
-      "name": "periodChange",
-      "type": "SubscriptionModifyPeriodChange",
-      "typeId": "data:advanced-commerce-api:SubscriptionModifyPeriodChange",
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
-      "name": "removeItems",
-      "type": "[SubscriptionModifyRemoveItem]",
-      "typeId": "data:advanced-commerce-api:SubscriptionModifyRemoveItem",
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
       "name": "requestInfo",
       "type": "RequestInfo",
       "typeId": "data:advanced-commerce-api:RequestInfo",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
-      "name": "retainBillingCycle",
-      "type": "retainBillingCycle",
-      "typeId": "data:advanced-commerce-api:retainBillingCycle",
-      "required": true,
-      "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -172,22 +133,7 @@
       "typeId": "data:advanced-commerce-api:storefront",
       "required": false,
       "deprecated": false,
-      "introducedVersion": null,
-      "attributes": [],
-      "typeDetails": null,
-      "abstract": {
-        "text": "",
-        "refs": []
-      }
-    },
-    {
-      "in": null,
-      "name": "taxCode",
-      "type": "taxCode",
-      "typeId": "data:advanced-commerce-api:taxCode",
-      "required": false,
-      "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -202,7 +148,7 @@
       "typeId": "data:advanced-commerce-api:transactionId",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -217,7 +163,7 @@
       "typeId": "data:advanced-commerce-api:version",
       "required": true,
       "deprecated": false,
-      "introducedVersion": null,
+      "introducedVersion": "1.3.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
@@ -238,7 +184,7 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "You use the `SubscriptionModifyInAppRequest` in your app when the customer makes one or more changes to a subscription, such as upgrading, downgrading, or adding or removing items.",
+          "text": "You use the `SubscriptionModifyInAppRequest` in your app when the customer makes one or more changes to a subscription, such as upgrading, downgrading, adding or removing items, or adding seats.",
           "refs": []
         }
       ],
@@ -253,7 +199,7 @@
           "refs": []
         },
         {
-          "text": "**Request**\n\n```json\n{\n    \"operation\": \"MODIFY_SUBSCRIPTION\",\n    \"version\": \"1\", \n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"e2a88501-25ba-403a-9c46-d7b8eecc56ba\"\n    },\n    \"currency\": \"USD\", \n    \"storefront\": \"USA\",\n    \"descriptors\": {\n        \"effective\": \"IMMEDIATELY\",\n        \"displayName\": \"Anne's Game Stream\",\n        \"description\": \"Streaming Service for Anne's Game\"\n    },\n    \"periodChange\": {\n        \"effective\": \"IMMEDIATELY\",\n        \"period\": \"P1Y\"\n    },\n    \"retainBillingCycle\": false,\n    \"changeItems\": [\n        {\n            \"effective\": \"IMMEDIATELY\",\n            \"currentSKU\": \"ANNES_GOLD_TIER_1M\",\n            \"SKU\": \"ANNES_PLATINUM_TIER_1Y\",  \n            \"price\": 99990,\n            \"displayName\": \"Platinum Tier\",\n            \"description\": \"Access to Anne's Game Stream & chat\",\n            \"reason\": \"UPGRADE\"\n        }\n    ]\n}\n```",
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"MODIFY_SUBSCRIPTION\",\n    \"version\": \"2\", \n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"e2a88501-25ba-403a-9c46-d7b8eecc56ba\"\n    },\n    \"currency\": \"USD\", \n    \"storefront\": \"USA\",\n    \"effective\": \"IMMEDIATELY\",\n    \"changeItems\": [\n        {\n            \"currentSKU\": \"ANNES_GOLD_TIER_1M\",\n            \"SKU\": \"ANNES_PLATINUM_TIER_1Y\",  \n            \"displayName\": \"Platinum Tier\",\n            \"description\": \"Access to Anne's Game Stream & chat\",\n            \"period\": \"P1Y\",\n            \"price\": 99990,\n            \"transactionId\": \"12345\",\n            \"taxCode\": \"C003-00-1\"\n        }\n    ]\n}\n```",
           "refs": []
         }
       ],
@@ -264,74 +210,6 @@
         },
         {
           "text": "The billing cycle resets.",
-          "refs": []
-        },
-        {
-          "text": "The example doesn’t include optional fields in `requestInfo`.",
-          "refs": []
-        }
-      ]
-    },
-    {
-      "level": 3,
-      "heading": "Example: add an item and retain the billing cycle",
-      "paragraphs": [
-        {
-          "text": "In the following request:",
-          "refs": []
-        },
-        {
-          "text": "**Request**\n\n```json\n{\n    \"operation\": \"MODIFY_SUBSCRIPTION\",\n    \"version\": \"1\", \n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"e2a88501-25ba-403a-9c46-d7b8eecc56ba\"\n    },\n    \"currency\": \"USD\", \n    \"storefront\": \"USA\",\n    \"descriptors\": {\n        \"effective\": \"IMMEDIATELY\",\n        \"displayName\": \"Streaming Pass\",\n        \"description\": \"Streaming pass with multiple items\"\n    },\n    \"retainBillingCycle\": true,\n    \"addItems\": [\n        {\n            \"SKU\": \"NEWS_CHANNELS\",    \n            \"displayName\": \"News Channel\",                            \n            \"description\": \"Access to news channels\",\n            \"price\": 4990\n        }\n    ]\n}\n```",
-          "refs": []
-        }
-      ],
-      "listItems": [
-        {
-          "text": "The customer adds an item to the subscription, effective immediately.",
-          "refs": []
-        },
-        {
-          "text": "The billing cycle remains the same. The customer needs to pay the prorated price of the new item. Apple calculates the prorated price and presents a payment sheet to the customer.",
-          "refs": []
-        },
-        {
-          "text": "The customer is charged USD 4.99, as indicated by the `price` and `currency` fields in the request, at the next regular billing period.",
-          "refs": []
-        },
-        {
-          "text": "The example doesn’t include optional fields in `requestInfo`.",
-          "refs": []
-        }
-      ]
-    },
-    {
-      "level": 3,
-      "heading": "Example: remove an item at the next renewal",
-      "paragraphs": [
-        {
-          "text": "In the following request:",
-          "refs": []
-        },
-        {
-          "text": "**Request**\n\n```json\n{\n    \"operation\": \"MODIFY_SUBSCRIPTION\",\n    \"version\": \"1\", \n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"e2a88501-25ba-403a-9c46-d7b8eecc56ba\"\n    },\n    \"currency\": \"USD\", \n    \"storefront\": \"USA\",\n    \"retainBillingCycle\": true,\n    \"removeItems\": [\n        {\n            \"SKU\": \"LIVE_SPORTS\"\n        }\n    ]\n}\n```",
-          "refs": []
-        }
-      ],
-      "listItems": [
-        {
-          "text": "The customer removes an item from the subscription, effective at the next renewal.",
-          "refs": []
-        },
-        {
-          "text": "The billing cycle remains the same.",
-          "refs": []
-        },
-        {
-          "text": "The remaining items renew at the next billing period.",
-          "refs": []
-        },
-        {
-          "text": "The example doesn’t include optional fields in `requestInfo`.",
           "refs": []
         }
       ]
@@ -345,7 +223,7 @@
           "refs": []
         },
         {
-          "text": "**Request**\n\n```json\n{\n    \"operation\": \"MODIFY_SUBSCRIPTION\",\n    \"version\": \"1\", \n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"e2a88501-25ba-403a-9c46-d7b8eecc56ba\"\n    },\n    \"currency\": \"USD\", \n    \"storefront\": \"USA\",\n    \"descriptors\": {\n        \"effective\": \"NEXT_BILL_CYCLE\",\n        \"displayName\": \"Anne's Game Stream\",\n        \"description\": \"Streaming Service for Anne’s Game\"\n    },\n    \"retainBillingCycle\": true,\n    \"changeItems\": [\n        {\n            \"effective\": \"NEXT_BILL_CYCLE\",\n            \"currentSKU\": \"ANNES_PLATINUM_TIER_1M\",\n            \"SKU\": \"ANNES_GOLD_TIER_1M\",  \n            \"price\": 7990,\n            \"displayName\": \"Gold Tier\",\n            \"description\": \"Access to Anne's Game Stream\",\n            \"reason\": \"DOWNGRADE\"\n        }\n    ]\n}\n```",
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"MODIFY_SUBSCRIPTION\",\n    \"version\": \"2\", \n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"e2a88501-25ba-403a-9c46-d7b8eecc56ba\"\n    },\n    \"currency\": \"USD\", \n    \"storefront\": \"USA\",\n    \"effective\": \"NEXT_BILL_CYCLE\",\n    \"changeItems\": [\n        {\n            \"currentSKU\": \"ANNES_PLATINUM_TIER_1M\",\n            \"SKU\": \"ANNES_GOLD_TIER_1M\",  \n            \"displayName\": \"Gold Tier\",\n            \"description\": \"Access to Anne's Game Stream\",\n            \"period\": \"P1M\",\n            \"price\": 7990,\n            \"transactionId\": \"12345\",\n            \"taxCode\": \"C003-00-1\"\n        }\n    ]\n}\n```",
           "refs": []
         }
       ],
@@ -356,6 +234,50 @@
         },
         {
           "text": "The billing cycle remains the same.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "Example: Add seats to a group subscription",
+      "paragraphs": [
+        {
+          "text": "In the following request:",
+          "refs": []
+        },
+        {
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"MODIFY_SUBSCRIPTION\",\n    \"version\": \"2\",\n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36\"\n    },\n    \"currency\": \"USD\",\n    \"storefront\": \"USA\",\n    \"effective\": \"IMMEDIATELY\",\n    \"changeItems\": [\n        {\n            \"currentSKU\": \"GROUP_PRO_1M\",\n            \"displayName\": \"Group Pro\",\n            \"description\": \"Shared access for your group\",\n            \"period\": \"P1M\",\n            \"seatPriceTiers\": [\n                { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                { \"price\": 5990 }\n            ],\n            \"finalQuantity\": 12,\n            \"transactionId\": \"12345\",\n            \"taxCode\": \"C003-00-1\"\n        }\n    ]\n}\n```\n\n**Decoded signed transaction**\n\n```json\n{\n    \"transactionId\": \"12346\",\n    \"originalTransactionId\": \"12345\",\n    \"bundleId\": \"com.example\",\n    \"productId\": \"com.example.base\",\n    \"subscriptionGroupIdentifier\": \"34567\",\n    \"purchaseDate\": 1737014400000,\n    \"originalPurchaseDate\": 1735718400000,\n    \"expiresDate\": 1738396800000,\n    \"quantity\": 4,\n    \"type\": \"Auto-Renewable Subscription\",\n    \"inAppOwnershipType\": \"PURCHASED\",\n    \"signedDate\": 1737014400000,\n    \"environment\": \"Production\",\n    \"transactionReason\": \"PURCHASE\",\n    \"additionalTransactionReason\": \"SEAT_ADDITION\",\n    \"storefront\": \"USA\",\n    \"storefrontId\": \"143441\",\n    \"price\": 3610,\n    \"currency\": \"USD\",\n    \"appTransactionId\": \"45678\",\n    \"multiSeatInfo\": {\n        \"invitationManagement\": \"APPLE\",\n        \"priceTiers\": [\n            { \"price\": 7990, \"quantity\": 2 },\n            { \"price\": 5990, \"quantity\": 2 }\n        ]\n    },\n    \"advancedCommerceInfo\": {\n        \"taxCode\": \"C003-00-1\",\n        \"items\": [\n            {\n                \"SKU\": \"GROUP_PRO_1M\",\n                \"displayName\": \"Group Pro\",\n                \"description\": \"Shared access for your group\",\n                \"price\": 3610,\n                \"seatPriceTiers\": [\n                    { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                    { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                    { \"price\": 5990 }\n                ]\n            }\n        ],\n        \"requestReferenceId\": \"c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36\",\n        \"period\": \"P1M\"\n    }\n}\n```\n\n**Decoded signed renewal information**\n\n```json\n{\n    \"originalTransactionId\": \"12345\",\n    \"autoRenewProductId\": \"com.example.base\",\n    \"productId\": \"com.example.base\",\n    \"autoRenewStatus\": 1,\n    \"signedDate\": 1737014400000,\n    \"environment\": \"Production\",\n    \"recentSubscriptionStartDate\": 1735718400000,\n    \"renewalDate\": 1738396800000,\n    \"currency\": \"USD\",\n    \"renewalPrice\": 8490,\n    \"renewalQuantity\": 12,\n    \"multiSeatInfo\": {\n        \"renewalPriceTiers\": [\n            { \"price\": 9990, \"quantity\": 5 },\n            { \"price\": 7990, \"quantity\": 5 },\n            { \"price\": 5990, \"quantity\": 2 }\n        ]\n    },\n    \"advancedCommerceInfo\": {\n        \"taxCode\": \"C003-00-1\",\n        \"items\": [\n            {\n                \"SKU\": \"GROUP_PRO_1M\",\n                \"displayName\": \"Group Pro\",\n                \"description\": \"Shared access for your group\",\n                \"seatRenewalPriceTiers\": [\n                    { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                    { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                    { \"price\": 5990 }\n                ]\n            }\n        ],\n        \"requestReferenceId\": \"c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36\",\n        \"consistencyToken\": \"1.12345.c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36\",\n        \"period\": \"P1M\"\n    },\n    \"appTransactionId\": \"45678\"\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "The group purchaser adds 4 seats to a group subscription that has 8 seats, effective immediately.",
+          "refs": []
+        },
+        {
+          "text": "The change item identifies the item by its `currentSKU`, omits `SKU`, and re-declares the item’s current `seatPriceTiers` and `period`. Adding seats is the only change in the request.",
+          "refs": []
+        },
+        {
+          "text": "The `finalQuantity` is `12`, the total number of seats after the addition.",
+          "refs": []
+        },
+        {
+          "text": "The billing cycle remains the same. Apple calculates the prorated price for the added seats and presents a payment sheet to the group purchaser.",
+          "refs": []
+        },
+        {
+          "text": "The decoded signed transaction is the additional transaction for the 4 added seats. Its `quantity` is `4`, and its `additionalTransactionReason` is `SEAT_ADDITION`. Its `multiSeatInfo.priceTiers` lists the full per-seat prices of the tiers the added seats fall in, and the App Store prorates its `price` for the rest of the period.",
+          "refs": []
+        },
+        {
+          "text": "The original transaction for the first 8 seats stays valid and also reports an `additionalTransactionReason` of `SEAT_ADDITION`. The example doesn’t show it.",
+          "refs": []
+        },
+        {
+          "text": "The decoded signed renewal information shows the 12 seats that renew at the next renewal date, and the tiers that apply to them.",
           "refs": []
         },
         {
@@ -376,8 +298,11 @@
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyAddItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ModifyBundleItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyRemoveItem",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyPeriodChange"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyPeriodChange",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItemV1"
       ]
     }
   ]

@@ -1,0 +1,226 @@
+{
+  "id": "doc:appstoreconnectapi/discovering-asset-specifications",
+  "title": "Discovering asset specifications",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/discovering-asset-specifications",
+  "slug": "appstoreconnectapi/discovering-asset-specifications",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Query the asset library reference data to learn the valid dimensions, formats, placement groups, and limits before you upload assets.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " `AppAssetLibraryFeature` enumerates more features than the reference data currently returns. Iterate over the `features` array you receive rather than over the enumeration, and treat a feature that’s absent as unavailable for your app.",
+        "refs": [
+          "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryFeature"
+        ]
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The App Asset Library validates every asset against a catalog of specifications, and it exposes that catalog through the `appAssetLibraryRefData` resource. Reading it at runtime is the difference between an integration that keeps working and one that falls behind when Apple adds a device. An integration that hard-codes specifications or placement group identifiers can’t target a new device family, and may reject files that a new specification accepts, until you ship an update. The catalog is large. It holds dozens of image specifications, more than a dozen video specifications, and dozens of placement groups, and it changes as the App Store changes.",
+          "refs": []
+        },
+        {
+          "text": "Reference data is read-only, and its identifiers are strings rather than enumerations precisely so new device families can appear without an API change. Don’t hard-code them.",
+          "refs": []
+        },
+        {
+          "text": "For the resource reference, see `app-asset-library-reference-data`. For the concept, see `understanding-the-app-asset-library`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-reference-data",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Read the reference data",
+      "paragraphs": [
+        {
+          "text": "Fetch the catalog with `GET /v1/appAssetLibraryRefData` (`GET-v1-appAssetLibraryRefData`). The collection holds a single `AppAssetLibraryRefDatum` with attributes that are six parallel arrays:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryRefDatum"
+          ]
+        },
+        {
+          "text": "- **`features`** — What each App Store feature supports, including the placement types available and the maximum number of assets per placement group.\n- **`placementProfileGroups`** — Every placement group identifier, with the platform (`AppAssetLibraryPlacementPlatform`) and display class (`AppAssetLibraryDisplayClass`) to which it maps.\n- **`imageSpecs`** — Image requirements, including dimensions, aspect ratio, permitted extensions and MIME types, maximum file size, and whether alpha is allowed.\n- **`videoSpecs`** — Video requirements, including the same values as images, plus frame-rate ranges, duration bounds, and whether audio is required.\n- **`placementTypes`** — For each placement type, the asset categories it accepts and a mapping from placement group to permitted specification IDs.\n- **`displayClasses`** — Each display class with its device family and screen dimensions.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementPlatform",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryDisplayClass"
+          ]
+        },
+        {
+          "text": "Narrow the response with `filter[features]`, `filter[placementTypes]`, `filter[placementProfileGroups]`, or `filter[specs]`, or use `fields[appAssetLibraryRefData]` to request only the arrays you need. Reading one array instead of all six keeps a routine specification check small:",
+          "refs": []
+        },
+        {
+          "text": "```\nGET /v1/appAssetLibraryRefData?fields[appAssetLibraryRefData]=imageSpecs\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Follow the lookup chain",
+      "paragraphs": [
+        {
+          "text": "The six arrays are designed for traversal in order. To find the file you need for an iPhone screenshot on an App Store version, walk them like this:",
+          "refs": []
+        },
+        {
+          "text": "An image specification looks like this:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"specId\": \"f56c777c-99ea-5760-97ae-27c5f8cbb884\",\n  \"shortName\": \"i1290x2796a0\",\n  \"dimensions\": {\n    \"minWidth\": 1290, \"maxWidth\": 1290,\n    \"minHeight\": 2796, \"maxHeight\": 2796\n  },\n  \"aspectRatio\": \"6:13\",\n  \"compatiblePlacementTypes\": [\"APP_SCREENSHOT\", \"IMESSAGE_APP_SCREENSHOT\"],\n  \"alphaAllowed\": false,\n  \"fileExtensions\": [\".jpg\", \".jpeg\", \".png\"],\n  \"mimeTypes\": [\"image/jpeg\", \"image/png\"],\n  \"maxFileSize\": 524288000,\n  \"universalAsset\": false\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "For screenshots and previews, `minWidth` equals `maxWidth` and `minHeight` equals `maxHeight`, so the dimensions are exact, not a range. Resize to match before you upload.",
+          "refs": []
+        },
+        {
+          "text": "When you’re working backward from a file you already have, use `compatiblePlacementTypes` to skip the chain: Given a specification, it lists every placement type that accepts it.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "**Start with the feature.** Find `APP_STORE_VERSIONS` in `features`. Its `placementPolicies` list the placement types that feature supports, and for each one, `groupLimits` gives the `maxCount` allowed per set of `groupIds`.",
+          "refs": []
+        },
+        {
+          "text": "**Pick a placement group.** Look up your target group in `placementProfileGroups` to confirm its platform and display class, for example, `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` or `MAC_PROFILE`.",
+          "refs": []
+        },
+        {
+          "text": "**Map the group to specifications.** Find your placement type in `placementTypes`, then find your group in its `specMappings`. The `specs` array lists the specification IDs that group accepts.",
+          "refs": []
+        },
+        {
+          "text": "**Read the specification.** Look each ID up in `imageSpecs` or `videoSpecs` to get the actual requirements.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Understand universal assets",
+      "paragraphs": [
+        {
+          "text": "A specification with `universalAsset` set to `true` satisfies several placement types at once. Check `compatiblePlacementTypes` on the specification to see which ones. Uploading one file at a universal specification and creating a placement per type is less work than producing a file for each.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Respect the placement limits",
+      "paragraphs": [
+        {
+          "text": "`groupLimits` caps how many assets a placement group holds. For `APP_STORE_VERSIONS`, the App Store allows 10 screenshots, 3 app previews, and 1 product page header asset per group. In-app events allow a single asset for each of their placement types.",
+          "refs": []
+        },
+        {
+          "text": "Read the limit rather than assuming it. Creating placements past the cap fails, and the limits differ by feature: custom product pages and product page optimizations carry their own policies, and they don’t always match the App Store version policies.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Match the asset category",
+      "paragraphs": [
+        {
+          "text": "Each entry in `placementTypes` lists an `acceptsAssetCategories` array. `APP_SCREENSHOT` and `IMESSAGE_APP_SCREENSHOT` accept `APP_SCREENSHOTS_AND_PREVIEWS`; the creative placement types such as `EVENT_CARD_ASSET` and `PRODUCT_PAGE_HEADER_ASSET` accept `CREATIVE_ASSETS`. Because you set an asset’s `category` when you reserve it and can’t change it afterward, check this before uploading. You can’t place an asset where you intend if it has the wrong category.",
+          "refs": []
+        },
+        {
+          "text": "> **Note**\n>\n>  `AppAssetLibraryFeature` enumerates more features than the reference data currently returns. Iterate over the `features` array you receive rather than over the enumeration, and treat a feature that’s absent as unavailable for your app.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryFeature"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Cache with care",
+      "paragraphs": [
+        {
+          "text": "The catalog is stable within a session but not permanent; Apple adds specifications and groups as new devices ship. Fetch it when your integration starts rather than embedding a copy, and key your logic on the identifiers you read back. Two habits make the difference:",
+          "refs": []
+        },
+        {
+          "text": "To read a specific reference data resource by ID, use `GET /v1/appAssetLibraryRefData/{id}` (`GET-v1-appAssetLibraryRefData-_id_`).",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData-_id_"
+          ]
+        },
+        {
+          "text": "After you know the specification you need, upload the asset. For more information, see `uploading-and-managing-image-assets` and `uploading-and-managing-video-assets`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Resolve a `specId` returned on an asset by looking it up in the catalog, instead of comparing against a hard-coded list.",
+          "refs": []
+        },
+        {
+          "text": "Treat an unrecognized placement group or specification ID as a signal to refresh, not as an error.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Essentials",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library"
+      ]
+    }
+  ]
+}

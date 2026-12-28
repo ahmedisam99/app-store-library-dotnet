@@ -1,0 +1,112 @@
+{
+  "id": "data:app_store_connect_api:AppAssetLibraryPlacementResponse",
+  "title": "AppAssetLibraryPlacementResponse",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementResponse",
+  "slug": "appstoreconnectapi/appassetlibraryplacementresponse",
+  "introducedAt": "4.5",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The response body for endpoints that create, read, or modify an app asset library placement.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object AppAssetLibraryPlacementResponse",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "data",
+      "type": "AppAssetLibraryPlacement",
+      "typeId": "data:app_store_connect_api:AppAssetLibraryPlacement",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "included",
+      "type": "[*]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedTypes",
+          "value": null,
+          "values": [
+            "AppAssetLibraryImage",
+            "AppAssetLibraryVideo",
+            "AppCustomProductPageLocalization",
+            "AppEventLocalization",
+            "AppStoreVersionExperimentTreatmentLocalization",
+            "AppStoreVersionLocalization",
+            "RetentionMessageVersion"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "links",
+      "type": "DocumentLinks",
+      "typeId": "data:app_store_connect_api:DocumentLinks",
+      "required": true,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": null,
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacement",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementCommonAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementCommonRelationships",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementImageRelationships",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementVideoRelationships",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementVideoAttributes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementsResponse"
+      ]
+    }
+  ]
+}

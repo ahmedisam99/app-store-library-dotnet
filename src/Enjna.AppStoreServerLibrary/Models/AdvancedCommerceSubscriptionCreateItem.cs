@@ -5,7 +5,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The data that describes a subscription item.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreateitem"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceSubscriptionCreateItemV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptioncreateitemv1"/>
 public sealed class AdvancedCommerceSubscriptionCreateItem
 {
     /// <summary>
@@ -37,4 +40,11 @@ public sealed class AdvancedCommerceSubscriptionCreateItem
     /// </summary>
     [JsonPropertyName("price")]
     public required long Price { get; set; }
+
+    /// <summary>
+    /// The mini app partners to associate with the item.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("partners")]
+    public AdvancedCommercePartner[]? Partners { get; set; }
 }

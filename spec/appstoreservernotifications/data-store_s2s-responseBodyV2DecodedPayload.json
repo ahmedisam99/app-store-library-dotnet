@@ -63,7 +63,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The object that contains the app metadata and signed renewal and transaction information.\n\nThe `data`, `appData`, `summary`, and `externalPurchaseToken` fields are mutually exclusive. The payload contains only one of these fields.",
+        "text": "The object that contains the app metadata and signed renewal and transaction information.\n\nThe `data`, `appData`, `summary`, `externalPurchaseToken`, and `unclaimInfo` fields are mutually exclusive. The payload contains only one of these fields.",
         "refs": []
       }
     },
@@ -78,7 +78,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The summary data that appears when the App Store server completes your request to extend a subscription renewal date for eligible subscribers. For more information, see `Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers`.\n\nThe `data`, `appData`, `summary`, and `externalPurchaseToken` fields are mutually exclusive. The payload contains only one of these fields.",
+        "text": "The summary data that appears when the App Store server completes your request to extend a subscription renewal date for eligible subscribers. For more information, see `Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers`.\n\nThe `data`, `appData`, `summary`, `externalPurchaseToken`, and `unclaimInfo` fields are mutually exclusive. The payload contains only one of these fields.",
         "refs": [
           "doc://com.apple.documentation/documentation/AppStoreServerAPI/Extend-Subscription-Renewal-Dates-for-All-Active-Subscribers"
         ]
@@ -95,7 +95,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "This field appears when the `notificationType` is `EXTERNAL_PURCHASE_TOKEN`.\n\nThe `data`, `appData`, `summary`, and `externalPurchaseToken` fields are mutually exclusive. The payload contains only one of these fields.",
+        "text": "This field appears when the `notificationType` is `EXTERNAL_PURCHASE_TOKEN`.\n\nThe `data`, `appData`, `summary`, `externalPurchaseToken`, and `unclaimInfo` fields are mutually exclusive. The payload contains only one of these fields.",
         "refs": []
       }
     },
@@ -110,7 +110,24 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The object that contains the app metadata and signed app transaction information. This field appears when the `notificationType` is `RESCIND_CONSENT`.\n\nThe `data`, `appData`, `summary`, and `externalPurchaseToken` fields are mutually exclusive. The payload contains only one of these fields.",
+        "text": "The object that contains the app metadata and signed app transaction information. This field appears when the `notificationType` is `RESCIND_CONSENT`.\n\nThe `data`, `appData`, `summary`, `externalPurchaseToken`, and `unclaimInfo` fields are mutually exclusive. The payload contains only one of these fields.",
+        "refs": [
+          "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/responseBodyV2DecodedPayload/notificationType"
+        ]
+      }
+    },
+    {
+      "in": null,
+      "name": "unclaimInfo",
+      "type": "unclaimInfo",
+      "typeId": "data:store_s2s:unclaimInfo",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The object that identifies the seats that the App Store unclaimed in a group subscription that uses developer-hosted invitations. This field appears when the `notificationType` is `UNCLAIM_SEATS`.\n\nThe `data`, `appData`, `summary`, `externalPurchaseToken`, and `unclaimInfo` fields are mutually exclusive. The payload contains only one of these fields.",
         "refs": [
           "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/responseBodyV2DecodedPayload/notificationType"
         ]
@@ -182,7 +199,7 @@
           ]
         },
         {
-          "text": "The payload can contain only one of the following four fields:",
+          "text": "The payload can contain only one of the following five fields:",
           "refs": []
         }
       ],
@@ -211,6 +228,12 @@
           "refs": [
             "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/externalPurchaseToken"
           ]
+        },
+        {
+          "text": "An `unclaimInfo` object, which identifies the subscription and the seats that the App Store unclaimed, only when the notification type is `UNCLAIM_SEATS`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/unclaimInfo"
+          ]
         }
       ]
     }
@@ -225,7 +248,8 @@
       "members": [
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/summary",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/data",
-        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/appData"
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/appData",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/unclaimInfo"
       ]
     },
     {

@@ -68,6 +68,15 @@
       },
       "deprecated": false,
       "introducedVersion": null
+    },
+    {
+      "name": "6",
+      "abstract": {
+        "text": "The customer left the subscription bundle that includes this product, and the subscription renews as a standalone subscription.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
     }
   ],
   "properties": null,
@@ -77,7 +86,30 @@
   "responses": null,
   "notes": [],
   "tables": [],
-  "article": null,
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "When a customer chooses to leave a bundle, the App Store sets an expiration intent of `6` on the bundle subscription. Their leaf subscription — the individual auto-renewable subscription your app contributes to the bundle — renews as a standalone subscription from that date, at its standalone price, so the customer keeps access to your content.",
+          "refs": []
+        },
+        {
+          "text": "Treat this as a continuing subscription rather than a lapse. It differs from an expiration intent of `1`, which means the customer canceled and the subscription doesn’t renew.",
+          "refs": []
+        },
+        {
+          "text": "To see the change before it happens, check `willUnbundle` in the `JWSRenewalInfoDecodedPayload`, which is `true` while the subscription is set to leave the bundle at the next renewal.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/willUnbundle",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/JWSRenewalInfoDecodedPayload"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
   "topics": [],
   "seeAlso": [
     {

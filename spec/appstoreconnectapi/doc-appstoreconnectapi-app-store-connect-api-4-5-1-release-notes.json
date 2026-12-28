@@ -1,0 +1,143 @@
+{
+  "id": "doc:appstoreconnectapi/app-store-connect-api-4-5-1-release-notes",
+  "title": "App Store Connect API 4.5.1 release notes",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/app-store-connect-api-4-5-1-release-notes",
+  "slug": "appstoreconnectapi/app-store-connect-api-4-5-1-release-notes",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Update your server-side code to use new features, and test your code against API changes.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "App Store Connect API version 4.5.1 provides resources that enable you to automate actions you take in App Store Connect.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Added",
+      "paragraphs": [],
+      "listItems": [
+        {
+          "text": "Manage your app’s marketing and product media from one place with the App Asset Library. Upload an image with `POST-v1-appAssetLibraryImages` or a video with `POST-v1-appAssetLibraryVideos`. Read an app’s asset library with `GET-v1-apps-_id_-assetLibrary`, and list its assets through `GET-v1-appAssetLibraries-_id_-images` and `GET-v1-appAssetLibraries-_id_-videos`. For more information, see `understanding-the-app-asset-library`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryImages",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryVideos",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-apps-_id_-assetLibrary",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraries-_id_-images",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraries-_id_-videos",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library"
+          ]
+        },
+        {
+          "text": "Reuse library assets across localizations. Use `POST-v1-appAssetLibraryPlacements` to place an image or video on an App Store version localization, custom product page localization, in-app event localization, or App Store version experiment treatment localization, and `POST-v1-appAssetLibraryPlacementOrderingRequests` to set the order in which placements appear. Read the placements for a localization through `GET-v1-appStoreVersionLocalizations-_id_-placements`, `GET-v1-appCustomProductPageLocalizations-_id_-placements`, `GET-v1-appEventLocalizations-_id_-placements`, and `GET-v1-appStoreVersionExperimentTreatmentLocalizations-_id_-placements`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryPlacements",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryPlacementOrderingRequests",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appStoreVersionLocalizations-_id_-placements",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appCustomProductPageLocalizations-_id_-placements",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appEventLocalizations-_id_-placements",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appStoreVersionExperimentTreatmentLocalizations-_id_-placements"
+          ]
+        },
+        {
+          "text": "Discover valid asset specifications. Use `GET-v1-appAssetLibraryRefData` to read the supported placement types, dimensions, and limits for the library.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData"
+          ]
+        },
+        {
+          "text": "Target iPhone Duo screenshots and app previews with the new `IPHONE_DUO` display class in `AppAssetLibraryDisplayClass`. Use `GET-v1-appAssetLibraryRefData` to read its placement groups and screen dimensions.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryDisplayClass",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryRefData"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Deprecated",
+      "paragraphs": [],
+      "listItems": [
+        {
+          "text": "The `app-screenshot-sets`, `app-screenshots`, `app-preview-sets`, and `app-previews` resources are deprecated. Manage App Store version, custom product page, and experiment treatment media with `app-asset-library-images`, `app-asset-library-videos`, and `app-asset-library-placements` instead.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-screenshot-sets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-screenshots",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-preview-sets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-previews",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-images",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-videos",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-placements"
+          ]
+        },
+        {
+          "text": "The `app-event-screenshots` and `app-event-video-clips` resources are deprecated. Manage in-app event media with `app-asset-library-images`, `app-asset-library-videos`, and `app-asset-library-placements` instead.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-event-screenshots",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-event-video-clips",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-images",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-videos",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-asset-library-placements"
+          ]
+        },
+        {
+          "text": "To move an existing integration, see `migrating-to-the-app-asset-library`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Versions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-6-1-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-6-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-5-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-4-1-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-4-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-3-1-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-3-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-2-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-1-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-0-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-8-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-7-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-6-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-5-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-4-release-notes"
+      ]
+    }
+  ]
+}

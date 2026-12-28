@@ -1,0 +1,223 @@
+{
+  "id": "doc:appstoreconnectapi/removing-price-preservation-after-volume-pricing-takes-effect",
+  "title": "Unpreserving prices after volume pricing takes effect",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect",
+  "slug": "appstoreconnectapi/removing-price-preservation-after-volume-pricing-takes-effect",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Schedule a single price to replace in-effect volume pricing, so you can unpreserve earlier subscriber prices in App Store Connect.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " Subscribers who pay a lower per-seat tier price get a price increase when E takes effect. In the example, subscribers who pay $9.49 or $8.99 per seat move to $9.99. Before you schedule the price, use `POST-v1-subscriptionPriceChangePreviews` to see how the change affects existing subscribers in each territory. For more information, see `subscription-price-change-previews`.",
+        "refs": [
+          "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPriceChangePreviews",
+          "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-change-previews"
+        ]
+      }
+    }
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Day",
+        "What happens"
+      ],
+      "rows": [
+        [
+          "0",
+          "A ($4.99) and B ($6.99) are preserved. C ($7.99) is the current price."
+        ],
+        [
+          "1",
+          "You schedule D to start on day 3, with a $9.99 single-seat price, additional tiers for more seats, and `preserveCurrentPrice` set to `true`. A, B, and C don’t change. App Store Connect blocks pricing changes for this subscription."
+        ],
+        [
+          "3",
+          "D takes effect: $9.99 for 1–4 seats, $9.49 for 5–19 seats, and $8.99 for 20 or more seats. A, B, and C are all preserved."
+        ],
+        [
+          "4",
+          "You want to unpreserve A, B, or C, but App Store Connect blocks you, and you can’t delete D because it’s in effect. Instead, you schedule E, a single $9.99 price that starts on day 6."
+        ],
+        [
+          "6",
+          "The single price you scheduled on day 4, E, takes effect at $9.99 for every number of seats. A, B, and C are still preserved."
+        ]
+      ]
+    }
+  ],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "When you raise a subscription’s price, you can preserve the price that existing subscribers pay by setting `preserveCurrentPrice` to `true`. Each earlier price you preserve stays in effect for the subscribers who already pay it. Unpreserving a price ends that protection for those subscribers. When you set up volume pricing in the API, you can’t configure pricing for that subscription in App Store Connect. Before the price takes effect, you can delete the price to restore that access. After it takes effect, you can’t delete it, so you need another way to remove the tiers.",
+          "refs": []
+        },
+        {
+          "text": "This article explains why App Store Connect blocks pricing changes and how to remove the tiers by using the API. For more information about creating prices with tiers, see `configuring-volume-pricing-for-multi-seat-subscriptions`. For more information about preserved prices and subscriber consent, see `understanding-price-increase-notice-and-consent`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-price-increase-notice-and-consent"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Understand what blocks you",
+      "paragraphs": [
+        {
+          "text": "App Store Connect blocks pricing changes for a subscription, including unpreserving a price, whether the price with tiers is scheduled or in effect. The API has no operation that unpreserves a price. You can only create a price with `POST-v1-subscriptionPrices` or delete a scheduled one with `DELETE-v1-subscriptionPrices-_id_`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-subscriptionPrices-_id_"
+          ]
+        },
+        {
+          "text": "This timeline shows how a subscription with volume pricing gets into this state and how to get out of it. In the example, the subscription starts with three preserved or current prices, A, B, and C, and you schedule a price with additional tiers, D, then replace it with a single price, E.",
+          "refs": []
+        },
+        {
+          "text": "| Day | What happens |\n| --- | --- |\n| 0 | A ($4.99) and B ($6.99) are preserved. C ($7.99) is the current price. |\n| 1 | You schedule D to start on day 3, with a $9.99 single-seat price, additional tiers for more seats, and `preserveCurrentPrice` set to `true`. A, B, and C don’t change. App Store Connect blocks pricing changes for this subscription. |\n| 3 | D takes effect: $9.99 for 1–4 seats, $9.49 for 5–19 seats, and $8.99 for 20 or more seats. A, B, and C are all preserved. |\n| 4 | You want to unpreserve A, B, or C, but App Store Connect blocks you, and you can’t delete D because it’s in effect. Instead, you schedule E, a single $9.99 price that starts on day 6. |\n| 6 | The single price you scheduled on day 4, E, takes effect at $9.99 for every number of seats. A, B, and C are still preserved. |",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Delete the price before it takes effect",
+      "paragraphs": [
+        {
+          "text": "Until a price takes effect, you can delete it to return to the state you had before you created it. On day 1 or day 2 of the example, delete D by using `DELETE /v1/subscriptionPrices/{id}` (`DELETE-v1-subscriptionPrices-_id_`), where `{id}` is the ID of price D. Get it from the response to `GET /v1/subscriptions/{id}/prices` (`GET-v1-subscriptions-_id_-prices`). For example:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-subscriptionPrices-_id_",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_-prices"
+          ]
+        },
+        {
+          "text": "```other\nDELETE /v1/subscriptionPrices/eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiRCJ9\n```",
+          "refs": []
+        },
+        {
+          "text": "A successful request returns `204` with no content. The subscription returns to its day 0 state. To change scheduled tiers, delete the price and create a new one that has all the tiers you want.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Schedule a single price after it takes effect",
+      "paragraphs": [
+        {
+          "text": "When D is in effect, you can’t delete it. To remove its tiers, schedule a new price without `additionalPriceTiers` by using `POST /v1/subscriptionPrices` (`POST-v1-subscriptionPrices`). Set `startDate` to a date at least two days after the current date, because prices take time to roll out around the world. Use the price point you want for every number of seats, and set `preserveCurrentPrice` to `false`. For more information about finding price point IDs, see `configuring-subscription-prices-across-territories`. For example:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories"
+          ]
+        },
+        {
+          "text": "```other\n{\n  \"data\": {\n    \"type\": \"subscriptionPrices\",\n    \"attributes\": {\n      \"startDate\": \"2027-03-06\",\n      \"preserveCurrentPrice\": false\n    },\n    \"relationships\": {\n      \"subscription\": {\n        \"data\": { \"type\": \"subscriptions\", \"id\": \"6447497832\" }\n      },\n      \"territory\": {\n        \"data\": { \"type\": \"territories\", \"id\": \"USA\" }\n      },\n      \"subscriptionPricePoint\": {\n        \"data\": {\n          \"type\": \"subscriptionPricePoints\",\n          \"id\": \"eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMjcifQ\"\n        }\n      }\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "Because the request doesn’t include `additionalPriceTiers`, the new price has a single tier. Setting `preserveCurrentPrice` to `false` means the new price replaces D for every subscriber who pays it. Repeat the request for each territory where you set tiers.",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  Subscribers who pay a lower per-seat tier price get a price increase when E takes effect. In the example, subscribers who pay $9.49 or $8.99 per seat move to $9.99. Before you schedule the price, use `POST-v1-subscriptionPriceChangePreviews` to see how the change affects existing subscribers in each territory. For more information, see `subscription-price-change-previews`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPriceChangePreviews",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-change-previews"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Unpreserve prices in App Store Connect",
+      "paragraphs": [
+        {
+          "text": "After E takes effect, App Store Connect no longer blocks pricing changes for the subscription. In the example, you can unpreserve A, B, and C on day 6 or later. You unpreserve prices by territory, so repeat the change in each territory where you scheduled the single price. Unpreserving takes effect immediately and you can’t undo it. For more information about managing prices in App Store Connect, see `https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-pricing-for-auto-renewable-subscriptions/`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-pricing-for-auto-renewable-subscriptions/"
+          ]
+        },
+        {
+          "text": "To confirm which price is in effect and whether it’s preserved before you open App Store Connect, use `GET /v1/subscriptions/{id}/prices` (`GET-v1-subscriptions-_id_-prices`). Filter by territory, and include `additionalPriceTiers` to see whether a price has tiers. For example:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptions-_id_-prices"
+          ]
+        },
+        {
+          "text": "```other\nGET /v1/subscriptions/6447497832/prices?filter[territory]=USA&include=additionalPriceTiers\n```",
+          "refs": []
+        },
+        {
+          "text": "Each price in the response has a `startDate` and a `preserved` attribute that reflects whether the price is preserved. A price with an empty `additionalPriceTiers` relationship has no volume pricing tiers.",
+          "refs": []
+        },
+        {
+          "text": "To read the minimum quantity and price point for each tier of a price, use `GET /v1/subscriptionPrices/{id}/additionalPriceTiers` (`GET-v1-subscriptionPrices-_id_-additionalPriceTiers`), where `{id}` is the price’s ID from the previous response. Add `include=subscriptionPricePoint` to read each tier’s price point. For example:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptionPrices-_id_-additionalPriceTiers"
+          ]
+        },
+        {
+          "text": "```other\nGET /v1/subscriptionPrices/{priceId}/additionalPriceTiers?include=subscriptionPricePoint\n```",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Managing Auto-Renewable Subscriptions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/managing-auto-renewable-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/working-with-subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/querying-adjusted-subscription-price-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations-v1",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-points-and-subscription-prices",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tiers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tier-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-change-previews",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images"
+      ]
+    }
+  ]
+}

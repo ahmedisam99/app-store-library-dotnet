@@ -1,0 +1,108 @@
+{
+  "id": "data:app_store_server_api:bundleOriginalTransactionId",
+  "title": "bundleOriginalTransactionId",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/bundleOriginalTransactionId",
+  "slug": "appstoreserverapi/bundleoriginaltransactionid",
+  "introducedAt": "1.26",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The transaction identifier of the original purchase of the bundle that includes this product.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string bundleOriginalTransactionId",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " If you transfer an app to a different Apple Developer account, `bundleTransactionId` and `bundleOriginalTransactionId` change, and they change for every transaction, including transactions that already exist. If your server stores either identifier, update the stored values after a transfer. `originalTransactionId` doesn’t change.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleTransactionId",
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId"
+        ]
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "`originalTransactionId` is the original transaction identifier of your app’s subscription, and isn’t shared with any other subscription in the bundle. `bundleOriginalTransactionId` is the original transaction identifier of the subscription to the bundle, and every product in the same Apple Developer account reports the same value. Because it stays the same across the bundle’s renewals, it’s the value to group a bundle subscription’s transactions on, in the same way you group your app’s subscription on `originalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
+          ]
+        },
+        {
+          "text": "This field is omitted when the customer purchases the product on its own, outside a bundle. Moving a subscription into or out of a bundle starts a new original transaction identifier. The bundle subscription has a different original transaction identifier from the standalone subscription it replaces when the customer upgrades into a bundle, and from the standalone subscription that begins or resumes after the customer leaves the bundle. If your server keys subscriber records on the original transaction identifier, follow `previousOriginalTransactionId` to link those records across the change.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/previousOriginalTransactionId"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Understand the scope of the identifier",
+      "paragraphs": [
+        {
+          "text": "This identifier is scoped to your Apple Developer account. Every product in the bundle that belongs to the same account shares one value, and products that belong to a different account have a value of their own.",
+          "refs": []
+        },
+        {
+          "text": "Consider a bundle that includes three subscriptions, A, B, and C, where A and B belong to one Apple Developer account and C belongs to another. The transactions for A and B carry the same `bundleOriginalTransactionId`, and the transaction for C carries a different one. If you own the apps that contribute A and B, a single value groups both of their transactions for the same customer, and you never see C’s value.",
+          "refs": []
+        },
+        {
+          "text": "The same scoping applies to a subscription suite.",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  If you transfer an app to a different Apple Developer account, `bundleTransactionId` and `bundleOriginalTransactionId` change, and they change for every transaction, including transactions that already exist. If your server stores either identifier, update the stored values after a transfer. `originalTransactionId` doesn’t change.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleTransactionId",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Transaction identifiers",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/transactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/webOrderLineItemId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/anyTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/previousOriginalTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleTransactionId"
+      ]
+    }
+  ]
+}

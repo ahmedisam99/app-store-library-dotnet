@@ -13,4 +13,10 @@ public sealed class SubscriptionPriceCreateRequest
     /// </summary>
     [JsonPropertyName("data")]
     public required SubscriptionPriceCreateRequestData Data { get; set; }
+
+    /// <summary>
+    /// The price tiers the <c>additionalPriceTiers</c> relationship of this request points at.
+    /// </summary>
+    [JsonPropertyName("included")]
+    public SubscriptionPriceTierInlineCreate[]? Included { get; set; }
 }

@@ -25,5 +25,11 @@ public enum TokenType
     /// A token type that indicates usage of App Store services.
     /// </summary>
     [EnumMember(Value = "SERVICES")]
-    Services
+    Services,
+
+    /// <summary>
+    /// A token type an app receives from the MarketplaceKit token(for:) API.
+    /// </summary>
+    [EnumMember(Value = "CORE_TECHNOLOGY")]
+    CoreTechnology
 }

@@ -10,6 +10,16 @@ Learn about new features and updates in the Advanced Commerce API.
 
 Use this changelog to learn about feature updates, deprecations, and removals for the Advanced Commerce API.
 
+## Server update – December 14, 2026
+
+- Added the following error codes: `MigrationInvitationModeChangeNotAllowedError`, `ModifyOfBundleItemNotAllowedError`, and `ProratedPriceNotAllowedForMultiSeatSubscriptionError`.
+
+## 1.3 – November 17, 2026
+
+- Added V2 of the following requests:  `OneTimeChargeCreateRequest`, `SubscriptionCreateRequest`, `SubscriptionModifyInAppRequest`, `SubscriptionReactivateInAppRequest`, `Change-Subscription-Price`, `Change-Subscription-Metadata`, `Migrate-Subscription-to-Advanced-Commerce-API` and `Request-Transaction-Refund`.
+- Added `SeatPriceTier`, and added `seatPriceTiers` and `finalQuantity` to `SubscriptionCreateItem` and `SubscriptionModifyChangeItem`, `seatPriceTiers` to `SubscriptionPriceChangeItem`, and `revokeSeatQuantity` to `SubscriptionRevokeRequest`, to support multiseat purchases. For more information, see `creating-multiseat-purchases`.
+- Added the following error codes: `TooManySeatPriceTiersError`, `InvalidMaximumSeatQuantityError`, `SeatPriceTiersNotDecreasingError`, `SeatPriceTiersNotAllowedForBundleError`, `PriceNotAllowedWithSeatPriceTiersError`, `FinalQuantityAndSeatPriceTiersNotPairedError`, `InvalidFinalQuantityError`, `SeatDecreaseNotAllowedError`, `AddSeatsMustBeSoleChangeError`, `AddSeatsRequiresImmediateEffectiveError`, `SeatPriceTiersRequiredError`, `CustomRefundWithRevokeNotAllowedForMultiSeatSubscriptionError`, `InvalidRevokeSeatQuantityError`, `RevokeSeatQuantityRequiresMultiSeatSubscriptionError`, and `SubsForGroupsRequiresLatestVersionError`.
+
 ## Server update – April 22, 2026
 
 - For subscribers in South Korea, if the price increase meets the criteria that requires communication with the customer, the App Store notifies subscribers via email, price increase sheet, and push notification. Previously, developers needed to implement the price-increase communications for South Korea. For more information, see `handling-subscription-price-changes`.

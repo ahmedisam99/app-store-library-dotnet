@@ -1,0 +1,93 @@
+{
+  "id": "data:app_store_server_api:revokedSeatQuantity",
+  "title": "revokedSeatQuantity",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/revokedSeatQuantity",
+  "slug": "appstoreserverapi/revokedseatquantity",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The number of seats in a transaction that a seat-based refund revoked.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "int32 revokedSeatQuantity",
+    "baseType": "int32",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A seat-based refund revokes some of the seats in a subscription that a customer buys as a multiseat purchase, without revoking the transaction. The transaction remains valid for its remaining seats. When a seat-based refund applies to a transaction, the App Store sends a `REFUND` notification with a `subtype` of `SEATS`. For more information, see `subtype`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerNotifications/subtype"
+          ]
+        },
+        {
+          "text": "Only the group purchaser’s transaction contains `revokedSeatQuantity`. Don’t revoke the group purchaser’s access because of this value. Revoke it only when every transaction in the period contains revocation fields, such as `revocationDate`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revocationDate"
+          ]
+        },
+        {
+          "text": "The `TransactionMultiSeatInfo` object contains this value when a seat-based refund applies to the transaction. If a refund covers seats from more than one transaction in the period, each of those transactions reports its own `revokedSeatQuantity`, and you receive a notification for each one. If every seat in the transaction is revoked, the transaction contains revocation fields, such as `revocationDate`, instead of `revokedSeatQuantity`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revocationDate"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "For a subscription with an `invitationManagement` value of `APPLE`, you don’t need to act on this value; the App Store reduces the number of seats the group purchaser can assign.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement"
+          ]
+        },
+        {
+          "text": "For a subscription with a value of `DEVELOPER`, use this value to update your record of the number of seats, or call the `Get-Seat-Info` endpoint to get the current `totalSeatCount`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/totalSeatCount"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/additionalTransactionReason",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/MultiSeatPriceTier",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RenewalMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/renewalQuantity"
+      ]
+    }
+  ]
+}

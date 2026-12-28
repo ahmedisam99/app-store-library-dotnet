@@ -1,0 +1,126 @@
+{
+  "id": "data:app_store_server_api:GetGroupMembersResponse",
+  "title": "GetGroupMembersResponse",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/GetGroupMembersResponse",
+  "slug": "appstoreserverapi/getgroupmembersresponse",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A response that contains a page of the customers that belong to a group.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object GetGroupMembersResponse",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "members",
+      "type": "[GroupMemberEntry]",
+      "typeId": "data:app_store_server_api:GroupMemberEntry",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "An array of the customers that belong to the group.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "paginationToken",
+      "type": "paginationToken",
+      "typeId": "data:app_store_server_api:paginationToken",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "A token you send in a subsequent request to get the next set of members. The response includes this value only when more members are available.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "hasMore",
+      "type": "hasMore",
+      "typeId": "data:app_store_server_api:hasMore",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "A Boolean value that indicates whether the group has more members than the response contains.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This response contains information that you request by calling the `Get-Group-Members` endpoint.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members"
+          ]
+        },
+        {
+          "text": "If `hasMore` is `true`, call `Get-Group-Members` again with the `paginationToken` from this response to get the next set of members.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse/hasMore",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetGroupMembersResponse/paginationToken"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [
+    {
+      "title": "Response data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupMemberEntry"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetCustomerGroupsResponse",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Group-Members"
+      ]
+    }
+  ]
+}

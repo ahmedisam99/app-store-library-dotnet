@@ -261,6 +261,7 @@ public class AppCategoryTests
         Assert.Equal(JsonValueKind.Null, attributes.GetProperty("visibleInAppStore").ValueKind);
     }
 
+#pragma warning disable CS0618 // Apple deprecated the territories of an app tag in 4.5; the library still supports them.
     [Fact]
     public async Task ListsTerritoriesForAppTag()
     {
@@ -281,6 +282,7 @@ public class AppCategoryTests
         Assert.Equal("USD", response.Data[0].Attributes?.Currency);
         Assert.Equal("JPY", response.Data[1].Attributes?.Currency);
     }
+#pragma warning restore CS0618
 
     [Fact]
     public async Task ThrowsApiExceptionWhenTheAppTagUpdateIsRejected()

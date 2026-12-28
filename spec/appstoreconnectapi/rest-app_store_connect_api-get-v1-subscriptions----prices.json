@@ -89,7 +89,8 @@
             "preserved",
             "planType",
             "territory",
-            "subscriptionPricePoint"
+            "subscriptionPricePoint",
+            "additionalPriceTiers"
           ]
         }
       ],
@@ -166,7 +167,8 @@
           "value": null,
           "values": [
             "territory",
-            "subscriptionPricePoint"
+            "subscriptionPricePoint",
+            "additionalPriceTiers"
           ]
         }
       ],
@@ -199,6 +201,30 @@
     },
     {
       "in": "Query Parameters",
+      "name": "fields[subscriptionPriceTiers]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "minQuantity",
+            "subscriptionPricePoint"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
       "name": "filter[planType]",
       "type": "[string]",
       "typeId": null,
@@ -213,6 +239,27 @@
             "MONTHLY",
             "UPFRONT"
           ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit[additionalPriceTiers]",
+      "type": "integer",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "50",
+          "values": null
         }
       ],
       "typeDetails": null,

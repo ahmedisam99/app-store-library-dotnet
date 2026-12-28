@@ -27,13 +27,13 @@
       "name": "accountTenure",
       "type": "accountTenure",
       "typeId": "data:app_store_server_api:accountTenure",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** The age of the customer’s account.",
+        "text": "The age of the customer’s account.",
         "refs": []
       }
     },
@@ -42,13 +42,13 @@
       "name": "appAccountToken",
       "type": "appAccountToken",
       "typeId": "data:app_store_server_api:appAccountToken",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** The UUID of the in-app user account that completed the in-app purchase transaction.",
+        "text": "The UUID of the in-app user account that completed the in-app purchase transaction.",
         "refs": []
       }
     },
@@ -57,13 +57,13 @@
       "name": "consumptionStatus",
       "type": "consumptionStatus",
       "typeId": "data:app_store_server_api:consumptionStatus",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** A value that indicates the extent to which the customer consumed the in-app purchase.",
+        "text": "A value that indicates the extent to which the customer consumed the in-app purchase.",
         "refs": []
       }
     },
@@ -72,13 +72,13 @@
       "name": "customerConsented",
       "type": "customerConsented",
       "typeId": "data:app_store_server_api:customerConsented",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** A Boolean value of `true` or `false` that indicates whether the customer consented to provide consumption data.\n\nNote: The App Store server rejects requests that have a `customerConsented` value other than `true` by returning an `HTTP 400` error with an `InvalidCustomerConsentedError`.",
+        "text": "A Boolean value of `true` or `false` that indicates whether the customer consented to provide consumption data.\n\nNote: The App Store server rejects requests that have a `customerConsented` value other than `true` by returning an `HTTP 400` error with an `InvalidCustomerConsentedError`.",
         "refs": [
           "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/customerConsented",
           "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/InvalidCustomerConsentedError"
@@ -90,13 +90,13 @@
       "name": "deliveryStatus",
       "type": "deliveryStatusV1",
       "typeId": "data:app_store_server_api:deliveryStatusV1",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** A value that indicates whether the app successfully delivered an in-app purchase that works properly.",
+        "text": "A value that indicates whether the app successfully delivered an in-app purchase that works properly.",
         "refs": []
       }
     },
@@ -105,13 +105,13 @@
       "name": "lifetimeDollarsPurchased",
       "type": "lifetimeDollarsPurchased",
       "typeId": "data:app_store_server_api:lifetimeDollarsPurchased",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** A value that indicates the total amount, in USD, of in-app purchases the customer has made in your app, across all platforms.",
+        "text": "A value that indicates the total amount, in USD, of in-app purchases the customer has made in your app, across all platforms.",
         "refs": []
       }
     },
@@ -120,13 +120,13 @@
       "name": "lifetimeDollarsRefunded",
       "type": "lifetimeDollarsRefunded",
       "typeId": "data:app_store_server_api:lifetimeDollarsRefunded",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** A value that indicates the total amount, in USD, of refunds the customer has received, in your app, across all platforms.",
+        "text": "A value that indicates the total amount, in USD, of refunds the customer has received, in your app, across all platforms.",
         "refs": []
       }
     },
@@ -135,13 +135,13 @@
       "name": "platform",
       "type": "platform",
       "typeId": "data:app_store_server_api:platform",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** A value that indicates the platform on which the customer consumed the in-app purchase.",
+        "text": "A value that indicates the platform on which the customer consumed the in-app purchase.",
         "refs": []
       }
     },
@@ -150,13 +150,13 @@
       "name": "playTime",
       "type": "playTime",
       "typeId": "data:app_store_server_api:playTime",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** A value that indicates the amount of time that the customer used the app.",
+        "text": "A value that indicates the amount of time that the customer used the app.",
         "refs": []
       }
     },
@@ -180,13 +180,13 @@
       "name": "sampleContentProvided",
       "type": "sampleContentProvided",
       "typeId": "data:app_store_server_api:sampleContentProvided",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** A Boolean value of `true` or `false` that indicates whether you provided, prior to its purchase, a free sample or trial of the content, or information about its functionality.",
+        "text": "A Boolean value of `true` or `false` that indicates whether you provided, prior to its purchase, a free sample or trial of the content, or information about its functionality.",
         "refs": []
       }
     },
@@ -195,13 +195,13 @@
       "name": "userStatus",
       "type": "userStatus",
       "typeId": "data:app_store_server_api:userStatus",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.0.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**(Required)** The status of the customer’s account.",
+        "text": "The status of the customer’s account.",
         "refs": []
       }
     }

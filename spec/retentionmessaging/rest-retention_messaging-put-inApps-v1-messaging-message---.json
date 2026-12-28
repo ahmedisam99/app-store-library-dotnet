@@ -59,8 +59,10 @@
     "type": "UploadMessageRequestBody",
     "typeId": "data:retention_messaging:UploadMessageRequestBody",
     "abstract": {
-      "text": "The message text to upload.",
-      "refs": []
+      "text": "The `UploadMessageRequestBody` that contains the message text, and an optional image and bullet points, to upload.",
+      "refs": [
+        "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/UploadMessageRequestBody"
+      ]
     }
   },
   "responses": [
@@ -79,8 +81,8 @@
       "status": 400,
       "reason": "Bad Request",
       "mimeType": "application/json",
-      "type": "(BodyTooLongError | HeaderTooLongError | AltTextTooLongError | BadRequestImageSizeError | BadRequestTooManyBulletPointsError | BadRequestBulletPointTextTooLongError | BadRequestAboveImageRequiresAnImageError)",
-      "typeId": "data:retention_messaging:BodyTooLongError|data:retention_messaging:HeaderTooLongError|data:retention_messaging:AltTextTooLongError|data:retention_messaging:BadRequestImageSizeError|data:retention_messaging:BadRequestTooManyBulletPointsError|data:retention_messaging:BadRequestBulletPointTextTooLongError|data:retention_messaging:BadRequestAboveImageRequiresAnImageError",
+      "type": "(BodyTooLongError | HeaderTooLongError | AltTextTooLongError | BadRequestImageSizeError | BadRequestTooManyBulletPointsError | BadRequestBulletPointTextTooLongError | BadRequestAboveImageRequiresAnImageError | BadRequestInvalidTextFieldError)",
+      "typeId": "data:retention_messaging:BodyTooLongError|data:retention_messaging:HeaderTooLongError|data:retention_messaging:AltTextTooLongError|data:retention_messaging:BadRequestImageSizeError|data:retention_messaging:BadRequestTooManyBulletPointsError|data:retention_messaging:BadRequestBulletPointTextTooLongError|data:retention_messaging:BadRequestAboveImageRequiresAnImageError|data:retention_messaging:BadRequestInvalidTextFieldError",
       "abstract": {
         "text": "The request is invalid and unacceptable.",
         "refs": []
@@ -155,6 +157,15 @@
       }
     },
     {
+      "style": "note",
+      "prose": {
+        "text": "Use only allowed Unicode characters in each text field. If a text field contains a disallowed character, the request fails with a `BadRequestInvalidTextFieldError`.",
+        "refs": [
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+        ]
+      }
+    },
+    {
       "style": "tip",
       "prose": {
         "text": "Keep a record of the message and image contents on your system.",
@@ -219,7 +230,7 @@
           ]
         },
         {
-          "text": "Each string needs to be a UTF-8-encoded value with a maximum length as indicated below:",
+          "text": "Each string needs to be a UTF-8-encoded value with a maximum character length as indicated below:",
           "refs": []
         },
         {
@@ -227,8 +238,15 @@
           "refs": []
         },
         {
-          "text": "The maximum number of messages you can configure for each app is 2000. For example, you may choose to upload a message for a product identifier for each locale your app supports. The endpoint returns a `MaximumNumberOfMessagesReachedError` response if you exceed the maximum limit. Call `Delete-Message` to delete messages.",
+          "text": "> **Note**\n>\n> Use only allowed Unicode characters in each text field. If a text field contains a disallowed character, the request fails with a `BadRequestInvalidTextFieldError`.",
           "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+          ]
+        },
+        {
+          "text": "The maximum number of messages you can configure for each app is 2000. For example, you can upload a message for a product identifier for each locale your app supports. The endpoint returns a `MaximumNumberOfMessagesReachedError` response if you exceed the maximum limit. Call `Delete-Message` to delete messages.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/MaximumNumberOfMessagesReachedError",
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Delete-Message"
           ]
         },
@@ -271,7 +289,7 @@
       "heading": "Determine whether a message is ready to display",
       "paragraphs": [
         {
-          "text": "Immediately after you upload an message, its `messageState` is `PENDING`. Apple checks the message, and sets the message state to `APPROVED` to indicate the system can display it in retention messaging. Call the `Get-Message-List` endpoint to check the current state of all messages. If a message includes an image, call `Get-Image-List` to check the current state of the image separately. Both the message and its image, if any, need to be in an `APPROVED` state before the system can display a message.",
+          "text": "Immediately after you upload a message, its `messageState` is `PENDING`. After App Review approves the message, the state updates to `APPROVED` to indicate the system can display it in retention messaging. Call the `Get-Message-List` endpoint to check the current state of all messages. If a message includes an image, call `Get-Image-List` to check the current state of the image separately. Both the message and its image, if any, need to be in the `APPROVED` state before the system can display a message.",
           "refs": [
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/messageState",
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Get-Message-List",

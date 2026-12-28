@@ -158,6 +158,12 @@ public class SignedDataVerifier : IDisposable
             decodedBundleId = decoded.AppData.BundleId;
             environment = decoded.AppData.Environment;
         }
+        else if (decoded.UnclaimInfo is not null)
+        {
+            decodedAppAppleId = decoded.UnclaimInfo.AppAppleId;
+            decodedBundleId = decoded.UnclaimInfo.BundleId;
+            environment = decoded.UnclaimInfo.Environment;
+        }
 
         if (bundleId is not null && bundleId != decodedBundleId)
         {

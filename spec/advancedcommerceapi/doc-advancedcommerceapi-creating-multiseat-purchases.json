@@ -1,0 +1,357 @@
+{
+  "id": "doc:advancedcommerceapi/creating-multiseat-purchases",
+  "title": "Creating multiseat purchases",
+  "kind": "article",
+  "role": "article",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/creating-multiseat-purchases",
+  "slug": "advancedcommerceapi/creating-multiseat-purchases",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Sell subscriptions that a customer buys for a group through Group Purchases, with per-seat or volume discount pricing.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "A multiseat purchase is an auto-renewable subscription that a customer buys in a quantity greater than one. Each unit of quantity is a *seat*, and each seat gives one person access to your subscription. The customer who buys the seats, the *group purchaser*, holds the first seat and invites other people to join the group. The group purchaser pays for every seat; the people they invite don’t pay.",
+          "refs": []
+        },
+        {
+          "text": "With the Advanced Commerce API, you sell multiseat subscriptions through Group Purchases on the App Store. You set the number of seats and their prices in the request that your app sends for the purchase, using the same generic product ID that you use for other subscriptions. For the customer experience, the invitation models, and how to grant access to the members of a group, see `supporting-multiseat-purchases-in-your-app`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/StoreKit/supporting-multiseat-purchases-in-your-app"
+          ]
+        },
+        {
+          "text": "Multiseat purchases require version 2 of the in-app requests and server endpoints. Set the `version` of each in-app request to `2`. A version 1 request for a multiseat subscription fails with `SubsForGroupsRequiresLatestVersionError`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubsForGroupsRequiresLatestVersionError"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Turn on multiseat purchasing",
+      "paragraphs": [
+        {
+          "text": "Before you offer group subscriptions, turn on multiseat purchasing for your generic product ID for subscriptions in App Store Connect. For more information, see `https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-purchase-options-for-auto-renewable-subscriptions`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/manage-subscriptions/manage-purchase-options-for-auto-renewable-subscriptions"
+          ]
+        },
+        {
+          "text": "In your app, check `supportsMultiSeatPurchase` before you offer a group subscription.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/StoreKit/AdvancedCommerceProduct/supportsMultiSeatPurchase"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Choose a pricing model",
+      "paragraphs": [
+        {
+          "text": "You set the price per seat in tiers, with one to five `SeatPriceTier` objects in the item’s `seatPriceTiers` array. The number of tiers determines the pricing model:",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SeatPriceTier"
+          ]
+        },
+        {
+          "text": "- **Per-seat pricing** — Provide a single tier with no `maximumSeatQuantity`. Every seat has the same price.\n- **Volume discount pricing** — Provide two to five tiers. The price per seat decreases as the number of seats increases.",
+          "refs": []
+        },
+        {
+          "text": "Follow these rules when you create the tiers:",
+          "refs": []
+        },
+        {
+          "text": "The `maximumSeatQuantity` value is the number of seats in a tier, not the position of the tier’s last seat. Seats fill the tiers in order, starting with the most expensive tier. For example, with tiers of 5 seats at 9.99 USD, 5 seats at 7.99 USD, and any further seats at 5.99 USD, a group of 8 seats includes 5 seats at 9.99 USD and 3 seats at 7.99 USD, for a total of 73.92 USD.",
+          "refs": []
+        },
+        {
+          "text": "A multiseat subscription contains a single item, which can’t be a bundle or a suite. Provide either a `price` or `seatPriceTiers` for an item, not both.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "List the tiers in order, from the most expensive price per seat to the least expensive.",
+          "refs": []
+        },
+        {
+          "text": "Make the price of each tier lower than the price of the tier before it.",
+          "refs": []
+        },
+        {
+          "text": "Provide a `maximumSeatQuantity` for every tier except the last. The last tier has no upper limit, so omit it.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Create a group subscription",
+      "paragraphs": [
+        {
+          "text": "When the group purchaser buys a group subscription, send a `SubscriptionCreateRequest` with a single `SubscriptionCreateItem`. In the item, provide the following values instead of a `price`:",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateRequest",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateItem"
+          ]
+        },
+        {
+          "text": "- **`seatPriceTiers`** — The complete set of tiers.\n- **`finalQuantity`** — The number of seats the group purchaser is buying.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/finalQuantity"
+          ]
+        },
+        {
+          "text": "Also provide the item’s `SKU`, and the `displayName` and `description` that the App Store shows to the customer. Your app signs the request and sends it with StoreKit; for more information, see `sending-advanced-commerce-api-requests-from-your-app`. For an example with per-seat pricing, see `SubscriptionCreateRequest`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/StoreKit/sending-advanced-commerce-api-requests-from-your-app",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateRequest"
+          ]
+        },
+        {
+          "text": "The seats and their tiers travel in the request that you sign for the purchase. The App Store calculates the total price from the tiers and the number of seats, and shows it on the payment sheet. A group holds up to 100 people, including the group purchaser. Before the group purchaser buys, show them in your app how the price per seat applies to the number of seats they choose.",
+          "refs": []
+        },
+        {
+          "text": "After the purchase, the transaction’s `quantity` reports the number of seats, and its `price` is the average price per seat. The transaction’s `TransactionMultiSeatInfo` lists the seats bought at each price, and its `advancedCommerceInfo` items include the `seatPriceTiers` you provided. The group purchaser then invites people to fill the remaining seats, through invitations that Apple or your app hosts, depending on your setting in App Store Connect. For more information, see `invitationManagement`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+            "doc://com.apple.documentation/documentation/AppStoreServerAPI/invitationManagement"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Example: Create a group subscription",
+      "paragraphs": [
+        {
+          "text": "In the following request and response:",
+          "refs": []
+        },
+        {
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"CREATE_SUBSCRIPTION\",\n    \"version\": \"2\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34\"\n    },\n    \"currency\": \"USD\",\n    \"taxCode\": \"C003-00-1\",\n    \"storefront\": \"USA\",\n    \"items\": [\n        {\n            \"SKU\": \"GROUP_PRO_1M\",\n            \"displayName\": \"Group Pro\",\n            \"description\": \"Shared access for your group\",\n            \"period\": \"P1M\",\n            \"seatPriceTiers\": [\n                { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                { \"price\": 5990 }\n            ],\n            \"finalQuantity\": 8\n        }\n    ]\n}\n```\n\n**Decoded signed transaction**\n\n```json\n{\n    \"transactionId\": \"12345\",\n    \"originalTransactionId\": \"12345\",\n    \"webOrderLineItemId\": \"23456\",\n    \"bundleId\": \"com.example\",\n    \"productId\": \"com.example.base\",\n    \"subscriptionGroupIdentifier\": \"34567\",\n    \"purchaseDate\": 1735718400000,\n    \"originalPurchaseDate\": 1735718400000,\n    \"expiresDate\": 1738396800000,\n    \"quantity\": 8,\n    \"type\": \"Auto-Renewable Subscription\",\n    \"inAppOwnershipType\": \"PURCHASED\",\n    \"signedDate\": 1735718400000,\n    \"environment\": \"Production\",\n    \"transactionReason\": \"PURCHASE\",\n    \"storefront\": \"USA\",\n    \"storefrontId\": \"143441\",\n    \"price\": 9240,\n    \"currency\": \"USD\",\n    \"appTransactionId\": \"45678\",\n    \"multiSeatInfo\": {\n        \"invitationManagement\": \"APPLE\",\n        \"priceTiers\": [\n            { \"price\": 9990, \"quantity\": 5 },\n            { \"price\": 7990, \"quantity\": 3 }\n        ]\n    },\n    \"advancedCommerceInfo\": {\n        \"taxCode\": \"C003-00-1\",\n        \"items\": [\n            {\n                \"SKU\": \"GROUP_PRO_1M\",\n                \"displayName\": \"Group Pro\",\n                \"description\": \"Shared access for your group\",\n                \"price\": 9240,\n                \"seatPriceTiers\": [\n                    { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                    { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                    { \"price\": 5990 }\n                ]\n            }\n        ],\n        \"requestReferenceId\": \"9a4d7e2b-1c3f-4e8a-b5d6-0f2e7c9a1b34\",\n        \"period\": \"P1M\"\n    }\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "The group purchaser buys 8 seats of a group subscription with volume discount pricing. The first two tiers each cover 5 seats, and the last tier covers every seat after the tenth.",
+          "refs": []
+        },
+        {
+          "text": "The purchase includes 5 seats at the first tier’s price and 3 seats at the second tier’s price. The request still includes the last tier.",
+          "refs": []
+        },
+        {
+          "text": "In the decoded signed transaction, `quantity` is `8`, `multiSeatInfo.priceTiers` lists the seats at each price, and `price` is the average price per seat.",
+          "refs": []
+        },
+        {
+          "text": "The example doesn’t include optional fields in `requestInfo` or the tax fields in `advancedCommerceInfo`.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Add seats",
+      "paragraphs": [
+        {
+          "text": "To add seats in your app, send a `SubscriptionModifyInAppRequest` that meets these conditions:",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest"
+          ]
+        },
+        {
+          "text": "Make adding seats the only change in the request, and submit other changes, such as a new SKU or period, in a separate request.",
+          "refs": []
+        },
+        {
+          "text": "The App Store charges a prorated amount for the added seats for the rest of the current period, and the subscription renews with the new number of seats on its existing renewal date. Adding seats creates an additional transaction for the added seats in the same period, and every transaction in the period reports an `additionalTransactionReason` of `SEAT_ADDITION`. Your server receives a `DID_CHANGE_RENEWAL_PREF` notification with a subtype of `INCREASE_QUANTITY`. For more information, see `managing-the-life-cycle-of-multiseat-subscriptions`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/StoreKit/managing-the-life-cycle-of-multiseat-subscriptions"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "The request’s `effective` value is `IMMEDIATELY`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/effective"
+          ]
+        },
+        {
+          "text": "Its single `SubscriptionModifyChangeItem` identifies the item by its `currentSKU`, omits `SKU`, and re-declares the item’s current values, including its `seatPriceTiers` and `period`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItem"
+          ]
+        },
+        {
+          "text": "The change item’s `finalQuantity` contains the total number of seats after the addition, not the number of seats to add. For example, to add 4 seats to a group that has 8, provide `12`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/finalQuantity"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "Example: Add seats to a group subscription",
+      "paragraphs": [
+        {
+          "text": "In the following request and response:",
+          "refs": []
+        },
+        {
+          "text": "**Request**\n\n```json\n{\n    \"operation\": \"MODIFY_SUBSCRIPTION\",\n    \"version\": \"2\",\n    \"transactionId\": \"12345\",\n    \"requestInfo\": {\n        \"requestReferenceId\": \"c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36\"\n    },\n    \"currency\": \"USD\",\n    \"storefront\": \"USA\",\n    \"effective\": \"IMMEDIATELY\",\n    \"changeItems\": [\n        {\n            \"currentSKU\": \"GROUP_PRO_1M\",\n            \"displayName\": \"Group Pro\",\n            \"description\": \"Shared access for your group\",\n            \"period\": \"P1M\",\n            \"seatPriceTiers\": [\n                { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                { \"price\": 5990 }\n            ],\n            \"finalQuantity\": 12,\n            \"transactionId\": \"12345\",\n            \"taxCode\": \"C003-00-1\"\n        }\n    ]\n}\n```\n\n**Decoded signed transaction**\n\n```json\n{\n    \"transactionId\": \"12346\",\n    \"originalTransactionId\": \"12345\",\n    \"bundleId\": \"com.example\",\n    \"productId\": \"com.example.base\",\n    \"subscriptionGroupIdentifier\": \"34567\",\n    \"purchaseDate\": 1737014400000,\n    \"originalPurchaseDate\": 1735718400000,\n    \"expiresDate\": 1738396800000,\n    \"quantity\": 4,\n    \"type\": \"Auto-Renewable Subscription\",\n    \"inAppOwnershipType\": \"PURCHASED\",\n    \"signedDate\": 1737014400000,\n    \"environment\": \"Production\",\n    \"transactionReason\": \"PURCHASE\",\n    \"additionalTransactionReason\": \"SEAT_ADDITION\",\n    \"storefront\": \"USA\",\n    \"storefrontId\": \"143441\",\n    \"price\": 3610,\n    \"currency\": \"USD\",\n    \"appTransactionId\": \"45678\",\n    \"multiSeatInfo\": {\n        \"invitationManagement\": \"APPLE\",\n        \"priceTiers\": [\n            { \"price\": 7990, \"quantity\": 2 },\n            { \"price\": 5990, \"quantity\": 2 }\n        ]\n    },\n    \"advancedCommerceInfo\": {\n        \"taxCode\": \"C003-00-1\",\n        \"items\": [\n            {\n                \"SKU\": \"GROUP_PRO_1M\",\n                \"displayName\": \"Group Pro\",\n                \"description\": \"Shared access for your group\",\n                \"price\": 3610,\n                \"seatPriceTiers\": [\n                    { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                    { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                    { \"price\": 5990 }\n                ]\n            }\n        ],\n        \"requestReferenceId\": \"c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36\",\n        \"period\": \"P1M\"\n    }\n}\n```\n\n**Decoded signed renewal information**\n\n```json\n{\n    \"originalTransactionId\": \"12345\",\n    \"autoRenewProductId\": \"com.example.base\",\n    \"productId\": \"com.example.base\",\n    \"autoRenewStatus\": 1,\n    \"signedDate\": 1737014400000,\n    \"environment\": \"Production\",\n    \"recentSubscriptionStartDate\": 1735718400000,\n    \"renewalDate\": 1738396800000,\n    \"currency\": \"USD\",\n    \"renewalPrice\": 8490,\n    \"renewalQuantity\": 12,\n    \"multiSeatInfo\": {\n        \"renewalPriceTiers\": [\n            { \"price\": 9990, \"quantity\": 5 },\n            { \"price\": 7990, \"quantity\": 5 },\n            { \"price\": 5990, \"quantity\": 2 }\n        ]\n    },\n    \"advancedCommerceInfo\": {\n        \"taxCode\": \"C003-00-1\",\n        \"items\": [\n            {\n                \"SKU\": \"GROUP_PRO_1M\",\n                \"displayName\": \"Group Pro\",\n                \"description\": \"Shared access for your group\",\n                \"seatRenewalPriceTiers\": [\n                    { \"maximumSeatQuantity\": 5, \"price\": 9990 },\n                    { \"maximumSeatQuantity\": 5, \"price\": 7990 },\n                    { \"price\": 5990 }\n                ]\n            }\n        ],\n        \"requestReferenceId\": \"c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36\",\n        \"consistencyToken\": \"1.12345.c7e1f4a2-8b3d-4f6e-a9c1-5d2b8e0f7a36\",\n        \"period\": \"P1M\"\n    },\n    \"appTransactionId\": \"45678\"\n}\n```",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "On January 16, the group purchaser adds 4 seats to a group subscription that has 8 seats and renews on February 1.",
+          "refs": []
+        },
+        {
+          "text": "The change item identifies the item by its `currentSKU`, omits `SKU`, and re-declares the item’s current `seatPriceTiers` and `period`. The `finalQuantity` is `12`.",
+          "refs": []
+        },
+        {
+          "text": "The decoded signed transaction is the additional transaction for the 4 added seats. Its `quantity` is `4`, and its `additionalTransactionReason` is `SEAT_ADDITION`. Its `multiSeatInfo.priceTiers` lists the full per-seat prices of the tiers the added seats fall in, 2 seats at the second tier’s price and 2 at the last tier’s price. The App Store prorates its `price` for the rest of the period, so it’s lower than those prices.",
+          "refs": []
+        },
+        {
+          "text": "The original transaction for the first 8 seats stays valid and also reports an `additionalTransactionReason` of `SEAT_ADDITION`. The example doesn’t show it.",
+          "refs": []
+        },
+        {
+          "text": "The decoded signed renewal information shows the 12 seats that renew on February 1, and the tiers that apply to them.",
+          "refs": []
+        },
+        {
+          "text": "The example doesn’t include optional fields in `requestInfo` or the tax fields in `advancedCommerceInfo`.",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "heading": "Reduce seats",
+      "paragraphs": [
+        {
+          "text": "You can’t reduce the number of seats with a modify request; a `finalQuantity` lower than the current number of seats fails with `SeatDecreaseNotAllowedError`. The group purchaser reduces the number of seats in their subscription settings, and the change takes effect at the next renewal date. Your server receives a `DID_CHANGE_RENEWAL_PREF` notification with a subtype of `DECREASE_QUANTITY`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SeatDecreaseNotAllowedError"
+          ]
+        },
+        {
+          "text": "To revoke unclaimed seats and refund them, call the `Revoke-Subscription` endpoint with a `revokeSeatQuantity`. You can revoke only unclaimed seats, which are seats that no member occupies, and the App Store revokes them from the least expensive tier first. The subscription’s transaction remains valid for its remaining seats, its automatic renewal status doesn’t change, and your server receives a `REFUND` notification with a subtype of `SEATS`. Omit `revokeSeatQuantity` to revoke the entire subscription, including claimed seats.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Revoke-Subscription",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/revokeSeatQuantity"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Change the subscription or its price",
+      "paragraphs": [
+        {
+          "text": "To upgrade, downgrade, or crossgrade a group subscription, send a `SubscriptionModifyInAppRequest` with the new `SKU`, the complete `seatPriceTiers`, and a `finalQuantity` equal to the current number of seats. A multiseat subscription keeps its tiers; a change item can’t replace them with a `price`. Change the SKU and the number of seats in separate requests.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest"
+          ]
+        },
+        {
+          "text": "To change the price per seat, call the `Change-Subscription-Price` endpoint with the complete set of new `seatPriceTiers` instead of a `price`. The new tiers replace the existing tiers at the next renewal. Whether the change is a price increase depends on the change to the total price of the group purchaser’s seats. For more information, see `handling-subscription-price-changes`.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Change-Subscription-Price",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/handling-subscription-price-changes"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Handle refunds and members’ transactions",
+      "paragraphs": [
+        {
+          "text": "When you call the `Request-Transaction-Refund` endpoint for a multiseat subscription, you can’t combine a `CUSTOM` refund type with a revocation. Use a refund type of `FULL` or `PRORATED` instead.",
+          "refs": [
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Request-Transaction-Refund"
+          ]
+        },
+        {
+          "text": "With Apple-hosted invitations, each member receives a transaction with an `inAppOwnershipType` of `ASSIGNED`. A member’s transaction carries a `requestReferenceId` of all zeros rather than the reference of your request, so don’t use it to match members’ transactions to your requests. The `Migrate-Subscription-to-Advanced-Commerce-API` endpoint doesn’t accept a member’s transaction.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerAPI/inAppOwnershipType",
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Migrate-Subscription-to-Advanced-Commerce-API"
+          ]
+        },
+        {
+          "text": "To test multiseat purchases, use the sandbox environment. For more information, see `testing-multiseat-subscriptions`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/StoreKit/testing-multiseat-subscriptions"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Related Documentation",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.documentation/documentation/StoreKit/supporting-multiseat-purchases-in-your-app",
+        "doc://com.apple.documentation/documentation/StoreKit/managing-the-life-cycle-of-multiseat-subscriptions",
+        "doc://com.apple.documentation/documentation/StoreKit/hosting-group-invitations-in-your-app"
+      ]
+    },
+    {
+      "title": "Generic product IDs and SKUs",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/setting-up-generic-product-identifiers",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-your-purchases",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-skus-for-the-mini-app-partner-program"
+      ]
+    }
+  ]
+}

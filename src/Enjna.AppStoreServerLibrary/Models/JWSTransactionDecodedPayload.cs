@@ -19,7 +19,9 @@ public sealed class JWSTransactionDecodedPayload : DecodedSignedData
     public string? OriginalTransactionId { get; set; }
 
     /// <summary>
-    /// The subscription's original transaction identifier, before you migrated the subscription.
+    /// The original transaction identifier of the subscription that this subscription replaces.
+    /// It's present on the first transaction after the customer moves into or out of a subscription bundle, or after you migrate the subscription.
+    /// A customer whose transaction carries it isn't a new subscriber.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreservernotifications/previousoriginaltransactionid"/>
     [JsonPropertyName("previousOriginalTransactionId")]
@@ -109,7 +111,7 @@ public sealed class JWSTransactionDecodedPayload : DecodedSignedData
         : null;
 
     /// <summary>
-    /// The number of consumable products purchased.
+    /// The number of products the customer purchased, or the number of seats in a multiseat purchase.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/quantity"/>
     [JsonPropertyName("quantity")]
@@ -217,6 +219,7 @@ public sealed class JWSTransactionDecodedPayload : DecodedSignedData
 
     /// <summary>
     /// The price, in milliunits, of the in-app purchase or subscription offer that you configured in App Store Connect.
+    /// For a multiseat purchase, it's the average price per seat. For the price of each seat, use <see cref="MultiSeatInfo"/>.
     /// </summary>
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/price"/>
     [JsonPropertyName("price")]
@@ -277,4 +280,47 @@ public sealed class JWSTransactionDecodedPayload : DecodedSignedData
     /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/transactioncommitmentinfo"/>
     [JsonPropertyName("commitmentInfo")]
     public TransactionCommitmentInfo? CommitmentInfo { get; set; }
+
+    /// <summary>
+    /// The reason that more than one transaction represents the subscription period.
+    /// It's present only when the group purchaser of a multiseat purchase added seats during the period.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/additionaltransactionreason"/>
+    [JsonPropertyName("additionalTransactionReason")]
+    public AdditionalTransactionReason? AdditionalTransactionReason { get; set; }
+
+    /// <summary>
+    /// Information about the seats in the transaction, for a multiseat purchase.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/transactionmultiseatinfo"/>
+    [JsonPropertyName("multiSeatInfo")]
+    public TransactionMultiSeatInfo? MultiSeatInfo { get; set; }
+
+    /// <summary>
+    /// The transaction identifier of the original purchase of the bundle that includes this product.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/bundleoriginaltransactionid"/>
+    [JsonPropertyName("bundleOriginalTransactionId")]
+    public string? BundleOriginalTransactionId { get; set; }
+
+    /// <summary>
+    /// The unique identifier of the transaction for the bundle that includes this product.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/bundletransactionid"/>
+    [JsonPropertyName("bundleTransactionId")]
+    public string? BundleTransactionId { get; set; }
+
+    /// <summary>
+    /// The product identifier of the bundle that includes this product.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/bundleproductid"/>
+    [JsonPropertyName("bundleProductId")]
+    public string? BundleProductId { get; set; }
+
+    /// <summary>
+    /// The subscription group identifier of the bundle that includes this product.
+    /// </summary>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/bundlesubscriptiongroupidentifier"/>
+    [JsonPropertyName("bundleSubscriptionGroupIdentifier")]
+    public string? BundleSubscriptionGroupIdentifier { get; set; }
 }

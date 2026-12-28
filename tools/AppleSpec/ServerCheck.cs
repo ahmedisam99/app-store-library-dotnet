@@ -11,6 +11,7 @@ public static class ServerCheck
 {
     private const string ProjectName = "Enjna.AppStoreServerLibrary";
     private const string CoverageFile = "coverage.server.json";
+    private const string ErrorEnum = "APIError";
 
     public static CheckReport Run(SpecPaths paths)
     {
@@ -32,6 +33,7 @@ public static class ServerCheck
         CheckDictionaries(documented, inventory, coverage, report);
         CheckEnums(documented, inventory, coverage, report);
         CheckEndpoints(documented, inventory, coverage, report);
+        CheckErrorCodes(documented, inventory, coverage, report);
         CheckNetOnly(inventory, coverage, report);
         CheckBaselineIsCurrent(coverage, report);
 
@@ -268,6 +270,35 @@ public static class ServerCheck
             + $"{documented.Endpoints.Count} documented endpoints.");
     }
 
+    // Apple gives every error a page of its own, whose errorCode allows a single value. The library
+    // carries them all in one enum, so they are compared by number.
+    private static void CheckErrorCodes(Snapshot documented, NetInventory inventory, ServerCoverage coverage, CheckReport report)
+    {
+        var known = inventory.Enums
+            .Where(@enum => @enum.Name == ErrorEnum)
+            .SelectMany(@enum => @enum.Members)
+            .Select(member => member.Wire)
+            .ToHashSet(StringComparer.Ordinal);
+
+        if (known.Count == 0 || documented.ErrorCodes.Count == 0)
+        {
+            report.Failures.Add(new CheckItem("Blind", ErrorEnum,
+                $"{known.Count} codes read from the library and {documented.ErrorCodes.Count} from the snapshot; neither can be zero"));
+
+            return;
+        }
+
+        foreach (var (title, code) in documented.ErrorCodes
+            .Where(error => !known.Contains(error.Code) && !coverage.IsIgnored(documented.Dictionaries[error.Title], error.Code))
+            .OrderBy(error => error.Title, StringComparer.Ordinal))
+        {
+            report.Failures.Add(new CheckItem("Missing error code", $"{title}.{code}",
+                $"documented in {documented.Dictionaries[title].Where()} but {ErrorEnum} has no member for it, so callers only get the number"));
+        }
+
+        report.Notes.Add($"{documented.ErrorCodes.Count} documented error codes were compared against {ErrorEnum}.");
+    }
+
     private static void CheckNetOnly(NetInventory inventory, ServerCoverage coverage, CheckReport report)
     {
         var names = inventory.Types.Select(type => type.Name)
@@ -410,6 +441,7 @@ internal sealed class Snapshot
     public Dictionary<string, DocSymbol> Dictionaries { get; } = new(StringComparer.Ordinal);
     public Dictionary<string, DocSymbol> Enums { get; } = new(StringComparer.Ordinal);
     public Dictionary<string, DocSymbol> Endpoints { get; } = new(StringComparer.Ordinal);
+    public HashSet<(string Title, string Code)> ErrorCodes { get; } = [];
 
     public void Add(string framework, SpecPage page)
     {
@@ -424,6 +456,15 @@ internal sealed class Snapshot
             // A property section, not the kind string, is what makes a page an object shape, and an
             // empty list is a real dictionary: seven library types are shells with no properties.
             Merge(Dictionaries, framework, page.Title, (page.Properties ?? []).Select(property => property.Name));
+        }
+
+        foreach (var code in (page.Properties ?? [])
+            .Where(property => property.Name == "errorCode")
+            .SelectMany(property => property.Attributes)
+            .Where(attribute => attribute.Kind == "allowedValues")
+            .SelectMany(attribute => attribute.Values ?? []))
+        {
+            ErrorCodes.Add((page.Title, code));
         }
 
         foreach (var endpoint in page.Endpoints ?? [])

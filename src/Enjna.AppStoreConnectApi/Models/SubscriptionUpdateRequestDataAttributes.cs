@@ -46,4 +46,26 @@ public sealed class SubscriptionUpdateRequestDataAttributes : AttributeChangeSet
     /// </summary>
     [JsonPropertyName("groupLevel")]
     public int? GroupLevel { get => Get<int?>(); set => Set(value); }
+
+    /// <summary>
+    /// The markets that offer the subscription for multiseat purchase. It only has an effect while
+    /// <see cref="MultiSeatStatus"/> is enabled.
+    /// </summary>
+    /// <remarks>
+    /// Assigning <c>null</c> sends an explicit <c>null</c>, which asks Apple to clear the stored
+    /// value. Leave the property unassigned to keep it.
+    /// </remarks>
+    [JsonPropertyName("marketSettings")]
+    public SubscriptionMarket[]? MarketSettings { get => Get<SubscriptionMarket[]?>(); set => Set(value); }
+
+    /// <summary>
+    /// Whether customers can buy several seats of the subscription. Turning on Family Sharing
+    /// disables it.
+    /// </summary>
+    /// <remarks>
+    /// Assigning <c>null</c> sends an explicit <c>null</c>, which asks Apple to clear the stored
+    /// value. Leave the property unassigned to keep it.
+    /// </remarks>
+    [JsonPropertyName("multiSeatStatus")]
+    public SubscriptionMultiSeatStatus? MultiSeatStatus { get => Get<SubscriptionMultiSeatStatus?>(); set => Set(value); }
 }

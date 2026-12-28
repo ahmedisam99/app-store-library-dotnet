@@ -37,6 +37,81 @@
     },
     {
       "level": 3,
+      "heading": "1.7 2026/12/16",
+      "paragraphs": [
+        {
+          "text": "**New features**",
+          "refs": []
+        },
+        {
+          "text": "**Updates**",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Added the `ForbiddenAppNotBundlePrincipalAppError` error, which `Configure-Default-Message`, `Get-Default-Message`, and `Delete-Default-Message` return when the `productId` is for a subscription bundle or suite and the requesting app isn’t its principal app.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/ForbiddenAppNotBundlePrincipalAppError",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Configure-Default-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Get-Default-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Delete-Default-Message"
+          ]
+        },
+        {
+          "text": "The `productId` parameter of `Configure-Default-Message`, `Get-Default-Message`, and `Delete-Default-Message` can also identify a subscription bundle or suite. Only the principal app of the bundle or suite can call these endpoints for that product.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Configure-Default-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Get-Default-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Delete-Default-Message"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "heading": "1.6 2026/11/04",
+      "paragraphs": [
+        {
+          "text": "**New features**",
+          "refs": []
+        },
+        {
+          "text": "**Updates**",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Added the `UNIVERSAL_ASSET` value to `imageSize` to support universal asset images in `Upload-Image`.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/imageSize",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Image"
+          ]
+        },
+        {
+          "text": "Added the `BadRequestInvalidTextFieldError` error, which `Upload-Message` returns when a text field in the request contains a disallowed character.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message"
+          ]
+        },
+        {
+          "text": "The system now always sends a request to your real-time URL, whether or not you configure a default message. If your server doesn’t return a message, the system falls back to the message configured in App Store Connect, then to the default message you set with `Configure-Default-Message`. Default messages fall back to the next most relevant configured locale.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Configure-Default-Message"
+          ]
+        },
+        {
+          "text": "In a real-time response, `messageIdentifier` can also be the identifier of a retention message you configured in App Store Connect.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/messageIdentifier"
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
       "heading": "Server update  — 2026/05/05",
       "paragraphs": [
         {

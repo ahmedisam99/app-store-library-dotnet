@@ -1,0 +1,126 @@
+{
+  "id": "data:app_store_server_api:GroupEntry",
+  "title": "GroupEntry",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/GroupEntry",
+  "slug": "appstoreserverapi/groupentry",
+  "introducedAt": "1.22",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The identifier, type, and per-product roles for a group that a customer belongs to.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object GroupEntry",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "groupId",
+      "type": "groupId",
+      "typeId": "data:app_store_server_api:groupId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The identifier of the group.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "groupType",
+      "type": "groupType",
+      "typeId": "data:app_store_server_api:groupType",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The type of the group.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "roles",
+      "type": "[RoleEntry]",
+      "typeId": "data:app_store_server_api:RoleEntry",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.22.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "An optional array of the customer’s roles in this group, one for each of your products that the group provides access to. This array is present for a group with a `groupType` of `ORGANIZATION`, and absent for a group with a `groupType` of `CONSUMER`.",
+        "refs": [
+          "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry/groupType"
+        ]
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `Get-Customer-Groups` endpoint returns a `GroupEntry` for each group a customer belongs to.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
+          ]
+        },
+        {
+          "text": "A customer’s role can differ per product, so `roles` is an array of `RoleEntry` values rather than a single role. Read the `role` for the `productId` you’re evaluating rather than assuming a single role applies across your products.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry/role",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry/productId"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [
+    {
+      "title": "Group data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Response data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry"
+      ]
+    }
+  ]
+}

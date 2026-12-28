@@ -1,10 +1,10 @@
 # App Store Server Library for .NET
 
-A .NET library for the [App Store Server API](https://developer.apple.com/documentation/appstoreserverapi), [App Store Server Notifications](https://developer.apple.com/documentation/appstoreservernotifications), and [Retention Messaging API](https://developer.apple.com/documentation/retentionmessaging).
+A .NET library for the [App Store Server API](https://developer.apple.com/documentation/appstoreserverapi), [App Store Server Notifications](https://developer.apple.com/documentation/appstoreservernotifications), [Retention Messaging API](https://developer.apple.com/documentation/retentionmessaging), and [Advanced Commerce API](https://developer.apple.com/documentation/advancedcommerceapi).
 
 > This is a community-maintained library and is not affiliated with Apple
 
-Checked against App Store Server API 1.21, App Store Server Notifications 2, Retention Messaging 1.5, and Advanced Commerce 1.2. Every request a server can make against these is implemented, apart from one Apple deprecated and the six Advanced Commerce endpoints, which are not implemented yet.
+Checked against App Store Server API 1.26, App Store Server Notifications 2 (December 16, 2026), Retention Messaging 1.7, and Advanced Commerce 1.3. Every request a server can make against these is implemented, apart from one Apple deprecated.
 
 ## Table of Contents
 
@@ -17,6 +17,8 @@ Checked against App Store Server API 1.21, App Store Server Notifications 2, Ret
    2. [Signed Data Verification](#signed-data-verification)
    3. [Receipt Usage](#receipt-usage)
    4. [Promotional Offer Signature Creation](#promotional-offer-signature-creation)
+   5. [Advanced Commerce](#advanced-commerce)
+   6. [Group Subscription Seats](#group-subscription-seats)
 4. [Using with Dependency Injection](#using-with-dependency-injection)
    1. [Registering the API Client](#registering-the-api-client)
    2. [Registering Other Services](#registering-other-services)
@@ -136,6 +138,67 @@ using var signatureCreator = new PromotionalOfferSignatureCreator(privateKey, ke
 var signature = signatureCreator.CreateSignature(productId, subscriptionOfferId, appAccountToken, nonce, timestamp, bundleId);
 Console.WriteLine(signature);
 ```
+
+### Advanced Commerce
+
+Most Advanced Commerce requests have two versions. The types and methods that end in `V2` are version 2, and the ones without a suffix are version 1. Multiseat purchases and bundles need version 2.
+
+A purchase starts in your app, with a request that your server signs. A version 2 request sets its own `Operation` and `Version`.
+
+```csharp
+var request = new AdvancedCommerceSubscriptionCreateRequestV2
+{
+    RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = Guid.NewGuid().ToString() },
+    Currency = "USD",
+    TaxCode = "C003-00-1",
+    Items =
+    [
+        new AdvancedCommerceSubscriptionCreateItemV2
+        {
+            Sku = "GROUP_PRO_1M",
+            DisplayName = "Group Pro",
+            Description = "Shared access for your group",
+            Period = AdvancedCommercePeriod.P1M,
+            // 5 seats at 9.99, and every seat after them at 7.99.
+            SeatPriceTiers =
+            [
+                new AdvancedCommerceSeatPriceTier { MaximumSeatQuantity = 5, Price = 9990 },
+                new AdvancedCommerceSeatPriceTier { Price = 7990 }
+            ],
+            FinalQuantity = 8
+        }
+    ]
+};
+
+var signatureCreator = new AdvancedCommerceInAppSignatureCreator(privateKey, keyId, issuerId);
+var signedRequest = signatureCreator.CreateSignature(request, bundleId); // Send it to your app for StoreKit.
+```
+
+After the purchase, your server manages the subscription through the client.
+
+```csharp
+await client.ChangeSubscriptionPriceV2Async(transactionId, new AdvancedCommerceSubscriptionPriceChangeRequestV2
+{
+    RequestInfo = new AdvancedCommerceRequestInfo { RequestReferenceId = Guid.NewGuid().ToString() },
+    Currency = "USD",
+    Items = [new AdvancedCommerceSubscriptionPriceChangeItemV2 { Sku = "GOLD_1M", Price = 12990 }]
+}, bundleId);
+```
+
+### Group Subscription Seats
+
+When your app hosts the invitations to a group subscription, claim a seat for each member who joins, and unclaim it when they leave. Save the request identifier before you call: sending the same one again returns the first claim instead of taking a second seat.
+
+```csharp
+var claim = await client.ClaimSeatAsync(
+    originalTransactionId,
+    new ClaimSeatRequest { RequestIdentifier = requestIdentifier },
+    bundleId);
+
+await client.UnclaimSeatAsync(originalTransactionId, claim.SeatClaimId!, bundleId);
+```
+
+The App Store can also unclaim seats itself. Your server then receives an `UnclaimSeats` notification, whose `UnclaimInfo` says which seats lost access.
 
 ## Using with Dependency Injection
 

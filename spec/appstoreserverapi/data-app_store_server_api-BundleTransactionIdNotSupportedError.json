@@ -1,0 +1,113 @@
+{
+  "id": "data:app_store_server_api:BundleTransactionIdNotSupportedError",
+  "title": "BundleTransactionIdNotSupportedError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/BundleTransactionIdNotSupportedError",
+  "slug": "appstoreserverapi/bundletransactionidnotsupportederror",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the group subscription endpoint doesn’t support the transaction identifier of a bundle.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object BundleTransactionIdNotSupportedError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "int64",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000241"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request. Bundle transaction ids aren't supported by this endpoint."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A request returns this error if you call the `Get-Seat-Info`, `Claim-Seat`, `Unclaim-Seat`, or `Associate-Seat` endpoint with the transaction identifier of a bundle.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat management errors",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/AppTransactionIdNotFoundError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/NoAvailableSeatsError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SeatClaimIdNotFoundError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/SubscriptionNotActiveError",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionNotDevManagedGroupError"
+      ]
+    }
+  ]
+}

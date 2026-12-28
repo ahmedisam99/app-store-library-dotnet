@@ -1,0 +1,55 @@
+{
+  "id": "data:store_s2s:unclaimSeatIds",
+  "title": "unclaimSeatIds",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/unclaimSeatIds",
+  "slug": "appstoreservernotifications/unclaimseatids",
+  "introducedAt": "2.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The identifiers of the seat claims that the App Store unclaimed in a group subscription that uses developer-hosted invitations.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "[uuid] unclaimSeatIds",
+    "baseType": "[uuid]",
+    "isArray": true,
+    "elementType": "uuid"
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Each value in this array is a UUID that identifies a seat claim you made. The `Claim-Seat` endpoint returns this identifier when you claim a seat.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AppStoreServerAPI/Claim-Seat"
+          ]
+        },
+        {
+          "text": "The `unclaimInfo` object contains this array when the `notificationType` is `UNCLAIM_SEATS`. Revoke access for the customers you assigned to these seats.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/unclaimInfo",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/notificationType"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": []
+}

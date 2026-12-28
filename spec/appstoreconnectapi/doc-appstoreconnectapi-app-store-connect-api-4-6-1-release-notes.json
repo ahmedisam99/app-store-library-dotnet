@@ -1,0 +1,108 @@
+{
+  "id": "doc:appstoreconnectapi/app-store-connect-api-4-6-1-release-notes",
+  "title": "App Store Connect API 4.6.1 release notes",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/app-store-connect-api-4-6-1-release-notes",
+  "slug": "appstoreconnectapi/app-store-connect-api-4-6-1-release-notes",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Update your server-side code to use new features, and test your code against API changes.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "App Store Connect API version 4.6.1 provides resources that enable you to automate actions you take in App Store Connect.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Added",
+      "paragraphs": [],
+      "listItems": [
+        {
+          "text": "Choose who hosts seat invitations for multiseat purchases. Use the `groupPurchaseInvitationMode` attribute with `PATCH-v1-apps-_id_` to choose whether Apple or your app hosts seat invitations for multiseat purchases on the App Store. For more information, see `configuring-multi-seat-subscriptions-for-organizations`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-apps-_id_",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations"
+          ]
+        },
+        {
+          "text": "Offer lower per-seat prices when people buy more seats. Add up to four additional volume pricing tiers to a price when you create it with `POST-v1-subscriptionPrices`, use `POST-v1-subscriptionPriceTierEqualizations` to calculate equivalent tier prices for every territory, and read a subscription’s tiers with `GET-v1-subscriptionPriceTiers`, a price’s tiers with `GET-v1-subscriptionPrices-_id_-additionalPriceTiers`, and a price’s tier IDs with `GET-v1-subscriptionPrices-_id_-relationships-additionalPriceTiers`. For more information, see `configuring-volume-pricing-for-multi-seat-subscriptions`. To unpreserve earlier prices after a price with tiers takes effect, see `removing-price-preservation-after-volume-pricing-takes-effect`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPriceTierEqualizations",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptionPriceTiers",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptionPrices-_id_-additionalPriceTiers",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-subscriptionPrices-_id_-relationships-additionalPriceTiers",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect"
+          ]
+        },
+        {
+          "text": "Check how a price change affects existing subscribers before you schedule it. Use `POST-v1-subscriptionPriceChangePreviews` to see how a proposed price, including its tiers, changes the price for existing subscribers in each territory, before you decide whether to set `preserveCurrentPrice` on `POST-v1-subscriptionPrices`. For more information, see `understanding-price-increase-notice-and-consent`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPriceChangePreviews",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-price-increase-notice-and-consent"
+          ]
+        },
+        {
+          "text": "Declare whether your app lets people share their location with others and whether it offers dating or relationship features. Added the `sharedLocation` and `datingAndRelationships` Boolean attributes to `AgeRatingDeclaration` and `AgeRatingDeclarationUpdateRequest`. Set them with `PATCH-v1-ageRatingDeclarations-_id_`. The answers currently affect only the age rating in Brazil.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AgeRatingDeclaration",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AgeRatingDeclarationUpdateRequest",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-ageRatingDeclarations-_id_"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Versions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-6-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-5-1-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-5-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-4-1-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-4-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-3-1-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-3-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-2-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-1-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-4-0-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-8-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-7-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-6-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-5-release-notes",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/app-store-connect-api-3-4-release-notes"
+      ]
+    }
+  ]
+}

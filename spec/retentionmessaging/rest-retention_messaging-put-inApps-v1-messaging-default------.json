@@ -66,7 +66,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The product identifier for the default configuration.",
+        "text": "The product identifier for the default configuration. The product can also be a subscription bundle or suite.",
         "refs": []
       }
     }
@@ -120,10 +120,10 @@
       "status": 403,
       "reason": "Forbidden",
       "mimeType": "application/json",
-      "type": "(MessageNotApprovedError | ImageNotApprovedError)",
-      "typeId": "data:retention_messaging:MessageNotApprovedError|data:retention_messaging:ImageNotApprovedError",
+      "type": "(MessageNotApprovedError | ImageNotApprovedError | ForbiddenAppNotBundlePrincipalAppError)",
+      "typeId": "data:retention_messaging:MessageNotApprovedError|data:retention_messaging:ImageNotApprovedError|data:retention_messaging:ForbiddenAppNotBundlePrincipalAppError",
       "abstract": {
-        "text": "The provided message or image isn’t in an approved state, so you can’t configure it as a default message.",
+        "text": "The request is forbidden.",
         "refs": []
       }
     },
@@ -167,8 +167,11 @@
     {
       "style": "note",
       "prose": {
-        "text": "If either the message or the image isn’t in an `APPROVED` state, the request fails with an error.",
-        "refs": []
+        "text": "If either the message or the image isn’t in an `APPROVED` state, the request fails with a `MessageNotApprovedError` or `ImageNotApprovedError`.",
+        "refs": [
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/MessageNotApprovedError",
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/ImageNotApprovedError"
+        ]
       }
     }
   ],
@@ -190,12 +193,17 @@
           ]
         },
         {
-          "text": "> **Note**\n>\n> If either the message or the image isn’t in an `APPROVED` state, the request fails with an error.",
-          "refs": []
+          "text": "> **Note**\n>\n> If either the message or the image isn’t in an `APPROVED` state, the request fails with a `MessageNotApprovedError` or `ImageNotApprovedError`.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/MessageNotApprovedError",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/ImageNotApprovedError"
+          ]
         },
         {
-          "text": "To replace a default message, call this endpoint again with a different message identifier. This endpoint is idempotent. If the product already has a default message for the locale, the endpoint overwrites that configuration and responds with a `200` status code.",
-          "refs": []
+          "text": "To replace a default message, call this endpoint again with a different message identifier. This endpoint is idempotent. If the product already has a default message for the locale, the endpoint overwrites that configuration and responds with a `200` status code. If the `productId` is for a subscription bundle or suite, only the principal app can call this endpoint; the request fails with a `ForbiddenAppNotBundlePrincipalAppError` if the requesting app isn’t the principal app, or if there’s no configured principal app.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/ForbiddenAppNotBundlePrincipalAppError"
+          ]
         },
         {
           "text": "To delete a default message, call `Delete-Default-Message`.",
@@ -211,14 +219,11 @@
       "heading": "Use default messages",
       "paragraphs": [
         {
-          "text": "Configure a default message for each product in each locale. If you implement the `Get Retention Message` endpoint, the system requires a default message for every product in each locale where you provide real-time retention messages. For more information, see `setting-up-retention-messaging-endpoint`.",
+          "text": "Configure a default message for each product in each locale, as a fallback for when your server response fails, you don’t implement the `Get Retention Message` endpoint, or you haven’t configured a retention message in App Store Connect for the subscription. For more information, see `setting-up-retention-messaging-endpoint` and `responding-to-realtime-retention-messaging-requests`.",
           "refs": [
-            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/setting-up-retention-messaging-endpoint"
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/setting-up-retention-messaging-endpoint",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/responding-to-realtime-retention-messaging-requests"
           ]
-        },
-        {
-          "text": "The system uses the default messages if your server response fails for any reason, or if you don’t implement the `Get Retention Message` endpoint.",
-          "refs": []
         },
         {
           "text": "To present promotional-offer or switch-plan retention messages instead of default messages, implement the `Get Retention Message` endpoint to respond with those message types in real time. For more information, see `setting-up-retention-messaging-endpoint`.",

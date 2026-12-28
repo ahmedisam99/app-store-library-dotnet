@@ -27,7 +27,7 @@
       "name": "requestIdentifier",
       "type": "requestIdentifier",
       "typeId": "data:app_store_server_api:requestIdentifier",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.7.0",
       "attributes": [
@@ -39,7 +39,7 @@
       ],
       "typeDetails": null,
       "abstract": {
-        "text": "**Required**. A string that contains a one-time `UUID` value you provide to identify this subscription-renewal-date extension request.",
+        "text": "A string that contains a one-time `UUID` value you provide to identify this subscription-renewal-date extension request.",
         "refs": []
       }
     },
@@ -48,10 +48,15 @@
       "name": "extendByDays",
       "type": "extendByDays",
       "typeId": "data:app_store_server_api:extendByDays",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.7.0",
       "attributes": [
+        {
+          "kind": "minimum",
+          "value": "1",
+          "values": null
+        },
         {
           "kind": "maximum",
           "value": "90",
@@ -60,7 +65,7 @@
       ],
       "typeDetails": null,
       "abstract": {
-        "text": "**Required**. The number of days to extend the subscription renewal date.",
+        "text": "The number of days to extend the subscription renewal date.",
         "refs": []
       }
     },
@@ -69,13 +74,13 @@
       "name": "extendReasonCode",
       "type": "extendReasonCode",
       "typeId": "data:app_store_server_api:extendReasonCode",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.7.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**Required**. The reason code for the subscription-renewal-date extension.",
+        "text": "The reason code for the subscription-renewal-date extension.",
         "refs": []
       }
     },
@@ -84,13 +89,13 @@
       "name": "productId",
       "type": "productId",
       "typeId": "data:app_store_server_api:productId",
-      "required": false,
+      "required": true,
       "deprecated": false,
       "introducedVersion": "1.7.0",
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "**Required**. The product identifier of the auto-renewable subscription that you’re requesting the renewal-date extension for.",
+        "text": "The product identifier of the auto-renewable subscription that you’re requesting the renewal-date extension for.",
         "refs": []
       }
     },

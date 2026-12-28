@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "Support In-App Purchases through the App Store for exceptionally large catalogs of custom one-time purchases, subscriptions, and subscriptions with optional add-ons.",
+    "text": "Support Apple In-App Purchases through the App Store for exceptionally large catalogs of custom one-time purchases, subscriptions, and subscriptions with optional add-ons.",
     "refs": []
   },
   "declaration": null,
@@ -23,12 +23,22 @@
   "responses": null,
   "notes": [
     {
-      "style": "important",
+      "style": "note",
       "prose": {
         "text": "To learn more about eligibility and apply for access to the Advanced Commerce API, see `https://developer.apple.com/in-app-purchase/advanced-commerce-api/`. For more about eligibility and to apply for access to the Mini Apps Partner Program, see `https://developer.apple.com/programs/mini-apps-partner/`.",
         "refs": [
           "https://developer.apple.com/in-app-purchase/advanced-commerce-api/",
           "https://developer.apple.com/programs/mini-apps-partner/"
+        ]
+      }
+    },
+    {
+      "style": "note",
+      "prose": {
+        "text": "To use V2 requests for subscriptions created using a V1 request, use the Advanced Commerce API Access form on the Advanced Commerce API and select “Configure or Update”. For more information on which requests have a V2, see `changelog`.",
+        "refs": [
+          "https://developer.apple.com/in-app-purchase/advanced-commerce-api/",
+          "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/changelog"
         ]
       }
     }
@@ -40,11 +50,18 @@
       "heading": "Overview",
       "paragraphs": [
         {
-          "text": "Use this framework to offer an exceptionally large catalog of one-time purchases, subscriptions, and subscriptions with optional add-ons while using the App Store commerce system. Apps that use this API host and manage their own catalog of In-App Purchases, or SKUs. The App Store commerce system handles the end-to-end payment processing, global distribution, tax support, and customer service.",
+          "text": "Use this framework to offer an exceptionally large catalog of one-time purchases, subscriptions, and subscriptions with optional add-ons while using the App Store commerce system. Apps that use this API host and manage their own catalog of Apple In-App Purchases, or SKUs. The App Store commerce system handles the end-to-end payment processing, global distribution, tax support, and customer service.",
           "refs": []
         },
         {
-          "text": "You can use the Advanced Commerce API and the StoreKit `in-app-purchase` API in the same app. Both APIs use the App Store commerce system, including the same signed JWS transactions and JWS renewal info. For products that you offer using the In-App Purchase API, you set up product identifiers in App Store Connect. For products that you offer using the Advanced Commerce API, you host and manage your own catalog of SKUs and add product details dynamically at runtime. For complete setup information, see `setting-up-your-project-for-advanced-commerce`.",
+          "text": "> **Note**\n>\n> To learn more about eligibility and apply for access to the Advanced Commerce API, see `https://developer.apple.com/in-app-purchase/advanced-commerce-api/`. For more about eligibility and to apply for access to the Mini Apps Partner Program, see `https://developer.apple.com/programs/mini-apps-partner/`.",
+          "refs": [
+            "https://developer.apple.com/in-app-purchase/advanced-commerce-api/",
+            "https://developer.apple.com/programs/mini-apps-partner/"
+          ]
+        },
+        {
+          "text": "You can use the Advanced Commerce API and the StoreKit `in-app-purchase` API in the same app. Both APIs use the App Store commerce system, including the same signed JWS transactions and JWS renewal info. For products that you offer using the Apple In-App Purchase API, you set up product identifiers in App Store Connect. For products that you offer using the Advanced Commerce API, you host and manage your own catalog of SKUs and add product details dynamically at runtime. For complete setup information, see `setting-up-your-project-for-advanced-commerce`.",
           "refs": [
             "doc://com.apple.documentation/documentation/StoreKit/in-app-purchase",
             "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/setting-up-your-project-for-advanced-commerce"
@@ -62,10 +79,10 @@
           "refs": []
         },
         {
-          "text": "> **Important**\n>\n> To learn more about eligibility and apply for access to the Advanced Commerce API, see `https://developer.apple.com/in-app-purchase/advanced-commerce-api/`. For more about eligibility and to apply for access to the Mini Apps Partner Program, see `https://developer.apple.com/programs/mini-apps-partner/`.",
+          "text": "> **Note**\n>\n> To use V2 requests for subscriptions created using a V1 request, use the Advanced Commerce API Access form on the Advanced Commerce API and select “Configure or Update”. For more information on which requests have a V2, see `changelog`.",
           "refs": [
             "https://developer.apple.com/in-app-purchase/advanced-commerce-api/",
-            "https://developer.apple.com/programs/mini-apps-partner/"
+            "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/changelog"
           ]
         }
       ],
@@ -105,6 +122,7 @@
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/setting-up-generic-product-identifiers",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-your-purchases",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-multiseat-purchases",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/creating-skus-for-the-mini-app-partner-program"
       ]
     },
@@ -139,7 +157,9 @@
       },
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/OneTimeChargeCreateRequest",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/OneTimeChargeItem"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/OneTimeChargeItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/OneTimeChargeCreateRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/OneTimeChargeItemV1"
       ]
     },
     {
@@ -150,7 +170,10 @@
       },
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateRequest",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateItem"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionCreateItemV1"
       ]
     },
     {
@@ -163,8 +186,11 @@
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequest",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyAddItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ModifyBundleItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyRemoveItem",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyPeriodChange"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyPeriodChange",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyInAppRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionModifyChangeItemV1"
       ]
     },
     {
@@ -175,7 +201,8 @@
       },
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionReactivateInAppRequest",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionReactivateItem"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionReactivateItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionReactivateInAppRequestV1"
       ]
     },
     {
@@ -187,7 +214,9 @@
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Change-Subscription-Price",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionPriceChangeRequest",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionPriceChangeResponse"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionPriceChangeResponse",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionPriceChangeRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionPriceChangeItemV1"
       ]
     },
     {
@@ -224,7 +253,9 @@
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Request-Transaction-Refund",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundRequest",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundResponse",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundItem"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RefundItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/RequestRefundRequestV1"
       ]
     },
     {
@@ -238,7 +269,10 @@
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataRequest",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataResponse",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataDescriptors",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataItem"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ChangeMetadataBundleItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionChangeMetadataItemV1"
       ]
     },
     {
@@ -252,8 +286,36 @@
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionMigrateRequest",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionMigrateResponse",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionMigrateItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/MigrateBundleItem",
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionMigrateRenewalItem",
-        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionMigrateDescriptors"
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionMigrateDescriptors",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionMigrateRequestV1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/SubscriptionMigrateItemV1"
+      ]
+    },
+    {
+      "title": "Bundle items details from the server",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Bundle-Items-Details",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsDetailsResponse",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsDetailsItem",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsDetailsBundleItem"
+      ]
+    },
+    {
+      "title": "Transaction responses",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/TransactionsResponse",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Transaction",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleTransaction"
       ]
     },
     {
@@ -285,6 +347,19 @@
       },
       "members": [
         "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/errorcodes"
+      ]
+    },
+    {
+      "title": "Endpoints",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Change-Subscription-Metadata-V1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Change-Subscription-Price-V1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Migrate-Subscription-to-Advanced-Commerce-API-V1",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/Request-Transaction-Refund-V1"
       ]
     }
   ],

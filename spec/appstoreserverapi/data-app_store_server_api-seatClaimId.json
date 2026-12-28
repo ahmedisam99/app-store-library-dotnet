@@ -1,0 +1,69 @@
+{
+  "id": "data:app_store_server_api:seatClaimId",
+  "title": "seatClaimId",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/seatClaimId",
+  "slug": "appstoreserverapi/seatclaimid",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The identifier of a seat claim in a group subscription that uses developer-hosted invitations.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "uuid seatClaimId",
+    "baseType": "uuid",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "The `Claim-Seat` endpoint returns this UUID when you claim a seat. Store it with your record of the member who occupies the seat, and use it to call the `Unclaim-Seat` and `Associate-Seat` endpoints. This identifier belongs to a claim, not to a seat in the subscription. Every claim generates a new `seatClaimId`, even when you reassign a seat to another member.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Claim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Unclaim-Seat",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Associate-Seat"
+          ]
+        },
+        {
+          "text": "To get the identifiers of the active seat claims in a subscription, call the `Get-Seat-Info` endpoint. When the App Store unclaims seats, the `UNCLAIM_SEATS` notification identifies them by this value. For more information, see `unclaimSeatIds`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Seat-Info",
+            "doc://com.apple.documentation/documentation/AppStoreServerNotifications/unclaimSeatIds"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Seat data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse/availableSeatCount",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GetSeatInfoResponse/totalSeatCount"
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "",
+    "text": "The request reference identifier from the most recent Advanced Commerce API request that applies to the transaction.",
     "refs": []
   },
   "declaration": {
@@ -28,7 +28,21 @@
   "responses": null,
   "notes": [],
   "tables": [],
-  "article": null,
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "For a transaction with an `inAppOwnershipType` of `ASSIGNED`, this value is `00000000-0000-0000-0000-000000000000`, rather than the request reference identifier from the group purchaser’s request.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/inAppOwnershipType"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
   "topics": [],
   "seeAlso": [
     {
@@ -42,17 +56,17 @@
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceDescription",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceDisplayName",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceEstimatedTax",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceMaximumSeatQuantity",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceOfferPeriod",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceOfferPrice",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartnerId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartnerName",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePartners",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePeriod",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePeriodCount",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePrice",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoDependentSKU",
-        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoPrice",
-        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoStatus",
-        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceReason",
-        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceRefundAmount",
-        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommerceRefundDate"
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/advancedCommercePriceIncreaseInfoPrice"
       ]
     }
   ]

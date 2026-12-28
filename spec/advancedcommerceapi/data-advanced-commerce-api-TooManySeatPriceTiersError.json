@@ -1,0 +1,118 @@
+{
+  "id": "data:advanced-commerce-api:TooManySeatPriceTiersError",
+  "title": "TooManySeatPriceTiersError",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "advancedcommerceapi",
+  "path": "/documentation/AdvancedCommerceAPI/TooManySeatPriceTiersError",
+  "slug": "advancedcommerceapi/toomanyseatpricetierserror",
+  "introducedAt": "1.3",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "An error that indicates the request includes too many volume price tiers.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object TooManySeatPriceTiersError",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "errorCode",
+      "type": "number",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "4000266"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "errorMessage",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.3.0",
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "Invalid request. Too many seatPriceTiers were provided."
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A request returns this error if its `seatPriceTiers` array contains more than five tiers.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Error codes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/ACAPriceIncreaseIsNotCurrentlySupportedInIndiaError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsMustBeSoleChangeError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AddSeatsRequiresImmediateEffectiveError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AlreadyRefundedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppAppleIdRequiresAppleProductIdError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AppTransactionIdNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneItemError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/AtLeastOneOfDisplayNameOrDescriptionError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BillingCycleResetWithEffectiveLaterError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemAdditionRequiresImmediatelyError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemPreviousTransactionIdIsBundleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemRemovalRequiresNextBillCycleError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleItemsOnNonBundleParentError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateNotSupportedError",
+        "doc://com.apple.advancedcommerceapi/documentation/AdvancedCommerceAPI/BundleMigrateSkuMismatchError"
+      ]
+    }
+  ]
+}

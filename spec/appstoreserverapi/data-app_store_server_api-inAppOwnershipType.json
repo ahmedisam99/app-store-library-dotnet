@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "A string that describes whether the transaction was purchased by the customer, or is available to them through Family Sharing.",
+    "text": "A string that describes whether the transaction was purchased by the customer, or is available to them through Family Sharing, an organization, or a group.",
     "refs": []
   },
   "declaration": {
@@ -34,6 +34,15 @@
       "name": "PURCHASED",
       "abstract": {
         "text": "The transaction belongs to the purchaser.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
+    },
+    {
+      "name": "ASSIGNED",
+      "abstract": {
+        "text": "The transaction belongs to a customer who has access through an organization or group.",
         "refs": []
       },
       "deprecated": false,

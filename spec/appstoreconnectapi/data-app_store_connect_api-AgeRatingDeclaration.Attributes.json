@@ -390,6 +390,36 @@
     },
     {
       "in": null,
+      "name": "sharedLocation",
+      "type": "boolean",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "A Boolean value that indicates whether the app enables people to share their real-world location with other people or groups.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "datingAndRelationships",
+      "type": "boolean",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "A Boolean value that indicates whether the app enables dating or relationship connections between people.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "horrorOrFearThemes",
       "type": "string",
       "typeId": null,
@@ -623,6 +653,8 @@
           "value": null,
           "values": [
             "NONE",
+            "ALL",
+            "TWELVE_PLUS",
             "FIFTEEN_PLUS",
             "NINETEEN_PLUS"
           ]
@@ -630,8 +662,25 @@
       ],
       "typeDetails": null,
       "abstract": {
-        "text": "An override you set for the app’s calculated age rating in Korea. Allowed values are NONE, FIFTEEN_PLUS, and NINETEEN_PLUS.",
+        "text": "An override you set for the app’s calculated age rating in Korea. Set this value to the age rating that corresponds to the rating the `gracRatingClassificationNumber` represents.",
         "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "gracRatingClassificationNumber",
+      "type": "string",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The rating classification number provided by Game Rating and Administration Committee (GRAC). To learn more, see the `https://www.gcrb.or.kr` website.",
+        "refs": [
+          "https://www.gcrb.or.kr"
+        ]
       }
     },
     {

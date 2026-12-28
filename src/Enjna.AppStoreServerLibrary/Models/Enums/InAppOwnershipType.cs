@@ -25,5 +25,11 @@ public enum InAppOwnershipType
     /// The transaction belongs to the purchaser.
     /// </summary>
     [EnumMember(Value = "PURCHASED")]
-    Purchased
+    Purchased,
+
+    /// <summary>
+    /// The transaction belongs to a customer who has access through an organization or group.
+    /// </summary>
+    [EnumMember(Value = "ASSIGNED")]
+    Assigned
 }

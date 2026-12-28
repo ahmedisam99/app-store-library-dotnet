@@ -1,0 +1,109 @@
+{
+  "id": "doc:appstoreconnectapi/game-center-score-moderations",
+  "title": "Game Center score moderations",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/game-center-score-moderations",
+  "slug": "appstoreconnectapi/game-center-score-moderations",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Review and moderate scores players submit to your app’s leaderboards.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "Score moderations represent the scores players submit to a Game Center leaderboard, which you review and choose to block or unblock. Blocking a score removes it from the leaderboard, and unblocking reinstates it. Use this resource to:",
+          "refs": []
+        },
+        {
+          "text": "For the equivalent workflow in App Store Connect, see `https://developer.apple.com/help/app-store-connect/configure-game-center/manage-scores-and-players/`. For more information about configuring leaderboards, see `https://developer.apple.com/help/app-store-connect/configure-game-center/configure-leaderboards/`.",
+          "refs": [
+            "https://developer.apple.com/help/app-store-connect/configure-game-center/manage-scores-and-players/",
+            "https://developer.apple.com/help/app-store-connect/configure-game-center/configure-leaderboards/"
+          ]
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read the scores players submit to a leaderboard, and filter them by whether they’re blocked.",
+          "refs": []
+        },
+        {
+          "text": "Block or unblock a submitted score.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Reading score moderations",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v2-gameCenterLeaderboards-_id_-gameCenterScoreModerations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v2-gameCenterLeaderboards-_id_-relationships-gameCenterScoreModerations"
+      ]
+    },
+    {
+      "title": "Blocking and unblocking scores",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-gameCenterScoreModerations-_id_"
+      ]
+    },
+    {
+      "title": "Objects",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterScoreModeration",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterScoreModerationResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterScoreModerationUpdateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterScoreModerationsResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GameCenterLeaderboardV2GameCenterScoreModerationsLinkagesResponse"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Leaderboards",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/game-center-leaderboards",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/game-center-leaderboard-images",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/game-center-leaderboard-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/game-center-leaderboard-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/game-center-leaderboard-releases",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/game-center-leaderboards-scores"
+      ]
+    }
+  ]
+}

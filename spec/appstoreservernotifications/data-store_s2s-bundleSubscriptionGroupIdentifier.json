@@ -1,0 +1,80 @@
+{
+  "id": "data:store_s2s:bundleSubscriptionGroupIdentifier",
+  "title": "bundleSubscriptionGroupIdentifier",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreservernotifications",
+  "path": "/documentation/AppStoreServerNotifications/bundleSubscriptionGroupIdentifier",
+  "slug": "appstoreservernotifications/bundlesubscriptiongroupidentifier",
+  "introducedAt": "2.26",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The subscription group identifier of the bundle that includes this product.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "string bundleSubscriptionGroupIdentifier",
+    "baseType": "string",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " Determine entitlement and subscription status from your own subscription group, not from the group of the bundle or the suite. Read this field only to identify the bundle or the suite.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "Your app keeps its auto-renewable subscriptions in its own subscription group, and a subscription bundle has a subscription group of its own. `subscriptionGroupIdentifier` is the group of your product’s subscription, which is what the notification describes, and this field is the group of the bundle that includes that subscription.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/subscriptionGroupIdentifier"
+          ]
+        },
+        {
+          "text": "A subscription suite also has a subscription group of its own, which Apple configures, and each participating app keeps its service-only products in the app’s own group. For a product in a suite, this field is the identifier of the suite’s subscription group.",
+          "refs": []
+        },
+        {
+          "text": "This field is omitted when the customer purchases the product on its own, outside a bundle.",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  Determine entitlement and subscription status from your own subscription group, not from the group of the bundle or the suite. Read this field only to identify the bundle or the suite.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Bundles and suites",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleProductId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/willUnbundle"
+      ]
+    }
+  ]
+}

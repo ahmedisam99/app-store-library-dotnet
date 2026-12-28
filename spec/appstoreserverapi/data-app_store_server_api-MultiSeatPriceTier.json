@@ -1,0 +1,115 @@
+{
+  "id": "data:app_store_server_api:MultiSeatPriceTier",
+  "title": "MultiSeatPriceTier",
+  "kind": "dictionary",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/MultiSeatPriceTier",
+  "slug": "appstoreserverapi/multiseatpricetier",
+  "introducedAt": "1.23",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "A price per seat, and the number of seats at that price, in a subscription that a customer buys as a multiseat purchase.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "object MultiSeatPriceTier",
+    "baseType": "object",
+    "isArray": false,
+    "elementType": null
+  },
+  "constraints": [],
+  "values": null,
+  "properties": [
+    {
+      "in": null,
+      "name": "price",
+      "type": "tierPrice",
+      "typeId": "data:app_store_server_api:tierPrice",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The price per seat, in milliunits of the currency, for this tier.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "quantity",
+      "type": "tierQuantity",
+      "typeId": "data:app_store_server_api:tierQuantity",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": "1.23.0",
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The number of seats at this tier’s price.",
+        "refs": []
+      }
+    }
+  ],
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "A subscription with volume discount pricing charges a lower price per seat as the number of seats increases. Each `MultiSeatPriceTier` describes the seats at a given price tier.",
+          "refs": []
+        },
+        {
+          "text": "The `priceTiers` array of `TransactionMultiSeatInfo` and the `renewalPriceTiers` array of `RenewalMultiSeatInfo` contain these tiers. Each `price` uses the `currency` of the transaction or renewal information that contains the tier.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RenewalMultiSeatInfo",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/currency"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [
+    {
+      "title": "Tier information",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierQuantity"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/additionalTransactionReason",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revokedSeatQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RenewalMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/renewalQuantity"
+      ]
+    }
+  ]
+}

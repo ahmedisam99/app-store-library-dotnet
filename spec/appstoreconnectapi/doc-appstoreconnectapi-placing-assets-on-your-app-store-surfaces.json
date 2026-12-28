@@ -1,0 +1,270 @@
+{
+  "id": "doc:appstoreconnectapi/placing-assets-on-your-app-store-surfaces",
+  "title": "Placing assets on your App Store surfaces",
+  "kind": "article",
+  "role": "article",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/placing-assets-on-your-app-store-surfaces",
+  "slug": "appstoreconnectapi/placing-assets-on-your-app-store-surfaces",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Create placements that position library assets on App Store surfaces, then set their display order within a localization.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " To remove an asset, delete its placements first, then the asset. Deletion runs in one direction only. Deleting a placement leaves its asset intact, but deleting an asset that still has placements fails.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "After an image or video finishes processing in your asset library, you make it appear on the App Store by creating a *placement*, which links one asset to one surface: an App Store version localization, a custom product page localization, an in-app event localization, or an App Store version experiment treatment localization. Because the placement references the asset rather than copying it, the same asset can back many placements at once.",
+          "refs": []
+        },
+        {
+          "text": "This article covers creating, replacing, and removing placements, and setting their display order. For more information about assets, see `uploading-and-managing-image-assets` and `uploading-and-managing-video-assets`. For more information about the asset library, see `understanding-the-app-asset-library`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Create a placement",
+      "paragraphs": [
+        {
+          "text": "Create a placement with `POST /v1/appAssetLibraryPlacements` (`POST-v1-appAssetLibraryPlacements`). A placement request combines four things:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryPlacements"
+          ]
+        },
+        {
+          "text": "- **`placementType` (`AppAssetLibraryPlacementType`)** — The type of the placement, for example, `APP_SCREENSHOT`, `APP_PREVIEW`, `PRODUCT_PAGE_HEADER_ASSET`, or `EVENT_CARD_ASSET`.\n- **`placementGroup`** — The device family the placement targets, such as `IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE` or `MAC_PROFILE`. Read the valid identifiers from the reference data; they aren’t an enumeration. For more information, see `discovering-asset-specifications`.\n- **Exactly one asset relationship** — `image` for an `AppAssetLibraryImage` or `video` for an `AppAssetLibraryVideo`.\n- **Exactly one target-surface relationship** — `appStoreVersionLocalization`, `appCustomProductPageLocalization`, `appEventLocalization`, or `appStoreVersionExperimentTreatmentLocalization`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementType",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryImage",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryVideo"
+          ]
+        },
+        {
+          "text": "This example places an image as an iPhone screenshot on an App Store version localization:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryPlacements\",\n    \"attributes\": {\n      \"placementType\": \"APP_SCREENSHOT\",\n      \"placementGroup\": \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\"\n    },\n    \"relationships\": {\n      \"image\": {\n        \"data\": {\n          \"type\": \"appAssetLibraryImages\",\n          \"id\": \"f4000005-e036-8f0b-8018-d259974bee61\"\n        }\n      },\n      \"appStoreVersionLocalization\": {\n        \"data\": {\n          \"type\": \"appStoreVersionLocalizations\",\n          \"id\": \"b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1\"\n        }\n      }\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "To place a video instead, for example, an app preview, use the `video` relationship and the matching `placementType`:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryPlacements\",\n    \"attributes\": {\n      \"placementType\": \"APP_PREVIEW\",\n      \"placementGroup\": \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\"\n    },\n    \"relationships\": {\n      \"video\": {\n        \"data\": {\n          \"type\": \"appAssetLibraryVideos\",\n          \"id\": \"c2d3e4f5-6789-01ab-cdef-234567890abc\"\n        }\n      },\n      \"appStoreVersionLocalization\": {\n        \"data\": {\n          \"type\": \"appStoreVersionLocalizations\",\n          \"id\": \"b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1\"\n        }\n      }\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "The response returns the placement `id`, its `mediaType` (`IMAGE` or `VIDEO`, derived from which asset relationship you sent), and a `state` (`AppAssetLibraryPlacementState`):",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/AppAssetLibraryPlacementState"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryPlacements\",\n    \"id\": \"2e000005-e036-8f0b-8f25-6dbc2baa784a\",\n    \"attributes\": {\n      \"mediaType\": \"IMAGE\",\n      \"placementType\": \"APP_SCREENSHOT\",\n      \"placementGroup\": \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\",\n      \"createdDate\": \"2026-08-11T22:45:27.092513Z\",\n      \"lastModifiedDate\": \"2026-08-11T22:45:27.092513Z\",\n      \"state\": \"PARENT_PREPARE_FOR_SUBMISSION\",\n      \"stateDetails\": null\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "A placement’s state mirrors the review state of its parent surface, from `ASSET_PROCESSING` through `PARENT_APPROVED`. If the linked asset hasn’t finished processing, the placement starts in `ASSET_PROCESSING`.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Reuse one asset across surfaces",
+      "paragraphs": [
+        {
+          "text": "An asset can back several placements at once; that’s the point of the library. The same image can serve as both a standard screenshot and an iMessage screenshot, for instance, by creating a second placement with a different type and group:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryPlacements\",\n    \"attributes\": {\n      \"placementType\": \"IMESSAGE_APP_SCREENSHOT\",\n      \"placementGroup\": \"IMESSAGE_IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\"\n    },\n    \"relationships\": {\n      \"image\": {\n        \"data\": {\n          \"type\": \"appAssetLibraryImages\",\n          \"id\": \"f4000005-e036-8f0b-8018-d259974bee61\"\n        }\n      },\n      \"appStoreVersionLocalization\": {\n        \"data\": {\n          \"type\": \"appStoreVersionLocalizations\",\n          \"id\": \"b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1\"\n        }\n      }\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "Reading `GET /v1/appAssetLibraryImages/{id}/placements` (`GET-v1-appAssetLibraryImages-_id_-placements`) then returns both placements. Replacing the artwork means uploading a new asset and updating the placements, because the placements point at one asset. The reverse is also true, and it’s why the library scales: App Store Connect stores and processes a screenshot once, even when you reuse it across ten localizations.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryImages-_id_-placements"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Handle placement errors",
+      "paragraphs": [
+        {
+          "text": "Three constraints account for most failures when creating a placement:",
+          "refs": []
+        },
+        {
+          "text": "**The type, group, and asset category have to agree.** Each placement type in the reference data lists the categories it accepts. Pairing a `CREATIVE_ASSETS` placement type with an `APP_SCREENSHOTS_AND_PREVIEWS` asset, or naming a group that doesn’t belong to that type, returns:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"errors\": [\n    {\n      \"status\": \"409\",\n      \"code\": \"ENTITY_ERROR.ATTRIBUTE.INVALID\",\n      \"title\": \"The provided entity includes an attribute with an invalid value\",\n      \"detail\": \"The requested 'placementType' and 'placementGroup' combination is not supported for this parent.\",\n      \"source\": { \"pointer\": \"/data/attributes/placementType\" }\n    }\n  ]\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "**The parent surface has to be editable.** You can’t add a placement to a custom product page version or App Store version that’s already approved:",
+          "refs": []
+        },
+        {
+          "text": "```json\n{\n  \"errors\": [\n    {\n      \"status\": \"409\",\n      \"code\": \"STATE_ERROR.INVALID_STATE\",\n      \"title\": \"Creating a placement is not permitted in AppCustomProductPageVersion's current state\",\n      \"meta\": { \"state\": \"approved\", \"feature\": \"ASC_FEATURE_CUSTOM_PRODUCT_PAGES\" }\n    }\n  ]\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "**Each group has a maximum count.** The reference data states per-group limits in `features[].placementPolicies[].groupLimits[].maxCount`; for App Store versions that’s 10 screenshots, 3 app previews, and 1 product page header asset per group. Read the limit before you create placements in a loop.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Read placements",
+      "paragraphs": [
+        {
+          "text": "Read a single placement with `GET /v1/appAssetLibraryPlacements/{id}` (`GET-v1-appAssetLibraryPlacements-_id_`). To list every placement on a surface, use that surface’s `placements` relationship, for example, `GET /v1/appStoreVersionLocalizations/{id}/placements` (`GET-v1-appStoreVersionLocalizations-_id_-placements`).",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appAssetLibraryPlacements-_id_",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appStoreVersionLocalizations-_id_-placements"
+          ]
+        },
+        {
+          "text": "Combine `include` with `fields` to fetch placements and their assets in one call:",
+          "refs": []
+        },
+        {
+          "text": "```\nGET /v1/appStoreVersionLocalizations/b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1/placements\n  ?filter[placementType]=APP_SCREENSHOT\n  &filter[placementGroup]=IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\n  &sort=placementGroupPosition\n  &include=image\n  &fields[appAssetLibraryImages]=referenceName,state,imageAsset\n```",
+          "refs": []
+        },
+        {
+          "text": "Sorting by `placementGroupPosition` returns the placements in the order they display. There’s no `placementGroupPosition` attribute to read; it exists only as a sort key, so the sequence of the response is what tells you the order.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Replace a placement’s asset",
+      "paragraphs": [
+        {
+          "text": "You can’t change a placement after you create it. The asset it displays, its placement type, its placement group, and its target surface are all fixed at creation. To show a different asset in the same spot, delete the placement, create a new one that relates to the new asset, and then reorder the group so the new placement takes the old one’s position.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Delete a placement",
+      "paragraphs": [
+        {
+          "text": "Remove a placement with `DELETE /v1/appAssetLibraryPlacements/{id}` (`DELETE-v1-appAssetLibraryPlacements-_id_`), which returns `204 No Content`. This removes the asset from that surface but leaves the underlying asset in your library, along with any other placements that reuse it.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appAssetLibraryPlacements-_id_"
+          ]
+        },
+        {
+          "text": "> **Important**\n>\n>  To remove an asset, delete its placements first, then the asset. Deletion runs in one direction only. Deleting a placement leaves its asset intact, but deleting an asset that still has placements fails.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Order placements within a group",
+      "paragraphs": [
+        {
+          "text": "Screenshots and app previews display in a specific order. Set that order in a single request with `POST /v1/appAssetLibraryPlacementOrderingRequests` (`POST-v1-appAssetLibraryPlacementOrderingRequests`). Provide the `placementGroup` you’re ordering, list the placement IDs in `orderedPlacements` in the sequence you want, and relate the request to the target localization:",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appAssetLibraryPlacementOrderingRequests"
+          ]
+        },
+        {
+          "text": "```json\n{\n  \"data\": {\n    \"type\": \"appAssetLibraryPlacementOrderingRequests\",\n    \"attributes\": {\n      \"placementGroup\": \"IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE\"\n    },\n    \"relationships\": {\n      \"orderedPlacements\": {\n        \"data\": [\n          { \"type\": \"appAssetLibraryPlacements\", \"id\": \"1e800005-e036-8f0b-8f37-9c5cc67e23a1\" },\n          { \"type\": \"appAssetLibraryPlacements\", \"id\": \"2e000005-e036-8f0b-8f25-6dbc2baa784a\" }\n        ]\n      },\n      \"appStoreVersionLocalization\": {\n        \"data\": {\n          \"type\": \"appStoreVersionLocalizations\",\n          \"id\": \"b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1\"\n        }\n      }\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "The order of the IDs in `orderedPlacements` becomes the display order. Ordering is scoped to one placement group within one localization, so reorder each group separately.",
+          "refs": []
+        },
+        {
+          "text": "An ordering request targets an `appStoreVersionLocalization`, an `appCustomProductPageLocalization`, or an `appStoreVersionExperimentTreatmentLocalization`. In-app event localizations aren’t orderable, which follows from their limits; each in-app event placement type allows a single asset per group.",
+          "refs": []
+        },
+        {
+          "text": "The response returns the ordering request `id`. Add `?include=orderedPlacements` to echo the placements back in their new sequence, or re-read the localization’s placements with `sort=placementGroupPosition` to confirm.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Submit for review",
+      "paragraphs": [
+        {
+          "text": "Placements go through App Review as part of their parent surface: the App Store version, custom product page, or in-app event. Submit that parent as you normally would, and the placement’s `state` follows the parent’s review state through to `PARENT_APPROVED`.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Essentials",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-the-app-asset-library",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-image-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/uploading-and-managing-video-assets",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/discovering-asset-specifications",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/migrating-to-the-app-asset-library"
+      ]
+    }
+  ]
+}

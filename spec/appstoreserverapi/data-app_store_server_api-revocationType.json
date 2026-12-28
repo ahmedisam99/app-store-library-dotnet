@@ -47,6 +47,15 @@
       },
       "deprecated": false,
       "introducedVersion": null
+    },
+    {
+      "name": "ASSIGNMENT_REVOKE",
+      "abstract": {
+        "text": "The organization or group purchaser removed the transaction from the customer, the customer left the group, or a refund removed their seat.",
+        "refs": []
+      },
+      "deprecated": false,
+      "introducedVersion": null
     }
   ],
   "properties": null,
@@ -65,6 +74,12 @@
           "text": "If the `revocationType` is `REFUND_PRORATED`, see the `revocationPercentage` for the prorated percentage.",
           "refs": [
             "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revocationPercentage"
+          ]
+        },
+        {
+          "text": "A `revocationType` of `ASSIGNMENT_REVOKE` indicates that the customer no longer has access through an organization or group. Revoke the customer’s access to the content the transaction provides. For more information about assignment, see `Get-Customer-Groups`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/Get-Customer-Groups"
           ]
         }
       ],

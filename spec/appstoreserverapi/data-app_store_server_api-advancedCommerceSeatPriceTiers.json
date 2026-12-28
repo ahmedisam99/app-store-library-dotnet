@@ -1,0 +1,85 @@
+{
+  "id": "data:app_store_server_api:advancedCommerceSeatPriceTiers",
+  "title": "advancedCommerceSeatPriceTiers",
+  "kind": "typealias",
+  "role": "symbol",
+  "framework": "appstoreserverapi",
+  "path": "/documentation/AppStoreServerAPI/advancedCommerceSeatPriceTiers",
+  "slug": "appstoreserverapi/advancedcommerceseatpricetiers",
+  "introducedAt": "1.25",
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "The price tiers that your app provides for the seats of an Advanced Commerce subscription item.",
+    "refs": []
+  },
+  "declaration": {
+    "tokens": "[advancedCommerceSeatPriceTier] advancedCommerceSeatPriceTiers",
+    "baseType": "[advancedCommerceSeatPriceTier]",
+    "isArray": true,
+    "elementType": "advancedCommerceSeatPriceTier"
+  },
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "This array contains the price tiers from your app’s request for a subscription item that a customer buys as a multiseat purchase. The tiers appear in order, from the most expensive tier to the least expensive, and the array contains up to five tiers.",
+          "refs": []
+        },
+        {
+          "text": "The `seatPriceTiers` field of `advancedCommerceTransactionItem` and the `seatRenewalPriceTiers` field of `advancedCommerceRenewalItem` use this type. To find the number of seats the transaction includes at each price, see the `priceTiers` array of `TransactionMultiSeatInfo`.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceTransactionItem",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRenewalItem",
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo"
+          ]
+        },
+        {
+          "text": "For more information about providing price tiers, see `SeatPriceTier`.",
+          "refs": [
+            "doc://com.apple.documentation/documentation/AdvancedCommerceAPI/SeatPriceTier"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
+  "topics": [],
+  "seeAlso": [
+    {
+      "title": "Data types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceConsistencyToken",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceDescription",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceDisplayName",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceEstimatedTax",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceMaximumSeatQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceOfferPeriod",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceOfferPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartnerId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartnerName",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartners",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePeriod",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePeriodCount",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePriceIncreaseInfoDependentSKU",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePriceIncreaseInfoPrice"
+      ]
+    }
+  ]
+}

@@ -30,10 +30,10 @@ Compare against the base, and use all four, because each misses something:
   `spec/*/CHANGELOG.md`, and for App Store Connect the pages named
   `doc-appstoreconnectapi-app-store-connect-api-*-release-notes.json`.
 - **`check`:** its failures, and every report marked "New in this release".
-- **What `check` cannot see:** walk that list in `spec.md`. New error pages are
-  `git diff --no-renames --diff-filter=A --name-only <base> -- 'spec/*/*Error.json'`.
-- **Changed schemas:** compare `components.schemas` in the old and new
-  `openapi.json` for changed types and limits on what we already model.
+- **What `check` cannot see:** walk that list in `spec.md`.
+- **Changed schemas and operations:** in the old and new `openapi.json`, compare
+  `components.schemas` for changed types and limits on what we already model,
+  and `paths` for parameters that became required on what we already call.
 
 ## 3. Sort it
 
@@ -53,7 +53,10 @@ Put every change in one of these, and keep the list for the pull request:
 
 When a failure comes from Apple renaming a type we already model, map the new
 name instead of adding a second type: in `coverage.server.json` for the server
-package, and in `RenamedTypes` in `ConnectCheck.cs` for Connect.
+package, and in `RenamedTypes` in `ConnectCheck.cs` for Connect. When Apple
+gives the old name to a new shape, our type keeps its name and its shape, and
+the new shape gets a suffix, as in "Advanced Commerce versions" in
+`docs/internals/server.md`.
 
 ## 4. Implement
 

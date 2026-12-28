@@ -10,11 +10,11 @@
 
 A public method that calls no endpoint, such as a paging helper, goes on the exemption list in [`ConnectCheck.cs`](../../tools/AppleSpec/ConnectCheck.cs).
 
-When Apple requires a filter, make it a parameter and add it with `SetRequiredFilter`, which refuses a query that contradicts it.
+When Apple requires a filter, make it a parameter and add it with `SetRequiredFilter`, which refuses a query that contradicts it. When Apple starts requiring one on an endpoint we have, add an overload that takes it and hands over to the existing method.
 
 ## Envelopes
 
-Apple's OpenAPI document has a response type for each operation, and they are all the same three shapes. `Resource<TAttributes>`, `ResourceResponse<T>` and `ResourceListResponse<T>` replace them, so a new resource needs its attributes, its requests and its enums, but no response type.
+Apple's OpenAPI document has a response type for each operation, and they are all the same three shapes. `Resource<TAttributes>`, `ResourceResponse<T>` and `ResourceListResponse<T>` replace them, so a new resource needs its attributes, its requests and its enums, but no response type. An endpoint under `/relationships/` returns only types and IDs, so it uses the same envelopes with `ResourceIdentifier`.
 
 Request types carry Apple's name with the dots removed: `ReviewSubmissionCreateRequest.Data.Attributes` is `ReviewSubmissionCreateRequestDataAttributes`. `check` matches types by that rule. Where Apple's name would mislead, rename the class and add it to `RenamedTypes` in `ConnectCheck.cs`. Apple's `CustomerReviewResponse` is an envelope, for example, while ours is the developer's reply to a review.
 

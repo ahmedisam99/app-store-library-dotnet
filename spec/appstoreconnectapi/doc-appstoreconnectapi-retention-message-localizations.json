@@ -1,0 +1,126 @@
+{
+  "id": "doc:appstoreconnectapi/retention-message-localizations",
+  "title": "Retention message localizations",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/retention-message-localizations",
+  "slug": "appstoreconnectapi/retention-message-localizations",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Create and manage the localized header and body text of a retention message version.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " You can’t change a localization’s locale after you create it. To provide text for a different locale, create a new localization.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `retentionMessageLocalizations` resource represents the header and body text of a retention message version for a single locale. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "Each localization belongs to a retention message version. To create a version, see `retention-message-versions`. For information about choosing retention messages in real time from your server, see `RetentionMessaging`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-versions",
+            "doc://com.apple.documentation/documentation/RetentionMessaging"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n>  You can’t change a localization’s locale after you create it. To provide text for a different locale, create a new localization.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Read the localized text of a retention message version.",
+          "refs": []
+        },
+        {
+          "text": "Create a localization for a new locale.",
+          "refs": []
+        },
+        {
+          "text": "Update a localization’s header and body text.",
+          "refs": []
+        },
+        {
+          "text": "Delete a localization you no longer need.",
+          "refs": []
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Getting retention message localizations",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-retentionMessageLocalizations-_id_"
+      ]
+    },
+    {
+      "title": "Managing retention message localizations",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-retentionMessageLocalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-retentionMessageLocalizations-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-retentionMessageLocalizations-_id_"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageLocalization",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageLocalizationCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageLocalizationUpdateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/RetentionMessageLocalizationResponse"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Managing retention messaging",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-messages",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-message-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/retention-offers"
+      ]
+    }
+  ]
+}

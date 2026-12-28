@@ -27,7 +27,7 @@ A **failure** means a package is wrong, or `check` can no longer read it. A **re
 
 The two packages are held to different standards, because one is nearly complete and the other isn't yet:
 
-- **Server:** anything Apple documents that is neither implemented nor excused fails. Excuses are in [`coverage.server.json`](../../spec/coverage.server.json), each with its reason, and an excuse for something Apple removed fails too.
+- **Server:** anything Apple documents that is neither implemented nor excused fails, error codes included. Excuses are in [`coverage.server.json`](../../spec/coverage.server.json), each with its reason, and an excuse for something Apple removed fails too.
 - **Connect:** an operation we lack is only reported, and marked "New in this release" when [`baseline.connect.json`](../../spec/baseline.connect.json) has not seen it. In what we do have, a missing field, a missing enum value, a wrong link or a missing `[Obsolete]` fails.
 
 `check --update-baseline` records Apple's current operations as seen, which removes every "New in this release" mark. Run it last, once you have dealt with each one or listed it for me.
@@ -36,10 +36,9 @@ The two packages are held to different standards, because one is nearly complete
 
 Look for these yourself in `git diff spec/`:
 
-- **Error codes.** Each of Apple's error pages is one code, and they are excused as a group, since `APIException` carries them all. A new `*Error` page needs its code in [`APIError`](../../src/Enjna.AppStoreServerLibrary/Models/Enums/APIError.cs).
 - **Types and limits.** A field that became nullable, required, longer, or a different type still has the same name.
 - **Deprecations in the server package.** `check` reads Apple's flags only for Connect.
-- **Query parameters.** Connect takes any through `AppStoreConnectQuery`, except those of the sales and finance reports, which are enums of our own. The server package names each one on its method or request type.
+- **Query parameters.** Connect takes any through `AppStoreConnectQuery`, except those of the sales and finance reports, which are enums of our own. The server package names each one on its method or request type. In both, Apple can start requiring one that was optional.
 - **What an endpoint takes and returns.** `check` matches the route, not the types on it.
 - **Behavior described in prose.** Rate limits, required order, and rules on who may call are in Apple's changelogs and articles.
 

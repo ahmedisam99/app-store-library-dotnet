@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "",
+    "text": "The request reference identifier from the most recent Advanced Commerce API request that applies to the transaction.",
     "refs": []
   },
   "declaration": {
@@ -28,7 +28,21 @@
   "responses": null,
   "notes": [],
   "tables": [],
-  "article": null,
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "For a transaction with an `inAppOwnershipType` of `ASSIGNED`, this value is `00000000-0000-0000-0000-000000000000`, rather than the request reference identifier from the group purchaser’s request.",
+          "refs": [
+            "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/inAppOwnershipType"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
   "topics": [],
   "seeAlso": [
     {
@@ -42,17 +56,17 @@
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceDescription",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceDisplayName",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceEstimatedTax",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceMaximumSeatQuantity",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceOfferPeriod",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceOfferPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartnerId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartnerName",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePartners",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePeriod",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePeriodCount",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePrice",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePriceIncreaseInfoDependentSKU",
-        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePriceIncreaseInfoPrice",
-        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePriceIncreaseInfoStatus",
-        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceReason",
-        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRefundAmount",
-        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommerceRefundDate"
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/advancedCommercePriceIncreaseInfoPrice"
       ]
     }
   ]

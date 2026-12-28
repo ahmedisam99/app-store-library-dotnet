@@ -21,19 +21,52 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
-  "tables": [],
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": "Each background asset event reports the affected resource in `relationships.instance`, with the resource `id`, `type`, and a `self` link. Unlike other webhook events, background asset events don’t wrap that identifier in a `data` object.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [
+    {
+      "headers": [
+        "Event type",
+        "The system sends it when"
+      ],
+      "rows": [
+        [
+          "`BACKGROUND_ASSET_VERSION_STATE_UPDATED`",
+          "Import validation fails after you commit the upload. The state changes from `PROCESSING` to `FAILED`, and you also receive an email with more context about the failure."
+        ],
+        [
+          "`BACKGROUND_ASSET_VERSION_INTERNAL_BETA_RELEASE_CREATED`",
+          "Import validation succeeds. The asset pack is ready for you to submit for external beta or App Store review."
+        ],
+        [
+          "`BACKGROUND_ASSET_VERSION_EXTERNAL_BETA_RELEASE_STATE_UPDATED`",
+          "Beta review rejects the version, or the version becomes available to external beta testers."
+        ],
+        [
+          "`BACKGROUND_ASSET_VERSION_APP_STORE_RELEASE_STATE_UPDATED`",
+          "App Store review rejects the version, or the version becomes available to App Store customers."
+        ]
+      ]
+    }
+  ],
   "article": [
     {
       "level": 2,
       "heading": "Overview",
       "paragraphs": [
         {
-          "text": "Webhooks give you real-time, event-driven notifications via HTTP about payloads, so you can act on these events in an automated way. If enabled, you get notification from webhooks when one of the events you specify occurs. Use the webhook information to make subsequent calls to App Store Connect API to retrieve data.",
+          "text": "Webhooks give you real-time, event-driven notifications over HTTP, so you can act on events in an automated way. When you enable a webhook, you get a notification each time one of the events you specify occurs. Use the information in the notification to make subsequent calls to the App Store Connect API to retrieve data.",
           "refs": []
         },
         {
-          "text": "Webhook events describe the payloads that the systems sends to your listening server based on your configurations when using `POST-v1-webhooks`. To read a list of possible webhook event types, see `WebhookEventType`.",
+          "text": "Webhook events describe the payloads that the system sends to your listening server, based on the configuration you provide when using `POST-v1-webhooks`. To read a list of possible webhook event types, see `WebhookEventType`.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-webhooks",
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/WebhookEventType"
@@ -53,7 +86,7 @@
       "heading": "Learn webhook event types",
       "paragraphs": [
         {
-          "text": "Here are three types of webhook event types; each includes different information, based on whether the systems notifies you about app status changes or beta-tester feedback crashes or screenshots.",
+          "text": "The following event types are available. Each type carries a different set of attributes, depending on whether the system notifies you about an app status change, a build change, beta tester feedback, a background asset change, or an alternative marketplace change.",
           "refs": []
         },
         {
@@ -61,7 +94,7 @@
           "refs": []
         },
         {
-          "text": "**APP_STORE_VERSIONS_APP_VERSION_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"appStoreVersionAppVersionStateUpdated\",\n    \"id\": \"7c813492-9516-4c79-903e-224effdd57ac\",\n    \"version\": 1,\n    \"attributes\": {\n      \"newValue\": \"READY_FOR_REVIEW\",\n      \"oldValue\": \"PREPARE_FOR_SUBMISSION\",\n      \"timestamp\": \"2025-04-16T05:00:52.745Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"appStoreVersions\",\n          \"id\": \"ad7e6298-2570-4ca6-b3cc-f81788e40bdc\"\n        }\n      }\n    }\n  }\n}\n```",
+          "text": "**APP_STORE_VERSION_APP_VERSION_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"appStoreVersionAppVersionStateUpdated\",\n    \"id\": \"7c813492-9516-4c79-903e-224effdd57ac\",\n    \"version\": 1,\n    \"attributes\": {\n      \"newValue\": \"READY_FOR_REVIEW\",\n      \"oldValue\": \"PREPARE_FOR_SUBMISSION\",\n      \"timestamp\": \"2025-04-16T05:00:52.745Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"appStoreVersions\",\n          \"id\": \"ad7e6298-2570-4ca6-b3cc-f81788e40bdc\"\n        }\n      }\n    }\n  }\n}\n```",
           "refs": []
         },
         {
@@ -69,7 +102,7 @@
           "refs": []
         },
         {
-          "text": "**BUILD_BETA_DETAIL_EXTERNAL_BETA_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"buildBetaDetailExternalBuildStateUpdated\",\n    \"id\": \"4a9eacca-e53f-4006-85db-aa18c515663a\",\n    \"version\": 1,\n    \"attributes\": {\n      \"newExternalBuildState\": \"READY_FOR_REVIEW\",\n      \"oldExternalBuildState\": \"PREPARE_FOR_SUBMISSION\",\n      \"timestamp\": \"2025-04-16T05:00:52.745Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"buildBetaDetails\",\n          \"id\": \"ad7e6298-2570-4ca6-b3cc-f81788e40bdc\"\n        }\n      }\n    }\n  }\n}\n```",
+          "text": "**BUILD_BETA_DETAIL_EXTERNAL_BUILD_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"buildBetaDetailExternalBuildStateUpdated\",\n    \"id\": \"4a9eacca-e53f-4006-85db-aa18c515663a\",\n    \"version\": 1,\n    \"attributes\": {\n      \"newExternalBuildState\": \"BETA_APPROVED\",\n      \"oldExternalBuildState\": \"IN_BETA_REVIEW\",\n      \"timestamp\": \"2025-04-16T05:00:52.745Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"buildBetaDetails\",\n          \"id\": \"ad7e6298-2570-4ca6-b3cc-f81788e40bdc\"\n        }\n      }\n    }\n  }\n}\n```",
           "refs": []
         },
         {
@@ -81,27 +114,42 @@
           "refs": []
         },
         {
-          "text": "- **Background Asset version state change** — These notifications show when your background asset upload changes state during processing.",
+          "text": "- **Background asset version state changes** — These notifications show when your background asset version changes state during processing. The system sends this event after you commit an upload with `PATCH-v1-backgroundAssetUploadFiles-_id_`, when import validation finishes. A change from `PROCESSING` to `FAILED` indicates that validation failed; you also receive an email with more context about the failure. For the full list of states, see `BackgroundAssetVersionState`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-backgroundAssetUploadFiles-_id_",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/BackgroundAssetVersionState"
+          ]
+        },
+        {
+          "text": "**BACKGROUND_ASSET_VERSION_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionStateUpdated\",\n    \"id\": \"4734e219-9977-470c-824a-59053380b7cd\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\",\n      \"newState\": \"FAILED\",\n      \"oldState\": \"PROCESSING\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"7012050b-e2a4-4a2c-bb98-f2b30cfdfaaf\",\n        \"type\": \"backgroundAssetVersions\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersions/7012050b-e2a4-4a2c-bb98-f2b30cfdfaaf\"\n        }\n      }\n    }\n  }\n}\n```",
           "refs": []
         },
         {
-          "text": "**BACKGROUND_ASSET_VERSION_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionStateUpdated\",\n    \"id\": \"cd7e273b-0514-4bf6-9ccb-30449a7d03e4\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-08T14:30:45Z\",\n      \"newState\": \"FAILED\",\n      \"oldState\": \"PROCESSING\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"607fea97-a6ba-445d-a9bd\",\n        \"type\": \"backgroundAssetVersions\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersions/607fea97-a6ba-445d-a9bd\"\n        }\n      }\n    }\n  }\n}\n```",
+          "text": "- **Background asset internal beta releases** — These notifications show when the system creates an internal beta release for your background asset version. The system sends this event when import validation succeeds, which confirms that the asset pack processed successfully and that you can submit the version for external beta or App Store review.",
           "refs": []
         },
         {
-          "text": "- **Background Asset version internal beta release updates** — These notifications show when your Background Asset version internal beta release is created or when the state changes with beta review.",
+          "text": "**BACKGROUND_ASSET_VERSION_INTERNAL_BETA_RELEASE_CREATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionInternalBetaReleaseCreated\",\n    \"id\": \"e877854d-27a3-4b97-84aa-040d0fa543ff\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"eee09d96-b9c2-4038-a179-4093187fc1f5\",\n        \"type\": \"backgroundAssetVersionInternalBetaReleases\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersionInternalBetaReleases/eee09d96-b9c2-4038-a179-4093187fc1f5\"\n        }\n      }\n    }\n  }\n}\n```",
           "refs": []
         },
         {
-          "text": "**BACKGROUND_ASSET_VERSION_INTERNAL_BETA_RELEASE_CREATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionInternalBetaReleaseCreated\",\n    \"id\": \"607fea97-a6ba-445d-a9ba\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"607fea97-a6ba-445d-a9bd\",\n        \"type\": \"backgroundAssetVersionInternalBetaReleaseCreated\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersionInternalBetaReleaseCreated/607fea97-a6ba-445d-a9bd\"\n        }\n      }\n    }\n  }\n}        \n```\n\n**BACKGROUND_ASSET_VERSION_EXTERNAL_BETA_RELEASE_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionExternalBetaReleaseStateUpdated\",\n    \"id\": \"607fea97-a6ba-445d-a9ba\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\",\n      \"newState\": \"REJECTED\",\n      \"oldState\": \"IN_REVIEW\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"607fea97-a6ba-445d-a9bd\",\n        \"type\": \"backgroundAssetVersionExternalBetaReleases\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersionExternalBetaReleases/607fea97-a6ba-445d-a9bd\"\n        }\n      }\n    }\n  }\n}\n```",
+          "text": "- **Background asset external beta release state changes** — These notifications show when your background asset version moves through beta review. A change to `REJECTED` indicates that review didn’t approve the version, and a change to `READY_FOR_TESTING` indicates that the version is live for external beta testers. For the full list of states, see `BackgroundAssetVersionExternalBetaReleaseState`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/BackgroundAssetVersionExternalBetaReleaseState"
+          ]
+        },
+        {
+          "text": "**Rejected in review**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionExternalBetaReleaseStateUpdated\",\n    \"id\": \"787bde23-cb91-4ebf-a70c-2c809dae7020\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\",\n      \"newState\": \"REJECTED\",\n      \"oldState\": \"IN_REVIEW\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"83c5efef-4c73-454f-8c3e-8537b7491fbe\",\n        \"type\": \"backgroundAssetVersionExternalBetaReleases\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersionExternalBetaReleases/83c5efef-4c73-454f-8c3e-8537b7491fbe\"\n        }\n      }\n    }\n  }\n}\n```\n\n**Ready for testing**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionExternalBetaReleaseStateUpdated\",\n    \"id\": \"787bde23-cb91-4ebf-a70c-2c809dae7020\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\",\n      \"newState\": \"READY_FOR_TESTING\",\n      \"oldState\": \"PROCESSING_FOR_TESTING\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"83c5efef-4c73-454f-8c3e-8537b7491fbe\",\n        \"type\": \"backgroundAssetVersionExternalBetaReleases\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersionExternalBetaReleases/83c5efef-4c73-454f-8c3e-8537b7491fbe\"\n        }\n      }\n    }\n  }\n}\n```",
           "refs": []
         },
         {
-          "text": "- **Background Asset App Store Release** — These notifications show when a new background asset is available for App Store users.",
-          "refs": []
+          "text": "- **Background asset App Store release state changes** — These notifications show when your background asset version moves through App Store review. A change to `REJECTED` indicates that review didn’t approve the version, and a change to `READY_FOR_DISTRIBUTION` indicates that the version is available to App Store customers. For the full list of states, see `BackgroundAssetVersionAppStoreReleaseState`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/BackgroundAssetVersionAppStoreReleaseState"
+          ]
         },
         {
-          "text": "**BACKGROUND_ASSET_VERSION_APP_STORE_RELEASE_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionAppStoreReleaseStateUpdated\",\n    \"id\": \"607fea97-a6ba-445d-a9ba\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\",\n      \"newState\": \"REJECTED\",\n      \"oldState\": \"IN_REVIEW\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"607fea97-a6ba-445d-a9bd\",\n        \"type\": \"backgroundAssetVersionAppStoreReleases\",\n        \"links\": {\n          \"self\": \"/v1/backgroundAssetVersionAppStoreReleases/607fea97-a6ba-445d-a9bd\"\n        }\n      }\n    }\n  }\n}\n```",
+          "text": "**Rejected in review**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionAppStoreReleaseStateUpdated\",\n    \"id\": \"d7499adf-2c03-4e20-b4b5-5e5741f511b2\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\",\n      \"newState\": \"REJECTED\",\n      \"oldState\": \"IN_REVIEW\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"ca76cfb1-befc-4071-8012-189e5b8d6ef1\",\n        \"type\": \"backgroundAssetVersionAppStoreReleases\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersionAppStoreReleases/ca76cfb1-befc-4071-8012-189e5b8d6ef1\"\n        }\n      }\n    }\n  }\n}\n```\n\n**Ready for distribution**\n\n```json\n{\n  \"data\": {\n    \"type\": \"backgroundAssetVersionAppStoreReleaseStateUpdated\",\n    \"id\": \"d7499adf-2c03-4e20-b4b5-5e5741f511b2\",\n    \"attributes\": {\n      \"timestamp\": \"2025-12-05T14:30:45Z\",\n      \"newState\": \"READY_FOR_DISTRIBUTION\",\n      \"oldState\": \"PROCESSING_FOR_DISTRIBUTION\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"id\": \"ca76cfb1-befc-4071-8012-189e5b8d6ef1\",\n        \"type\": \"backgroundAssetVersionAppStoreReleases\",\n        \"links\": {\n          \"self\": \"https://api.appstoreconnect.apple.com/v1/backgroundAssetVersionAppStoreReleases/ca76cfb1-befc-4071-8012-189e5b8d6ef1\"\n        }\n      }\n    }\n  }\n}\n```",
           "refs": []
         },
         {
@@ -109,7 +157,7 @@
           "refs": []
         },
         {
-          "text": "**BUILD_UPLOAD_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"buildUploadStateUpdated\",\n    \"id\": \"7c813492-9516-4c79-903e-224effdd57ac\",\n    \"version\": 1,\n    \"attributes\": {\n      \"newState\": \"BuildUploadState\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"buildUploads\",\n          \"id\": \"ad7e6298-2570-4ca6-b3cc-f81788e40bdc\"\n        }\n      }\n    }\n  }\n}\n```",
+          "text": "**BUILD_UPLOAD_STATE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"buildUploadStateUpdated\",\n    \"id\": \"7c813492-9516-4c79-903e-224effdd57ac\",\n    \"version\": 1,\n    \"attributes\": {\n      \"newState\": \"COMPLETE\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"buildUploads\",\n          \"id\": \"ad7e6298-2570-4ca6-b3cc-f81788e40bdc\"\n        }\n      }\n    }\n  }\n}\n```",
           "refs": []
         },
         {
@@ -117,11 +165,73 @@
           "refs": []
         },
         {
-          "text": "**ALTERNATIVE_DISTRIBUTION_PACKAGE_VERSION_CREATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"alternativeDistributionPackageVersionCreated\",\n    \"id\": \"419ee583-c17e-4b24-84e1-738c24eb47a4\",\n    \"version\": 1,\n    \"attributes\": {\n      \"appId\": \"10795428705\",\n      \"timestamp\": \"2025-07-10T22:35:02.541411Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"alternativeDistributionPackageVersions\",\n          \"id\": \"8d50a4f6-7653-4ccc-b9e2-b0133eb9b0d3\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/alternativeDistributionPackageVersions/8d50a4f6-7653-4ccc-b9e2-b0133eb9b0d3\"\n        }\n      },\n      \"marketplaceApp\": {\n        \"data\": {\n          \"type\": \"apps\",\n          \"id\": \"10738627177\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/apps/10738627177\"\n        }\n      }\n    }\n  }\n}\n```\n\n**ALTERNATIVE_DISTRIBUTION_PACKAGE_AVAILABLE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"alternativeDistributionPackageAvailableUpdated\",\n    \"id\": \"da44e419-437b-4dbe-894c-2da570ffc4d1\",\n    \"version\": 1,\n    \"attributes\": {\n      \"available\": true,\n      \"territories\": [\n        \"DNK\",\n        \"IRL\",\n        \"NLD\",\n        \"SVK\",\n        \"SVN\",\n        \"LTU\",\n        \"HRV\",\n        \"PRT\",\n        \"MLT\",\n        \"CYP\",\n        \"AUT\",\n        \"SWE\",\n        \"HUN\",\n        \"ESP\",\n        \"EST\",\n        \"BEL\",\n        \"FIN\",\n        \"POL\",\n        \"BGR\",\n        \"LUX\",\n        \"CZE\",\n        \"FRA\",\n        \"DEU\",\n        \"LVA\",\n        \"ITA\",\n        \"GRC\",\n        \"ROU\"\n      ],\n      \"appId\": \"10795428705\",\n      \"timestamp\": \"2025-07-11T17:47:14.498347Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"alternativeDistributionPackages\",\n          \"id\": \"2d2c0995-dc9b-455a-bbd8-316c0a1e893f\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/alternativeDistributionPackages/2d2c0995-dc9b-455a-bbd8-316c0a1e893f\"\n        }\n      }\n      \"marketplaceApp\": {\n        \"data\": {\n          \"type\": \"apps\",\n          \"id\": \"10738627177\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/apps/10738627177\"\n        }\n      }\n    }\n  }\n}\n\n```\n\n**ALTERNATIVE_DISTRIBUTION_TERRITORY_AVAILABILITY_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"alternativeDistributionTerritoryAvailabilityUpdated\",\n    \"id\": \"33e75449-3196-4bf7-9e69-ca12c3e4f56f\",\n    \"version\": 1,\n    \"attributes\": {\n      \"available\": true,\n      \"territories\": [\n        \"DNK\",\n        \"IRL\",\n        \"NLD\",\n        \"SVK\",\n        \"SVN\",\n        \"LTU\",\n        \"HRV\",\n        \"PRT\",\n        \"MLT\",\n        \"CYP\",\n        \"AUT\",\n        \"SWE\",\n        \"HUN\",\n        \"ESP\",\n        \"EST\",\n        \"BEL\",\n        \"FIN\",\n        \"POL\",\n        \"BGR\",\n        \"LUX\",\n        \"CZE\",\n        \"FRA\",\n        \"DEU\",\n        \"LVA\",\n        \"ITA\",\n        \"GRC\",\n        \"ROU\"\n      ],\n      \"appId\": \"10795421620\",\n      \"timestamp\": \"2025-07-17T14:55:16.125331Z\"\n    },\n    \"relationships\": {\n      \"marketplaceApp\": {\n        \"data\": {\n          \"type\": \"apps\",\n          \"id\": \"10737747186\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/apps/10737747186\"\n        }\n      }\n    }\n  }\n}\n```",
+          "text": "**ALTERNATIVE_DISTRIBUTION_PACKAGE_VERSION_CREATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"alternativeDistributionPackageVersionCreated\",\n    \"id\": \"419ee583-c17e-4b24-84e1-738c24eb47a4\",\n    \"version\": 1,\n    \"attributes\": {\n      \"appId\": \"10795428705\",\n      \"timestamp\": \"2025-07-10T22:35:02.541411Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"alternativeDistributionPackageVersions\",\n          \"id\": \"8d50a4f6-7653-4ccc-b9e2-b0133eb9b0d3\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/alternativeDistributionPackageVersions/8d50a4f6-7653-4ccc-b9e2-b0133eb9b0d3\"\n        }\n      },\n      \"marketplaceApp\": {\n        \"data\": {\n          \"type\": \"apps\",\n          \"id\": \"10738627177\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/apps/10738627177\"\n        }\n      }\n    }\n  }\n}\n```\n\n**ALTERNATIVE_DISTRIBUTION_PACKAGE_AVAILABLE_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"alternativeDistributionPackageAvailableUpdated\",\n    \"id\": \"da44e419-437b-4dbe-894c-2da570ffc4d1\",\n    \"version\": 1,\n    \"attributes\": {\n      \"available\": true,\n      \"territories\": [\n        \"DNK\",\n        \"IRL\",\n        \"NLD\",\n        \"SVK\",\n        \"SVN\",\n        \"LTU\",\n        \"HRV\",\n        \"PRT\",\n        \"MLT\",\n        \"CYP\",\n        \"AUT\",\n        \"SWE\",\n        \"HUN\",\n        \"ESP\",\n        \"EST\",\n        \"BEL\",\n        \"FIN\",\n        \"POL\",\n        \"BGR\",\n        \"LUX\",\n        \"CZE\",\n        \"FRA\",\n        \"DEU\",\n        \"LVA\",\n        \"ITA\",\n        \"GRC\",\n        \"ROU\"\n      ],\n      \"appId\": \"10795428705\",\n      \"timestamp\": \"2025-07-11T17:47:14.498347Z\"\n    },\n    \"relationships\": {\n      \"instance\": {\n        \"data\": {\n          \"type\": \"alternativeDistributionPackages\",\n          \"id\": \"2d2c0995-dc9b-455a-bbd8-316c0a1e893f\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/alternativeDistributionPackages/2d2c0995-dc9b-455a-bbd8-316c0a1e893f\"\n        }\n      },\n      \"marketplaceApp\": {\n        \"data\": {\n          \"type\": \"apps\",\n          \"id\": \"10738627177\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/apps/10738627177\"\n        }\n      }\n    }\n  }\n}\n```\n\n**ALTERNATIVE_DISTRIBUTION_TERRITORY_AVAILABILITY_UPDATED**\n\n```json\n{\n  \"data\": {\n    \"type\": \"alternativeDistributionTerritoryAvailabilityUpdated\",\n    \"id\": \"33e75449-3196-4bf7-9e69-ca12c3e4f56f\",\n    \"version\": 1,\n    \"attributes\": {\n      \"available\": true,\n      \"territories\": [\n        \"DNK\",\n        \"IRL\",\n        \"NLD\",\n        \"SVK\",\n        \"SVN\",\n        \"LTU\",\n        \"HRV\",\n        \"PRT\",\n        \"MLT\",\n        \"CYP\",\n        \"AUT\",\n        \"SWE\",\n        \"HUN\",\n        \"ESP\",\n        \"EST\",\n        \"BEL\",\n        \"FIN\",\n        \"POL\",\n        \"BGR\",\n        \"LUX\",\n        \"CZE\",\n        \"FRA\",\n        \"DEU\",\n        \"LVA\",\n        \"ITA\",\n        \"GRC\",\n        \"ROU\"\n      ],\n      \"appId\": \"10795421620\",\n      \"timestamp\": \"2025-07-17T14:55:16.125331Z\"\n    },\n    \"relationships\": {\n      \"marketplaceApp\": {\n        \"data\": {\n          \"type\": \"apps\",\n          \"id\": \"10737747186\"\n        },\n        \"links\": {\n          \"self\": \"https://api-appstoreconnect.itunes.apple.com/v1/apps/10737747186\"\n        }\n      }\n    }\n  }\n}\n```",
           "refs": []
         }
       ],
       "listItems": []
+    },
+    {
+      "level": 2,
+      "heading": "Trace background asset events to your API calls",
+      "paragraphs": [
+        {
+          "text": "Background asset events correspond to specific points in the upload and review workflow, so you can use them to drive automation instead of polling for state.",
+          "refs": []
+        },
+        {
+          "text": "To upload a new background asset version, make the following calls:",
+          "refs": []
+        },
+        {
+          "text": "Committing the upload triggers import validation, and the validation result determines which event the system sends. After validation succeeds, submitting the version for review triggers further events:",
+          "refs": []
+        },
+        {
+          "text": "| Event type | The system sends it when |\n| --- | --- |\n| `BACKGROUND_ASSET_VERSION_STATE_UPDATED` | Import validation fails after you commit the upload. The state changes from `PROCESSING` to `FAILED`, and you also receive an email with more context about the failure. |\n| `BACKGROUND_ASSET_VERSION_INTERNAL_BETA_RELEASE_CREATED` | Import validation succeeds. The asset pack is ready for you to submit for external beta or App Store review. |\n| `BACKGROUND_ASSET_VERSION_EXTERNAL_BETA_RELEASE_STATE_UPDATED` | Beta review rejects the version, or the version becomes available to external beta testers. |\n| `BACKGROUND_ASSET_VERSION_APP_STORE_RELEASE_STATE_UPDATED` | App Store review rejects the version, or the version becomes available to App Store customers. |",
+          "refs": []
+        },
+        {
+          "text": "Submit a version for App Store review with `POST-v1-reviewSubmissions`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-reviewSubmissions"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n> Each background asset event reports the affected resource in `relationships.instance`, with the resource `id`, `type`, and a `self` link. Unlike other webhook events, background asset events don’t wrap that identifier in a `data` object.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Create a background asset with `POST-v1-backgroundAssets`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-backgroundAssets"
+          ]
+        },
+        {
+          "text": "Create a background asset version with `POST-v1-backgroundAssetVersions`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-backgroundAssetVersions"
+          ]
+        },
+        {
+          "text": "Create a background asset upload file with `POST-v1-backgroundAssetUploadFiles`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-backgroundAssetUploadFiles"
+          ]
+        },
+        {
+          "text": "Upload the asset pack to the URLs the previous response returns.",
+          "refs": []
+        },
+        {
+          "text": "Commit the upload with `PATCH-v1-backgroundAssetUploadFiles-_id_`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-backgroundAssetUploadFiles-_id_"
+          ]
+        }
+      ]
     }
   ],
   "topics": [],

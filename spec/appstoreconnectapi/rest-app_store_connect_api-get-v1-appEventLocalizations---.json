@@ -65,7 +65,8 @@
             "longDescription",
             "appEvent",
             "appEventScreenshots",
-            "appEventVideoClips"
+            "appEventVideoClips",
+            "placements"
           ]
         }
       ],
@@ -153,7 +154,8 @@
           "values": [
             "appEvent",
             "appEventScreenshots",
-            "appEventVideoClips"
+            "appEventVideoClips",
+            "placements"
           ]
         }
       ],
@@ -207,6 +209,42 @@
     },
     {
       "in": "Query Parameters",
+      "name": "fields[appAssetLibraryPlacements]",
+      "type": "[string]",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "allowedValues",
+          "value": null,
+          "values": [
+            "mediaType",
+            "placementType",
+            "placementGroup",
+            "createdDate",
+            "lastModifiedDate",
+            "state",
+            "stateDetails",
+            "image",
+            "video",
+            "appEventLocalization",
+            "appStoreVersionLocalization",
+            "appCustomProductPageLocalization",
+            "appStoreVersionExperimentTreatmentLocalization",
+            "retentionMessageVersion"
+          ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
       "name": "fields[appEvents]",
       "type": "[string]",
       "typeId": null,
@@ -230,6 +268,27 @@
             "archivedTerritorySchedules",
             "localizations"
           ]
+        }
+      ],
+      "typeDetails": null,
+      "abstract": {
+        "text": "",
+        "refs": []
+      }
+    },
+    {
+      "in": "Query Parameters",
+      "name": "limit[placements]",
+      "type": "integer",
+      "typeId": null,
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [
+        {
+          "kind": "maximum",
+          "value": "50",
+          "values": null
         }
       ],
       "typeDetails": null,
@@ -326,7 +385,9 @@
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appEventLocalizations-_id_-relationships-appEventScreenshots",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-appEventLocalizations-_id_",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-appEventLocalizations",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appEventLocalizations-_id_"
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-appEventLocalizations-_id_",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appEventLocalizations-_id_-placements",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/GET-v1-appEventLocalizations-_id_-relationships-placements"
       ]
     }
   ]

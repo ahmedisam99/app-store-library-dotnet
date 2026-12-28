@@ -1,0 +1,124 @@
+{
+  "id": "doc:appstoreconnectapi/subscription-price-change-previews",
+  "title": "Subscription price change previews",
+  "kind": "article",
+  "role": "collectionGroup",
+  "framework": "appstoreconnectapi",
+  "path": "/documentation/AppStoreConnectAPI/subscription-price-change-previews",
+  "slug": "appstoreconnectapi/subscription-price-change-previews",
+  "introducedAt": null,
+  "deprecated": null,
+  "beta": false,
+  "abstract": {
+    "text": "Preview how a proposed subscription price, including its volume pricing tiers, changes what existing subscribers pay.",
+    "refs": []
+  },
+  "declaration": null,
+  "constraints": [],
+  "values": null,
+  "properties": null,
+  "endpoints": null,
+  "parameters": null,
+  "requestBody": null,
+  "responses": null,
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": " Preview a change before you schedule it. After a price change takes effect, you can’t delete it, but you can schedule a new price.",
+        "refs": []
+      }
+    }
+  ],
+  "tables": [],
+  "article": [
+    {
+      "level": 2,
+      "heading": "Overview",
+      "paragraphs": [
+        {
+          "text": "The `subscriptionPriceChangePreviews` resource represents the result of comparing a subscription’s current price with a price you propose, in each territory you include. Use it to:",
+          "refs": []
+        },
+        {
+          "text": "The request doesn’t change any prices. For more information about price changes and how they affect existing subscribers, see `configuring-subscription-prices-across-territories` and `understanding-price-increase-notice-and-consent`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-price-increase-notice-and-consent"
+          ]
+        },
+        {
+          "text": "> **Note**\n>\n>  Preview a change before you schedule it. After a price change takes effect, you can’t delete it, but you can schedule a new price.",
+          "refs": []
+        }
+      ],
+      "listItems": [
+        {
+          "text": "Propose a start date, a single-seat price point, and volume pricing tiers for one or more territories.",
+          "refs": []
+        },
+        {
+          "text": "Find out how each proposed change affects existing subscribers, as a `changeType` of `INCREASE_PRESERVABLE`, `DECREASE_NOT_PRESERVABLE`, `MIXED_NOT_PRESERVABLE`, or `NO_CHANGE`.",
+          "refs": []
+        },
+        {
+          "text": "Decide whether to set `preserveCurrentPrice` when you create the price with `POST-v1-subscriptionPrices`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices"
+          ]
+        }
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "title": "Previewing price changes",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPriceChangePreviews"
+      ]
+    },
+    {
+      "title": "Objects and types",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceChangePreview",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceChangePreviewCreateRequest",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/SubscriptionPriceChangePreviewResponse",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/ProposedSubscriptionPriceTier"
+      ]
+    }
+  ],
+  "seeAlso": [
+    {
+      "title": "Managing Auto-Renewable Subscriptions",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/managing-auto-renewable-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/working-with-subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-subscription-prices-across-territories",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/querying-adjusted-subscription-price-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscriptions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations-v1",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-points-and-subscription-prices",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tiers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tier-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images"
+      ]
+    }
+  ]
+}

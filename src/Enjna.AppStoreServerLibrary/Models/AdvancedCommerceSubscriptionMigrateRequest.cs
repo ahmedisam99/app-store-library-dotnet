@@ -5,7 +5,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The subscription details you provide to migrate a subscription from In-App Purchase to the Advanced Commerce API.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigraterequest"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceSubscriptionMigrateRequestV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmigraterequestv1"/>
 public sealed class AdvancedCommerceSubscriptionMigrateRequest : AdvancedCommerceRequest
 {
     /// <summary>
@@ -23,12 +26,14 @@ public sealed class AdvancedCommerceSubscriptionMigrateRequest : AdvancedCommerc
     /// <summary>
     /// Items that renew at the next renewal period, if they differ from <see cref="Items"/>.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("renewalItems")]
     public AdvancedCommerceSubscriptionMigrateRenewalItem[]? RenewalItems { get; set; }
 
     /// <summary>
     /// The App Store storefront for the subscription.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("storefront")]
     public string? Storefront { get; set; }
 

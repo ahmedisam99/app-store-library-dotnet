@@ -6,7 +6,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// The data your app provides to change an item of an auto-renewable subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem"/>
+/// <remarks>
+/// This is version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceSubscriptionModifyChangeItemV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitemv1"/>
 public sealed class AdvancedCommerceSubscriptionModifyChangeItem
 {
     /// <summary>
@@ -62,4 +65,11 @@ public sealed class AdvancedCommerceSubscriptionModifyChangeItem
     /// </summary>
     [JsonPropertyName("reason")]
     public required AdvancedCommerceReason Reason { get; set; }
+
+    /// <summary>
+    /// The mini app partners to associate with the item.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("partners")]
+    public AdvancedCommercePartner[]? Partners { get; set; }
 }

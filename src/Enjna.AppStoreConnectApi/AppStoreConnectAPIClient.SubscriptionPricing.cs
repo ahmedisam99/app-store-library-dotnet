@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using Enjna.AppStoreConnectApi.Models;
+using Enjna.AppStoreConnectApi.Models.Enums;
 
 namespace Enjna.AppStoreConnectApi;
 
@@ -48,6 +50,134 @@ public partial class AppStoreConnectAPIClient
                 queryParameters: null,
                 body: null,
                 parseResponse: false,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the volume pricing tiers of every price of a subscription.
+    /// </summary>
+    /// <remarks>
+    /// A tier doesn't say which territory it belongs to, so filter by <c>territory</c>, and include
+    /// <c>subscriptionPricePoint</c> to read its price.
+    /// </remarks>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription. Apple requires this filter.</param>
+    /// <param name="query">Optional query parameters such as the <c>territory</c> filter, fields, includes, and paging limits.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a list of Subscription Price Tiers resources.</returns>
+    /// <exception cref="ArgumentException">Thrown when the query sets the <c>subscription</c> filter to something else.</exception>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionpricetiers"/>
+    public async Task<ResourceListResponse<SubscriptionPriceTier>> ListSubscriptionPriceTiersAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        var queryParameters = query?.ToQueryParameters() ?? new Dictionary<string, string[]>();
+        SetRequiredFilter(queryParameters, "filter[subscription]", subscriptionId, nameof(query));
+
+        return await MakeRequestAsync<ResourceListResponse<SubscriptionPriceTier>>(
+                path: "/v1/subscriptionPriceTiers",
+                method: HttpMethod.Get,
+                queryParameters: queryParameters,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the volume pricing tiers of one subscription price, after the first one.
+    /// </summary>
+    /// <param name="subscriptionPriceId">The opaque resource ID of the subscription price.</param>
+    /// <param name="query">Optional query parameters such as filters, fields, includes, and paging limits.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a list of Subscription Price Tiers resources.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionprices-_id_-additionalpricetiers"/>
+    public async Task<ResourceListResponse<SubscriptionPriceTier>> ListAdditionalPriceTiersForSubscriptionPriceAsync(
+        string subscriptionPriceId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<SubscriptionPriceTier>>(
+                path: $"/v1/subscriptionPrices/{subscriptionPriceId}/additionalPriceTiers",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the volume pricing tiers of one subscription price, after the first one.
+    /// </summary>
+    /// <param name="subscriptionPriceId">The opaque resource ID of the subscription price.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the price tiers.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionprices-_id_-relationships-additionalpricetiers"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListAdditionalPriceTierIdsForSubscriptionPriceAsync(
+        string subscriptionPriceId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionPrices/{subscriptionPriceId}/relationships/additionalPriceTiers",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Converts the volume pricing tiers of one territory to every other territory. It only
+    /// calculates them: schedule each with <see cref="CreateSubscriptionPriceAsync"/>.
+    /// </summary>
+    /// <param name="request">The tiers to convert, and the price point of the first one.</param>
+    /// <param name="query">Optional query parameters such as fields, the <c>priceTierPricePoints</c> include, and its limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the equalized tiers for each territory.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/post-v1-subscriptionpricetierequalizations"/>
+    public async Task<ResourceResponse<SubscriptionPriceTierEqualization>> CreateSubscriptionPriceTierEqualizationAsync(
+        SubscriptionPriceTierEqualizationCreateRequest request,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<SubscriptionPriceTierEqualization>>(
+                path: "/v1/subscriptionPriceTierEqualizations",
+                method: HttpMethod.Post,
+                queryParameters: query?.ToQueryParameters(),
+                body: request,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Previews what a price change would mean for the people who already subscribe. It doesn't
+    /// change any price.
+    /// </summary>
+    /// <param name="request">The prices to preview, and the subscription they belong to.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the effect of the change in each territory.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/post-v1-subscriptionpricechangepreviews"/>
+    public async Task<ResourceResponse<SubscriptionPriceChangePreview>> CreateSubscriptionPriceChangePreviewAsync(
+        SubscriptionPriceChangePreviewCreateRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<SubscriptionPriceChangePreview>>(
+                path: "/v1/subscriptionPriceChangePreviews",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
                 cancellationToken: cancellationToken)
             .ConfigureAwait(false);
     }
@@ -112,9 +242,10 @@ public partial class AppStoreConnectAPIClient
     /// <remarks>
     /// <para>
     /// The adjustments keep the equalized prices consistent whether a territory offers the monthly
-    /// or the up-front billing plan. Apple recommends identifying a specific adjusted equalization
-    /// with the <c>upfrontPricePointId</c> and <c>planType</c> filters, for example
-    /// <c>new AppStoreConnectQuery().Filter("upfrontPricePointId", upfrontPricePointId).Filter("planType", "MONTHLY")</c>.
+    /// or the up-front billing plan. Apple requires the <c>planType</c> filter, so set it in the
+    /// query, or pass the plan to
+    /// <see cref="ListAdjustedEqualizationsForSubscriptionPricePointAsync(string, SubscriptionPlanType, AppStoreConnectQuery, CancellationToken)"/>.
+    /// To identify a specific adjusted equalization, add the <c>upfrontPricePointId</c> filter.
     /// Add <c>include=territory</c> so each price point carries its territory.
     /// </para>
     /// <para>
@@ -140,6 +271,43 @@ public partial class AppStoreConnectAPIClient
                 body: null,
                 parseResponse: true,
                 cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the price points of other territories that are equivalent to a price point for one
+    /// billing plan, adjusted in the territories where the direct equalization would break a local
+    /// pricing rule.
+    /// </summary>
+    /// <param name="subscriptionPricePointId">The opaque resource ID of the price point to equalize.</param>
+    /// <param name="planType">The billing plan to list the price points for. Apple requires this filter.</param>
+    /// <param name="query">Optional query parameters such as the <c>upfrontPricePointId</c>, <c>territory</c>, and <c>subscription</c> filters, fields, includes, and paging limits.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a list of equivalent Subscription Price Points resources, one per territory.</returns>
+    /// <exception cref="ArgumentException">Thrown when the query sets the <c>planType</c> filter to something else.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">Thrown when the plan type has no value to send, such as <c>_Unmapped</c>.</exception>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionpricepoints-_id_-adjustedequalizations"/>
+    public async Task<ResourceListResponse<SubscriptionPricePoint>> ListAdjustedEqualizationsForSubscriptionPricePointAsync(
+        string subscriptionPricePointId,
+        SubscriptionPlanType planType,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        var queryParameters = query?.ToQueryParameters() ?? new Dictionary<string, string[]>();
+        SetRequiredFilter(queryParameters, "filter[planType]", ToQueryValue(planType, nameof(planType)), nameof(query));
+
+        var queryWithPlanType = new AppStoreConnectQuery();
+
+        foreach (var (name, values) in queryParameters)
+        {
+            queryWithPlanType.Parameter(name, values);
+        }
+
+        return await ListAdjustedEqualizationsForSubscriptionPricePointAsync(
+                subscriptionPricePointId,
+                queryWithPlanType,
+                cancellationToken)
             .ConfigureAwait(false);
     }
 

@@ -24,6 +24,21 @@
   "properties": [
     {
       "in": null,
+      "name": "additionalTransactionReason",
+      "type": "additionalTransactionReason",
+      "typeId": "data:store_s2s:additionalTransactionReason",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The reason that more than one transaction represents the subscription period. This field is present only when the group purchaser of a multiseat purchase added seats during the period.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "appAccountToken",
       "type": "appAccountToken",
       "typeId": "data:store_s2s:appAccountToken",
@@ -71,6 +86,66 @@
     },
     {
       "in": null,
+      "name": "bundleOriginalTransactionId",
+      "type": "bundleOriginalTransactionId",
+      "typeId": "data:store_s2s:bundleOriginalTransactionId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The transaction identifier of the original purchase of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleProductId",
+      "type": "bundleProductId",
+      "typeId": "data:store_s2s:bundleProductId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The product identifier of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleSubscriptionGroupIdentifier",
+      "type": "bundleSubscriptionGroupIdentifier",
+      "typeId": "data:store_s2s:bundleSubscriptionGroupIdentifier",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The subscription group identifier of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleTransactionId",
+      "type": "bundleTransactionId",
+      "typeId": "data:store_s2s:bundleTransactionId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The unique identifier of the transaction for the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "billingPlanType",
       "type": "billingPlanType",
       "typeId": "data:store_s2s:billingPlanType",
@@ -80,7 +155,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "",
+        "text": "The billing plan of the subscription purchase, either billed up front or billed monthly with a 12-month commitment.",
         "refs": []
       }
     },
@@ -110,7 +185,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "",
+        "text": "Information about the commitment, such as the current billing period and when the commitment expires, for a monthly subscription with a 12-month commitment.",
         "refs": []
       }
     },
@@ -155,7 +230,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "A string that describes whether the transaction was purchased by the customer, or is available to them through Family Sharing.",
+        "text": "A string that describes whether the transaction was purchased by the customer, was assigned to them by an organization or group, or is available to them through Family Sharing.",
         "refs": []
       }
     },
@@ -171,6 +246,21 @@
       "typeDetails": null,
       "abstract": {
         "text": "A Boolean value that indicates whether the customer upgraded to another subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "multiSeatInfo",
+      "type": "TransactionMultiSeatInfo",
+      "typeId": "data:store_s2s:TransactionMultiSeatInfo",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Information about the seats in the transaction, for a subscription that a customer buys as a multiseat purchase.",
         "refs": []
       }
     },
@@ -275,7 +365,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The subscription’s original transaction identifier, before you migrated the subscription.",
+        "text": "The original transaction identifier of the subscription that this subscription replaces.",
         "refs": []
       }
     },
@@ -337,7 +427,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The number of consumable products the user purchased.",
+        "text": "The number of products or seats the customer purchased.",
         "refs": []
       }
     },
@@ -393,7 +483,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The reason that the App Store refunded the transaction or revoked it from Family Sharing.",
+        "text": "The reason for a revoked transaction.",
         "refs": []
       }
     },

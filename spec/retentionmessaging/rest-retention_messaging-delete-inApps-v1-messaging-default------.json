@@ -66,7 +66,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "The product ID of the default message configuration.",
+        "text": "The product ID of the default message configuration. The product can also be a subscription bundle or suite.",
         "refs": []
       }
     }
@@ -109,6 +109,17 @@
       }
     },
     {
+      "status": 403,
+      "reason": "Forbidden",
+      "mimeType": "application/json",
+      "type": "ForbiddenAppNotBundlePrincipalAppError",
+      "typeId": "data:retention_messaging:ForbiddenAppNotBundlePrincipalAppError",
+      "abstract": {
+        "text": "The requesting app isn’t the principal app of the subscription bundle or suite.",
+        "refs": []
+      }
+    },
+    {
       "status": 429,
       "reason": null,
       "mimeType": "application/json",
@@ -133,7 +144,17 @@
       }
     }
   ],
-  "notes": [],
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": "If the `productId` is for a subscription bundle or suite, the request fails with a `ForbiddenAppNotBundlePrincipalAppError` if the requesting app isn’t the principal app, or if there’s no configured principal app.",
+        "refs": [
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/ForbiddenAppNotBundlePrincipalAppError"
+        ]
+      }
+    }
+  ],
   "tables": [],
   "article": [
     {
@@ -147,6 +168,12 @@
         {
           "text": "This endpoint is idempotent. If the product has no configured default message for the locale, the endpoint still responds with a `200` status code.",
           "refs": []
+        },
+        {
+          "text": "> **Note**\n>\n> If the `productId` is for a subscription bundle or suite, the request fails with a `ForbiddenAppNotBundlePrincipalAppError` if the requesting app isn’t the principal app, or if there’s no configured principal app.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/ForbiddenAppNotBundlePrincipalAppError"
+          ]
         }
       ],
       "listItems": []

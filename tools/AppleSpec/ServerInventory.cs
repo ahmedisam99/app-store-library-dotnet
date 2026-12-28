@@ -69,7 +69,8 @@ public static class ServerInventory
 
     private static NetProperty ReadProperty(PropertyDeclarationSyntax property)
     {
-        var wire = HasAttribute(property.AttributeLists, "JsonIgnore")
+        // A JsonIgnore with a condition only leaves out nulls, so the property is still on the wire.
+        var wire = IsNeverOnTheWire(property)
             ? null
             : AttributeArgument(property.AttributeLists, "JsonPropertyName") ?? property.Identifier.Text;
 
@@ -80,6 +81,11 @@ public static class ServerInventory
             Type = property.Type.ToString()
         };
     }
+
+    private static bool IsNeverOnTheWire(PropertyDeclarationSyntax property) =>
+        property.AttributeLists
+            .SelectMany(list => list.Attributes)
+            .Any(attribute => AttributeName(attribute) == "JsonIgnore" && attribute.ArgumentList is null);
 
     private static NetEnum ReadEnum(EnumDeclarationSyntax @enum, string file)
     {
@@ -207,9 +213,6 @@ public static class ServerInventory
     }
 
     private static string? BaseName(TypeDeclarationSyntax type) => type.BaseList?.Types.FirstOrDefault()?.Type.ToString();
-
-    private static bool HasAttribute(SyntaxList<AttributeListSyntax> lists, string name) =>
-        lists.SelectMany(list => list.Attributes).Any(attribute => AttributeName(attribute) == name);
 
     private static string? AttributeArgument(SyntaxList<AttributeListSyntax> lists, string name) =>
         lists.SelectMany(list => list.Attributes)

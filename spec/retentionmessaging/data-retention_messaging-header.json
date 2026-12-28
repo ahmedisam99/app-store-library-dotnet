@@ -32,7 +32,18 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "note",
+      "prose": {
+        "text": "Use only allowed Unicode characters in the header text. If it contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+        "refs": [
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+          "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+        ]
+      }
+    }
+  ],
   "tables": [],
   "article": [
     {
@@ -40,19 +51,23 @@
       "heading": "Discussion",
       "paragraphs": [
         {
-          "text": "Provide the `header` as a UTF-8-encoded string. The maximum string length is `66`.",
+          "text": "Provide the `header` as a UTF-8-encoded string with a maximum length of 66 characters.",
           "refs": []
         },
         {
-          "text": "The header text appears above the `body` text in a `message`, or above the image.",
+          "text": "The header text appears above the `body` text in a `message`. If the message includes an image, the header text appears below the image by default, or above it when you set `headerPosition` to `ABOVE_IMAGE`.",
           "refs": [
             "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/body",
-            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/message"
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/headerPosition"
           ]
         },
         {
-          "text": "Body text appears below an optional image.",
-          "refs": []
+          "text": "> **Note**\n>\n> Use only allowed Unicode characters in the header text. If it contains a disallowed character, `Upload-Message` returns a `BadRequestInvalidTextFieldError`.",
+          "refs": [
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/Upload-Message",
+            "doc://com.apple.retentionmessaging/documentation/RetentionMessaging/BadRequestInvalidTextFieldError"
+          ]
         }
       ],
       "listItems": []

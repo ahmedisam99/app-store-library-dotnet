@@ -45,7 +45,10 @@
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalTransactionId",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/transactionId",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/webOrderLineItemId",
-        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/anyTransactionId"
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/anyTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/previousOriginalTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleTransactionId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleOriginalTransactionId"
       ]
     },
     {
@@ -69,7 +72,8 @@
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleId",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalApplicationVersion",
         "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/originalPlatform",
-        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/preorderDate"
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/preorderDate",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/storeType"
       ]
     },
     {
@@ -194,7 +198,65 @@
       ]
     },
     {
-      "title": "Family Sharing",
+      "title": "Bundles and suites",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleProductId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/bundleSubscriptionGroupIdentifier",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/willUnbundle"
+      ]
+    },
+    {
+      "title": "Multiseat purchases",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/TransactionMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/invitationManagement",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/additionalTransactionReason",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/MultiSeatPriceTier",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierPrice",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/tierQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/revokedSeatQuantity",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RenewalMultiSeatInfo",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/renewalQuantity"
+      ]
+    },
+    {
+      "title": "Seat management",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/seatClaimId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/availableSeatCount",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/totalSeatCount"
+      ]
+    },
+    {
+      "title": "Group membership",
+      "abstract": {
+        "text": "",
+        "refs": []
+      },
+      "members": [
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/GroupMemberEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/RoleEntry",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupId",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/groupType",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/role",
+        "doc://com.apple.appstoreserverapi/documentation/AppStoreServerAPI/limit"
+      ]
+    },
+    {
+      "title": "Transaction ownership",
       "abstract": {
         "text": "",
         "refs": []

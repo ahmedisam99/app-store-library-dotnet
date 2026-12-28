@@ -39,6 +39,13 @@
     {
       "style": "important",
       "prose": {
+        "text": " Setting `preserveCurrentPrice` to `true` keeps existing subscribers on their current price, but only when the change type is `INCREASE_PRESERVABLE`. Check the preview result for each territory before you set `preserveCurrentPrice` on a new price.",
+        "refs": []
+      }
+    },
+    {
+      "style": "important",
+      "prose": {
         "text": " Review price changes carefully. Once a price change goes into effect, you can’t revert it. For guidance on price changes, see `https://developer.apple.com/help/app-store-connect/`.",
         "refs": [
           "https://developer.apple.com/help/app-store-connect/"
@@ -70,6 +77,35 @@
           "equalized from USA"
         ]
       ]
+    },
+    {
+      "headers": [
+        "`changeType`",
+        "Meaning",
+        "Effect on existing subscribers"
+      ],
+      "rows": [
+        [
+          "`INCREASE_PRESERVABLE`",
+          "The new price is higher than the current price.",
+          "They keep their current price until they cancel if you set `preserveCurrentPrice` to `true`. Otherwise, they move to the new price at their next renewal, after any required notice or consent."
+        ],
+        [
+          "`DECREASE_NOT_PRESERVABLE`",
+          "The new price is lower than the current price.",
+          "They move to the new price at their next renewal. Apple notifies them after that renewal."
+        ],
+        [
+          "`MIXED_NOT_PRESERVABLE`",
+          "The new price is higher for some seat counts and lower for others. This applies only to prices with volume pricing tiers.",
+          "They move to the new price at their next renewal, after any required notice or consent."
+        ],
+        [
+          "`NO_CHANGE`",
+          "The new price equals the current price.",
+          "None."
+        ]
+      ]
     }
   ],
   "article": [
@@ -91,9 +127,11 @@
       "heading": "Review App Store Connect API usage",
       "paragraphs": [
         {
-          "text": "To manage auto-renewable subscriptions with the App Store Connect API, you need to understand key concepts for using the API. If you’re new to using the App Store Connect API, make sure to read the documentation in the Essentials section of `AppStoreConnectAPI` and learn how to create API keys, generate JWTs, identify rate limits, and more.",
+          "text": "If you’re new to the App Store Connect API, start with `creating-api-keys-for-app-store-connect-api`, `generating-tokens-for-api-requests`, and `identifying-rate-limits`.",
           "refs": [
-            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI"
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/creating-api-keys-for-app-store-connect-api",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/generating-tokens-for-api-requests",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/identifying-rate-limits"
           ]
         },
         {
@@ -101,7 +139,7 @@
           "refs": []
         },
         {
-          "text": "For the full list of App Store Connect user roles, see `UserRole` and `https://developer.apple.com/support/roles`.",
+          "text": "People with the `MARKETING` role can view subscription prices but can’t change them. For the full list of App Store Connect user roles, see `UserRole` and `https://developer.apple.com/support/roles`.",
           "refs": [
             "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/UserRole",
             "https://developer.apple.com/support/roles"
@@ -266,12 +304,51 @@
     },
     {
       "level": 3,
+      "heading": "Preview the effect of a price change",
+      "paragraphs": [
+        {
+          "text": "If a subscription already has a price in a territory, a new price can raise or lower what existing subscribers pay. Before you schedule the change, use `POST /v1/subscriptionPriceChangePreviews` to see how the proposed price compares with the current price in each territory. Send every territory in one `proposedChanges` array. Each entry lists the `territoryId`, `startDate`, and `basePricePointId`. This request doesn’t save anything.",
+          "refs": []
+        },
+        {
+          "text": "For example:",
+          "refs": []
+        },
+        {
+          "text": "```other\n{\n  \"data\": {\n    \"type\": \"subscriptionPriceChangePreviews\",\n    \"attributes\": {\n      \"proposedChanges\": [\n        {\n          \"territoryId\": \"CAN\",\n          \"startDate\": \"2027-03-01\",\n          \"basePricePointId\": \"eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJDQU4iLCJwIjoiMTAxNDIifQ\"\n        }\n      ]\n    },\n    \"relationships\": {\n      \"subscription\": {\n        \"data\": { \"type\": \"subscriptions\", \"id\": \"6447497832\" }\n      }\n    }\n  }\n}\n```",
+          "refs": []
+        },
+        {
+          "text": "The response returns a `changeResults` array, with one `territoryId` and `changeType` for each proposed territory:",
+          "refs": []
+        },
+        {
+          "text": "| `changeType` | Meaning | Effect on existing subscribers |\n| --- | --- | --- |\n| `INCREASE_PRESERVABLE` | The new price is higher than the current price. | They keep their current price until they cancel if you set `preserveCurrentPrice` to `true`. Otherwise, they move to the new price at their next renewal, after any required notice or consent. |\n| `DECREASE_NOT_PRESERVABLE` | The new price is lower than the current price. | They move to the new price at their next renewal. Apple notifies them after that renewal. |\n| `MIXED_NOT_PRESERVABLE` | The new price is higher for some seat counts and lower for others. This applies only to prices with volume pricing tiers. | They move to the new price at their next renewal, after any required notice or consent. |\n| `NO_CHANGE` | The new price equals the current price. | None. |",
+          "refs": []
+        },
+        {
+          "text": "> **Important**\n>\n>  Setting `preserveCurrentPrice` to `true` keeps existing subscribers on their current price, but only when the change type is `INCREASE_PRESERVABLE`. Check the preview result for each territory before you set `preserveCurrentPrice` on a new price.",
+          "refs": []
+        },
+        {
+          "text": "To learn more about price increases, notice, and consent, see `understanding-price-increase-notice-and-consent`. To preview prices with volume pricing tiers, see `configuring-volume-pricing-for-multi-seat-subscriptions`.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/understanding-price-increase-notice-and-consent",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
       "heading": "Set prices per territory",
       "paragraphs": [
         {
-          "text": "Assign a price point to the subscription in each territory by using `POST /v1/subscriptionPrices` (`POST-v1-subscriptionPrices`). The request requires relationships to the `subscription` and the `subscriptionPricePoint`. Set `startDate` to `null` to apply the price immediately, or to a future date to schedule the change. Include `planType` to match the plan you made available.",
+          "text": "Assign a price point to the subscription in each territory by using `POST /v1/subscriptionPrices` (`POST-v1-subscriptionPrices`). The request requires relationships to the `subscription` and the `subscriptionPricePoint`. Set `startDate` to `null` to apply the price immediately, or to a future date to schedule the change. Include `planType` to match the plan you made available. To keep existing subscribers on their current price when the change is an increase, set `preserveCurrentPrice` to `true`. Make the subscription available in the territory first. Otherwise, the request fails with `UNSUPPORTED_TERRITORY`. For more about territory availability, see `subscription-availability`.",
           "refs": [
-            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices"
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/POST-v1-subscriptionPrices",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-availability"
           ]
         },
         {
@@ -289,7 +366,13 @@
           "refs": []
         },
         {
-          "text": "Repeat this call for each territory, using the equalized price point ID you noted for that territory. There’s no bulk endpoint that applies equalized prices in a single call.",
+          "text": "Repeat this call for each territory, using the equalized price point ID you noted for that territory. To schedule prices for several territories in one request instead, use `PATCH /v1/subscriptions/{id}` (`PATCH-v1-subscriptions-_id_`). Include each price in the subscription’s `prices` relationship, and define each price in the same request’s `included` array.",
+          "refs": [
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/PATCH-v1-subscriptions-_id_"
+          ]
+        },
+        {
+          "text": "The API saves each price as a single unit, and you can’t edit a subscription price after you create it. To change a scheduled price, delete it, then create a new one. A territory can have only one scheduled price at a time, so a second request fails with a `409` error until you delete the first. You can’t delete a price that’s already in effect. To change one, schedule a new price.",
           "refs": []
         }
       ],
@@ -310,15 +393,17 @@
           "refs": []
         },
         {
-          "text": "If you set a price you no longer want — for example, a scheduled change that hasn’t taken effect — remove it with `DELETE /v1/subscriptionPrices/{id}` (`DELETE-v1-subscriptionPrices-_id_`).",
+          "text": "If you set a price you no longer want — for example, a scheduled change that hasn’t taken effect — remove it with `DELETE /v1/subscriptionPrices/{id}` (`DELETE-v1-subscriptionPrices-_id_`). You can’t delete a price that’s already in effect. To remove the tiers from one, see `removing-price-preservation-after-volume-pricing-takes-effect`.",
           "refs": [
-            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-subscriptionPrices-_id_"
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/DELETE-v1-subscriptionPrices-_id_",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect"
           ]
         },
         {
-          "text": "For more information about subscription price points and prices, see `subscription-price-points-and-subscription-prices`.",
+          "text": "For more information about subscription price points and prices, see `subscription-price-points-and-subscription-prices`. To offer lower per-seat prices for larger purchases, see `configuring-volume-pricing-for-multi-seat-subscriptions`.",
           "refs": [
-            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-points-and-subscription-prices"
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-points-and-subscription-prices",
+            "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions"
           ]
         }
       ],
@@ -336,17 +421,19 @@
       "members": [
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/managing-auto-renewable-subscriptions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/working-with-subscription-versions",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/removing-price-preservation-after-volume-pricing-takes-effect",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/querying-adjusted-subscription-price-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-multi-seat-subscriptions-for-organizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/configuring-volume-pricing-for-multi-seat-subscriptions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-versions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscriptions",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-localizations-v1",
         "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-points-and-subscription-prices",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images-v1",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-availability",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-plan-availability",
-        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/billing-grace-periods"
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tiers",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-tier-equalizations",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-price-change-previews",
+        "doc://com.apple.appstoreconnectapi/documentation/AppStoreConnectAPI/subscription-images"
       ]
     }
   ]

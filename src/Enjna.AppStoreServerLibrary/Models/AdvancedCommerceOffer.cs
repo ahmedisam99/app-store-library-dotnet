@@ -6,7 +6,10 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// A discount offer for an auto-renewable subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/offer"/>
+/// <remarks>
+/// Decoded transactions carry this type. In requests, it's version 1 of Apple's data type. For version 2, use <see cref="AdvancedCommerceOfferV2"/>.
+/// </remarks>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/offerv1"/>
 public sealed class AdvancedCommerceOffer
 {
     /// <summary>

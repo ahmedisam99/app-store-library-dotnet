@@ -86,6 +86,66 @@
     },
     {
       "in": null,
+      "name": "bundleOriginalTransactionId",
+      "type": "bundleOriginalTransactionId",
+      "typeId": "data:store_s2s:bundleOriginalTransactionId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The transaction identifier of the original purchase of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleProductId",
+      "type": "bundleProductId",
+      "typeId": "data:store_s2s:bundleProductId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The product identifier of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleSubscriptionGroupIdentifier",
+      "type": "bundleSubscriptionGroupIdentifier",
+      "typeId": "data:store_s2s:bundleSubscriptionGroupIdentifier",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The subscription group identifier of the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "bundleTransactionId",
+      "type": "bundleTransactionId",
+      "typeId": "data:store_s2s:bundleTransactionId",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The unique identifier of the transaction for the bundle that includes this product.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
       "name": "currency",
       "type": "currency",
       "typeId": "data:store_s2s:currency",
@@ -110,7 +170,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "",
+        "text": "Information about the renewal of the commitment, such as whether it renews and its renewal price, for a monthly subscription with a 12-month commitment.",
         "refs": []
       }
     },
@@ -186,6 +246,36 @@
       "typeDetails": null,
       "abstract": {
         "text": "The Boolean value that indicates whether the App Store is attempting to automatically renew the expired subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "willUnbundle",
+      "type": "willUnbundle",
+      "typeId": "data:store_s2s:willUnbundle",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "A Boolean value that indicates whether the subscription leaves the bundle at the next renewal and renews as a standalone subscription.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "multiSeatInfo",
+      "type": "RenewalMultiSeatInfo",
+      "typeId": "data:store_s2s:RenewalMultiSeatInfo",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "Information about the seats in the next renewal. This field is present only if the subscription renews as a multiseat purchase.",
         "refs": []
       }
     },
@@ -320,7 +410,7 @@
       "attributes": [],
       "typeDetails": null,
       "abstract": {
-        "text": "",
+        "text": "The billing plan of the subscription’s next renewal, either billed up front or billed monthly with a 12-month commitment.",
         "refs": []
       }
     },
@@ -351,6 +441,21 @@
       "typeDetails": null,
       "abstract": {
         "text": "The renewal price, in milliunits, of the auto-renewable subscription that renews at the next billing period.",
+        "refs": []
+      }
+    },
+    {
+      "in": null,
+      "name": "renewalQuantity",
+      "type": "renewalQuantity",
+      "typeId": "data:store_s2s:renewalQuantity",
+      "required": false,
+      "deprecated": false,
+      "introducedVersion": null,
+      "attributes": [],
+      "typeDetails": null,
+      "abstract": {
+        "text": "The number of seats that renew at the next renewal date.",
         "refs": []
       }
     },

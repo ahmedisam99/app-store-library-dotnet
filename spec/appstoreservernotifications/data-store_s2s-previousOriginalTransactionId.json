@@ -10,7 +10,7 @@
   "deprecated": null,
   "beta": false,
   "abstract": {
-    "text": "The original transaction identifer of a subscription before migration.",
+    "text": "The original transaction identifier of the subscription that this subscription replaces.",
     "refs": []
   },
   "declaration": {
@@ -26,9 +26,89 @@
   "parameters": null,
   "requestBody": null,
   "responses": null,
-  "notes": [],
+  "notes": [
+    {
+      "style": "important",
+      "prose": {
+        "text": " Don’t treat a subscription that carries this field as a new subscriber. In each of these cases, the customer moves from one subscription to another without losing access to your content.",
+        "refs": []
+      }
+    }
+  ],
   "tables": [],
-  "article": null,
+  "article": [
+    {
+      "level": 2,
+      "heading": "Discussion",
+      "paragraphs": [
+        {
+          "text": "`originalTransactionId` normally stays the same for the life of a subscription, which is why servers commonly key subscriber records on it. Some changes replace a subscription with a new one that has a new original transaction identifier, and this field reports the identifier of the subscription that the new one replaces, so you can connect it to the record you already have.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId"
+          ]
+        },
+        {
+          "text": "For subscription bundles, the App Store populates this field in two cases: a customer upgrades from a standalone subscription into a subscription bundle, or a customer leaves a bundle and keeps your product’s standalone subscription.",
+          "refs": []
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Recognize an upgrade into a bundle",
+      "paragraphs": [
+        {
+          "text": "When a customer who subscribes to your product on its own upgrades into a subscription bundle that includes it, the bundle subscription has a different original transaction identifier from the standalone subscription it replaces. This field reports the standalone subscription’s identifier. The upgrade transaction arrives in a `SUBSCRIBED` notification with the `BUNDLE_PLAN_CHANGE` subtype. The App Store refunds and revokes the standalone transaction at the same time and sets its `revocationReason` to `2`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/revocationReason"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Recognize a subscription leaving a bundle",
+      "paragraphs": [
+        {
+          "text": "When a customer leaves a bundle and keeps your product’s subscription, the standalone subscription that begins at the next renewal date has a different original transaction identifier from the bundle subscription. This field reports the bundle subscription’s identifier. The bundle leaving transaction also arrives in a `SUBSCRIBED` notification with the `BUNDLE_PLAN_CHANGE` subtype. While the change is pending, `willUnbundle` is `true` for the bundle subscription; when the bundle expires, its `expirationIntent` is `6`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/willUnbundle",
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/expirationIntent"
+          ]
+        }
+      ],
+      "listItems": []
+    },
+    {
+      "level": 3,
+      "heading": "Link the customer’s records across the change",
+      "paragraphs": [
+        {
+          "text": "If your server keys subscriber records on `originalTransactionId`, follow this field to keep those records intact. Read it on the subscription that carries it, look up the record for the previous identifier, and continue that record instead of creating a second one. Storing both identifiers on the record also lets you match notifications that arrive later for either subscription.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId"
+          ]
+        },
+        {
+          "text": "> **Important**\n>\n>  Don’t treat a subscription that carries this field as a new subscriber. In each of these cases, the customer moves from one subscription to another without losing access to your content.",
+          "refs": []
+        },
+        {
+          "text": "The App Store populates this field only on the first transaction of the subscription that replaces another one. Every renewal that follows omits it, as does any subscription that doesn’t replace another one — including a plan change between two bundles in the same bundle subscription group, which keeps the same original transaction identifier.",
+          "refs": []
+        },
+        {
+          "text": "For the identifier of the bundle itself, rather than of your product’s subscription, see `bundleOriginalTransactionId`.",
+          "refs": [
+            "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
+          ]
+        }
+      ],
+      "listItems": []
+    }
+  ],
   "topics": [],
   "seeAlso": [
     {
@@ -40,7 +120,9 @@
       "members": [
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/originalTransactionId",
         "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/transactionId",
-        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/webOrderLineItemId"
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/webOrderLineItemId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleTransactionId",
+        "doc://com.apple.appstoreservernotifications/documentation/AppStoreServerNotifications/bundleOriginalTransactionId"
       ]
     }
   ]

@@ -11,6 +11,7 @@ public sealed class AdvancedCommerceSubscriptionCancelRequest : AdvancedCommerce
     /// <summary>
     /// The App Store storefront of the subscription.
     /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("storefront")]
     public string? Storefront { get; set; }
 }
