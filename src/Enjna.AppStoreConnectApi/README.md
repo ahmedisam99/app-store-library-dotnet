@@ -1,6 +1,6 @@
 # App Store Connect API for .NET
 
-A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, in-app purchases, subscriptions, App Review submissions, TestFlight, customer reviews, and analytics reports.
+A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, customer reviews, and analytics reports.
 
 > This is a community-maintained library and is not affiliated with Apple.
 
@@ -18,8 +18,9 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    6. [Retention messages](#retention-messages)
    7. [App Asset Library](#app-asset-library)
    8. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   9. [Deprecated endpoints](#deprecated-endpoints)
-   10. [Error Handling](#error-handling)
+   9. [Game Center](#game-center)
+   10. [Deprecated endpoints](#deprecated-endpoints)
+   11. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -385,6 +386,63 @@ foreach (var signature in signatures.Data)
 
 The metrics, the overview and the logs aren't resources, so they have no `Data` and no next page. Apple reports nothing until an app has seen enough use, which can take a few days after a release.
 
+### Game Center
+
+Achievements, leaderboards, leaderboard sets, activities and challenges belong to a game's Game Center detail, or to a group of games that share them. `CreateGameCenterDetailAsync` enables Game Center for an app, and `GetGameCenterDetailForAppAsync` finds the detail of one that has it.
+
+The name, descriptions and image that players see of an achievement are in a version, which goes through App Review as one unit. The points, and whether players see it before they earn it, are on the achievement itself. You create the first version together with the achievement: give it an ID of your own in `Included`, and point at that ID.
+
+```csharp
+var detail = await client.GetGameCenterDetailForAppAsync(appId);
+
+var achievement = await client.CreateGameCenterAchievementAsync(new GameCenterAchievementV2CreateRequest
+{
+    Data = new GameCenterAchievementV2CreateRequestData
+    {
+        Attributes = new GameCenterAchievementV2CreateRequestDataAttributes
+        {
+            ReferenceName = "Perfect milk",
+            VendorIdentifier = "com.example.coffee.perfectmilk",
+            Points = 10,
+            ShowBeforeEarned = true,
+            Repeatable = false
+        },
+        Relationships = new GameCenterAchievementV2CreateRequestDataRelationships
+        {
+            GameCenterDetail = RelationshipDeclaration.To("gameCenterDetails", detail.Data.Id),
+            Versions = RelationshipDeclarationList.To("gameCenterAchievementVersions", "${version1}")
+        }
+    },
+    Included = [new GameCenterAchievementVersionV2InlineCreate { Id = "${version1}" }]
+});
+
+var versions = await client.ListVersionsForGameCenterAchievementAsync(achievement.Data.Id);
+
+var localization = await client.CreateGameCenterAchievementLocalizationAsync(new GameCenterAchievementLocalizationV2CreateRequest
+{
+    Data = new GameCenterAchievementLocalizationV2CreateRequestData
+    {
+        Attributes = new GameCenterAchievementLocalizationV2CreateRequestDataAttributes
+        {
+            Locale = "en-US",
+            Name = "Perfect milk",
+            BeforeEarnedDescription = "Steam milk to the perfect texture.",
+            AfterEarnedDescription = "You steamed milk to the perfect texture."
+        },
+        Relationships = new GameCenterAchievementLocalizationV2CreateRequestDataRelationships
+        {
+            Version = RelationshipDeclaration.To("gameCenterAchievementVersions", versions.Data[0].Id)
+        }
+    }
+});
+```
+
+Give the localization an image with `CreateGameCenterAchievementImageAsync`, `UploadAssetAsync` and `UpdateGameCenterAchievementImageAsync`, then submit the version for review as above, through the item's `GameCenterAchievementVersion`. To change what players see later, create another version.
+
+Leaderboards, leaderboard sets, activities and challenges work the same way. Before you can submit an activity or a challenge, its version also needs a default image of its own, besides at least one localization.
+
+Matchmaking is different. Rule sets and queues belong to your development team rather than to a game. Start with `CreateGameCenterMatchmakingRuleSetAsync`.
+
 ### Deprecated endpoints
 
 When Apple deprecates an endpoint or a type, this library keeps it working and marks it `[Obsolete]`, with a message that names the replacement wherever Apple gives one. A build that uses one shows a CS0618 warning.
@@ -470,4 +528,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, and TestFlight builds and beta groups. Not covered: Game Center, Xcode Cloud, provisioning, and App Store versions and release management. A review submission can still carry an App Store version you created on the website, by its ID.
+Covered today: apps, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered: Xcode Cloud, provisioning, and App Store versions and release management. A review submission can still carry an App Store version you created on the website, by its ID.
