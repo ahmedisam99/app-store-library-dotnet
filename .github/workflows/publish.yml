@@ -22,12 +22,15 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
+      # The SDK comes from global.json. .NET 8 is added because the tests run on both. The file has
+      # to be named, or the action reads only dotnet-version.
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '8.x'
+          global-json-file: global.json
+          dotnet-version: 8.0.x
 
       - name: Resolve the package to publish
         id: package
@@ -80,16 +83,13 @@ jobs:
       # Both suites gate every release. They share a commit, so a break in either one is a break
       # in what is about to ship.
       - name: Run tests
-        run: dotnet test -c Release --logger "console;verbosity=normal"
+        run: dotnet test -c Release
 
       - name: Build and pack
         run: dotnet pack ${{ steps.package.outputs.project }} -c Release --output nupkg
 
-      # Pinned: 2.0.0 onwards ships only net10.0 and net11.0 entry points, and global.json holds
-      # this repository on the 8.0 SDK, which then finds nothing to install. 1.0.59 is the last
-      # version carrying a net8.0 asset.
       - name: Install validator
-        run: dotnet tool update Meziantou.Framework.NuGetPackageValidation.Tool --global --version 1.0.59
+        run: dotnet tool update Meziantou.Framework.NuGetPackageValidation.Tool --global --version 2.0.30
 
       - name: Validate package
         run: meziantou.validate-nuget-package --excluded-rules IconMustBeSet nupkg/*.nupkg

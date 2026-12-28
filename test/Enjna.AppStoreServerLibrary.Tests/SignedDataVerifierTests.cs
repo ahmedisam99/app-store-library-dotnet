@@ -49,7 +49,8 @@ public class SignedDataVerifierTests
 
     #region Helpers
 
-    private static X509Certificate2 CertFromBase64(string base64) => new(Convert.FromBase64String(base64));
+    private static X509Certificate2 CertFromBase64(string base64) =>
+        SignedDataVerifier.LoadCertificate(Convert.FromBase64String(base64));
 
     private static SignedDataVerifier CreateVerifier(
         string rootCertBase64,
