@@ -24,8 +24,8 @@ public partial class AppStoreConnectAPIClient
     /// images, and the images and videos of the asset library, take no checksum.
     /// </summary>
     /// <remarks>
-    /// The parts go one after another. If one fails, call this again with the same operations:
-    /// Apple accepts every part again until you commit the upload.
+    /// The parts go one after another, and the first that fails throws. Until you commit the upload,
+    /// you can call this again with the operations that failed. The URLs in them expire.
     /// </remarks>
     /// <param name="uploadOperations">The upload operations from the reservation response.</param>
     /// <param name="fileData">The bytes of the whole, unsplit asset file.</param>

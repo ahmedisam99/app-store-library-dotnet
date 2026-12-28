@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that places a library image or video on an App Store surface.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryplacementcreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryplacementcreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class AppAssetLibraryPlacementCreateRequestDataAttributes
 {
     /// <summary>

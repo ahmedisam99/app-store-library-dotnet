@@ -8,7 +8,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <remarks>
 /// Set exactly one of the localizations. In-app events and retention messages have no order to set.
 /// </remarks>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryplacementorderingrequestcreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryplacementorderingrequestcreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class AppAssetLibraryPlacementOrderingRequestCreateRequestDataRelationships
 {
     /// <summary>

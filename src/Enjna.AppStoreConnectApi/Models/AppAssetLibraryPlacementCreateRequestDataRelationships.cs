@@ -9,9 +9,10 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <remarks>
 /// Set exactly one of <see cref="Image"/> and <see cref="Video"/>, and exactly one of the others,
 /// which are the surfaces. The surface has to be editable: Apple refuses a placement on one that is
-/// already approved.
+/// already approved. For a retention message, Apple's guide instead passes the placement to the
+/// version when it creates the version, and doesn't say what the placement itself names.
 /// </remarks>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryplacementcreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryplacementcreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class AppAssetLibraryPlacementCreateRequestDataRelationships
 {
     /// <summary>

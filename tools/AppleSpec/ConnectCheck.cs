@@ -319,7 +319,10 @@ public static class ConnectCheck
     {
         Deprecation? DeprecationOf(string title)
         {
-            for (var name = title; ; name = name[..name.LastIndexOf('.')])
+            // One class stands for every variant, so it follows the resource and not a single state.
+            var start = AttributesVariant.Match(title) is { Success: true } variant ? variant.Groups[1].Value : title;
+
+            for (var name = start; ; name = name[..name.LastIndexOf('.')])
             {
                 if (pages.TryGetValue(name, out var page) && page.Deprecated is not null)
                 {

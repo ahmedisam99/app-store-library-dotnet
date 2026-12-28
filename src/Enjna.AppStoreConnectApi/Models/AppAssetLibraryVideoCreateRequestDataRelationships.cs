@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The relationships of the request body that reserves an App Asset Library Videos resource before
 /// you upload the video file.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryvideocreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryvideocreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class AppAssetLibraryVideoCreateRequestDataRelationships
 {
     /// <summary>

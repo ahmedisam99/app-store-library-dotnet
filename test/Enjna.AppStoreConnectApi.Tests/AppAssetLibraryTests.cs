@@ -361,8 +361,9 @@ public class AppAssetLibraryTests
         Assert.Null(placement.StateDetails);
     }
 
+    // The request Apple's "Placing assets on your App Store surfaces" guide sends for an app preview.
     [Fact]
-    public async Task NamesEveryAssetAndSurfaceAsAppleDoes()
+    public async Task PlacesAVideo()
     {
         var (client, handler) = TestUtilities.GetClientWithJson("models.assetlibraryPlacementCreated.json", HttpStatusCode.Created);
 
@@ -371,14 +372,15 @@ public class AppAssetLibraryTests
             {
                 Data = new AppAssetLibraryPlacementCreateRequestData
                 {
-                    Attributes = new AppAssetLibraryPlacementCreateRequestDataAttributes { PlacementType = AppAssetLibraryPlacementType.RetentionMessageAsset },
+                    Attributes = new AppAssetLibraryPlacementCreateRequestDataAttributes
+                    {
+                        PlacementType = AppAssetLibraryPlacementType.AppPreview,
+                        PlacementGroup = PlacementGroup
+                    },
                     Relationships = new AppAssetLibraryPlacementCreateRequestDataRelationships
                     {
-                        Video = RelationshipDeclaration.To("appAssetLibraryVideos", "1"),
-                        AppCustomProductPageLocalization = RelationshipDeclaration.To("appCustomProductPageLocalizations", "2"),
-                        AppStoreVersionExperimentTreatmentLocalization = RelationshipDeclaration.To("appStoreVersionExperimentTreatmentLocalizations", "3"),
-                        AppEventLocalization = RelationshipDeclaration.To("appEventLocalizations", "4"),
-                        RetentionMessageVersion = RelationshipDeclaration.To("retentionMessageVersions", "5")
+                        Video = RelationshipDeclaration.To("appAssetLibraryVideos", "c2d3e4f5-6789-01ab-cdef-234567890abc"),
+                        AppStoreVersionLocalization = RelationshipDeclaration.To("appStoreVersionLocalizations", "b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1")
                     }
                 }
             },
@@ -386,12 +388,16 @@ public class AppAssetLibraryTests
 
         TestUtilities.AssertJsonEquivalent(
             """
-            {"data":{"type":"appAssetLibraryPlacements","attributes":{"placementType":"RETENTION_MESSAGE_ASSET"},"relationships":{
-            "video":{"data":{"type":"appAssetLibraryVideos","id":"1"}},
-            "appCustomProductPageLocalization":{"data":{"type":"appCustomProductPageLocalizations","id":"2"}},
-            "appStoreVersionExperimentTreatmentLocalization":{"data":{"type":"appStoreVersionExperimentTreatmentLocalizations","id":"3"}},
-            "appEventLocalization":{"data":{"type":"appEventLocalizations","id":"4"}},
-            "retentionMessageVersion":{"data":{"type":"retentionMessageVersions","id":"5"}}}}}
+            {
+              "data": {
+                "type": "appAssetLibraryPlacements",
+                "attributes": { "placementType": "APP_PREVIEW", "placementGroup": "IPHONE_DYNAMIC_ISLAND_LARGE_PROFILE" },
+                "relationships": {
+                  "video": { "data": { "type": "appAssetLibraryVideos", "id": "c2d3e4f5-6789-01ab-cdef-234567890abc" } },
+                  "appStoreVersionLocalization": { "data": { "type": "appStoreVersionLocalizations", "id": "b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1" } }
+                }
+              }
+            }
             """,
             handler.CapturedRequestBody);
     }

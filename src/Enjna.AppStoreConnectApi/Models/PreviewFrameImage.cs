@@ -12,7 +12,8 @@ namespace Enjna.AppStoreConnectApi.Models;
 public sealed class PreviewFrameImage
 {
     /// <summary>
-    /// The image, once App Store Connect finishes generating it.
+    /// The image. It can be here before App Store Connect finishes generating it, so check
+    /// <see cref="State"/>.
     /// </summary>
     [JsonPropertyName("image")]
     public ImageAsset? Image { get; set; }

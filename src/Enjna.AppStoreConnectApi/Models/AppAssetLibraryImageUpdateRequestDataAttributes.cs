@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that changes an App Asset Library Images resource or commits
 /// its upload.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryimageupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryimageupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class AppAssetLibraryImageUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

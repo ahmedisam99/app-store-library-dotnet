@@ -93,7 +93,8 @@ public sealed class AppAssetLibraryVideoAttributes
     /// <summary>
     /// The parts to split the video file into, and the request to send each one with. Pass them to
     /// <see cref="AppStoreConnectAPIClient.UploadAssetAsync"/>. App Store Connect returns them when
-    /// you reserve the video, and leaves them out once it has processed the file.
+    /// you reserve the video, and leaves them out once the file is processed. If processing fails, they
+    /// can still be there.
     /// </summary>
     [JsonPropertyName("uploadOperations")]
     public UploadOperation[]? UploadOperations { get; set; }

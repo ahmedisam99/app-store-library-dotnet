@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that changes an App Asset Library Videos resource or commits
 /// its upload.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryvideoupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryvideoupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class AppAssetLibraryVideoUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

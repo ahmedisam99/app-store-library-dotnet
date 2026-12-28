@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that reserves an App Asset Library Images resource before you
 /// upload the image file.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryimagecreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryimagecreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class AppAssetLibraryImageCreateRequestDataAttributes
 {
     /// <summary>

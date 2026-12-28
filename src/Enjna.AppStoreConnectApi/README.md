@@ -270,14 +270,14 @@ await client.CreateRetentionMessageLocalizationAsync(new RetentionMessageLocaliz
 await client.ReplaceRetentionMessageForSubscriptionAsync(subscriptionId, message.Data.Id);
 ```
 
-Submit the version for review as above, through the item's `RetentionMessageVersion`. To show a discount with the message, create it with `CreateRetentionOfferAsync`, then add it with `AddRetentionMessageOffersToSubscriptionAsync`. To show an image with it, place one from the [App Asset Library](#app-asset-library) on the version.
+Submit the version for review as above, through the item's `RetentionMessageVersion`. To show a discount with the message, create it with `CreateRetentionOfferAsync`, then add it with `AddRetentionMessageOffersToSubscriptionAsync`. To show an image with it, read about the [App Asset Library](#app-asset-library) before you create the version, which can't change afterwards.
 
 ### App Asset Library
 
 Upload an image or a video once, then place it on as many App Store versions, custom product pages, in-app events, product page experiments and retention messages as you like. It replaces Apple's screenshot and app preview resources, which are deprecated.
 
 ```csharp
-// Every app has one library, and its ID never changes.
+// Every app has one library.
 var library = await client.GetAppAssetLibraryForAppAsync(appId);
 
 // 1. Reserve the image. Its category can't change later, and decides where you can place it.
@@ -319,21 +319,22 @@ while (image.Data.Attributes!.State is AppAssetLibraryAssetState.UploadComplete)
     image = await client.GetAppAssetLibraryImageAsync(image.Data.Id);
 }
 
-if (image.Data.Attributes.State is AppAssetLibraryAssetState.Failed)
+if (image.Data.Attributes.State is AppAssetLibraryAssetState.Failed || image.Data.Attributes.SpecId is not { } specId)
 {
-    // This is final. Fix the file, delete the image and start again.
-    var reasons = image.Data.Attributes.StateDetails?.Select(detail => detail.Description) ?? [];
-    throw new InvalidOperationException(string.Join(" ", reasons));
+    // A failure is final. Fix the file, delete the image and start again.
+    var reasons = image.Data.Attributes.StateDetails?.Select(detail => $"{detail.Code}: {detail.Description}") ?? [];
+    throw new InvalidOperationException($"The image is {image.Data.Attributes.State}. {string.Join(" ", reasons)}");
 }
 
-// 4. Find the devices that take a screenshot of this size. Apple adds new ones, so don't hard-code them.
+// 4. Find a device family that takes a screenshot of this size. Apple adds new ones, so don't hard-code
+//    them. This takes the first. To choose, look the groups up in PlacementProfileGroups.
 var catalog = await client.ListAppAssetLibraryRefDataAsync(
     new AppStoreConnectQuery().Fields("appAssetLibraryRefData", "placementTypes"));
 
 var placementGroup = catalog.Data[0].Attributes!.PlacementTypes!
     .First(type => type.PlacementTypeId is AppAssetLibraryPlacementType.AppScreenshot)
     .SpecMappings!
-    .First(mapping => mapping.Specs!.Contains(image.Data.Attributes.SpecId))
+    .First(mapping => mapping.Specs!.Contains(specId))
     .PlacementGroupId;
 
 // 5. Place it. Repeat this step for every place the image appears.
@@ -357,9 +358,11 @@ await client.CreateAppAssetLibraryPlacementAsync(new AppAssetLibraryPlacementCre
 
 This library can't read App Store versions, custom product pages, in-app events or experiments yet, so `localizationId` has to come from Apple's API directly.
 
-- **Videos** take the same steps, through `CreateAppAssetLibraryVideoAsync` and its siblings.
-- **Retention messages** take an image: use `AppAssetLibraryPlacementType.RetentionMessageAsset`, and the version as `RetentionMessageVersion`.
-- **If a part fails to upload,** call `UploadAssetAsync` again with the same operations, before you commit. It sends the parts in turn from memory, so allow for the size of a video.
+- **The category** has to be one that the placement type accepts, which `AcceptsAssetCategories` lists in the reference data. Look it up before you reserve anything but a screenshot or a preview, because the wrong one means uploading the file again.
+- **Videos** take the same steps, through `CreateAppAssetLibraryVideoAsync` and its siblings. Use `AppPreview` instead of `AppScreenshot` in steps 4 and 5, and `Video` instead of `Image` in step 5.
+- **Retention messages** take an image, with `RetentionMessageAsset` as the placement type. Apple documents two ways to attach it: its guide passes a placement as the `Placement` of a new version, and its reference lets a placement name the `RetentionMessageVersion` it belongs to. It doesn't say how the two fit together.
+- **If a part fails to upload,** call `UploadAssetAsync` again before you commit. Apple asks only for the parts that failed, so pass the operations one at a time if you need to know which did. The upload URLs expire, and then you have to reserve the file again.
+- **Large videos** need as much memory as the file, since `UploadAssetAsync` sends the parts in turn from memory.
 - **To set the order** of a group's screenshots or previews, send all of its placements to `CreateAppAssetLibraryPlacementOrderingRequestAsync`. To read the order, list the localization's placements sorted by `placementGroupPosition`.
 - **To replace or delete an asset,** delete its placements first. Neither a placement nor a committed file can change.
 

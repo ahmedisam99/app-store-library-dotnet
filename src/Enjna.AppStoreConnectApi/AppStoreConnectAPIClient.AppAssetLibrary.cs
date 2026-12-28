@@ -8,8 +8,7 @@ namespace Enjna.AppStoreConnectApi;
 public partial class AppStoreConnectAPIClient
 {
     /// <summary>
-    /// Reads the asset library of an app. Relate every image and video you upload to its ID, which
-    /// never changes.
+    /// Reads the asset library of an app. Relate every image and video you upload to its ID.
     /// </summary>
     /// <param name="appId">The opaque resource ID of the app.</param>
     /// <param name="query">Optional query parameters such as fields.</param>

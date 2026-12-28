@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that reserves an App Asset Library Videos resource before you
 /// upload the video file.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryvideocreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryvideocreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class AppAssetLibraryVideoCreateRequestDataAttributes
 {
     /// <summary>

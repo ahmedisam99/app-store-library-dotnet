@@ -7,12 +7,11 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe an App Asset Library Placements resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryplacement/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryplacement/attributes-data.dictionary"/>
 public sealed class AppAssetLibraryPlacementAttributes
 {
     /// <summary>
-    /// Whether the placement shows an image or a video, which is also the name of the relationship
-    /// that points at it.
+    /// Whether the placement shows an image or a video.
     /// </summary>
     [JsonPropertyName("mediaType")]
     public AppAssetLibraryMediaType? MediaType { get; set; }
