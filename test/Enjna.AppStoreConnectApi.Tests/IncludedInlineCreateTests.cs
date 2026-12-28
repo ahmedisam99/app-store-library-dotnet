@@ -13,7 +13,8 @@ namespace Enjna.AppStoreConnectApi.Tests;
 /// <summary>
 /// Pins the JSON of every request body that carries an <c>included</c> array. Each expected body
 /// below is the JSON the array produced while it was typed <c>object[]</c>, which is the shape
-/// Apple already accepted. Apart from the price schedule, which is pinned in full, each payload
+/// Apple already accepted, except the win-back offer's, which is the request in Apple's guide. Apart
+/// from those of the price schedule and the win-back offer, which are pinned in full, each payload
 /// carries only the parts of <c>data</c> that the included entries are referenced from.
 /// </summary>
 public class IncludedInlineCreateTests
@@ -128,15 +129,77 @@ public class IncludedInlineCreateTests
         + "\"type\":\"territories\",\"id\":\"USA\"}},\"subscriptionPricePoint\":{\"data\":{"
         + "\"type\":\"subscriptionPricePoints\",\"id\":\"eyJzIjoiNjQ0NjA3NTA2NyIsInAiOiIxMDAwMSIsInQiOiJVU0EifQ\"}}}}]}";
 
-    private const string ExpectedWinBackOfferBody =
-        "{\"data\":{\"type\":\"winBackOffers\",\"attributes\":{\"referenceName\":\"Lapsed annual win-back\","
-        + "\"offerId\":\"winback_annual_2025\",\"duration\":\"ONE_MONTH\",\"offerMode\":\"PAY_AS_YOU_GO\","
-        + "\"periodCount\":3,\"customerEligibilityPaidSubscriptionDurationInMonths\":6,"
-        + "\"customerEligibilityTimeSinceLastSubscribedInMonths\":{\"minimum\":2,\"maximum\":12},"
-        + "\"startDate\":\"2025-02-01\",\"priority\":\"HIGH\"},\"relationships\":{\"subscription\":{\"data\":{"
-        + "\"type\":\"subscriptions\",\"id\":\"6446075067\"}},\"prices\":{\"data\":[{"
-        + "\"type\":\"winBackOfferPrices\",\"id\":\"${price}\"}]}}},\"included\":[{\"type\":\"winBackOfferPrices\","
-        + "\"id\":\"${price}\"}]}";
+    // The request body Apple's "Creating and configuring win-back offers" guide sends.
+    private const string AppleWinBackOfferBody = """
+        {
+          "data": {
+            "type": "winBackOffers",
+            "attributes": {
+              "referenceName": "6 Months for 3 A",
+              "offerId": "6Monthfor3_a",
+              "startDate": "2024-07-01",
+              "endDate": "2024-07-31",
+              "priority": "HIGH",
+              "promotionIntent": "USE_AUTO_GENERATED_ASSETS",
+              "customerEligibilityPaidSubscriptionDurationInMonths": 6,
+              "customerEligibilityTimeSinceLastSubscribedInMonths": {
+                "minimum": 2,
+                "maximum": 24
+              },
+              "customerEligibilityWaitBetweenOffersInMonths": 2,
+              "duration": "SIX_MONTHS",
+              "offerMode": "PAY_UP_FRONT",
+              "periodCount": 1
+            },
+            "relationships": {
+              "subscription": {
+                "data": {
+                  "type": "subscriptions",
+                  "id": "6447497832"
+                }
+              },
+              "prices": {
+                "data": [
+                  {
+                    "id": "${winbackOfferPrice-0}",
+                    "type": "winBackOfferPrices"
+                  },
+                  {
+                    "id": "${winbackOfferPrice-1}",
+                    "type": "winBackOfferPrices"
+                  }
+                ]
+              }
+            }
+          },
+          "included": [
+            {
+              "type": "winBackOfferPrices",
+              "id": "${winbackOfferPrice-0}",
+              "relationships": {
+                "subscriptionPricePoint": {
+                  "data": {
+                    "type": "subscriptionPricePoints",
+                    "id": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMjcifQ"
+                  }
+                }
+              }
+            },
+            {
+              "type": "winBackOfferPrices",
+              "id": "${winbackOfferPrice-1}",
+              "relationships": {
+                "subscriptionPricePoint": {
+                  "data": {
+                    "type": "subscriptionPricePoints",
+                    "id": "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJDQU4iLCJwIjoiMTAxNDIifQ"
+                  }
+                }
+              }
+            }
+          ]
+        }
+        """;
 
     [Fact]
     public async Task SendsProvenPriceScheduleBody()
@@ -566,45 +629,72 @@ public class IncludedInlineCreateTests
     }
 
     [Fact]
-    public async Task SendsWinBackOfferIncludedArray()
+    public async Task SendsApplesWinBackOfferExample()
     {
         var (client, handler) = TestUtilities.GetClientWithBody(WinBackOfferResponse, HttpStatusCode.Created);
 
-        var request = new WinBackOfferCreateRequest
-        {
-            Data = new WinBackOfferCreateRequestData
+        await client.CreateWinBackOfferAsync(
+            new WinBackOfferCreateRequest
             {
-                Attributes = new WinBackOfferCreateRequestDataAttributes
+                Data = new WinBackOfferCreateRequestData
                 {
-                    ReferenceName = "Lapsed annual win-back",
-                    OfferId = "winback_annual_2025",
-                    Duration = SubscriptionOfferDuration.OneMonth,
-                    OfferMode = SubscriptionOfferMode.PayAsYouGo,
-                    PeriodCount = 3,
-                    CustomerEligibilityPaidSubscriptionDurationInMonths = 6,
-                    CustomerEligibilityTimeSinceLastSubscribedInMonths = new IntegerRange
+                    Attributes = new WinBackOfferCreateRequestDataAttributes
                     {
-                        Minimum = 2,
-                        Maximum = 12
+                        ReferenceName = "6 Months for 3 A",
+                        OfferId = "6Monthfor3_a",
+                        StartDate = new DateOnly(2024, 7, 1),
+                        EndDate = new DateOnly(2024, 7, 31),
+                        Priority = WinBackOfferPriority.High,
+                        PromotionIntent = WinBackOfferPromotionIntent.UseAutoGeneratedAssets,
+                        CustomerEligibilityPaidSubscriptionDurationInMonths = 6,
+                        CustomerEligibilityTimeSinceLastSubscribedInMonths = new IntegerRange
+                        {
+                            Minimum = 2,
+                            Maximum = 24
+                        },
+                        CustomerEligibilityWaitBetweenOffersInMonths = 2,
+                        Duration = SubscriptionOfferDuration.SixMonths,
+                        OfferMode = SubscriptionOfferMode.PayUpFront,
+                        PeriodCount = 1
                     },
-                    StartDate = new DateOnly(2025, 2, 1),
-                    Priority = WinBackOfferPriority.High
+                    Relationships = new WinBackOfferCreateRequestDataRelationships
+                    {
+                        Subscription = RelationshipDeclaration.To("subscriptions", "6447497832"),
+                        Prices = RelationshipDeclarationList.To(
+                            "winBackOfferPrices",
+                            "${winbackOfferPrice-0}",
+                            "${winbackOfferPrice-1}")
+                    }
                 },
-                Relationships = new WinBackOfferCreateRequestDataRelationships
-                {
-                    Subscription = RelationshipDeclaration.To("subscriptions", "6446075067"),
-                    Prices = RelationshipDeclarationList.To("winBackOfferPrices", "${price}")
-                }
+                Included =
+                [
+                    new WinBackOfferPriceInlineCreate
+                    {
+                        Id = "${winbackOfferPrice-0}",
+                        Relationships = new WinBackOfferPriceInlineCreateRelationships
+                        {
+                            SubscriptionPricePoint = RelationshipDeclaration.To(
+                                "subscriptionPricePoints",
+                                "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJVU0EiLCJwIjoiMTAxMjcifQ")
+                        }
+                    },
+                    new WinBackOfferPriceInlineCreate
+                    {
+                        Id = "${winbackOfferPrice-1}",
+                        Relationships = new WinBackOfferPriceInlineCreateRelationships
+                        {
+                            SubscriptionPricePoint = RelationshipDeclaration.To(
+                                "subscriptionPricePoints",
+                                "eyJzIjoiNjQ0NzQ5NzgzMiIsInQiOiJDQU4iLCJwIjoiMTAxNDIifQ")
+                        }
+                    }
+                ]
             },
-            Included =
-            [
-                new WinBackOfferPriceInlineCreate { Id = "${price}" }
-            ]
-        };
+            TestContext.Current.CancellationToken);
 
-        await client.CreateWinBackOfferAsync(request, TestContext.Current.CancellationToken);
-
-        Assert.Equal(ExpectedWinBackOfferBody, handler.CapturedRequestBody);
+        Assert.Equal(HttpMethod.Post, handler.CapturedRequest!.Method);
+        Assert.Equal("/v1/winBackOffers", handler.CapturedRequest.RequestUri!.PathAndQuery);
+        TestUtilities.AssertJsonEquivalent(AppleWinBackOfferBody, handler.CapturedRequestBody);
     }
 
     /// <summary>

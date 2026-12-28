@@ -4,8 +4,13 @@ namespace Enjna.AppStoreConnectApi.Models;
 
 /// <summary>
 /// A win-back offer price sent in the <c>included</c> array of a request, so that the <c>prices</c>
-/// relationship of the same request body can point at it.
+/// relationship of the same request body can point at it. Give it an ID of your own, such as
+/// <c>${price-us}</c>, and reference that ID from the relationship.
 /// </summary>
+/// <remarks>
+/// Apple's reference for this type leaves out <see cref="Relationships"/>, but its article on
+/// creating win-back offers sends it.
+/// </remarks>
 /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackofferpriceinlinecreate"/>
 public sealed class WinBackOfferPriceInlineCreate
 {
@@ -20,4 +25,10 @@ public sealed class WinBackOfferPriceInlineCreate
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id { get; set; }
+
+    /// <summary>
+    /// The price point that sets the amount, and the territory the price applies to.
+    /// </summary>
+    [JsonPropertyName("relationships")]
+    public WinBackOfferPriceInlineCreateRelationships? Relationships { get; set; }
 }
