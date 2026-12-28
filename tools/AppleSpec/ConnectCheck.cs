@@ -40,9 +40,12 @@ public static class ConnectCheck
         ["CustomerReviewResponseV1"] = "CustomerReviewResponse",
         ["BetaTester.Attributes.AppDevices"] = "BetaTesterAppDevice",
         ["ErrorResponse.Errors"] = "ErrorDetail",
+        ["GameCenterMatchmakingRuleSetTest.Attributes.MatchmakingResults"] = "GameCenterMatchmakingResult",
         ["HttpHeader"] = "UploadOperationHeader",
+        ["Location"] = "GameCenterMatchmakingLocation",
         ["PagingInformation"] = "PagingMeta",
-        ["PagingInformation.Paging"] = "PagingInformation"
+        ["PagingInformation.Paging"] = "PagingInformation",
+        ["Property"] = "GameCenterMatchmakingProperty"
     };
 
     // Apple gives a library asset an attributes type for each state, and a placement one for each media

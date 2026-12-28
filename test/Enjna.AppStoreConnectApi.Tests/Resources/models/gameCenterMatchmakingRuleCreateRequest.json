@@ -1,0 +1,19 @@
+{
+  "data": {
+    "type": "gameCenterMatchmakingRules",
+    "attributes": {
+      "type": "COMPATIBLE",
+      "description": "Check whether the players use the same game settings.",
+      "referenceName": "SameTheme",
+      "expression": "requests[0].properties.theme == requests[1].properties.theme"
+    },
+    "relationships": {
+      "ruleSet": {
+        "data": {
+          "type": "gameCenterMatchmakingRuleSets",
+          "id": "7353266e-8c6f-4cbe-8f0f-5108332a1146"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "data": {
+    "type": "gameCenterMatchmakingRuleSetTests",
+    "relationships": {
+      "matchmakingRuleSet": {
+        "data": {
+          "type": "gameCenterMatchmakingRuleSets",
+          "id": "c11b33df-923b-4904-a43a-0bfb7e7b9abc"
+        }
+      },
+      "matchmakingRequests": {
+        "data": [
+          {
+            "type": "gameCenterMatchmakingTestRequests",
+            "id": "${r1}"
+          },
+          {
+            "type": "gameCenterMatchmakingTestRequests",
+            "id": "${r2}"
+          }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "gameCenterMatchmakingTestRequests",
+      "id": "${r1}",
+      "attributes": {
+        "requestName": "r1",
+        "appVersion": "1.0.0",
+        "bundleId": "com.example.mygame",
+        "platform": "IOS",
+        "secondsInQueue": 0
+      },
+      "relationships": {
+        "matchmakingPlayerProperties": {
+          "data": [
+            {
+              "type": "gameCenterMatchmakingTestPlayerProperties",
+              "id": "${r1_p1}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "gameCenterMatchmakingTestRequests",
+      "id": "${r2}",
+      "attributes": {
+        "requestName": "r2",
+        "appVersion": "1.0.0",
+        "bundleId": "com.example.mygame",
+        "platform": "IOS",
+        "secondsInQueue": 0
+      },
+      "relationships": {
+        "matchmakingPlayerProperties": {
+          "data": [
+            {
+              "type": "gameCenterMatchmakingTestPlayerProperties",
+              "id": "${r2_p1}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "gameCenterMatchmakingTestPlayerProperties",
+      "id": "${r1_p1}",
+      "attributes": {
+        "properties": [
+          {
+            "key": "skill",
+            "value": "1"
+          }
+        ],
+        "playerId": "r1_p1"
+      }
+    },
+    {
+      "type": "gameCenterMatchmakingTestPlayerProperties",
+      "id": "${r2_p1}",
+      "attributes": {
+        "properties": [
+          {
+            "key": "skill",
+            "value": "21"
+          }
+        ],
+        "playerId": "r2_p1"
+      }
+    }
+  ]
+}
