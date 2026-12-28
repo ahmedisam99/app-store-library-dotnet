@@ -18,6 +18,8 @@ Apple's OpenAPI document has a response type for each operation, and they are al
 
 Request types carry Apple's name with the dots removed: `ReviewSubmissionCreateRequest.Data.Attributes` is `ReviewSubmissionCreateRequestDataAttributes`. `check` matches types by that rule. Where Apple's name would mislead, rename the class and add it to `RenamedTypes` in `ConnectCheck.cs`. Apple's `CustomerReviewResponse` is an envelope, for example, while ours is the developer's reply to a review.
 
+Apple sometimes splits the attributes of one resource into a type for each state, as it does for the images and videos of the App Asset Library. We keep one class with the attributes of all of them, so a state Apple adds later still decodes. `check` compares each of Apple's types with that class, through `AttributesVariant` in `ConnectCheck.cs`.
+
 ## Partial updates
 
 To Apple, a missing attribute means "leave it" and `null` asks to clear it, which some endpoints refuse or ignore. C# can't tell the two apart on a plain property, so the attributes of every **update** request derive from `AttributeChangeSet` and declare each property with `Get` and `Set`. Without them, callers could never clear a value.

@@ -21,8 +21,12 @@ public partial class AppStoreConnectAPIClient
     /// <c>uploaded</c> set to <c>true</c>. Where the resource's update request also takes a
     /// <c>sourceFileChecksum</c>, such as an App Review screenshot, send the checksum from
     /// <see cref="ComputeSourceFileChecksum"/> with it. The v2 in-app purchase and subscription
-    /// images take no checksum.
+    /// images, and the images and videos of the asset library, take no checksum.
     /// </summary>
+    /// <remarks>
+    /// The parts go one after another. If one fails, call this again with the same operations:
+    /// Apple accepts every part again until you commit the upload.
+    /// </remarks>
     /// <param name="uploadOperations">The upload operations from the reservation response.</param>
     /// <param name="fileData">The bytes of the whole, unsplit asset file.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
@@ -188,8 +192,9 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
-    /// Computes the checksum that commits an asset upload: the MD5 of the whole, unsplit asset file,
-    /// as a lowercase hexadecimal string.
+    /// Computes the checksum that commits the upload of an asset whose update request takes a
+    /// <c>sourceFileChecksum</c>: the MD5 of the whole, unsplit asset file, as a lowercase
+    /// hexadecimal string.
     /// </summary>
     /// <param name="fileData">The bytes of the whole, unsplit asset file.</param>
     /// <returns>The lowercase hexadecimal MD5 of the file.</returns>

@@ -48,6 +48,121 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/appAssetLibraries/{id}",
+      "method": "GetAppAssetLibraryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraries/{id}/images",
+      "method": "ListImagesForAppAssetLibraryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraries/{id}/relationships/images",
+      "method": "ListImageIdsForAppAssetLibraryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraries/{id}/relationships/videos",
+      "method": "ListVideoIdsForAppAssetLibraryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraries/{id}/videos",
+      "method": "ListVideosForAppAssetLibraryAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appAssetLibraryImages",
+      "method": "CreateAppAssetLibraryImageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appAssetLibraryImages/{id}",
+      "method": "DeleteAppAssetLibraryImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryImages/{id}",
+      "method": "GetAppAssetLibraryImageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appAssetLibraryImages/{id}",
+      "method": "UpdateAppAssetLibraryImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryImages/{id}/placements",
+      "method": "ListPlacementsForAppAssetLibraryImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryImages/{id}/relationships/placements",
+      "method": "ListPlacementIdsForAppAssetLibraryImageAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appAssetLibraryPlacementOrderingRequests",
+      "method": "CreateAppAssetLibraryPlacementOrderingRequestAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appAssetLibraryPlacements",
+      "method": "CreateAppAssetLibraryPlacementAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appAssetLibraryPlacements/{id}",
+      "method": "DeleteAppAssetLibraryPlacementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryPlacements/{id}",
+      "method": "GetAppAssetLibraryPlacementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryRefData",
+      "method": "ListAppAssetLibraryRefDataAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryRefData/{id}",
+      "method": "GetAppAssetLibraryRefDatumAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appAssetLibraryVideos",
+      "method": "CreateAppAssetLibraryVideoAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appAssetLibraryVideos/{id}",
+      "method": "DeleteAppAssetLibraryVideoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryVideos/{id}",
+      "method": "GetAppAssetLibraryVideoAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appAssetLibraryVideos/{id}",
+      "method": "UpdateAppAssetLibraryVideoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryVideos/{id}/placements",
+      "method": "ListPlacementsForAppAssetLibraryVideoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appAssetLibraryVideos/{id}/relationships/placements",
+      "method": "ListPlacementIdsForAppAssetLibraryVideoAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/appCategories",
       "method": "ListAppCategoriesAsync"
     },
@@ -65,6 +180,46 @@
       "verb": "GET",
       "path": "/v1/appCategories/{id}/subcategories",
       "method": "ListSubcategoriesForAppCategoryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPageLocalizations/{id}/placements",
+      "method": "ListPlacementsForAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPageLocalizations/{id}/relationships/placements",
+      "method": "ListPlacementIdsForAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEventLocalizations/{id}/placements",
+      "method": "ListPlacementsForAppEventLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEventLocalizations/{id}/relationships/placements",
+      "method": "ListPlacementIdsForAppEventLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/placements",
+      "method": "ListPlacementsForAppStoreVersionExperimentTreatmentLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/relationships/placements",
+      "method": "ListPlacementIdsForAppStoreVersionExperimentTreatmentLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionLocalizations/{id}/placements",
+      "method": "ListPlacementsForAppStoreVersionLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionLocalizations/{id}/relationships/placements",
+      "method": "ListPlacementIdsForAppStoreVersionLocalizationAsync"
     },
     {
       "verb": "PATCH",
@@ -98,6 +253,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/assetLibrary",
+      "method": "GetAppAssetLibraryForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/betaGroups",
       "method": "ListBetaGroupsForAppAsync"
     },
@@ -125,6 +285,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/promotedPurchases",
       "method": "ListPromotedPurchasesForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/assetLibrary",
+      "method": "GetAppAssetLibraryIdForAppAsync"
     },
     {
       "verb": "DELETE",
@@ -700,6 +865,11 @@
       "verb": "GET",
       "path": "/v1/retentionMessageVersions/{id}/localizations",
       "method": "ListLocalizationsForRetentionMessageVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/retentionMessageVersions/{id}/placement",
+      "method": "GetPlacementForRetentionMessageVersionAsync"
     },
     {
       "verb": "GET",
