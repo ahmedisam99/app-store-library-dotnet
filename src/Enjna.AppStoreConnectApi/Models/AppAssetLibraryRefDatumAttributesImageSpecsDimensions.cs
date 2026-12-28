@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The width and height an image can have. For a screenshot, the smallest and largest are the same.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryrefdatum/attributes-data.dictionary"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryrefdatum/attributes-data.dictionary/imagespecs-data.dictionary/dimensions-data.dictionary"/>
 public sealed class AppAssetLibraryRefDatumAttributesImageSpecsDimensions
 {
     /// <summary>

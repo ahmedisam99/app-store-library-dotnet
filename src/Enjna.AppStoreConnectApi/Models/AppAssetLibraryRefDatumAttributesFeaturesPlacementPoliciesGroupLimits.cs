@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The most placements that each of these groups can hold.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryrefdatum/attributes-data.dictionary"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryrefdatum/attributes-data.dictionary/features-data.dictionary/placementpolicies-data.dictionary/grouplimits-data.dictionary"/>
 public sealed class AppAssetLibraryRefDatumAttributesFeaturesPlacementPoliciesGroupLimits
 {
     /// <summary>

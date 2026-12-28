@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The width and height a video can have. For an app preview, the smallest and largest are the
 /// same.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryrefdatum/attributes-data.dictionary"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appassetlibraryrefdatum/attributes-data.dictionary/videospecs-data.dictionary/dimensions-data.dictionary"/>
 public sealed class AppAssetLibraryRefDatumAttributesVideoSpecsDimensions
 {
     /// <summary>

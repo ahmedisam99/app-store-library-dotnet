@@ -278,7 +278,7 @@ Submit the version for review as above, through the item's `RetentionMessageVers
 Upload an image or a video once, then place it on as many App Store versions, custom product pages, in-app events, product page experiments and retention messages as you like. It replaces Apple's screenshot and app preview resources, which are deprecated.
 
 ```csharp
-// Every app has one library.
+// Every app has one library. Its ID is stable, so you can cache it.
 var library = await client.GetAppAssetLibraryForAppAsync(appId);
 
 // 1. Reserve the image. Its category can't change later, and decides where you can place it.
@@ -362,10 +362,10 @@ This library can't read App Store versions, custom product pages, in-app events 
 - **The category** has to be one that the placement type accepts, which `AcceptsAssetCategories` lists in the reference data. Look it up before you reserve anything but a screenshot or a preview, because the wrong one means uploading the file again.
 - **Videos** take the same steps, through `CreateAppAssetLibraryVideoAsync` and its siblings. Use `AppPreview` instead of `AppScreenshot` in steps 4 and 5, and `Video` instead of `Image` in step 5.
 - **Retention messages** take an image, with `RetentionMessageAsset` as the placement type. Apple documents two ways to attach it: its guide passes a placement as the `Placement` of a new version, and its reference lets a placement name the `RetentionMessageVersion` it belongs to. It doesn't say how the two fit together.
-- **If a part fails to upload,** call `UploadAssetAsync` again before you commit. Apple asks only for the parts that failed, so pass the operations one at a time if you need to know which did. The upload URLs expire, and then you have to reserve the file again.
+- **If a part fails to upload,** call `UploadAssetAsync` again before you commit. Apple asks only for the parts that failed, so pass the operations one at a time if you need to know which did. The upload URLs expire, and then you have to delete the reservation and start again.
 - **Large videos** need as much memory as the file, since `UploadAssetAsync` sends the parts in turn from memory.
 - **To set the order** of a group's screenshots or previews, send all of its placements to `CreateAppAssetLibraryPlacementOrderingRequestAsync`. To read the order, list the localization's placements sorted by `placementGroupPosition`.
-- **To replace or delete an asset,** delete its placements first. Neither a placement nor a committed file can change.
+- **To replace an asset,** delete its placement, place the new one, and set the order again. Neither a placement nor a committed file can change. **To delete one,** delete its placements first.
 
 ### Performance metrics and diagnostics
 
