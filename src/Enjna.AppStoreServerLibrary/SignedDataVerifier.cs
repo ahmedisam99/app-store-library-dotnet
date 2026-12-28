@@ -46,7 +46,7 @@ public class SignedDataVerifier : IDisposable
         bool enableOnlineChecks,
         AppStoreEnvironment environment)
     {
-        _rootCertificates = appleRootCertificates.Select(cert => new X509Certificate2(cert)).ToArray();
+        _rootCertificates = appleRootCertificates.Select(LoadCertificate).ToArray();
         _enableOnlineChecks = enableOnlineChecks;
         _environment = environment;
     }
@@ -278,8 +278,8 @@ public class SignedDataVerifier : IDisposable
                 throw new VerificationException(VerificationStatus.InvalidChainLength);
             }
 
-            using var leafCert = new X509Certificate2(Convert.FromBase64String(certChain[0]));
-            using var intermediateCert = new X509Certificate2(Convert.FromBase64String(certChain[1]));
+            using var leafCert = LoadCertificate(Convert.FromBase64String(certChain[0]));
+            using var intermediateCert = LoadCertificate(Convert.FromBase64String(certChain[1]));
 
             var effectiveDate = _enableOnlineChecks
                 ? DateTimeOffset.UtcNow
@@ -441,6 +441,15 @@ public class SignedDataVerifier : IDisposable
 
             Cache.Clear();
         }
+    }
+
+    internal static X509Certificate2 LoadCertificate(byte[] certificate)
+    {
+#if NET9_0_OR_GREATER
+        return X509CertificateLoader.LoadCertificate(certificate);
+#else
+        return new X509Certificate2(certificate);
+#endif
     }
 
     private static void CheckDates(X509Certificate2 cert, DateTimeOffset effectiveDate)

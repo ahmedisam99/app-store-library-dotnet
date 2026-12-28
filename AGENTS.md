@@ -53,17 +53,16 @@ The most common defect is a change that works in one place and is missing everyw
 
 ## Verifying
 
-Build first. The other four don't depend on each other, so run them at the same time:
+Build first. The other three don't depend on each other, so run them at the same time:
 
 ```bash
 dotnet build -warnaserror
-dotnet run --no-build --project test/Enjna.AppStoreServerLibrary.Tests
-dotnet run --no-build --project test/Enjna.AppStoreConnectApi.Tests
+dotnet test --no-build
 dotnet run --no-build --project tools/AppleSpec -- check
 dotnet format --no-restore --verify-no-changes
 ```
 
-- Add `-- -method "*Name*"` to a test command to run part of a suite.
+- `dotnet test` runs both suites on .NET 8 and .NET 10, the two versions the packages target. For part of one, use `dotnet test --project test/<suite> --filter-method "*Name*"`.
 - `check` passing means the shapes match, not that a call works. It has [blind spots](docs/internals/spec.md#what-check-cannot-see), and nothing here ever calls Apple, so say what you could not check.
 - A bug fix starts with a failing test.
 - Test what a caller relies on: the request's method, path, query and body, and every field of the response. Use Apple's own example payloads as fixtures where its docs have them.
