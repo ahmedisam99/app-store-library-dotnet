@@ -47,8 +47,9 @@ Put every change in one of these, and keep the list for the pull request:
   ask before breaking it.
 - **Leave out:** what `AGENTS.md` says stays out. For the server package, record
   it in `spec/coverage.server.json` with a reason someone could disagree with.
-  Connect needs no record, since `check` never fails on what we don't have there.
-  Never leave something out because it is a lot of work.
+  Connect needs no record, since `check` only reports an operation we lack and
+  skips a deprecated field we lack. Never leave something out because it is a lot
+  of work.
 
 When a failure comes from Apple renaming a type we already model, map the new
 name instead of adding a second type: in `coverage.server.json` for the server
