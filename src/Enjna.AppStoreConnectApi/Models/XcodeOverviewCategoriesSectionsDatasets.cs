@@ -21,7 +21,7 @@ public sealed class XcodeOverviewCategoriesSectionsDatasets
     public XcodeOverviewCategoriesSectionsDatasetsPoints[]? Points { get; set; }
 
     /// <summary>
-    /// The value Apple recommends the app aim for, once it has enough information to set one.
+    /// The value Apple recommends the app aim for.
     /// </summary>
     [JsonPropertyName("recommendedMetricGoal")]
     public XcodeOverviewCategoriesSectionsDatasetsRecommendedMetricGoal? RecommendedMetricGoal { get; set; }

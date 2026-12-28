@@ -10,7 +10,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 public sealed class DiagnosticLogs
 {
     /// <summary>
-    /// The logs and insights, one entry per signature.
+    /// The logs and insights of the signature.
     /// </summary>
     [JsonPropertyName("productData")]
     public DiagnosticLogsProductData[]? ProductData { get; set; }

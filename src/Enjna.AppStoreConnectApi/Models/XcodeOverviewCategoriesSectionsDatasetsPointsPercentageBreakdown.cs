@@ -9,7 +9,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 public sealed class XcodeOverviewCategoriesSectionsDatasetsPointsPercentageBreakdown
 {
     /// <summary>
-    /// The percentage of the value the subtype contributes, between 0 and 100.
+    /// The percentage of the value the subtype contributes.
     /// </summary>
     [JsonPropertyName("value")]
     public double? Value { get; set; }
