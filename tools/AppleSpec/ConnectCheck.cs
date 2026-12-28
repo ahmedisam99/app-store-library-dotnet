@@ -92,6 +92,7 @@ public static class ConnectCheck
         var spec = ReadSpec(document.RootElement, specPaths);
         var pages = ReadPages(paths.FrameworkDir(Framework), report);
         MergeDeprecations(spec, pages);
+        MergeMemberDeprecations(document.RootElement, pages);
         var surface = ConnectInventory.Read(clientDir);
 
         if (surface.Calls.Count == 0)
@@ -397,7 +398,7 @@ public static class ConnectCheck
                 if (FindProperty(models, model, member.Name) is not { } property)
                 {
                     // Apple deprecated it before the package had it, so it stays out.
-                    if (IsDeprecated(member))
+                    if (IsDeprecated(member) || (!member.Required && HoldsOnlyDeprecated(pages, member)))
                     {
                         continue;
                     }
@@ -445,6 +446,13 @@ public static class ConnectCheck
                 .Where(pages.ContainsKey)
                 .SelectMany(title => MembersOf(pages, pages[title])))
             .DistinctBy(member => member.Name, StringComparer.Ordinal);
+
+    // An object that lost every member to deprecation, such as the attributes of the request that
+    // creates a Game Center detail, has nothing left to set.
+    private static bool HoldsOnlyDeprecated(Dictionary<string, SpecPage> pages, Member member) =>
+        pages.TryGetValue(member.Type, out var page)
+        && page.Properties is { Count: > 0 } properties
+        && properties.TrueForAll(IsDeprecated);
 
     private static bool IsDeprecated(Member member) =>
         member.Deprecated || ProseDeprecation.IsMatch(member.Abstract.Text);
@@ -661,6 +669,44 @@ public static class ConnectCheck
                     Summary = deprecation.Summary?.Text
                 };
             }
+        }
+    }
+
+    // The documentation leaves the flag off some members that the OpenAPI document deprecates. The
+    // `appStoreState` of an App Store version is one.
+    private static void MergeMemberDeprecations(JsonElement root, Dictionary<string, SpecPage> pages)
+    {
+        if (!root.TryGetProperty("components", out var components) || !components.TryGetProperty("schemas", out var schemas))
+        {
+            return;
+        }
+
+        foreach (var schema in schemas.EnumerateObject())
+        {
+            MergeMemberDeprecations(schema.Name, schema.Value, pages);
+        }
+    }
+
+    // Apple titles the page of a nested object after its path: `AppStoreVersion.Attributes`.
+    private static void MergeMemberDeprecations(string title, JsonElement schema, Dictionary<string, SpecPage> pages)
+    {
+        if (!schema.TryGetProperty("properties", out var properties))
+        {
+            return;
+        }
+
+        foreach (var property in properties.EnumerateObject())
+        {
+            if (property.Value.TryGetProperty("deprecated", out var flag)
+                && flag.ValueKind == JsonValueKind.True
+                && pages.TryGetValue(title, out var page)
+                && page.Properties?.Find(member => member.Name == property.Name) is { } deprecated)
+            {
+                deprecated.Deprecated = true;
+            }
+
+            var nested = property.Value.TryGetProperty("items", out var items) ? items : property.Value;
+            MergeMemberDeprecations($"{title}.{char.ToUpperInvariant(property.Name[0])}{property.Name[1..]}", nested, pages);
         }
     }
 
