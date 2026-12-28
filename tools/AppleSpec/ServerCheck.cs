@@ -376,6 +376,12 @@ public static class ServerCheck
                     continue;
                 }
 
+                if (page.InheritsFrom is not null)
+                {
+                    report.Failures.Add(new CheckItem("Blind", page.Title,
+                        $"inherits from {string.Join(", ", page.InheritsFrom)}, which only the Connect check follows so far"));
+                }
+
                 snapshot.Add(framework, page);
             }
         }

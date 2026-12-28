@@ -1,0 +1,37 @@
+# The Connect package
+
+## How an endpoint is written
+
+`check` reads the client's source to learn which operations it covers, so each endpoint keeps a shape it can follow. It fails on any call it can't read.
+
+- One public method makes one request, and no two methods make the same one.
+- `path:` and `method:` are passed by name. The path is a literal, or a string with only plain parameters in its holes. The method is `HttpMethod.X`.
+- The `<seealso>` links to Apple's page for that exact route.
+
+A public method that calls no endpoint, such as a paging helper, goes on the exemption list in [`ConnectCheck.cs`](../../tools/AppleSpec/ConnectCheck.cs).
+
+When Apple requires a filter, make it a parameter and add it with `SetRequiredFilter`, which refuses a query that contradicts it.
+
+## Envelopes
+
+Apple's OpenAPI document has a response type for each operation, and they are all the same three shapes. `Resource<TAttributes>`, `ResourceResponse<T>` and `ResourceListResponse<T>` replace them, so a new resource needs its attributes, its requests and its enums, but no response type.
+
+Request types carry Apple's name with the dots removed: `ReviewSubmissionCreateRequest.Data.Attributes` is `ReviewSubmissionCreateRequestDataAttributes`. `check` matches types by that rule. Where Apple's name would mislead, rename the class and add it to `RenamedTypes` in `ConnectCheck.cs`. Apple's `CustomerReviewResponse` is an envelope, for example, while ours is the developer's reply to a review.
+
+## Partial updates
+
+To Apple, a missing attribute means "leave it" and `null` asks to clear it, which some endpoints refuse or ignore. C# can't tell the two apart on a plain property, so the attributes of every **update** request derive from `AttributeChangeSet` and declare each property with `Get` and `Set`. Without them, callers could never clear a value.
+
+Everywhere else a null property is left out of the request, unless null means something to Apple. Then the property is marked `JsonIgnoreCondition.Never`: a relationship's `data`, where null clears it, and the `startDate` of a new price, where null means now.
+
+## Enums
+
+Every enum starts with `_Unmapped`, for a value Apple added after this version. It has no wire value, so sending one throws rather than sending Apple something meaningless.
+
+## Paging
+
+Apple's next-page link is an opaque cursor. Follow it as given and never rebuild it. Only its path and query are used, so a link can't send the token to another host.
+
+## Uploads
+
+Files go to URLs Apple hands back when an asset is reserved, on other hosts. They use an `HttpClient` of their own, so the App Store Connect token never leaves for them. After the bytes are sent, the caller marks the asset as uploaded with an update request.

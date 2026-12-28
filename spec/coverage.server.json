@@ -10,11 +10,11 @@
     "`prefixes` teaches the matcher a naming convention. `types`, `enums` and `endpoints` name the",
     ".NET symbol for a documented symbol whose name differs. `ignore` drops a documented symbol from",
     "the check, and every entry states why. `netOnly` does the same in the other direction, for .NET",
+    "symbols with no Apple counterpart.",
     "",
     "An ignore may also name a single value of an enum, as `symbol.VALUE`. That covers both directions:",
     "a documented value the library deliberately does not map, and a value the library carries that Apple",
     "never documented.",
-    "symbols with no Apple counterpart.",
     "",
     "An `ignore` entry is for a decision, never for a field that simply has not been added yet: a",
     "documented property missing from a mapped type is a decode that silently drops data, and it is",
@@ -56,8 +56,28 @@
       "reason": "Same per-error-code dictionaries, 33 of them, collapsed the same way."
     },
     {
-      "symbol": "POST /advancedCommerce/*",
-      "reason": "The six Advanced Commerce endpoints are called by the app through StoreKit, never by a server. This library's part is signing the request, which AdvancedCommerceInAppSignatureCreator does; the Advanced Commerce models exist to be signed, not to be sent. Only the endpoints are ignored: the dictionaries and enums they carry are checked like any other."
+      "symbol": "POST /advancedCommerce/v1/subscription/cancel",
+      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
+    },
+    {
+      "symbol": "POST /advancedCommerce/v1/subscription/changeMetadata",
+      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
+    },
+    {
+      "symbol": "POST /advancedCommerce/v1/subscription/changePrice",
+      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
+    },
+    {
+      "symbol": "POST /advancedCommerce/v1/subscription/migrate",
+      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
+    },
+    {
+      "symbol": "POST /advancedCommerce/v1/subscription/revoke",
+      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
+    },
+    {
+      "symbol": "POST /advancedCommerce/v1/transaction/requestRefund",
+      "reason": "Not implemented yet. A server calls it with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision."
     },
     {
       "symbol": "POST /v1",
@@ -139,7 +159,7 @@
     },
     {
       "name": "AdvancedCommerceInAppSignatureCreator",
-      "reason": "Signs an Advanced Commerce in-app request. The counterpart to the ignored Advanced Commerce endpoints: the library signs, StoreKit sends."
+      "reason": "Signs an Advanced Commerce in-app request. Apple documents the requests: the library signs one, and StoreKit sends it."
     },
     {
       "name": "APIException",

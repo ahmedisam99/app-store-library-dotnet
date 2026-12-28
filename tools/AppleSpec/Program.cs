@@ -146,8 +146,8 @@ public sealed class SpecFormatException(string message) : Exception(message);
 // Apple published, so it is reported as the repository mistake it is rather than as a page shape.
 public sealed class SpecLayoutException(string message) : Exception(message);
 
-// A failure means the library is provably wrong or the checker has gone blind; uncovered surface
-// is only a report, because both libraries cover Apple's surface selectively on purpose.
+// A failure means a package is provably wrong or the checker has gone blind. A report is something
+// to judge, such as an App Store Connect operation the package doesn't have yet.
 public sealed class CheckReport
 {
     public required string Title { get; init; }
