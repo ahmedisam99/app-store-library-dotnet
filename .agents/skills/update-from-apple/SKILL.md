@@ -45,12 +45,14 @@ Put every change in one of these, and keep the list for the pull request:
 - **Breaks callers:** Apple renamed, removed or reshaped something we ship. Look
   for a way that keeps existing code compiling and working. If there is none,
   ask before breaking it.
-- **Excuse:** what `AGENTS.md` says stays out. Record it in
-  `spec/coverage.server.json` with a reason someone could disagree with. Never
-  excuse something because it is a lot of work.
+- **Leave out:** what `AGENTS.md` says stays out. For the server package, record
+  it in `spec/coverage.server.json` with a reason someone could disagree with.
+  Connect needs no record, since `check` never fails on what we don't have there.
+  Never leave something out because it is a lot of work.
 
 When a failure comes from Apple renaming a type we already model, map the new
-name in `coverage.server.json` instead of adding a second type.
+name instead of adding a second type: in `coverage.server.json` for the server
+package, and in `RenamedTypes` in `ConnectCheck.cs` for Connect.
 
 ## 4. Implement
 

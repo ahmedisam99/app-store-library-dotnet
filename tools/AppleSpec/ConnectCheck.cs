@@ -399,6 +399,12 @@ public static class ConnectCheck
                 var documented = AllowedValues(pages, member);
                 values += documented.Count;
 
+                if (documented.Count == 0)
+                {
+                    report.Failures.Add(new CheckItem("Blind", $"{title}.{member.Name}",
+                        $"{@enum.Name} models it, but no values were found for it in the snapshot."));
+                }
+
                 foreach (var value in documented.Where(value => !@enum.Values.Contains(value)))
                 {
                     report.Failures.Add(new CheckItem("Unmapped enum value", $"{title}.{member.Name}.{value}",
@@ -438,7 +444,8 @@ public static class ConnectCheck
         return null;
     }
 
-    // Apple lists a member's values on the member itself, or on the page of the type it names.
+    // Apple lists a member's values on the member itself, or on the page of the type it names. One it
+    // deprecated before the package had it stays out.
     private static List<string> AllowedValues(Dictionary<string, SpecPage> pages, Member member)
     {
         var inline = member.Attributes
@@ -452,7 +459,7 @@ public static class ConnectCheck
         }
 
         return pages.TryGetValue(member.Type.Trim('[', ']'), out var page)
-            ? (page.Values ?? []).Select(value => value.Name)
+            ? (page.Values ?? []).Where(value => !value.Deprecated).Select(value => value.Name)
                 .Concat(page.Constraints.Where(constraint => constraint.Kind == "allowedValues").SelectMany(constraint => constraint.Values ?? []))
                 .Distinct(StringComparer.Ordinal)
                 .ToList()
