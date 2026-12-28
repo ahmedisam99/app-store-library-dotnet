@@ -7,6 +7,7 @@
 - One public method makes one request, and no two methods make the same one.
 - `path:` and `method:` are passed by name. The path is a literal, or a string with only plain parameters in its holes. The method is `HttpMethod.X`.
 - The `<seealso>` links to Apple's page for that exact route.
+- A method takes the `V2` of its route only when the package has the version 1 method too. So `CreateGameCenterAchievementAsync` calls version 2, while its types keep Apple's name, `GameCenterAchievementV2`.
 
 A public method that calls no endpoint, such as a paging helper, goes on the exemption list in [`ConnectCheck.cs`](../../tools/AppleSpec/ConnectCheck.cs).
 
