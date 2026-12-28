@@ -16,8 +16,9 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    4. [Updating resources](#updating-resources)
    5. [Submitting in-app purchases for review](#submitting-in-app-purchases-for-review)
    6. [Retention messages](#retention-messages)
-   7. [Deprecated endpoints](#deprecated-endpoints)
-   8. [Error Handling](#error-handling)
+   7. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   8. [Deprecated endpoints](#deprecated-endpoints)
+   9. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -271,6 +272,24 @@ await client.ReplaceRetentionMessageForSubscriptionAsync(subscriptionId, message
 
 Submit the version for review as above, through the item's `RetentionMessageVersion`. To show a discount with the message, create it with `CreateRetentionOfferAsync`, then add it with `AddRetentionMessageOffersToSubscriptionAsync`.
 
+### Performance metrics and diagnostics
+
+`GetPerfPowerMetricsForAppAsync` and `GetPerfPowerMetricsForBuildAsync` read the power and performance figures Xcode shows, and `GetPerformanceOverviewForAppAsync` reads a summary of them. To find the code behind a problem, list the diagnostic signatures of a build, then read the logs of one.
+
+```csharp
+var query = new AppStoreConnectQuery().Filter("diagnosticType", "HANGS").Limit(5);
+var signatures = await client.ListDiagnosticSignaturesForBuildAsync(buildId, query);
+
+foreach (var signature in signatures.Data)
+{
+    Console.WriteLine($"{signature.Attributes?.Weight:P0} {signature.Attributes?.Signature}");
+
+    var logs = await client.GetLogsForDiagnosticSignatureAsync(signature.Id);
+}
+```
+
+The metrics, the overview and the logs aren't resources, so they have no `Data` and no next page. Apple reports nothing until an app has seen enough use, which can take a few days after a release.
+
 ### Deprecated endpoints
 
 When Apple deprecates an endpoint or a type, this library keeps it working and marks it `[Obsolete]`, with a message that names the replacement wherever Apple gives one. A build that uses one shows a CS0618 warning.
@@ -356,4 +375,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, review submissions, offer codes, customer reviews, analytics reports, and TestFlight builds and beta groups. Not covered: the App Asset Library, Game Center, Xcode Cloud, provisioning, and App Store versions and release management. A review submission can still carry an App Store version you created on the website, by its ID.
+Covered today: apps, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, and TestFlight builds and beta groups. Not covered: the App Asset Library, Game Center, Xcode Cloud, provisioning, and App Store versions and release management. A review submission can still carry an App Store version you created on the website, by its ID.
