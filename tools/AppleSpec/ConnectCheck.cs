@@ -52,6 +52,10 @@ public static class ConnectCheck
     ];
 
     private static readonly Regex PathParameter = new(@"\{[^}]*\}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    // Apple states some deprecations only in the member's description, and leaves its flag off.
+    private static readonly Regex ProseDeprecation = new(@"^This (attribute|property) is deprecated\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     private static readonly Regex VersionedPath = new(@"^/v([0-9]+)(/.*)$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     public static CheckReport Run(SpecPaths paths)
@@ -356,7 +360,7 @@ public static class ConnectCheck
 
             foreach (var member in MembersOf(pages, page))
             {
-                if (member.Deprecated && FindProperty(models, model, member.Name) is { Obsolete: false })
+                if (IsDeprecated(member) && FindProperty(models, model, member.Name) is { Obsolete: false })
                 {
                     report.Failures.Add(new CheckItem("Deprecated property not marked [Obsolete]", $"{model.Name}.{member.Name}",
                         $"Apple marks `{title}.{member.Name}` deprecated."));
@@ -386,7 +390,7 @@ public static class ConnectCheck
                 if (FindProperty(models, model, member.Name) is not { } property)
                 {
                     // Apple deprecated it before the package had it, so it stays out.
-                    if (member.Deprecated)
+                    if (IsDeprecated(member))
                     {
                         continue;
                     }
@@ -435,6 +439,9 @@ public static class ConnectCheck
                 .SelectMany(title => MembersOf(pages, pages[title])))
             .DistinctBy(member => member.Name, StringComparer.Ordinal);
 
+    private static bool IsDeprecated(Member member) =>
+        member.Deprecated || ProseDeprecation.IsMatch(member.Abstract.Text);
+
     // Looked up through the base classes, or null when no class in the chain declares it.
     private static ConnectProperty? FindProperty(Dictionary<string, ConnectModel> models, ConnectModel model, string wireName)
     {
@@ -472,8 +479,9 @@ public static class ConnectCheck
     }
 
     // Apple's nested type titles join their parts with dots, and the package's class names join the
-    // same parts without them. A renamed root carries its nested types along; a title whose root a
-    // rename took over belongs to a type the package doesn't model.
+    // same parts without them, with a capital even where Apple's xcodeMetrics has none. A renamed
+    // root carries its nested types along; a title whose root a rename took over belongs to a type
+    // the package doesn't model.
     private static string? ClassNameFor(string title)
     {
         if (RenamedTypes.TryGetValue(title, out var exact))
@@ -489,6 +497,8 @@ public static class ConnectCheck
         {
             return renamed + nested;
         }
+
+        root = char.ToUpperInvariant(root[0]) + root[1..];
 
         return RenamedTypes.ContainsValue(root) ? null : root + nested;
     }
