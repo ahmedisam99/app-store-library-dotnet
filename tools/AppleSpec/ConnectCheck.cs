@@ -38,6 +38,9 @@ public static class ConnectCheck
         // The package models the reply a developer writes, Apple's CustomerReviewResponseV1, under the
         // plainer name. Apple's own CustomerReviewResponse is a response envelope the package doesn't model.
         ["CustomerReviewResponseV1"] = "CustomerReviewResponse",
+        ["BetaTester.Attributes.AppDevices"] = "BetaTesterAppDevice",
+        ["ErrorResponse.Errors"] = "ErrorDetail",
+        ["HttpHeader"] = "UploadOperationHeader",
         ["PagingInformation"] = "PagingMeta",
         ["PagingInformation.Paging"] = "PagingInformation"
     };
@@ -246,10 +249,10 @@ public static class ConnectCheck
         var rest = live.Where(path => !accounted.Contains(path)).ToList();
         var retired = unimplemented.Count - live.Count;
 
-        foreach (var path in rest.Where(path => IsNewPath(spec, known, path)))
+        foreach (var path in rest.Where(path => NewOperationsOn(spec, known, path).Any()))
         {
-            report.Reports.Add(new CheckItem("New path away from anything implemented", path,
-                $"{string.Join(", ", spec.OperationsOn(path).Select(route => route.Verb))}. New in this release."));
+            report.Reports.Add(new CheckItem("New operation away from anything implemented", path,
+                $"{string.Join(", ", NewOperationsOn(spec, known, path).Select(route => route.Verb))}. New in this release."));
         }
 
         report.Reports.Add(new CheckItem(
@@ -346,9 +349,9 @@ public static class ConnectCheck
                 continue;
             }
 
-            foreach (var member in page.Properties ?? [])
+            foreach (var member in MembersOf(pages, page))
             {
-                if (member.Deprecated && model.Properties.TryGetValue(member.Name, out var obsolete) && !obsolete)
+                if (member.Deprecated && FindProperty(models, model, member.Name) is { Obsolete: false })
                 {
                     report.Failures.Add(new CheckItem("Deprecated property not marked [Obsolete]", $"{model.Name}.{member.Name}",
                         $"Apple marks `{title}.{member.Name}` deprecated."));
@@ -375,14 +378,20 @@ public static class ConnectCheck
             {
                 properties++;
 
-                if (FindProperty(models, model, member.Name) is not { } type)
+                if (FindProperty(models, model, member.Name) is not { } property)
                 {
+                    // Apple deprecated it before the package had it, so it stays out.
+                    if (member.Deprecated)
+                    {
+                        continue;
+                    }
+
                     report.Failures.Add(new CheckItem("Missing property", $"{title}.{member.Name}",
                         $"documented, but absent from {model.Name} ({model.File})."));
                     continue;
                 }
 
-                if (!models.TryGetValue(type, out var @enum) || @enum.Values.Count == 0)
+                if (!models.TryGetValue(property.Type, out var @enum) || !@enum.IsEnum)
                 {
                     continue;
                 }
@@ -407,21 +416,22 @@ public static class ConnectCheck
         report.Notes.Add($"{properties} documented properties and {values} enum values were compared against the models.");
     }
 
+    // A page's own members and those of the types it inherits from. ReadPages fails when one is missing.
     private static IEnumerable<Member> MembersOf(Dictionary<string, SpecPage> pages, SpecPage page) =>
-        (page.InheritsFrom ?? [])
-            .Where(pages.ContainsKey)
-            .SelectMany(title => MembersOf(pages, pages[title]))
-            .Concat(page.Properties ?? []);
+        (page.Properties ?? [])
+            .Concat((page.InheritsFrom ?? [])
+                .Where(pages.ContainsKey)
+                .SelectMany(title => MembersOf(pages, pages[title])))
+            .DistinctBy(member => member.Name, StringComparer.Ordinal);
 
-    // The type a property is declared with, looked up through the base classes, or null when no class
-    // in the chain declares it.
-    private static string? FindProperty(Dictionary<string, ConnectModel> models, ConnectModel model, string wireName)
+    // Looked up through the base classes, or null when no class in the chain declares it.
+    private static ConnectProperty? FindProperty(Dictionary<string, ConnectModel> models, ConnectModel model, string wireName)
     {
         for (var current = model; current is not null; current = current.Base is { } name ? models.GetValueOrDefault(name) : null)
         {
-            if (current.PropertyTypes.TryGetValue(wireName, out var type))
+            if (current.Properties.TryGetValue(wireName, out var property))
             {
-                return type;
+                return property;
             }
         }
 
@@ -476,10 +486,13 @@ public static class ConnectCheck
     private static string Replacement(string? summary) => string.IsNullOrWhiteSpace(summary) ? "" : $" Apple: \"{summary.Trim()}\"";
 
     private static string SincePath(SpecSnapshot spec, HashSet<string>? known, string path) =>
-        IsNewPath(spec, known, path) ? " New in this release." : "";
+        NewOperationsOn(spec, known, path).Any() ? " New in this release." : "";
 
-    private static bool IsNewPath(SpecSnapshot spec, HashSet<string>? known, string path) =>
-        known is not null && !spec.OperationsOn(path).Any(route => known.Contains(route.ToString()));
+    // By operation, since Apple also adds a verb to a path it already had.
+    private static IEnumerable<Route> NewOperationsOn(SpecSnapshot spec, HashSet<string>? known, string path) =>
+        known is null
+            ? []
+            : spec.OperationsOn(path).Where(route => !spec.Operations[route].Deprecated && !known.Contains(route.ToString()));
 
     // A bijection only because Apple names every path parameter id and no path carries two: a
     // template with two holes normalizes to something no documented path can equal.
@@ -576,6 +589,14 @@ public static class ConnectCheck
             {
                 dataPages++;
                 pages[page.Title] = page;
+            }
+        }
+
+        foreach (var page in pages.Values)
+        {
+            foreach (var title in (page.InheritsFrom ?? []).Where(title => !pages.ContainsKey(title)))
+            {
+                report.Failures.Add(new CheckItem("Blind", page.Title, $"inherits from {title}, which has no page, so its members go unseen."));
             }
         }
 

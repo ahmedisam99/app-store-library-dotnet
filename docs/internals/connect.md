@@ -20,9 +20,9 @@ Request types carry Apple's name with the dots removed: `ReviewSubmissionCreateR
 
 ## Partial updates
 
-To Apple, a missing attribute means "leave it" and `null` means "clear it". C# can't tell the two apart on a plain property, so the attributes of every **update** request derive from `AttributeChangeSet` and declare each property with `Get` and `Set`. Without them, callers could never clear a value.
+To Apple, a missing attribute means "leave it" and `null` asks to clear it, which some endpoints refuse or ignore. C# can't tell the two apart on a plain property, so the attributes of every **update** request derive from `AttributeChangeSet` and declare each property with `Get` and `Set`. Without them, callers could never clear a value.
 
-Everywhere else a null property is left out of the request. The exceptions are `RelationshipDeclaration` and `RelationshipDeclarationList`, which always write `data`, since a null there is how a relationship is cleared.
+Everywhere else a null property is left out of the request, unless null means something to Apple. Then the property is marked `JsonIgnoreCondition.Never`: a relationship's `data`, where null clears it, and the `startDate` of a new price, where null means now.
 
 ## Enums
 

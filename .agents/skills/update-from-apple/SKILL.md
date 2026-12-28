@@ -31,7 +31,7 @@ Compare against the base, and use all four, because each misses something:
   `doc-appstoreconnectapi-app-store-connect-api-*-release-notes.json`.
 - **`check`:** its failures, and every report marked "New in this release".
 - **What `check` cannot see:** walk that list in `spec.md`. New error pages are
-  `git diff --diff-filter=A --name-only <base> -- 'spec/*/*Error.json'`.
+  `git diff --no-renames --diff-filter=A --name-only <base> -- 'spec/*/*Error.json'`.
 - **Changed schemas:** compare `components.schemas` in the old and new
   `openapi.json` for changed types and limits on what we already model.
 
@@ -65,7 +65,7 @@ Write names, types and descriptions from the page in `spec/`, not from memory.
 1. `check` has no failures, and every "New in this release" is added or on your
    list to ask about. Then run `check --update-baseline`, and not before.
 2. In each package's README: the Apple version it was checked against, what it
-   covers, and its deprecated members.
+   covers, and what it deprecates.
 3. Bump `<Version>` in each package that changed, by the rules in
    `docs/operations/release.md`. A version that was never released is bumped
    already.

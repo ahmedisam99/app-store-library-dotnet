@@ -27,7 +27,13 @@ A version isn't released until it is on [NuGet](https://www.nuget.org/profiles/a
 
 To release both packages, create two releases.
 
-If a run fails before it pushes, fix the cause and rerun it. `publish.yml` can also be started by hand with a package's name, for a release whose tag is already out. That way skips the tag check, so a version that is already on NuGet finishes green and publishes nothing.
+If a run fails before it pushes, rerun it. When the workflow itself needed a fix, the release still points at the old commit, so start `publish.yml` by hand from a ref whose `<Version>` you have checked. It skips the tag check and builds `main` unless you name a ref, so it can publish a version nobody meant to release:
+
+```bash
+gh workflow run publish.yml --ref <tag or branch> -f package=<server or connect>
+```
+
+A version that is already on NuGet finishes green and publishes nothing.
 
 NuGet trusts this repository's `publish.yml` by its file name, with no stored key. Renaming the file breaks publishing until the policy on nuget.org is changed.
 

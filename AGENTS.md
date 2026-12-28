@@ -47,7 +47,7 @@ The most common defect is a change that works in one place and is missing everyw
 - **Both directions.** A resource's attributes, its create request and its update request are separate types. So are a request, its response, and the notification that carries the same data.
 - **Both packages.** A bug in code they share, such as `JsonEnumMemberConverter`, is in both.
 - **Deprecations.** `[Obsolete]` on the method, the types behind it and the property, each naming what to use instead.
-- **READMEs.** Each package's own `README.md` is its page on NuGet: the Apple version it was checked against, what it covers, its table of deprecated members, and an example when callers couldn't guess the flow. The root README and `docfx/index.md` only point there.
+- **READMEs.** Each package's own `README.md` is its page on NuGet: the Apple version it was checked against, what it covers, what it deprecates and what to use instead, and an example when callers couldn't guess the flow. The root README and `docfx/index.md` only point there.
 - **Versions.** `<Version>` in the project file of each package that changed.
 - **Docs.** Check whether your change makes a page in `docs/` wrong.
 
@@ -63,7 +63,7 @@ dotnet run --no-build --project tools/AppleSpec -- check
 dotnet format --no-restore --verify-no-changes
 ```
 
-- Add `-- --filter-method "*Name*"` to a test command to run part of a suite.
+- Add `-- -method "*Name*"` to a test command to run part of a suite.
 - `check` passing means the shapes match, not that a call works. It has [blind spots](docs/internals/spec.md#what-check-cannot-see), and nothing here ever calls Apple, so say what you could not check.
 - A bug fix starts with a failing test.
 - Test what a caller relies on: the request's method, path, query and body, and every field of the response. Use Apple's own example payloads as fixtures where its docs have them.

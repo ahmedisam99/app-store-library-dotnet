@@ -236,6 +236,7 @@ public static class ConnectInventory
                 {
                     Name = type.Identifier.ValueText,
                     File = Path.GetFileName(file),
+                    IsEnum = type is EnumDeclarationSyntax,
                     Base = type.BaseList?.Types.Select(entry => TypeName(entry.Type)).FirstOrDefault(),
                     Obsolete = IsObsolete(type.AttributeLists)
                 };
@@ -243,8 +244,7 @@ public static class ConnectInventory
                 foreach (var property in type.ChildNodes().OfType<PropertyDeclarationSyntax>())
                 {
                     var wireName = StringArgument(property.AttributeLists, "JsonPropertyName") ?? property.Identifier.ValueText;
-                    model.Properties[wireName] = IsObsolete(property.AttributeLists);
-                    model.PropertyTypes[wireName] = TypeName(property.Type);
+                    model.Properties[wireName] = new ConnectProperty(TypeName(property.Type), IsObsolete(property.AttributeLists));
                 }
 
                 foreach (var member in type.ChildNodes().OfType<EnumMemberDeclarationSyntax>())
@@ -344,15 +344,17 @@ public sealed class ConnectModel
 
     public required string File { get; init; }
 
+    public bool IsEnum { get; init; }
+
     public string? Base { get; init; }
 
     public bool Obsolete { get; init; }
 
     // Keyed by wire name, so a property is matched to Apple's member without guessing at casing.
-    public Dictionary<string, bool> Properties { get; } = new(StringComparer.Ordinal);
-
-    public Dictionary<string, string> PropertyTypes { get; } = new(StringComparer.Ordinal);
+    public Dictionary<string, ConnectProperty> Properties { get; } = new(StringComparer.Ordinal);
 
     // The wire values of an enum, empty for a class.
     public HashSet<string> Values { get; } = new(StringComparer.Ordinal);
 }
+
+public sealed record ConnectProperty(string Type, bool Obsolete);

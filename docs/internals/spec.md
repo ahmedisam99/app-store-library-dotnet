@@ -38,7 +38,8 @@ Look for these yourself in `git diff spec/`:
 
 - **Error codes.** Each of Apple's error pages is one code, and they are excused as a group, since `APIException` carries them all. A new `*Error` page needs its code in [`APIError`](../../src/Enjna.AppStoreServerLibrary/Models/Enums/APIError.cs).
 - **Types and limits.** A field that became nullable, required, longer, or a different type still has the same name.
-- **Query parameters.** Connect takes any through `AppStoreConnectQuery`. The server package names each one on its method or request type.
+- **Deprecations in the server package.** `check` reads Apple's flags only for Connect.
+- **Query parameters.** Connect takes any through `AppStoreConnectQuery`, except those of the sales and finance reports, which are enums of our own. The server package names each one on its method or request type.
 - **What an endpoint takes and returns.** `check` matches the route, not the types on it.
 - **Behavior described in prose.** Rate limits, required order, and rules on who may call are in Apple's changelogs and articles.
 
@@ -53,4 +54,4 @@ These look like gaps and are the design:
 
 ## Deprecations
 
-Apple's OpenAPI document leaves `deprecated` off many operations that its documentation pages deprecate, so `check` reads both. Apple also flags a request type and not the types nested in it, and we mark those too.
+Apple's OpenAPI document leaves `deprecated` off many operations that its documentation pages deprecate, so `check` reads both for Connect. Apple also flags a request type and not the types nested in it, and we mark those too.
