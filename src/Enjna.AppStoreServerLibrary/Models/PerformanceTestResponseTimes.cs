@@ -11,35 +11,35 @@ public sealed class PerformanceTestResponseTimes
     /// <summary>
     /// Average response time in milliseconds.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/average"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/performancetestresponsetimes"/>
     [JsonPropertyName("average")]
     public long? Average { get; set; }
 
     /// <summary>
     /// The 50th percentile response time in milliseconds.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/p50"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/performancetestresponsetimes"/>
     [JsonPropertyName("p50")]
     public long? P50 { get; set; }
 
     /// <summary>
     /// The 90th percentile response time in milliseconds.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/p90"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/performancetestresponsetimes"/>
     [JsonPropertyName("p90")]
     public long? P90 { get; set; }
 
     /// <summary>
     /// The 95th percentile response time in milliseconds.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/p95"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/performancetestresponsetimes"/>
     [JsonPropertyName("p95")]
     public long? P95 { get; set; }
 
     /// <summary>
     /// The 99th percentile response time in milliseconds.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/p99"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/performancetestresponsetimes"/>
     [JsonPropertyName("p99")]
     public long? P99 { get; set; }
 }

@@ -66,7 +66,7 @@ public static class Program
 
     private static int RunCheck(SpecPaths paths, string? reportPath)
     {
-        var report = CheckReport.Merge(ServerCheck.Run(paths), ConnectCheck.Run(paths));
+        var report = CheckReport.Merge(ServerCheck.Run(paths), ConnectCheck.Run(paths), LinkCheck.Run(paths));
         var markdown = report.ToMarkdown();
 
         Console.Write(markdown);

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that reserves a v2 In-App Purchase Images resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2createrequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2createrequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class InAppPurchaseImageV2CreateRequestDataRelationships
 {
     /// <summary>

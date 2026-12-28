@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes you change with a request that updates a subscription group localization. The
 /// locale isn't among them, because you set it once when you create the localization.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated this request in App Store Connect API 4.4.1. Use SubscriptionGroupLocalizationV2UpdateRequestDataAttributes instead.")]
 public sealed class SubscriptionGroupLocalizationUpdateRequestDataAttributes : AttributeChangeSet
 {

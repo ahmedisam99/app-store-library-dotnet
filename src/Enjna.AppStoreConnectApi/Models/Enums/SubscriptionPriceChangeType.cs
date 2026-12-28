@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// How a proposed subscription price compares with the current one.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricechangepreview/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricechangepreview/attributes-data.dictionary/changeresults-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<SubscriptionPriceChangeType>))]
 public enum SubscriptionPriceChangeType
 {

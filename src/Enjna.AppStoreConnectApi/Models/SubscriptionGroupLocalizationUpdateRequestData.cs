@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The resource data of a request that updates a subscription group localization.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationupdaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationupdaterequest/data-data.dictionary"/>
 [Obsolete("Apple deprecated this request in App Store Connect API 4.4.1. Use SubscriptionGroupLocalizationV2UpdateRequestData instead.")]
 public sealed class SubscriptionGroupLocalizationUpdateRequestData
 {

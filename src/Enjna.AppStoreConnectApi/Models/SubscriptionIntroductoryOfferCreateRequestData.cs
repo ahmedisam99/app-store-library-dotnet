@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that creates an introductory offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionintroductoryoffercreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionintroductoryoffercreaterequest/data-data.dictionary"/>
 public sealed class SubscriptionIntroductoryOfferCreateRequestData
 {
     /// <summary>

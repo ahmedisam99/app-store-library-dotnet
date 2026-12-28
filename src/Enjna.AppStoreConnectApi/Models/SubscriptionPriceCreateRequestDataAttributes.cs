@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that schedules a subscription price.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricecreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricecreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionPriceCreateRequestDataAttributes
 {
     /// <summary>

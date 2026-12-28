@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that creates a version of a retention message.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionmessageversioncreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionmessageversioncreaterequest/data-data.dictionary"/>
 public sealed class RetentionMessageVersionCreateRequestData
 {
     /// <summary>

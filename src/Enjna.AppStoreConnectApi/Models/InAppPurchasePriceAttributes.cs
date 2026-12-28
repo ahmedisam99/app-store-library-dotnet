@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe an In-App Purchase Prices resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseprice/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseprice/attributes-data.dictionary"/>
 public sealed class InAppPurchasePriceAttributes
 {
     /// <summary>

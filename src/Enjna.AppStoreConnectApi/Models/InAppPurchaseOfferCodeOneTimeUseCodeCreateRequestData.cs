@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The data element of the request body that creates an In-App Purchase Offer Code One-Time Use
 /// Codes resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodeonetimeusecodecreaterequest"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodeonetimeusecodecreaterequest/data-data.dictionary"/>
 public sealed class InAppPurchaseOfferCodeOneTimeUseCodeCreateRequestData
 {
     /// <summary>

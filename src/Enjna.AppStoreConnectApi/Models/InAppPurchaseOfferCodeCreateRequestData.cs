@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that creates an In-App Purchase Offer Codes resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecreaterequest"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecreaterequest/data-data.dictionary"/>
 public sealed class InAppPurchaseOfferCodeCreateRequestData
 {
     /// <summary>

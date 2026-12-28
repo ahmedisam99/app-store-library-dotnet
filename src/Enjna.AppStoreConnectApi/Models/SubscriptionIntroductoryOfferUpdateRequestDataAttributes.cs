@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that changes an introductory offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionintroductoryofferupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionintroductoryofferupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionIntroductoryOfferUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

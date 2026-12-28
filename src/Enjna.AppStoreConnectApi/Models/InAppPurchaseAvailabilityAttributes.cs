@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe an In-App Purchase Availabilities resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseavailability/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseavailability/attributes-data.dictionary"/>
 public sealed class InAppPurchaseAvailabilityAttributes
 {
     /// <summary>

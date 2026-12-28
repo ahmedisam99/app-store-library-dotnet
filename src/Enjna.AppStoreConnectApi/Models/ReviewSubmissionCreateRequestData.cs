@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that creates a Review Submissions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissioncreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissioncreaterequest/data-data.dictionary"/>
 public sealed class ReviewSubmissionCreateRequestData
 {
     /// <summary>

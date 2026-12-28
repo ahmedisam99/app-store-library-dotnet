@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data of a request that updates a Builds resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/buildupdaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/buildupdaterequest/data-data.dictionary"/>
 public sealed class BuildUpdateRequestData
 {
     /// <summary>

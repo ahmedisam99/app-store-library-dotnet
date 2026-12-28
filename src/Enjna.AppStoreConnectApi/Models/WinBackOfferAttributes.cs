@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Win-Back Offers resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffer/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffer/attributes-data.dictionary"/>
 public sealed class WinBackOfferAttributes
 {
     /// <summary>

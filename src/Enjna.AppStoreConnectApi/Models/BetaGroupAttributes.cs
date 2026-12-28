@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Beta Groups resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroup/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroup/attributes-data.dictionary"/>
 public sealed class BetaGroupAttributes
 {
     /// <summary>

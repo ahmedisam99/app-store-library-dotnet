@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that creates a promotional offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionaloffercreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionaloffercreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionPromotionalOfferCreateRequestDataAttributes
 {
     /// <summary>

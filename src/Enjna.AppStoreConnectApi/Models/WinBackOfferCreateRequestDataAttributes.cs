@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that creates a win-back offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffercreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffercreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class WinBackOfferCreateRequestDataAttributes
 {
     /// <summary>

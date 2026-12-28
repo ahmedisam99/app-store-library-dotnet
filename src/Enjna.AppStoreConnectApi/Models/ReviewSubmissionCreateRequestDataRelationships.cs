@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that creates a Review Submissions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissioncreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissioncreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class ReviewSubmissionCreateRequestDataRelationships
 {
     /// <summary>

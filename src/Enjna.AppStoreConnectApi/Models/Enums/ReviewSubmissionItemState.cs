@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// Where one item of a review submission sits in App Review.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissionitem/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissionitem/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<ReviewSubmissionItemState>))]
 public enum ReviewSubmissionItemState
 {

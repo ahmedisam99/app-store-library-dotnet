@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The resource data of the request that commits a subscription promotional image.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimageupdaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimageupdaterequest/data-data.dictionary"/>
 [Obsolete("Apple deprecated this request in App Store Connect API 4.4.1. Use SubscriptionImageV2UpdateRequestData instead.")]
 public sealed class SubscriptionImageUpdateRequestData
 {

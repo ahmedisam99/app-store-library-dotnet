@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of a promotional offer price sent in the <c>included</c> array of a request.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionalofferpriceinlinecreate"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionalofferpriceinlinecreate/relationships-data.dictionary"/>
 public sealed class SubscriptionPromotionalOfferPriceInlineCreateRelationships
 {
     /// <summary>

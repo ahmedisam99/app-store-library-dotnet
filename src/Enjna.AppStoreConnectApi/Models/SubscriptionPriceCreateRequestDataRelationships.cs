@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that schedules a subscription price.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricecreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricecreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class SubscriptionPriceCreateRequestDataRelationships
 {
     /// <summary>

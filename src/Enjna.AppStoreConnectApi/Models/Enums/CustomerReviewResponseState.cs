@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The publication state of a developer response to a customer review.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/customerreviewresponsev1/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/customerreviewresponsev1/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<CustomerReviewResponseState>))]
 public enum CustomerReviewResponseState
 {

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that changes a promotional offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionalofferupdaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionalofferupdaterequest/data-data.dictionary"/>
 public sealed class SubscriptionPromotionalOfferUpdateRequestData
 {
     /// <summary>

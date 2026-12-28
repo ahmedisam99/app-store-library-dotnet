@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that creates a retention offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionoffercreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionoffercreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class RetentionOfferCreateRequestDataAttributes
 {
     /// <summary>

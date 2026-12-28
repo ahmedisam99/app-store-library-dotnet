@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that sets a subscription's territory availability.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionavailabilitycreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionavailabilitycreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated this request. Use SubscriptionPlanAvailabilityCreateRequestDataAttributes instead.")]
 public sealed class SubscriptionAvailabilityCreateRequestDataAttributes
 {

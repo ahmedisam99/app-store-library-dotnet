@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that sets a subscription's territory availability.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionavailabilitycreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionavailabilitycreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 [Obsolete("Apple deprecated this request. Use SubscriptionPlanAvailabilityCreateRequestDataRelationships instead.")]
 public sealed class SubscriptionAvailabilityCreateRequestDataRelationships
 {

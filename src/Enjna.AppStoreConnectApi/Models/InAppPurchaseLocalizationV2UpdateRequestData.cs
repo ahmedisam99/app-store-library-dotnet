@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that updates a v2 In-App Purchase Localizations resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaselocalizationv2updaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaselocalizationv2updaterequest/data-data.dictionary"/>
 public sealed class InAppPurchaseLocalizationV2UpdateRequestData
 {
     /// <summary>

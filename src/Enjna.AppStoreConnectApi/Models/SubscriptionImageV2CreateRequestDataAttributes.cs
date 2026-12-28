@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that reserves a Subscription Images resource of the v2 API.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimagev2createrequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimagev2createrequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionImageV2CreateRequestDataAttributes
 {
     /// <summary>

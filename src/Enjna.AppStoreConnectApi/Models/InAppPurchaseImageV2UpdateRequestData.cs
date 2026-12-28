@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that commits a v2 In-App Purchase Images resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2updaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2updaterequest/data-data.dictionary"/>
 public sealed class InAppPurchaseImageV2UpdateRequestData
 {
     /// <summary>

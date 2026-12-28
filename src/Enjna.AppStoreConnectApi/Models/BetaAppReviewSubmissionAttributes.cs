@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Beta App Review Submissions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betaappreviewsubmission/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betaappreviewsubmission/attributes-data.dictionary"/>
 public sealed class BetaAppReviewSubmissionAttributes
 {
     /// <summary>

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that updates a Subscription Localizations resource of the v2
 /// API.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionlocalizationv2updaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionlocalizationv2updaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionLocalizationV2UpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

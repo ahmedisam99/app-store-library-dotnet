@@ -25,7 +25,7 @@ dotnet run --project tools/AppleSpec -- check
 
 A **failure** means a package is wrong, or `check` can no longer read it. A **report** is something for you to judge. The first screen lists the counts, and a count that drops for no reason means it stopped seeing something.
 
-The two packages are held to different standards, because one is nearly complete and the other isn't yet:
+A link into one of these documentation sets fails when its page isn't in `spec/`. Beyond that, the two packages are held to different standards, because one is nearly complete and the other isn't yet:
 
 - **Server:** anything Apple documents that is neither implemented nor excused fails, error codes included. Excuses are in [`coverage.server.json`](../../spec/coverage.server.json), each with its reason, and an excuse for something Apple removed fails too.
 - **Connect:** an operation we lack is only reported, and marked "New in this release" when [`baseline.connect.json`](../../spec/baseline.connect.json) has not seen it. In what we do have, a missing field, a missing enum value, a wrong link or a missing `[Obsolete]` fails.
@@ -41,6 +41,7 @@ Look for these yourself in `git diff spec/`:
 - **Query parameters.** Connect takes any through `AppStoreConnectQuery`, except those of the sales and finance reports, which are enums of our own. The server package names each one on its method or request type. In both, Apple can start requiring one that was optional.
 - **What an endpoint takes and returns.** `check` matches the route, not the types on it.
 - **A Connect class whose name matches none of Apple's types.** It is skipped without a word, so a field it lacks goes unseen. [`connect.md`](connect.md#envelopes) has the naming rule and what to do about an exception.
+- **Some wrong links.** StoreKit's documentation isn't in `spec/`, so open those. Elsewhere, a link to a real page that is the wrong one fails only on a Connect method, or a Connect type that `check` knows by name.
 - **Behavior described in prose.** Rate limits, required order, and rules on who may call are in Apple's changelogs and articles.
 
 ## False alarms

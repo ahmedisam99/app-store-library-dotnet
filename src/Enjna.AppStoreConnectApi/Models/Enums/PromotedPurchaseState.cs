@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// Where a promoted purchase sits in the App Review workflow.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchase/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchase/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<PromotedPurchaseState>))]
 public enum PromotedPurchaseState
 {

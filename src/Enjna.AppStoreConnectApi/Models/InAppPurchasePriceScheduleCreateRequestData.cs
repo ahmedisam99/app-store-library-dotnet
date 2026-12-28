@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that sets the price schedule of an in-app purchase.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchasepriceschedulecreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchasepriceschedulecreaterequest/data-data.dictionary"/>
 public sealed class InAppPurchasePriceScheduleCreateRequestData
 {
     /// <summary>

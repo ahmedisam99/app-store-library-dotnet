@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that creates a win-back offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffercreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffercreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class WinBackOfferCreateRequestDataRelationships
 {
     /// <summary>

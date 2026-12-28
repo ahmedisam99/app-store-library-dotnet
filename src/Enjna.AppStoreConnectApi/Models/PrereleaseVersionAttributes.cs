@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Prerelease Versions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/prereleaseversion/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/prereleaseversion/attributes-data.dictionary"/>
 public sealed class PrereleaseVersionAttributes
 {
     /// <summary>

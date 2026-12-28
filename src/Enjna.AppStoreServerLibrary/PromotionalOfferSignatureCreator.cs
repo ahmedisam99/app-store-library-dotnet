@@ -7,7 +7,7 @@ namespace Enjna.AppStoreServerLibrary;
 /// <summary>
 /// A creator for promotional offer signatures using the original StoreKit API.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/storekit/in-app_purchase/original_api_for_in-app_purchase/subscriptions_and_offers/generating_a_signature_for_promotional_offers"/>
+/// <seealso href="https://developer.apple.com/documentation/storekit/generating-a-signature-for-promotional-offers"/>
 public class PromotionalOfferSignatureCreator
 {
     private const char Separator = '\u2063';

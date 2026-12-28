@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Builds resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/build/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/build/attributes-data.dictionary"/>
 public sealed class BuildAttributes
 {
     /// <summary>

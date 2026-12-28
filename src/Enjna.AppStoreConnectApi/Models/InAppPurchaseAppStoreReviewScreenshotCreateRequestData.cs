@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The data element of the request body that reserves an In-App Purchase App Store Review
 /// Screenshots resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseappstorereviewscreenshotcreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseappstorereviewscreenshotcreaterequest/data-data.dictionary"/>
 public sealed class InAppPurchaseAppStoreReviewScreenshotCreateRequestData
 {
     /// <summary>

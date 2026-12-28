@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The relationships of the request body that creates a Promoted Purchases resource. Set exactly
 /// one of the in-app purchase and the subscription, to say what the app promotes.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchasecreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchasecreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class PromotedPurchaseCreateRequestDataRelationships
 {
     /// <summary>

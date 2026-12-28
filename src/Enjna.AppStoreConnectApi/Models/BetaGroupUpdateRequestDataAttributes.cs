@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes you set when you update a beta group.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroupupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroupupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class BetaGroupUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

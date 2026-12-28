@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Retention Offers resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionoffer/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionoffer/attributes-data.dictionary"/>
 public sealed class RetentionOfferAttributes
 {
     /// <summary>

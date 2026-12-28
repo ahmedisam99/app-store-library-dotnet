@@ -11,7 +11,7 @@ public sealed class BulletPoint
     /// <summary>
     /// The text of the individual bullet point. Maximum length: 66 characters.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/bulletpoint/text"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/bulletpointtext"/>
     [JsonPropertyName("text")]
     public required string Text { get; set; }
 

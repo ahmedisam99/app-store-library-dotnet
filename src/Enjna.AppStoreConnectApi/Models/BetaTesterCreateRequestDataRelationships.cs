@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships you set when you create a beta tester.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatestercreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatestercreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class BetaTesterCreateRequestDataRelationships
 {
     /// <summary>

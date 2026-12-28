@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// version-based workflow. The locale isn't among them, because you set it once when you create
 /// the localization.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationv2updaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationv2updaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionGroupLocalizationV2UpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

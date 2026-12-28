@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// A market that offers a subscription for purchase in quantities greater than one.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscription/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscription/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<SubscriptionMarket>))]
 public enum SubscriptionMarket
 {

@@ -117,6 +117,7 @@ public static class ConnectCheck
         var models = ConnectInventory.ReadModels(clientDir);
         CheckDeprecatedModels(report, pages, models);
         CheckModelMembers(report, pages, models);
+        CheckModelLinks(report, pages, models);
 
         if (updating)
         {
@@ -440,6 +441,22 @@ public static class ConnectCheck
         }
 
         report.Notes.Add($"{properties} documented properties and {values} enum values were compared against the models.");
+    }
+
+    // A class that stands for several of Apple's types links to one of them.
+    private static void CheckModelLinks(CheckReport report, Dictionary<string, SpecPage> pages, Dictionary<string, ConnectModel> models)
+    {
+        foreach (var types in pages
+            .OrderBy(pair => pair.Key, StringComparer.Ordinal)
+            .GroupBy(pair => ClassNameFor(pair.Key), pair => $"https://developer.apple.com/documentation/{pair.Value.Slug}"))
+        {
+            if (types.Key is { } className
+                && models.TryGetValue(className, out var model)
+                && !types.Intersect(model.SeeAlso, StringComparer.OrdinalIgnoreCase).Any())
+            {
+                report.Failures.Add(new CheckItem("Documentation link", model.Name, $"no `<seealso>` to its own page; expected {types.First()}."));
+            }
+        }
     }
 
     // A page's own members and those of the types it inherits from. ReadPages fails when one is missing.

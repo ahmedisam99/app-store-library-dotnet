@@ -13,42 +13,42 @@ public sealed class AppTransaction
     /// <summary>
     /// The server environment that signs the app transaction.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3963901-environment"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/environment"/>
     [JsonPropertyName("receiptType")]
     public AppStoreEnvironment? ReceiptType { get; set; }
 
     /// <summary>
     /// The unique identifier the App Store uses to identify the app.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954436-appid"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/appid"/>
     [JsonPropertyName("appAppleId")]
     public long? AppAppleId { get; set; }
 
     /// <summary>
     /// The bundle identifier that the app transaction applies to.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954439-bundleid"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/bundleid"/>
     [JsonPropertyName("bundleId")]
     public string? BundleId { get; set; }
 
     /// <summary>
     /// The app version that the app transaction applies to.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954437-appversion"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/appversion"/>
     [JsonPropertyName("applicationVersion")]
     public string? ApplicationVersion { get; set; }
 
     /// <summary>
     /// The version external identifier of the app.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954438-appversionid"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/appversionid"/>
     [JsonPropertyName("versionExternalIdentifier")]
     public long? VersionExternalIdentifier { get; set; }
 
     /// <summary>
     /// The date that the App Store signed the JWS app transaction.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954449-signeddate"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/signeddate"/>
     [JsonPropertyName("receiptCreationDate")]
     public long? ReceiptCreationDate { get; set; }
 
@@ -64,7 +64,7 @@ public sealed class AppTransaction
     /// <summary>
     /// The date the user originally purchased the app from the App Store.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954448-originalpurchasedate"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/originalpurchasedate"/>
     [JsonPropertyName("originalPurchaseDate")]
     public long? OriginalPurchaseDate { get; set; }
 
@@ -80,28 +80,28 @@ public sealed class AppTransaction
     /// <summary>
     /// The app version that the user originally purchased from the App Store.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954447-originalappversion"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/originalappversion"/>
     [JsonPropertyName("originalApplicationVersion")]
     public string? OriginalApplicationVersion { get; set; }
 
     /// <summary>
     /// The Base64 device verification value to use to verify whether the app transaction belongs to the device.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954441-deviceverification"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/deviceverification"/>
     [JsonPropertyName("deviceVerification")]
     public string? DeviceVerification { get; set; }
 
     /// <summary>
     /// The UUID used to compute the device verification value.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/3954442-deviceverificationnonce"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/deviceverificationnonce"/>
     [JsonPropertyName("deviceVerificationNonce")]
     public string? DeviceVerificationNonce { get; set; }
 
     /// <summary>
     /// The date the customer placed an order for the app before it's available in the App Store.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/4013175-preorderdate"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/preorderdate"/>
     [JsonPropertyName("preorderDate")]
     public long? PreorderDate { get; set; }
 
@@ -124,7 +124,7 @@ public sealed class AppTransaction
     /// <summary>
     /// The platform on which the customer originally purchased the app.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/originalplatform-4mogz"/>
+    /// <seealso href="https://developer.apple.com/documentation/storekit/apptransaction/originalplatform"/>
     [JsonPropertyName("originalPlatform")]
     public PurchasePlatform? OriginalPlatform { get; set; }
 

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes you set when you create a beta tester.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatestercreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatestercreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class BetaTesterCreateRequestDataAttributes
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of a request that creates a developer response to a customer review.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/customerreviewresponsev1createrequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/customerreviewresponsev1createrequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class CustomerReviewResponseV1CreateRequestDataRelationships
 {
     /// <summary>

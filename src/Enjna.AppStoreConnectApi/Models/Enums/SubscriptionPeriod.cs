@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The length of a single billing period of an auto-renewable subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscription/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscription/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<SubscriptionPeriod>))]
 public enum SubscriptionPeriod
 {

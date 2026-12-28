@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// request has no attributes; the subscription group you point the relationship at is the whole
 /// of it.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongroupversioncreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongroupversioncreaterequest/data-data.dictionary"/>
 public sealed class SubscriptionGroupVersionCreateRequestData
 {
     /// <summary>

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The data element of the request body that adds an item to a review submission. An item has no
 /// attributes of its own; its relationships name the submission and the thing to review.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissionitemcreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissionitemcreaterequest/data-data.dictionary"/>
 public sealed class ReviewSubmissionItemCreateRequestData
 {
     /// <summary>

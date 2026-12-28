@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of a request that creates a Beta App Review Submissions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betaappreviewsubmissioncreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betaappreviewsubmissioncreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class BetaAppReviewSubmissionCreateRequestDataRelationships
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that changes a subscription plan's territory availability.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionplanavailabilityupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionplanavailabilityupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionPlanAvailabilityUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

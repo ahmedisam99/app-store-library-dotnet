@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The subject area an analytics report belongs to.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreport/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreport/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<AnalyticsReportCategory>))]
 public enum AnalyticsReportCategory
 {

@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that creates an In-App Purchase Offer Code Custom Codes
 /// resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecustomcodecreaterequest"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecustomcodecreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class InAppPurchaseOfferCodeCustomCodeCreateRequestDataAttributes
 {
     /// <summary>

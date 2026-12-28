@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that creates a beta group.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroupcreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroupcreaterequest/data-data.dictionary"/>
 public sealed class BetaGroupCreateRequestData
 {
     /// <summary>

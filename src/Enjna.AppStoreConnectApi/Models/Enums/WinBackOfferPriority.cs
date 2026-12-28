@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The precedence of a win-back offer when a customer qualifies for more than one of them.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffer/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffer/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<WinBackOfferPriority>))]
 public enum WinBackOfferPriority
 {

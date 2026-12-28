@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The state of App Store Connect's processing of an uploaded build.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/build/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/build/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<BuildProcessingState>))]
 public enum BuildProcessingState
 {

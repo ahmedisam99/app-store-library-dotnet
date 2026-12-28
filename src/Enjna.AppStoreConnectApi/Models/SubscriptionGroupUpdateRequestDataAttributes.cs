@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes you change with a request that updates a subscription group.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongroupupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongroupupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionGroupUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

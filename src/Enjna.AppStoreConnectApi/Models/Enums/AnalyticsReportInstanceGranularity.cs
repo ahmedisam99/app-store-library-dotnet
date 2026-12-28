@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The length of the reporting period one instance of an analytics report covers.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreportinstance/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreportinstance/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<AnalyticsReportInstanceGranularity>))]
 public enum AnalyticsReportInstanceGranularity
 {

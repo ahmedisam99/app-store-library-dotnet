@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// Where a retention message version sits in the App Review workflow.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionmessageversion/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionmessageversion/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<RetentionMessageVersionState>))]
 public enum RetentionMessageVersionState
 {

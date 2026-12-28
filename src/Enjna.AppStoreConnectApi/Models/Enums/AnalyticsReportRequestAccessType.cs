@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// How long an analytics report request keeps producing reports.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreportrequest/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreportrequest/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<AnalyticsReportRequestAccessType>))]
 public enum AnalyticsReportRequestAccessType
 {

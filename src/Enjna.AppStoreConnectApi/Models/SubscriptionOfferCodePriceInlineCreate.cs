@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// A price you create inline, in the <c>included</c> array of the request body that creates a
 /// Subscription Offer Codes resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionoffercodecreaterequest"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionoffercodepriceinlinecreate"/>
 public sealed class SubscriptionOfferCodePriceInlineCreate
 {
     /// <summary>

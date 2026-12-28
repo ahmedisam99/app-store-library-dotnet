@@ -122,7 +122,7 @@ public static class ConnectInventory
             Verb = verb.Name.Identifier.ValueText.ToUpperInvariant(),
             Path = template,
             File = file,
-            SeeAlso = SeeAlsoHref(method),
+            SeeAlso = SeeAlsoHrefs(method).LastOrDefault(EndpointSlug.IsMatch),
             Obsolete = IsObsolete(method.AttributeLists)
         });
     }
@@ -166,45 +166,20 @@ public static class ConnectInventory
         return true;
     }
 
-    private static string? SeeAlsoHref(MethodDeclarationSyntax method)
-    {
-        string? found = null;
-
-        foreach (var trivia in method.GetLeadingTrivia())
-        {
-            if (trivia.GetStructure() is not DocumentationCommentTriviaSyntax documentation)
+    private static IEnumerable<string> SeeAlsoHrefs(SyntaxNode declaration) =>
+        declaration.GetLeadingTrivia()
+            .Select(trivia => trivia.GetStructure())
+            .OfType<DocumentationCommentTriviaSyntax>()
+            .SelectMany(documentation => documentation.DescendantNodes())
+            .SelectMany(node => node switch
             {
-                continue;
-            }
-
-            foreach (var node in documentation.DescendantNodes())
-            {
-                var attributes = node switch
-                {
-                    XmlEmptyElementSyntax element when element.Name.LocalName.ValueText == "seealso" => element.Attributes,
-                    XmlElementSyntax element when element.StartTag.Name.LocalName.ValueText == "seealso" => element.StartTag.Attributes,
-                    _ => default
-                };
-
-                foreach (var attribute in attributes.OfType<XmlTextAttributeSyntax>())
-                {
-                    if (attribute.Name.LocalName.ValueText != "href")
-                    {
-                        continue;
-                    }
-
-                    var href = string.Concat(attribute.TextTokens.Select(token => token.ValueText)).Trim();
-
-                    if (EndpointSlug.IsMatch(href))
-                    {
-                        found = href;
-                    }
-                }
-            }
-        }
-
-        return found;
-    }
+                XmlEmptyElementSyntax element when element.Name.LocalName.ValueText == "seealso" => element.Attributes,
+                XmlElementSyntax element when element.StartTag.Name.LocalName.ValueText == "seealso" => element.StartTag.Attributes,
+                _ => default
+            })
+            .OfType<XmlTextAttributeSyntax>()
+            .Where(attribute => attribute.Name.LocalName.ValueText == "href")
+            .Select(attribute => string.Concat(attribute.TextTokens.Select(token => token.ValueText)).Trim());
 
     // Every model is a plain class or enum in Models/, so a type is found by its simple name. Nested
     // types would need qualifying, and the package declares none.
@@ -238,6 +213,7 @@ public static class ConnectInventory
                     File = Path.GetFileName(file),
                     IsEnum = type is EnumDeclarationSyntax,
                     Base = type.BaseList?.Types.Select(entry => TypeName(entry.Type)).FirstOrDefault(),
+                    SeeAlso = SeeAlsoHrefs(type).ToList(),
                     Obsolete = IsObsolete(type.AttributeLists)
                 };
 
@@ -347,6 +323,8 @@ public sealed class ConnectModel
     public bool IsEnum { get; init; }
 
     public string? Base { get; init; }
+
+    public required List<string> SeeAlso { get; init; }
 
     public bool Obsolete { get; init; }
 

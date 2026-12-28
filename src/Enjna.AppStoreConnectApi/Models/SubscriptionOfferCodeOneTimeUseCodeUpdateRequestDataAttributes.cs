@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that updates a Subscription Offer Code One-Time Use Codes
 /// resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionoffercodeonetimeusecodeupdaterequest"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionoffercodeonetimeusecodeupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionOfferCodeOneTimeUseCodeUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

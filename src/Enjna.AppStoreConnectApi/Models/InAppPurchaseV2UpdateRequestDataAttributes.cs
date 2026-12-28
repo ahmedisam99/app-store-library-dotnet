@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that updates an In-App Purchases resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchasev2updaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchasev2updaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class InAppPurchaseV2UpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

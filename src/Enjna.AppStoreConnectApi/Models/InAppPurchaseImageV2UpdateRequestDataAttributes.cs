@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that commits a v2 In-App Purchase Images resource. Unlike the
 /// v1 image, the commit carries no checksum.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2updaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2updaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class InAppPurchaseImageV2UpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

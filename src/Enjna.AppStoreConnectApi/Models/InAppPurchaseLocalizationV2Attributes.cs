@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes that describe a v2 In-App Purchase Localizations resource. Unlike the v1
 /// localization, it carries no review state of its own; the version it belongs to does.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaselocalizationv2/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaselocalizationv2/attributes-data.dictionary"/>
 public sealed class InAppPurchaseLocalizationV2Attributes
 {
     /// <summary>

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The relationships of the request that updates an auto-renewable subscription. Each one you set
 /// replaces the whole existing set of related resources.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionupdaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionupdaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class SubscriptionUpdateRequestDataRelationships
 {
     /// <summary>

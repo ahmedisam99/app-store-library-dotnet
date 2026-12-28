@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that changes a billing grace period.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongraceperiodupdaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongraceperiodupdaterequest/data-data.dictionary"/>
 public sealed class SubscriptionGracePeriodUpdateRequestData
 {
     /// <summary>

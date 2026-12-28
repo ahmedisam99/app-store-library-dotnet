@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes you set when you create a beta group.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroupcreaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroupcreaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class BetaGroupCreateRequestDataAttributes
 {
     /// <summary>

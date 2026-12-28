@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of a promotional offer you create inline in a subscription update request.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionalofferinlinecreate/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionalofferinlinecreate/attributes-data.dictionary"/>
 public sealed class SubscriptionPromotionalOfferInlineCreateAttributes
 {
     /// <summary>

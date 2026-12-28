@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Subscription Localizations resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionlocalization/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionlocalization/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated this resource in App Store Connect API 4.4.1. Use SubscriptionLocalizationV2Attributes instead.")]
 public sealed class SubscriptionLocalizationAttributes
 {

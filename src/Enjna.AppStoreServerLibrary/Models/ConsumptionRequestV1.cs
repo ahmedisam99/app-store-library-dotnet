@@ -42,7 +42,7 @@ public sealed class ConsumptionRequestV1
     /// <summary>
     /// A value that indicates whether the app successfully delivered an in-app purchase that works properly.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/deliverystatus"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/deliverystatusv1"/>
     [JsonPropertyName("deliveryStatus")]
     public DeliveryStatusV1? DeliveryStatus { get; set; }
 
@@ -63,7 +63,7 @@ public sealed class ConsumptionRequestV1
     /// <summary>
     /// A value that indicates the amount of time that the customer used the app.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/consumptionrequest"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/playtime"/>
     [JsonPropertyName("playTime")]
     public PlayTime? PlayTime { get; set; }
 
@@ -91,7 +91,7 @@ public sealed class ConsumptionRequestV1
     /// <summary>
     /// A value that indicates your preference, based on your operational logic, as to whether Apple should grant the refund.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/refundpreference"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/refundpreferencev1"/>
     [JsonPropertyName("refundPreference")]
     public RefundPreferenceV1? RefundPreference { get; set; }
 }

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The past spending behavior that makes a customer eligible for an in-app purchase offer code.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercode"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercode/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<InAppPurchaseOfferCodeCustomerEligibility>))]
 public enum InAppPurchaseOfferCodeCustomerEligibility
 {

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The renewals a subscription billing grace period applies to.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongraceperiod/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongraceperiod/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<SubscriptionGracePeriodRenewalType>))]
 public enum SubscriptionGracePeriodRenewalType
 {

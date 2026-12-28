@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that sets a subscription's territory availability.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionavailabilitycreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionavailabilitycreaterequest/data-data.dictionary"/>
 [Obsolete("Apple deprecated this request. Use SubscriptionPlanAvailabilityCreateRequestData instead.")]
 public sealed class SubscriptionAvailabilityCreateRequestData
 {

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreServerLibrary.Models;
 /// <summary>
 /// A response that contains signed transaction information for a single transaction.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreservernotifications/transactioninforesponse"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/transactioninforesponse"/>
 public sealed class TransactionInfoResponse
 {
     /// <summary>

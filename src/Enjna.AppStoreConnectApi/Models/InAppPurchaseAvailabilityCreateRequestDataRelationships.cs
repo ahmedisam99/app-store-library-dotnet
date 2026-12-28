@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that sets the territory availability of an in-app purchase.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseavailabilitycreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseavailabilitycreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class InAppPurchaseAvailabilityCreateRequestDataRelationships
 {
     /// <summary>
