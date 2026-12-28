@@ -45,6 +45,10 @@ public static class ConnectCheck
         ["PagingInformation.Paging"] = "PagingInformation"
     };
 
+    // Apple gives a library asset an attributes type for each state, and a placement one for each media
+    // type. The package has one class for all of them, so each is compared with that class.
+    private static readonly Regex AttributesVariant = new(@"^(AppAssetLibrary(?:Image|Video|Placement))\w+Attributes$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     // OpenAPI puts a shared parameters array beside the verbs under a path.
     private static readonly string[] HttpVerbs =
     [
@@ -319,7 +323,10 @@ public static class ConnectCheck
     {
         Deprecation? DeprecationOf(string title)
         {
-            for (var name = title; ; name = name[..name.LastIndexOf('.')])
+            // One class stands for every variant, so it follows the resource and not a single state.
+            var start = AttributesVariant.Match(title) is { Success: true } variant ? variant.Groups[1].Value : title;
+
+            for (var name = start; ; name = name[..name.LastIndexOf('.')])
             {
                 if (pages.TryGetValue(name, out var page) && page.Deprecated is not null)
                 {
@@ -487,6 +494,11 @@ public static class ConnectCheck
         if (RenamedTypes.TryGetValue(title, out var exact))
         {
             return exact;
+        }
+
+        if (AttributesVariant.Match(title) is { Success: true } variant)
+        {
+            return variant.Groups[1].Value + "Attributes";
         }
 
         var dot = title.IndexOf('.');

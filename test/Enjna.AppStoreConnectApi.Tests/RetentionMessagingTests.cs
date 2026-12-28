@@ -276,6 +276,7 @@ public class RetentionMessagingTests
         await AssertRead("/v1/retentionOffers/1?limit=5", (client, token) => client.GetRetentionOfferAsync("1", query, token));
         await AssertRead("/v1/subscriptions/1/retentionMessage?limit=5", (client, token) => client.GetRetentionMessageForSubscriptionAsync("1", query, token));
         await AssertRead("/v1/subscriptions/1/relationships/retentionMessage", (client, token) => client.GetRetentionMessageIdForSubscriptionAsync("1", token));
+        await AssertRead("/v1/retentionMessageVersions/1/placement?limit=5", (client, token) => client.GetPlacementForRetentionMessageVersionAsync("1", query, token));
         await AssertRead("/v1/retentionMessageVersions/1/relationships/placement", (client, token) => client.GetPlacementIdForRetentionMessageVersionAsync("1", token));
     }
 

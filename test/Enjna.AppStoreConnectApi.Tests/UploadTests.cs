@@ -1,10 +1,12 @@
 using System;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using Enjna.AppStoreConnectApi.Models;
+using Enjna.AppStoreConnectApi.Models.Enums;
 using Xunit;
 
 namespace Enjna.AppStoreConnectApi.Tests;
@@ -125,6 +127,109 @@ public class UploadTests
             Assert.Null(request.Headers.Authorization);
             Assert.False(request.Headers.Contains("Authorization"));
         }
+    }
+
+    /// <summary>
+    /// The flow in the README, against the responses in Apple's documentation.
+    /// </summary>
+    [Fact]
+    public async Task TakesALibraryImageFromReservationToPlacement()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var uploadHandler = new TestHttpMessageHandler().EnqueueEmpty(HttpStatusCode.OK);
+        var apiHandler = new TestHttpMessageHandler()
+            .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryImageReserved.json"), HttpStatusCode.Created)
+            .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryImageCommitted.json"))
+            .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryImage.json"))
+            .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryRefData.json"))
+            .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryPlacementCreated.json"), HttpStatusCode.Created);
+        var client = CreateClientWithUploadHandler(apiHandler, uploadHandler);
+        var file = new byte[1284736];
+
+        var image = await client.CreateAppAssetLibraryImageAsync(
+            new AppAssetLibraryImageCreateRequest
+            {
+                Data = new AppAssetLibraryImageCreateRequestData
+                {
+                    Attributes = new AppAssetLibraryImageCreateRequestDataAttributes
+                    {
+                        FileName = "menu-screen-6-9.png",
+                        FileSize = file.Length,
+                        Category = AppAssetLibraryAssetCategory.AppScreenshotsAndPreviews,
+                        ReferenceName = "Menu screen"
+                    },
+                    Relationships = new AppAssetLibraryImageCreateRequestDataRelationships
+                    {
+                        AssetLibrary = RelationshipDeclaration.To("appAssetLibraries", "1234567890")
+                    }
+                }
+            },
+            token);
+
+        await client.UploadAssetAsync(image.Data.Attributes!.UploadOperations!, file, token);
+
+        image = await client.UpdateAppAssetLibraryImageAsync(
+            image.Data.Id,
+            new AppAssetLibraryImageUpdateRequest
+            {
+                Data = new AppAssetLibraryImageUpdateRequestData
+                {
+                    Id = image.Data.Id,
+                    Attributes = new AppAssetLibraryImageUpdateRequestDataAttributes { Uploaded = true }
+                }
+            },
+            token);
+
+        while (image.Data.Attributes!.State is AppAssetLibraryAssetState.UploadComplete)
+        {
+            image = await client.GetAppAssetLibraryImageAsync(image.Data.Id, cancellationToken: token);
+        }
+
+        var catalog = await client.ListAppAssetLibraryRefDataAsync(cancellationToken: token);
+        var placementGroup = catalog.Data[0].Attributes!.PlacementTypes!
+            .First(type => type.PlacementTypeId == AppAssetLibraryPlacementType.AppScreenshot)
+            .SpecMappings!
+            .First(mapping => mapping.Specs!.Contains(image.Data.Attributes.SpecId))
+            .PlacementGroupId;
+
+        await client.CreateAppAssetLibraryPlacementAsync(
+            new AppAssetLibraryPlacementCreateRequest
+            {
+                Data = new AppAssetLibraryPlacementCreateRequestData
+                {
+                    Attributes = new AppAssetLibraryPlacementCreateRequestDataAttributes
+                    {
+                        PlacementType = AppAssetLibraryPlacementType.AppScreenshot,
+                        PlacementGroup = placementGroup
+                    },
+                    Relationships = new AppAssetLibraryPlacementCreateRequestDataRelationships
+                    {
+                        Image = RelationshipDeclaration.To("appAssetLibraryImages", image.Data.Id),
+                        AppStoreVersionLocalization = RelationshipDeclaration.To(
+                            "appStoreVersionLocalizations",
+                            "b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1")
+                    }
+                }
+            },
+            token);
+
+        apiHandler.AssertAllResponsesConsumed();
+        TestUtilities.AssertJsonEquivalent(
+            TestUtilities.ReadResourceAsString("models.assetlibraryImageCreateRequest.json"),
+            apiHandler.CapturedRequestBodies[0]);
+        TestUtilities.AssertJsonEquivalent(
+            TestUtilities.ReadResourceAsString("models.assetlibraryImageCommitRequest.json"),
+            apiHandler.CapturedRequestBodies[1]);
+        TestUtilities.AssertJsonEquivalent(
+            TestUtilities.ReadResourceAsString("models.assetlibraryPlacementCreateRequest.json"),
+            apiHandler.CapturedRequestBodies[4]);
+
+        var part = Assert.Single(uploadHandler.CapturedRequests);
+        Assert.Equal(HttpMethod.Put, part.Method);
+        Assert.Equal("store-030.blobstore.apple.com", part.RequestUri!.Host);
+        Assert.Equal("image/png", part.Content!.Headers.ContentType!.MediaType);
+        Assert.Equal(1284736, part.Content.Headers.ContentLength);
+        Assert.Null(part.Headers.Authorization);
     }
 
     [Fact]
@@ -303,6 +408,13 @@ public class UploadTests
             apiHandler.EnqueueJson(TestUtilities.ReadResourceAsString(ReservationResource));
         }
 
+        return CreateClientWithUploadHandler(apiHandler, uploadHandler);
+    }
+
+    private static AppStoreConnectAPIClient CreateClientWithUploadHandler(
+        TestHttpMessageHandler apiHandler,
+        TestHttpMessageHandler uploadHandler)
+    {
         var client = TestUtilities.CreateClient(apiHandler);
 
         // Redirect the library's own upload client, not the one API calls go through.

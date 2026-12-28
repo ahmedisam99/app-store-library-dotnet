@@ -24,6 +24,8 @@ The performance metrics, the performance overview and the diagnostic logs are pl
 
 Apple's types for them are wrong in places. Where its own example or description shows a list and the type says a single value, `JsonSingleOrArrayConverter` reads both, because one mismatched type fails the whole response.
 
+Apple sometimes splits the attributes of one resource into a type for each state, as it does for the images and videos of the App Asset Library. We keep one class with the attributes of all of them, so a state Apple adds later still decodes. `check` compares each of Apple's types with that class, through `AttributesVariant` in `ConnectCheck.cs`.
+
 ## Partial updates
 
 To Apple, a missing attribute means "leave it" and `null` asks to clear it, which some endpoints refuse or ignore. C# can't tell the two apart on a plain property, so the attributes of every **update** request derive from `AttributeChangeSet` and declare each property with `Get` and `Set`. Without them, callers could never clear a value.
