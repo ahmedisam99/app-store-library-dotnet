@@ -10,6 +10,7 @@
     "`prefixes` teaches the matcher a naming convention. `types`, `enums` and `endpoints` name the",
     ".NET symbol for a documented symbol whose name differs. `ignore` drops a documented symbol from",
     "the check, and every entry states why. `netOnly` does the same in the other direction, for .NET",
+    "symbols with no Apple counterpart.",
     "",
     "An ignore may also name a single value of an enum, as `symbol.VALUE`. That covers both directions:",
     "a documented value the library deliberately does not map, and a value the library carries that Apple",
@@ -57,7 +58,7 @@
     },
     {
       "symbol": "POST /advancedCommerce/*",
-      "reason": "The six Advanced Commerce endpoints are called by the app through StoreKit, never by a server. This library's part is signing the request, which AdvancedCommerceInAppSignatureCreator does; the Advanced Commerce models exist to be signed, not to be sent. Only the endpoints are ignored: the dictionaries and enums they carry are checked like any other."
+      "reason": "Not implemented yet. A server calls these endpoints with its own token, like the rest of the App Store Server API, so this is a gap to close and not a decision. Only the endpoints are ignored: the dictionaries and enums they carry are checked like any other."
     },
     {
       "symbol": "POST /v1",

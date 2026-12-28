@@ -7,6 +7,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -14,6 +15,8 @@ namespace AppleSpec;
 
 public static class Sync
 {
+    private static readonly Regex ArrayIndex = new(@"\[\d+\]", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     private static readonly UTF8Encoding Utf8 = new(encoderShouldEmitUTF8Identifier: false);
 
     public static async Task<int> RunAsync(SpecPaths paths, CancellationToken cancellationToken)
@@ -115,16 +118,33 @@ public static class Sync
         try
         {
             var files = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
+            var problems = new List<string>();
 
             foreach (var slug in slugs)
             {
-                var page = Normalizer.Normalize(pages[slug].RootElement, framework);
+                SpecPage page;
+
+                try
+                {
+                    page = Normalizer.Normalize(pages[slug].RootElement, framework);
+                }
+                catch (SpecFormatException exception)
+                {
+                    problems.Add(exception.Message);
+                    continue;
+                }
+
                 var name = Normalizer.FileName(page);
 
                 if (!files.TryAdd(name, Utf8.GetBytes(JsonSerializer.Serialize(page, Json.Options) + "\n")))
                 {
                     throw new SpecFormatException($"Two pages of {framework} claim the file name {name}; the second is /documentation/{slug}.");
                 }
+            }
+
+            if (problems.Count > 0)
+            {
+                throw new SpecFormatException(Summarize(problems));
             }
 
             var pageCount = files.Count;
@@ -148,6 +168,13 @@ public static class Sync
             }
         }
     }
+
+    // One line for each shape rather than each page: a sync takes a minute, and a key Apple adds
+    // to every page would otherwise bury the others.
+    private static string Summarize(List<string> problems) =>
+        string.Join('\n', problems
+            .GroupBy(problem => ArrayIndex.Replace(problem[(problem.IndexOf("): ", StringComparison.Ordinal) + 3)..], "[]"), StringComparer.Ordinal)
+            .Select(group => $"{group.First()} On {group.Count()} page(s)."));
 
     private static async Task<ManifestSource> SyncFrameworkAsync(SpecPaths paths, string framework, CancellationToken cancellationToken)
     {

@@ -236,13 +236,23 @@ public static class ConnectInventory
                 {
                     Name = type.Identifier.ValueText,
                     File = Path.GetFileName(file),
+                    Base = type.BaseList?.Types.Select(entry => TypeName(entry.Type)).FirstOrDefault(),
                     Obsolete = IsObsolete(type.AttributeLists)
                 };
 
                 foreach (var property in type.ChildNodes().OfType<PropertyDeclarationSyntax>())
                 {
-                    var wireName = JsonPropertyName(property.AttributeLists) ?? property.Identifier.ValueText;
+                    var wireName = StringArgument(property.AttributeLists, "JsonPropertyName") ?? property.Identifier.ValueText;
                     model.Properties[wireName] = IsObsolete(property.AttributeLists);
+                    model.PropertyTypes[wireName] = TypeName(property.Type);
+                }
+
+                foreach (var member in type.ChildNodes().OfType<EnumMemberDeclarationSyntax>())
+                {
+                    if (StringArgument(member.AttributeLists, "EnumMember") is { } value)
+                    {
+                        model.Values.Add(value);
+                    }
                 }
 
                 models[model.Name] = model;
@@ -255,10 +265,22 @@ public static class ConnectInventory
     private static bool IsObsolete(SyntaxList<AttributeListSyntax> lists) =>
         lists.SelectMany(list => list.Attributes).Any(attribute => AttributeName(attribute) is "Obsolete" or "ObsoleteAttribute");
 
-    private static string? JsonPropertyName(SyntaxList<AttributeListSyntax> lists)
+    // The simple name a type is declared under, seen through nullability, arrays and collections:
+    // Platform for Platform?, Platform[] and List<Platform>, and Resource for Resource<AppAttributes>.
+    private static string TypeName(TypeSyntax type) => type switch
+    {
+        NullableTypeSyntax nullable => TypeName(nullable.ElementType),
+        ArrayTypeSyntax array => TypeName(array.ElementType),
+        QualifiedNameSyntax qualified => TypeName(qualified.Right),
+        GenericNameSyntax { Identifier.ValueText: "List" or "IList" or "IReadOnlyList" } list => TypeName(list.TypeArgumentList.Arguments[0]),
+        SimpleNameSyntax simple => simple.Identifier.ValueText,
+        _ => type.ToString()
+    };
+
+    private static string? StringArgument(SyntaxList<AttributeListSyntax> lists, string name)
     {
         var attribute = lists.SelectMany(list => list.Attributes)
-            .FirstOrDefault(attribute => AttributeName(attribute) is "JsonPropertyName" or "JsonPropertyNameAttribute");
+            .FirstOrDefault(attribute => AttributeName(attribute) == name || AttributeName(attribute) == $"{name}Attribute");
 
         return attribute?.ArgumentList?.Arguments.FirstOrDefault()?.Expression is LiteralExpressionSyntax literal
             ? literal.Token.ValueText
@@ -322,8 +344,15 @@ public sealed class ConnectModel
 
     public required string File { get; init; }
 
+    public string? Base { get; init; }
+
     public bool Obsolete { get; init; }
 
     // Keyed by wire name, so a property is matched to Apple's member without guessing at casing.
     public Dictionary<string, bool> Properties { get; } = new(StringComparer.Ordinal);
+
+    public Dictionary<string, string> PropertyTypes { get; } = new(StringComparer.Ordinal);
+
+    // The wire values of an enum, empty for a class.
+    public HashSet<string> Values { get; } = new(StringComparer.Ordinal);
 }

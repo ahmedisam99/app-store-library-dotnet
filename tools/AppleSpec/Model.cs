@@ -25,6 +25,10 @@ public sealed class SpecPage
 
     [JsonPropertyName("declaration")] public Declaration? Declaration { get; set; }
 
+    // Left out when empty, unlike every other field, because almost no page has it.
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("inheritsFrom")] public List<string>? InheritsFrom { get; set; }
+
     [JsonPropertyName("constraints")] public List<Constraint> Constraints { get; set; } = new();
 
     [JsonPropertyName("values")] public List<EnumValue>? Values { get; set; }

@@ -18,6 +18,7 @@ public static class Normalizer
         "metadata",
         "primaryContentSections",
         "references",
+        "relationshipsSections",
         // A link to a downloadable sample project, on the two upload articles. Nothing to model.
         "sampleCodeDownload",
         "schemaVersion",
@@ -30,6 +31,8 @@ public static class Normalizer
 
     private static readonly HashSet<string> MetadataKeys = new(StringComparer.Ordinal)
     {
+        // The languages Apple translated the page into. The snapshot reads the English one.
+        "availableLanguages",
         "externalID",
         "fragments",
         "images",
@@ -122,6 +125,8 @@ public static class Normalizer
 
     private static readonly HashSet<string> EndpointTokenKinds = new(StringComparer.Ordinal) { "baseURL", "method", "parameter", "path", "text" };
 
+    private static readonly HashSet<string> RelationshipKeys = new(StringComparer.Ordinal) { "identifiers", "kind", "title", "type" };
+
     private static readonly HashSet<string> TopicKeys = new(StringComparer.Ordinal) { "abstract", "anchor", "generated", "identifiers", "title" };
 
     public static SpecPage Normalize(JsonElement page, string framework)
@@ -193,7 +198,8 @@ public static class Normalizer
             IntroducedAt = Optional(platform, "introducedAt"),
             Beta = Flag(platform, "beta"),
             Deprecated = ReadDeprecation(page, platform, references, url),
-            Abstract = Inline.Render(Inline.Child(page, "abstract"), references, "abstract")
+            Abstract = Inline.Render(Inline.Child(page, "abstract"), references, "abstract"),
+            InheritsFrom = ReadInheritsFrom(Inline.Child(page, "relationshipsSections"), references)
         };
 
         ReadSections(page, references, result);
@@ -621,6 +627,39 @@ public static class Normalizer
                 Members = Strings(Inline.Child(section, "identifiers"))
             });
         }
+    }
+
+    // The titles of the types a type takes its members from, since its own page doesn't repeat them.
+    // Apple states the same fact again on the other type, as inheritedBy, which adds nothing here.
+    private static List<string>? ReadInheritsFrom(JsonElement sections, JsonElement references)
+    {
+        var titles = new List<string>();
+
+        foreach (var (section, index) in Inline.Enumerate(sections))
+        {
+            var path = $"relationshipsSections[{index}]";
+            RequireKeys(section, RelationshipKeys, path);
+
+            switch (Inline.Text(section, "type"))
+            {
+                case "inheritsFrom":
+                    foreach (var identifier in Strings(Inline.Child(section, "identifiers")))
+                    {
+                        titles.Add(Optional(Inline.Child(references, identifier), "title")
+                            ?? throw new SpecFormatException($"{path}: {identifier} has no title to inherit from."));
+                    }
+
+                    break;
+
+                case "inheritedBy":
+                    break;
+
+                case var type:
+                    throw new SpecFormatException($"{path}: relationship type \"{type}\" is not handled.");
+            }
+        }
+
+        return titles.Count > 0 ? titles : null;
     }
 
     private static void RequireKeys(JsonElement node, HashSet<string> allowed, string path)

@@ -9,8 +9,8 @@ using System.Text.RegularExpressions;
 
 namespace AppleSpec;
 
-// A documented path the client does not implement never fails: 807 of those exist today and Apple
-// adds more every release.
+// A documented path the client does not implement never fails, since the client covers only part of
+// Apple's API so far and Apple adds more every release.
 public static class ConnectCheck
 {
     private const string Framework = "appstoreconnectapi";
@@ -32,12 +32,14 @@ public static class ConnectCheck
         "Dispose"
     ];
 
-    // Apple's root type name → the class that models it, where the package chose another name.
+    // Apple's type name → the class that models it, where the package chose another name.
     private static readonly Dictionary<string, string> RenamedTypes = new(StringComparer.Ordinal)
     {
         // The package models the reply a developer writes, Apple's CustomerReviewResponseV1, under the
         // plainer name. Apple's own CustomerReviewResponse is a response envelope the package doesn't model.
-        ["CustomerReviewResponseV1"] = "CustomerReviewResponse"
+        ["CustomerReviewResponseV1"] = "CustomerReviewResponse",
+        ["PagingInformation"] = "PagingMeta",
+        ["PagingInformation.Paging"] = "PagingInformation"
     };
 
     // OpenAPI puts a shared parameters array beside the verbs under a path.
@@ -96,7 +98,10 @@ public static class ConnectCheck
         Summarize(report, spec, implemented, baseline);
         ReportGaps(report, spec, implemented, surface, baseline);
         CheckDeprecatedOperations(report, spec, implemented);
-        CheckDeprecatedModels(report, pages, ConnectInventory.ReadModels(clientDir));
+
+        var models = ConnectInventory.ReadModels(clientDir);
+        CheckDeprecatedModels(report, pages, models);
+        CheckModelMembers(report, pages, models);
 
         if (updating)
         {
@@ -240,12 +245,17 @@ public static class ConnectCheck
         // inflated by surface Apple has already retired.
         var rest = live.Where(path => !accounted.Contains(path)).ToList();
         var retired = unimplemented.Count - live.Count;
-        var arrived = known is null ? "" : $" {rest.Count(path => IsNewPath(spec, known, path))} new in this release.";
+
+        foreach (var path in rest.Where(path => IsNewPath(spec, known, path)))
+        {
+            report.Reports.Add(new CheckItem("New path away from anything implemented", path,
+                $"{string.Join(", ", spec.OperationsOn(path).Select(route => route.Verb))}. New in this release."));
+        }
 
         report.Reports.Add(new CheckItem(
             "Everything else Apple documents",
             $"{rest.Count} paths",
-            $"neither a newer form of nor adjacent to anything implemented; {retired} fully deprecated paths excluded.{arrived} Not enumerated."));
+            $"neither a newer form of nor adjacent to anything implemented; {retired} fully deprecated paths excluded. Only the new ones are listed."));
 
         foreach (var method in surface.NonEndpointMethods.Where(method => Array.IndexOf(NonEndpointMethods, method) < 0).OrderBy(method => method, StringComparer.Ordinal))
         {
@@ -347,11 +357,108 @@ public static class ConnectCheck
         }
     }
 
+    // A modelled type that lacks a documented property loses it on decode with no error, and an enum
+    // that lacks a value reads it as _Unmapped, so both fail, as they do for the server package.
+    private static void CheckModelMembers(CheckReport report, Dictionary<string, SpecPage> pages, Dictionary<string, ConnectModel> models)
+    {
+        var properties = 0;
+        var values = 0;
+
+        foreach (var (title, page) in pages.OrderBy(pair => pair.Key, StringComparer.Ordinal))
+        {
+            if (ClassNameFor(title) is not { } className || !models.TryGetValue(className, out var model))
+            {
+                continue;
+            }
+
+            foreach (var member in MembersOf(pages, page))
+            {
+                properties++;
+
+                if (FindProperty(models, model, member.Name) is not { } type)
+                {
+                    report.Failures.Add(new CheckItem("Missing property", $"{title}.{member.Name}",
+                        $"documented, but absent from {model.Name} ({model.File})."));
+                    continue;
+                }
+
+                if (!models.TryGetValue(type, out var @enum) || @enum.Values.Count == 0)
+                {
+                    continue;
+                }
+
+                var documented = AllowedValues(pages, member);
+                values += documented.Count;
+
+                foreach (var value in documented.Where(value => !@enum.Values.Contains(value)))
+                {
+                    report.Failures.Add(new CheckItem("Unmapped enum value", $"{title}.{member.Name}.{value}",
+                        $"documented, but {@enum.Name} has no member carrying it, so it decodes as _Unmapped and the value is lost."));
+                }
+            }
+        }
+
+        if (properties == 0 || values == 0)
+        {
+            report.Failures.Add(new CheckItem("Blind", $"src/{ClientProject}/Models",
+                $"{properties} properties and {values} enum values were compared; neither can be zero."));
+        }
+
+        report.Notes.Add($"{properties} documented properties and {values} enum values were compared against the models.");
+    }
+
+    private static IEnumerable<Member> MembersOf(Dictionary<string, SpecPage> pages, SpecPage page) =>
+        (page.InheritsFrom ?? [])
+            .Where(pages.ContainsKey)
+            .SelectMany(title => MembersOf(pages, pages[title]))
+            .Concat(page.Properties ?? []);
+
+    // The type a property is declared with, looked up through the base classes, or null when no class
+    // in the chain declares it.
+    private static string? FindProperty(Dictionary<string, ConnectModel> models, ConnectModel model, string wireName)
+    {
+        for (var current = model; current is not null; current = current.Base is { } name ? models.GetValueOrDefault(name) : null)
+        {
+            if (current.PropertyTypes.TryGetValue(wireName, out var type))
+            {
+                return type;
+            }
+        }
+
+        return null;
+    }
+
+    // Apple lists a member's values on the member itself, or on the page of the type it names.
+    private static List<string> AllowedValues(Dictionary<string, SpecPage> pages, Member member)
+    {
+        var inline = member.Attributes
+            .Where(attribute => attribute.Kind == "allowedValues")
+            .SelectMany(attribute => attribute.Values ?? [])
+            .ToList();
+
+        if (inline.Count > 0)
+        {
+            return inline;
+        }
+
+        return pages.TryGetValue(member.Type.Trim('[', ']'), out var page)
+            ? (page.Values ?? []).Select(value => value.Name)
+                .Concat(page.Constraints.Where(constraint => constraint.Kind == "allowedValues").SelectMany(constraint => constraint.Values ?? []))
+                .Distinct(StringComparer.Ordinal)
+                .ToList()
+            : [];
+    }
+
     // Apple's nested type titles join their parts with dots, and the package's class names join the
     // same parts without them. A renamed root carries its nested types along; a title whose root a
     // rename took over belongs to a type the package doesn't model.
     private static string? ClassNameFor(string title)
     {
+        if (RenamedTypes.TryGetValue(title, out var exact))
+        {
+            return exact;
+        }
+
         var dot = title.IndexOf('.');
         var root = dot < 0 ? title : title[..dot];
         var nested = dot < 0 ? "" : title[dot..].Replace(".", "");
