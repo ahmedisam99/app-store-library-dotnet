@@ -6,7 +6,7 @@ Decisions, traps and procedures for working on this repository. Using the packag
 
 - [Apple's documentation](internals/spec.md): the snapshot in `spec/`, refreshing it, what `check` proves, and what it cannot see
 - [The server package](internals/server.md): verification, signatures, enums and errors
-- [The Connect package](internals/connect.md): how an endpoint is written, response envelopes, partial updates and uploads
+- [The Connect package](internals/connect.md): how an endpoint is written, response envelopes, partial updates, uploads and webhook notifications
 
 ## Operations
 

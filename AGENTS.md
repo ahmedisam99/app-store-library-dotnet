@@ -36,7 +36,7 @@ When I ask for an update, follow the [`update-from-apple`](.agents/skills/update
 
 1. **Publishing.** Publishing a GitHub release pushes the package to NuGet, where a version can never be replaced. Never create a release, push a tag or run `publish.yml` unless I ask. See [release.md](docs/operations/release.md).
 2. **Breaking callers.** Every public type, member, parameter and enum value is in use by someone. Removing, renaming or retyping one needs a new major version and my yes. Adding a parameter to an existing public method breaks compiled callers even when it is optional, so add an overload. What Apple deprecates stays, marked `[Obsolete]` with its replacement named.
-3. **Loosening verification.** `SignedDataVerifier` decides whether a purchase is real. Never relax a check to make something pass, and never let the payload choose the environment ([why](docs/internals/server.md#verification)).
+3. **Loosening verification.** `SignedDataVerifier` decides whether a purchase is real, and `WebhookNotification` whether a webhook call comes from Apple. Never relax a check to make something pass, and never let the payload choose the environment (why: [server](docs/internals/server.md#verification), [Connect](docs/internals/connect.md#webhook-notifications)).
 4. **Leaking real data.** The repository is public. Never commit or paste a real key, receipt, signed transaction, customer or app identifier. The keys and certificates in `test/` were generated for the tests.
 
 ## Hit every surface
@@ -99,7 +99,7 @@ Read the page before you change its subject:
 | --- | --- |
 | `spec/`, `sync`, `check` and its false alarms | [spec.md](docs/internals/spec.md) |
 | The server package: verification, signatures, enums, errors | [server.md](docs/internals/server.md) |
-| The Connect package: endpoints, models, updates, uploads | [connect.md](docs/internals/connect.md) |
+| The Connect package: endpoints, models, updates, uploads, webhook notifications | [connect.md](docs/internals/connect.md) |
 | Releasing a package and the docs site | [release.md](docs/operations/release.md) |
 
 ## Taste
