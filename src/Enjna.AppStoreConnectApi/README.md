@@ -21,10 +21,11 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    9. [App pricing and availability](#app-pricing-and-availability)
    10. [Export compliance](#export-compliance)
    11. [App Asset Library](#app-asset-library)
-   12. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   13. [Game Center](#game-center)
-   14. [Deprecated endpoints](#deprecated-endpoints)
-   15. [Error Handling](#error-handling)
+   12. [Custom product pages](#custom-product-pages)
+   13. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   14. [Game Center](#game-center)
+   15. [Deprecated endpoints](#deprecated-endpoints)
+   16. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -849,7 +850,7 @@ await client.CreateAppAssetLibraryPlacementAsync(new AppAssetLibraryPlacementCre
 });
 ```
 
-This library can't read custom product pages, in-app events or experiments yet, so to place an image on one of those, get the ID of its localization from Apple's API directly.
+To place it on a [custom product page](#custom-product-pages) instead, use the ID of one of the page's localizations in step 6, with `AppCustomProductPageLocalization`. This library can't read in-app events or experiments yet, so to place an image on one of those, get the ID of its localization from Apple's API directly.
 
 - **The category** has to be one that the placement type accepts, which `AcceptsAssetCategories` lists in the reference data. Look it up before you reserve anything but a screenshot or a preview, because the wrong one means uploading the file again.
 - **Videos** take the same steps, through `CreateAppAssetLibraryVideoAsync` and its siblings. Use `AppPreview` instead of `AppScreenshot` in steps 4 and 6, and `Video` instead of `Image` in step 6.
@@ -858,6 +859,152 @@ This library can't read custom product pages, in-app events or experiments yet, 
 - **Large videos** need as much memory as the file, since `UploadAssetAsync` sends the parts in turn from memory.
 - **To set the order** of a group's screenshots or previews, send all of its placements to `CreateAppAssetLibraryPlacementOrderingRequestAsync`. To read the order, list the localization's placements sorted by `placementGroupPosition`.
 - **To replace an asset,** delete its placement, place the new one, and set the order again. Neither a placement nor a committed file can change. **To delete one,** delete its placements first.
+
+### Custom product pages
+
+A custom product page is another version of an app's product page, with an address of its own to share in an ad or a link. What people see on it is in a version, which goes through App Review. This creates a page, or finds the one that is there, and prepares its next version:
+
+```csharp
+// 1. Find the page by its name, or create it. So give every page a different name.
+string? pageId = null;
+var pages = await client.ListAppCustomProductPagesForAppAsync(appId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var page in client.EnumerateResourcesAsync(pages))
+{
+    if (page.Attributes?.Name == "Winter hikes")
+    {
+        pageId = page.Id;
+        break;
+    }
+}
+
+if (pageId is null)
+{
+    // Apple has been seen refusing a page without a version and a language. You make up their IDs, but they
+    // need the ${...} around them.
+    var created = await client.CreateAppCustomProductPageAsync(new AppCustomProductPageCreateRequest
+    {
+        Data = new AppCustomProductPageCreateRequestData
+        {
+            Attributes = new AppCustomProductPageCreateRequestDataAttributes { Name = "Winter hikes" },
+            Relationships = new AppCustomProductPageCreateRequestDataRelationships
+            {
+                App = RelationshipDeclaration.To("apps", appId),
+                AppCustomProductPageVersions = RelationshipDeclarationList.To("appCustomProductPageVersions", "${version}")
+            }
+        },
+        Included =
+        [
+            new AppCustomProductPageVersionInlineCreate
+            {
+                Id = "${version}",
+                Relationships = new AppCustomProductPageVersionInlineCreateRelationships
+                {
+                    AppCustomProductPageLocalizations = RelationshipDeclarationList.To("appCustomProductPageLocalizations", "${localization}")
+                }
+            },
+            new AppCustomProductPageLocalizationInlineCreate
+            {
+                Id = "${localization}",
+                Attributes = new AppCustomProductPageLocalizationInlineCreateAttributes { Locale = "en-US" }
+            }
+        ]
+    });
+
+    pageId = created.Data.Id;
+}
+
+// 2. Find the version you can edit. If there is none, start the next one. People keep seeing the
+//    approved one until App Review approves the new one.
+string? versionId = null;
+var versions = await client.ListVersionsForAppCustomProductPageAsync(pageId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var version in client.EnumerateResourcesAsync(versions))
+{
+    switch (version.Attributes?.State)
+    {
+        case AppCustomProductPageVersionState.PrepareForSubmission or AppCustomProductPageVersionState.Rejected:
+            versionId = version.Id;
+            break;
+
+        case AppCustomProductPageVersionState.Approved or AppCustomProductPageVersionState.ReplacedWithNewVersion:
+            break;
+
+        default:
+            throw new InvalidOperationException($"A version is {version.Attributes?.State}. See below for what to do.");
+    }
+}
+
+if (versionId is null)
+{
+    var next = await client.CreateAppCustomProductPageVersionAsync(new AppCustomProductPageVersionCreateRequest
+    {
+        Data = new AppCustomProductPageVersionCreateRequestData
+        {
+            Relationships = new AppCustomProductPageVersionCreateRequestDataRelationships
+            {
+                AppCustomProductPage = RelationshipDeclaration.To("appCustomProductPages", pageId)
+            }
+        }
+    });
+
+    versionId = next.Data.Id;
+}
+
+// 3. Write the text of a language, or change the one that is there. Repeat this for each language.
+var localizations = await client.ListLocalizationsForAppCustomProductPageVersionAsync(
+    versionId,
+    new AppStoreConnectQuery().Filter("locale", "en-US"));
+
+string localizationId;
+
+if (localizations.Data.Length == 0)
+{
+    var added = await client.CreateAppCustomProductPageLocalizationAsync(new AppCustomProductPageLocalizationCreateRequest
+    {
+        Data = new AppCustomProductPageLocalizationCreateRequestData
+        {
+            Attributes = new AppCustomProductPageLocalizationCreateRequestDataAttributes
+            {
+                Locale = "en-US",
+                PromotionalText = "Find a trail that is open in the snow."
+            },
+            Relationships = new AppCustomProductPageLocalizationCreateRequestDataRelationships
+            {
+                AppCustomProductPageVersion = RelationshipDeclaration.To("appCustomProductPageVersions", versionId)
+            }
+        }
+    });
+
+    localizationId = added.Data.Id;
+}
+else
+{
+    localizationId = localizations.Data[0].Id;
+
+    await client.UpdateAppCustomProductPageLocalizationAsync(localizationId, new AppCustomProductPageLocalizationUpdateRequest
+    {
+        Data = new AppCustomProductPageLocalizationUpdateRequestData
+        {
+            Id = localizationId,
+            Attributes = new AppCustomProductPageLocalizationUpdateRequestDataAttributes
+            {
+                PromotionalText = "Find a trail that is open in the snow."
+            }
+        }
+    });
+}
+```
+
+A new page starts empty, so place its screenshots with the [App Asset Library](#app-asset-library), on that `localizationId`. Read the placements it has first, with `ListPlacementsForAppCustomProductPageLocalizationAsync`, or running this twice adds the same ones again. Then submit the version for review [as above](#submitting-in-app-purchases-for-review), for `Platform.Ios`, through the item's `AppCustomProductPageVersion`. The `Url` of the page is the address to share, and new versions keep it.
+
+- **If a version is in a review submission,** don't edit it. Apple doesn't allow that during review, and it locks the images of an app version as soon as that is in a submission, so expect the same here. If it is `ReadyForReview`, submit it, or take it out with `DeleteReviewSubmissionItemAsync`. If it is `WaitingForReview` or `InReview`, set `Canceled` on its submission with `UpdateReviewSubmissionAsync`, which takes everything in it out of review. If it is `Accepted`, something else in the submission was rejected, so fix or remove that.
+- **If App Review rejected the version,** it is still in its submission. Edit it as above, and submit that same submission again, as for an [App Store version](#app-store-versions).
+- **An app that isn't on the App Store yet** might have to wait. Apple's help says in one place that you can create a page once the app is out in at least one country or region, and in another to submit the page together with the first iOS version.
+- **To start from a copy** instead of an empty page, set `AppStoreVersionTemplate` or `CustomProductPageTemplate` when you create it.
+- **To show the page in search results,** give a localization some of the app's keywords with `AddSearchKeywordsToAppCustomProductPageLocalizationAsync`. `ListSearchKeywordsForAppAsync` has them, filtered by `platform` and `locale`. People who search for one of them then see this page instead of the default one, once it is approved and visible.
+- **To take a page down,** set `Visible` to `false` with `UpdateAppCustomProductPageAsync`. Its address then opens the default product page, and you can bring the page back. `DeleteAppCustomProductPageAsync` does the same for good.
+- **Custom product pages are for iPhone and iPad,** and an app can have up to 70.
 
 ### Performance metrics and diagnostics
 
@@ -1020,4 +1167,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: custom product pages, product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.
