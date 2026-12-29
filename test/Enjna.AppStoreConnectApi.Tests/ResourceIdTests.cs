@@ -59,6 +59,8 @@ public class ResourceIdTests
         await AssertList("/v1/subscriptions/1/relationships/promotionalOffers", (client, token) => client.ListPromotionalOfferIdsForSubscriptionAsync("1", query, token));
         await AssertList("/v1/subscriptions/1/relationships/versions", (client, token) => client.ListVersionIdsForSubscriptionAsync("1", query, token));
         await AssertList("/v1/subscriptions/1/relationships/winBackOffers", (client, token) => client.ListWinBackOfferIdsForSubscriptionAsync("1", query, token));
+        await AssertList("/v1/userInvitations/1/relationships/visibleApps", (client, token) => client.ListVisibleAppIdsForUserInvitationAsync("1", query, token));
+        await AssertList("/v1/users/1/relationships/visibleApps", (client, token) => client.ListVisibleAppIdsForUserAsync("1", query, token));
         await AssertList("/v1/winBackOffers/1/relationships/prices", (client, token) => client.ListPriceIdsForWinBackOfferAsync("1", query, token));
         await AssertList("/v2/inAppPurchases/1/relationships/offerCodes", (client, token) => client.ListOfferCodeIdsForInAppPurchaseAsync("1", query, token));
         await AssertList("/v2/inAppPurchases/1/relationships/pricePoints", (client, token) => client.ListPricePointIdsForInAppPurchaseAsync("1", query, token));

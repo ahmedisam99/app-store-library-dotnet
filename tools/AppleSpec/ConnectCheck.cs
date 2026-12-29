@@ -68,8 +68,8 @@ public static class ConnectCheck
 
     private static readonly Regex PathParameter = new(@"\{[^}]*\}", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
-    // Apple states some deprecations only in the member's description, and leaves its flag off.
-    private static readonly Regex ProseDeprecation = new(@"^This (attribute|property) is deprecated\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    // Apple states some deprecations only in the description of the member or the value, and leaves its flag off.
+    private static readonly Regex ProseDeprecation = new(@"^\**This (attribute|property|permission) is deprecated\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     private static readonly Regex VersionedPath = new(@"^/v([0-9]+)(/.*)$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
@@ -514,7 +514,7 @@ public static class ConnectCheck
         }
 
         return pages.TryGetValue(member.Type.Trim('[', ']'), out var page)
-            ? (page.Values ?? []).Where(value => !value.Deprecated).Select(value => value.Name)
+            ? (page.Values ?? []).Where(value => !value.Deprecated && !ProseDeprecation.IsMatch(value.Abstract.Text)).Select(value => value.Name)
                 .Concat(page.Constraints.Where(constraint => constraint.Kind == "allowedValues").SelectMany(constraint => constraint.Values ?? []))
                 .Distinct(StringComparer.Ordinal)
                 .ToList()
