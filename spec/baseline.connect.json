@@ -943,6 +943,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/backgroundAssets",
+      "method": "ListBackgroundAssetsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/betaAppLocalizations",
       "method": "ListBetaAppLocalizationsForAppAsync"
     },
@@ -1093,6 +1098,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/backgroundAssets",
+      "method": "ListBackgroundAssetIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/betaAppLocalizations",
       "method": "ListBetaAppLocalizationIdsForAppAsync"
     },
@@ -1220,6 +1230,81 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/subscriptionGroups",
       "method": "ListSubscriptionGroupsForAppAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/backgroundAssetUploadFiles",
+      "method": "CreateBackgroundAssetUploadFileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssetUploadFiles/{id}",
+      "method": "GetBackgroundAssetUploadFileAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/backgroundAssetUploadFiles/{id}",
+      "method": "UpdateBackgroundAssetUploadFileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssetVersionAppStoreReleases/{id}",
+      "method": "GetBackgroundAssetVersionAppStoreReleaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssetVersionExternalBetaReleases/{id}",
+      "method": "GetBackgroundAssetVersionExternalBetaReleaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssetVersionInternalBetaReleases/{id}",
+      "method": "GetBackgroundAssetVersionInternalBetaReleaseAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/backgroundAssetVersions",
+      "method": "CreateBackgroundAssetVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssetVersions/{id}",
+      "method": "GetBackgroundAssetVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssetVersions/{id}/backgroundAssetUploadFiles",
+      "method": "ListUploadFilesForBackgroundAssetVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssetVersions/{id}/relationships/backgroundAssetUploadFiles",
+      "method": "ListUploadFileIdsForBackgroundAssetVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/backgroundAssets",
+      "method": "CreateBackgroundAssetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssets/{id}",
+      "method": "GetBackgroundAssetAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/backgroundAssets/{id}",
+      "method": "UpdateBackgroundAssetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssets/{id}/relationships/versions",
+      "method": "ListVersionIdsForBackgroundAssetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/backgroundAssets/{id}/versions",
+      "method": "ListVersionsForBackgroundAssetAsync"
     },
     {
       "verb": "GET",

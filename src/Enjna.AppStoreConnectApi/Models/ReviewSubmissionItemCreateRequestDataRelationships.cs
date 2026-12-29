@@ -53,7 +53,8 @@ public sealed class ReviewSubmissionItemCreateRequestDataRelationships
     public RelationshipDeclaration? AppEvent { get; set; }
 
     /// <summary>
-    /// The background asset version to review, of type <c>backgroundAssetVersions</c>.
+    /// The background asset version to review, of type <c>backgroundAssetVersions</c>. Once App
+    /// Review approves it, it goes live by itself.
     /// </summary>
     [JsonPropertyName("backgroundAssetVersion")]
     public RelationshipDeclaration? BackgroundAssetVersion { get; set; }
