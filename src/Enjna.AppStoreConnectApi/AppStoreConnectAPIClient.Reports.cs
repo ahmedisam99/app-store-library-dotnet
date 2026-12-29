@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Http;
 using System.Reflection;
 using System.Runtime.Serialization;
@@ -437,8 +438,16 @@ public partial class AppStoreConnectAPIClient
         string value,
         string queryParameterName)
     {
-        if (queryParameters.TryGetValue(name, out var existing)
-            && !(existing.Length == 1 && string.Equals(existing[0], value, StringComparison.Ordinal)))
+        SetRequiredFilter(queryParameters, name, [value], queryParameterName);
+    }
+
+    private static void SetRequiredFilter(
+        Dictionary<string, string[]> queryParameters,
+        string name,
+        string[] values,
+        string queryParameterName)
+    {
+        if (queryParameters.TryGetValue(name, out var existing) && !existing.SequenceEqual(values, StringComparer.Ordinal))
         {
             throw new ArgumentException(
                 $"The query sets \"{name}\", which this method supplies from its own parameter. "
@@ -446,7 +455,7 @@ public partial class AppStoreConnectAPIClient
                 queryParameterName);
         }
 
-        queryParameters[name] = new[] { value };
+        queryParameters[name] = values;
     }
 
     private static string ToQueryValue<TEnum>(TEnum value, string parameterName) where TEnum : struct, Enum

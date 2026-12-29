@@ -20,14 +20,15 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    8. [App information](#app-information)
    9. [App pricing and availability](#app-pricing-and-availability)
    10. [Export compliance](#export-compliance)
-   11. [App Asset Library](#app-asset-library)
-   12. [Custom product pages](#custom-product-pages)
-   13. [Product page experiments](#product-page-experiments)
-   14. [In-app events](#in-app-events)
-   15. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   16. [Game Center](#game-center)
-   17. [Deprecated endpoints](#deprecated-endpoints)
-   18. [Error Handling](#error-handling)
+   11. [Inviting external testers](#inviting-external-testers)
+   12. [App Asset Library](#app-asset-library)
+   13. [Custom product pages](#custom-product-pages)
+   14. [Product page experiments](#product-page-experiments)
+   15. [In-app events](#in-app-events)
+   16. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   17. [Game Center](#game-center)
+   18. [Deprecated endpoints](#deprecated-endpoints)
+   19. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -763,6 +764,211 @@ await client.UpdateBuildAsync(buildId, new BuildUpdateRequest
 - **The API can't change or delete a declaration,** so if Apple rejects one, or it expires, create another.
 - **A declaration has one document.** Apple doesn't say how to send both when an app needs the CCATS and the French declaration.
 
+### Inviting external testers
+
+People outside your team can test a build in TestFlight once App Review has approved it. This goes from the test information to the review, and carries on where it stopped when you run it again. The build has to be processed, with its [export compliance](#export-compliance) answered.
+
+```csharp
+// 1. Write what testers read about the app. Every language needs a description before the review.
+string? localizationId = null;
+var localizations = await client.ListBetaAppLocalizationsForAppAsync(appId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var localization in client.EnumerateResourcesAsync(localizations))
+{
+    if (localization.Attributes?.Locale == "en-US")
+    {
+        localizationId = localization.Id;
+    }
+    else if (string.IsNullOrEmpty(localization.Attributes?.Description))
+    {
+        throw new InvalidOperationException($"{localization.Attributes?.Locale} has no description.");
+    }
+}
+
+if (localizationId is null)
+{
+    await client.CreateBetaAppLocalizationAsync(new BetaAppLocalizationCreateRequest
+    {
+        Data = new BetaAppLocalizationCreateRequestData
+        {
+            Attributes = new BetaAppLocalizationCreateRequestDataAttributes
+            {
+                Locale = "en-US",
+                Description = "Plan a hike with friends. Try the new maps in this beta.",
+                FeedbackEmail = "beta@example.com"
+            },
+            Relationships = new BetaAppLocalizationCreateRequestDataRelationships
+            {
+                App = RelationshipDeclaration.To("apps", appId)
+            }
+        }
+    });
+}
+else
+{
+    await client.UpdateBetaAppLocalizationAsync(localizationId, new BetaAppLocalizationUpdateRequest
+    {
+        Data = new BetaAppLocalizationUpdateRequestData
+        {
+            Id = localizationId,
+            Attributes = new BetaAppLocalizationUpdateRequestDataAttributes
+            {
+                Description = "Plan a hike with friends. Try the new maps in this beta.",
+                FeedbackEmail = "beta@example.com"
+            }
+        }
+    });
+}
+
+// 2. Tell App Review who to contact, and how to sign in if the app needs an account.
+var reviewDetail = await client.GetBetaAppReviewDetailForAppAsync(appId);
+
+await client.UpdateBetaAppReviewDetailAsync(reviewDetail.Data.Id, new BetaAppReviewDetailUpdateRequest
+{
+    Data = new BetaAppReviewDetailUpdateRequestData
+    {
+        Id = reviewDetail.Data.Id,
+        Attributes = new BetaAppReviewDetailUpdateRequestDataAttributes
+        {
+            ContactFirstName = "Anne",
+            ContactLastName = "Johnson",
+            ContactPhone = "+1 555 0100",
+            ContactEmail = "anne@example.com",
+            DemoAccountRequired = false
+        }
+    }
+});
+
+// 3. Find the external group by its name, or create it.
+string? groupId = null;
+var groups = await client.ListBetaGroupsForAppAsync(appId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var group in client.EnumerateResourcesAsync(groups))
+{
+    if (group.Attributes is not { Name: "Hikers", IsInternalGroup: not true })
+    {
+        continue;
+    }
+
+    if (groupId is not null)
+    {
+        throw new InvalidOperationException("Two groups are called Hikers. Use the ID of the one you mean.");
+    }
+
+    groupId = group.Id;
+}
+
+if (groupId is null)
+{
+    var created = await client.CreateBetaGroupAsync(new BetaGroupCreateRequest
+    {
+        Data = new BetaGroupCreateRequestData
+        {
+            Attributes = new BetaGroupCreateRequestDataAttributes { Name = "Hikers", FeedbackEnabled = true },
+            Relationships = new BetaGroupCreateRequestDataRelationships
+            {
+                App = RelationshipDeclaration.To("apps", appId)
+            }
+        }
+    });
+
+    groupId = created.Data.Id;
+}
+
+// 4. Submit the build for review, unless that happened before.
+var detail = await client.GetBetaDetailForBuildAsync(buildId);
+var state = detail.Data.Attributes?.ExternalBuildState;
+
+switch (state)
+{
+    case ExternalBetaState.ReadyForBetaSubmission:
+        // Notify the testers by itself once the build is approved.
+        await client.UpdateBuildBetaDetailAsync(detail.Data.Id, new BuildBetaDetailUpdateRequest
+        {
+            Data = new BuildBetaDetailUpdateRequestData
+            {
+                Id = detail.Data.Id,
+                Attributes = new BuildBetaDetailUpdateRequestDataAttributes { AutoNotifyEnabled = true }
+            }
+        });
+
+        await client.CreateBetaAppReviewSubmissionAsync(new BetaAppReviewSubmissionCreateRequest
+        {
+            Data = new BetaAppReviewSubmissionCreateRequestData
+            {
+                Relationships = new BetaAppReviewSubmissionCreateRequestDataRelationships
+                {
+                    Build = RelationshipDeclaration.To("builds", buildId)
+                }
+            }
+        });
+        break;
+
+    case ExternalBetaState.WaitingForBetaReview or ExternalBetaState.InBetaReview
+        or ExternalBetaState.BetaApproved or ExternalBetaState.ReadyForBetaTesting or ExternalBetaState.InBetaTesting:
+        break;
+
+    case ExternalBetaState.BetaRejected:
+        throw new InvalidOperationException("App Review rejected this build. Upload another one.");
+
+    default:
+        throw new InvalidOperationException($"The build can't be submitted while it is {state}.");
+}
+
+// 5. Give the group the build.
+var hasBuild = false;
+var groupBuilds = await client.ListBuildIdsForBetaGroupAsync(groupId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var build in client.EnumerateResourcesAsync(groupBuilds))
+{
+    hasBuild |= build.Id == buildId;
+}
+
+if (!hasBuild)
+{
+    await client.AddBuildsToBetaGroupAsync(groupId, [buildId]);
+}
+
+// 6. Invite a tester. Someone who tests the app already has an ID in it, so look that up first.
+var email = "hiker@example.com";
+var inGroup = await client.ListBetaTestersAsync(
+    new AppStoreConnectQuery().Filter("email", email).Filter("betaGroups", groupId).Limit(200));
+
+if (inGroup.Data.Length == 0)
+{
+    var inApp = await client.ListBetaTestersAsync(
+        new AppStoreConnectQuery().Filter("email", email).Filter("apps", appId).Limit(200));
+
+    if (inApp.Data.Length > 0)
+    {
+        await client.AddBetaTestersToBetaGroupAsync(groupId, inApp.Data.Select(tester => tester.Id).ToArray());
+    }
+    else
+    {
+        await client.CreateBetaTesterAsync(new BetaTesterCreateRequest
+        {
+            Data = new BetaTesterCreateRequestData
+            {
+                Attributes = new BetaTesterCreateRequestDataAttributes { Email = email },
+                Relationships = new BetaTesterCreateRequestDataRelationships
+                {
+                    BetaGroups = RelationshipDeclarationList.To("betaGroups", groupId)
+                }
+            }
+        });
+    }
+}
+```
+
+Follow the review with `GetBetaDetailForBuildAsync`. Once the build is approved, TestFlight invites its testers by itself if `AutoNotifyEnabled` is on, as step 4 sets it. If it is off and the build isn't in testing yet, start with `CreateBuildBetaNotificationAsync`, which notifies every tester. Once it is in testing, invite a tester you add with `CreateBetaTesterInvitationAsync`.
+
+- **If App Review rejects the build,** it can't be used in TestFlight any more, whether the build or the test information was the reason. App Store Connect shows why. Fix it, upload another build, and run this again with that one.
+- **A review can be quick for a later build** of a version that was approved before. You can submit six builds in 24 hours, and one build of each version can be in review at a time.
+- **To choose when testers hear about a build,** leave `AutoNotifyEnabled` off, and call `CreateBuildBetaNotificationAsync` once it is approved. That notifies every tester of the build, and you can't take it back, so don't use it for one tester.
+- **To invite people with a link,** set `PublicLinkEnabled` on the group with `UpdateBetaGroupAsync`, and share its `PublicLink`. Anyone who gets the link can join, so set `PublicLinkLimitEnabled` and `PublicLinkLimit` too.
+- **To remove a tester,** use `RemoveBetaTestersFromBetaGroupAsync` for one group, or `RemoveAppsFromBetaTesterAsync` for everything they test of an app. They keep a build they installed until it expires.
+- **An app can have** 10,000 external testers. It needs an internal group before its first external one.
+
 ### App Asset Library
 
 Upload an image or a video once, then place it on as many App Store versions, custom product pages, in-app events, product page experiments and retention messages as you like. It replaces Apple's screenshot and app preview resources, which are deprecated.
@@ -1466,4 +1672,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information and beta reviews, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: tester feedback and the usage metrics of TestFlight, build uploads, sandbox testers, App Clips, alternative distribution, provisioning and Xcode Cloud.
