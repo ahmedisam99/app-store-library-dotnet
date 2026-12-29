@@ -24,14 +24,15 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    12. [Inviting external testers](#inviting-external-testers)
    13. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
    14. [Sandbox testers](#sandbox-testers)
-   15. [App Asset Library](#app-asset-library)
-   16. [Custom product pages](#custom-product-pages)
-   17. [Product page experiments](#product-page-experiments)
-   18. [In-app events](#in-app-events)
-   19. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   20. [Game Center](#game-center)
-   21. [Deprecated endpoints](#deprecated-endpoints)
-   22. [Error Handling](#error-handling)
+   15. [Background assets](#background-assets)
+   16. [App Asset Library](#app-asset-library)
+   17. [Custom product pages](#custom-product-pages)
+   18. [Product page experiments](#product-page-experiments)
+   19. [In-app events](#in-app-events)
+   20. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   21. [Game Center](#game-center)
+   22. [Deprecated endpoints](#deprecated-endpoints)
+   23. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -1174,6 +1175,121 @@ await client.CreateSandboxTestersClearPurchaseHistoryRequestAsync(new SandboxTes
 - **Interrupted purchases** go on until you turn them off, or the tester agrees to the terms on the device.
 - **These aren't your TestFlight testers.** Those are `BetaTester` resources, as [above](#inviting-external-testers).
 
+### Background assets
+
+A background asset is a pack of files that Apple hosts and your app downloads apart from its build. App Store Connect calls it an asset pack. You make one with Apple's packaging tool, `xcrun ba-package`, which [App Store Connect Help](https://developer.apple.com/help/app-store-connect/manage-asset-packs/overview-of-apple-hosted-asset-packs) introduces. This uploads it as a new version, and waits for App Store Connect to process it:
+
+```csharp
+var path = "Tutorial.aar";
+var assetPackIdentifier = "Tutorial"; // The assetPackID in the manifest you packaged it with.
+
+await using var file = File.OpenRead(path);
+
+// 1. Find the asset pack, or create it the first time.
+string? backgroundAssetId = null;
+var backgroundAssets = await client.ListBackgroundAssetsForAppAsync(appId, new AppStoreConnectQuery()
+    .Filter("assetPackIdentifier", assetPackIdentifier)
+    .Limit(200));
+
+await foreach (var backgroundAsset in client.EnumerateResourcesAsync(backgroundAssets))
+{
+    if (backgroundAsset.Attributes?.AssetPackIdentifier != assetPackIdentifier)
+    {
+        continue;
+    }
+
+    if (backgroundAsset.Attributes.Archived is true)
+    {
+        throw new InvalidOperationException("The asset pack is archived, and its ID can't be used again.");
+    }
+
+    backgroundAssetId = backgroundAsset.Id;
+    break;
+}
+
+if (backgroundAssetId is null)
+{
+    var created = await client.CreateBackgroundAssetAsync(new BackgroundAssetCreateRequest
+    {
+        Data = new BackgroundAssetCreateRequestData
+        {
+            Attributes = new BackgroundAssetCreateRequestDataAttributes { AssetPackIdentifier = assetPackIdentifier },
+            Relationships = new BackgroundAssetCreateRequestDataRelationships
+            {
+                App = RelationshipDeclaration.To("apps", appId)
+            }
+        }
+    });
+
+    backgroundAssetId = created.Data.Id;
+}
+
+// 2. Create its next version, which App Store Connect numbers.
+var version = await client.CreateBackgroundAssetVersionAsync(new BackgroundAssetVersionCreateRequest
+{
+    Data = new BackgroundAssetVersionCreateRequestData
+    {
+        Relationships = new BackgroundAssetVersionCreateRequestDataRelationships
+        {
+            BackgroundAsset = RelationshipDeclaration.To("backgroundAssets", backgroundAssetId)
+        }
+    }
+});
+
+// 3. Reserve the file, send it and commit it.
+var reserved = await client.CreateBackgroundAssetUploadFileAsync(new BackgroundAssetUploadFileCreateRequest
+{
+    Data = new BackgroundAssetUploadFileCreateRequestData
+    {
+        Attributes = new BackgroundAssetUploadFileCreateRequestDataAttributes
+        {
+            AssetType = BackgroundAssetUploadFileAssetType.Asset,
+            FileName = Path.GetFileName(path),
+            FileSize = file.Length
+        },
+        Relationships = new BackgroundAssetUploadFileCreateRequestDataRelationships
+        {
+            BackgroundAssetVersion = RelationshipDeclaration.To("backgroundAssetVersions", version.Data.Id)
+        }
+    }
+});
+
+await client.UploadFileAsync(reserved.Data.Attributes!.UploadOperations!, file);
+
+await client.UpdateBackgroundAssetUploadFileAsync(reserved.Data.Id, new BackgroundAssetUploadFileUpdateRequest
+{
+    Data = new BackgroundAssetUploadFileUpdateRequestData
+    {
+        Id = reserved.Data.Id,
+        Attributes = new BackgroundAssetUploadFileUpdateRequestDataAttributes { Uploaded = true }
+    }
+});
+
+// 4. Wait for App Store Connect to process the version.
+do
+{
+    await Task.Delay(TimeSpan.FromSeconds(30));
+    version = await client.GetBackgroundAssetVersionAsync(version.Data.Id);
+}
+while (version.Data.Attributes?.State is BackgroundAssetVersionState.AwaitingUpload or BackgroundAssetVersionState.Processing);
+
+if (version.Data.Attributes?.State is not BackgroundAssetVersionState.Complete)
+{
+    var errors = version.Data.Attributes?.StateDetails?.Errors?.Select(error => $"{error.Code}: {error.Description}") ?? [];
+    throw new InvalidOperationException($"The version is {version.Data.Attributes?.State}. {string.Join(" ", errors)}");
+}
+```
+
+Testers in your team now get this version in TestFlight. For everyone else, submit it for review [as above](#submitting-in-app-purchases-for-review), through the item's `BackgroundAssetVersion`. Once App Review approves it, it replaces the version on the App Store by itself. It reaches every version of your app that people have, so make sure it works with the older ones.
+
+- **Each run uploads another version,** even of the same file, so run it once for each change. That doesn't touch a version that is in review or live. The API can't delete a version.
+- **If a run stops halfway,** run it again. The version it leaves behind stays `AwaitingUpload`, and nobody gets it. If it stopped at step 4, the version is there, so look it up with `ListVersionsForBackgroundAssetAsync` instead, sorted by `-version`.
+- **If a version fails,** solve the errors, and run this again.
+- **If your app isn't on the App Store yet,** submit the asset pack together with its first version. Do the same later for an app version that can't work without a new asset pack.
+- **For testers outside your team,** submit the version on the App Store Connect website, after a build. Apple's guide does it with `CreateBetaAppReviewSubmissionAsync`, but documents only a build for that request.
+- **To remove an asset pack,** set `Archived` with `UpdateBackgroundAssetAsync`. That removes all its versions, including the one that is live, and you can't undo it. You can't use its ID again either.
+- **An app can have** 200 asset packs, and [200 GB](https://developer.apple.com/help/app-store-connect/reference/app-uploads/apple-hosted-asset-pack-size-limits) of them in total. A review submission takes 10.
+
 ### App Asset Library
 
 Upload an image or a video once, then place it on as many App Store versions, custom product pages, in-app events, product page experiments and retention messages as you like. It replaces Apple's screenshot and app preview resources, which are deprecated.
@@ -1877,4 +1993,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
