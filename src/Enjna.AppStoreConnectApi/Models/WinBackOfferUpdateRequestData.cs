@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that changes a win-back offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackofferupdaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackofferupdaterequest/data-data.dictionary"/>
 public sealed class WinBackOfferUpdateRequestData
 {
     /// <summary>

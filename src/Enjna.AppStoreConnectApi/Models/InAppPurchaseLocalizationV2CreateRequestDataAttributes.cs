@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that creates a v2 In-App Purchase Localizations resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaselocalizationv2createrequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaselocalizationv2createrequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class InAppPurchaseLocalizationV2CreateRequestDataAttributes
 {
     /// <summary>

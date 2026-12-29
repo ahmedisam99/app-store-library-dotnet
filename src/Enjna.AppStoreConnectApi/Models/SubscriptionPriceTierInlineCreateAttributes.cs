@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of a price tier sent in the <c>included</c> array of a request.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricetierinlinecreate/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricetierinlinecreate/attributes-data.dictionary"/>
 public sealed class SubscriptionPriceTierInlineCreateAttributes
 {
     /// <summary>

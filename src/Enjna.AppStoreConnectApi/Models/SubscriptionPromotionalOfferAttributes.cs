@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Subscription Promotional Offers resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionaloffer/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionaloffer/attributes-data.dictionary"/>
 public sealed class SubscriptionPromotionalOfferAttributes
 {
     /// <summary>

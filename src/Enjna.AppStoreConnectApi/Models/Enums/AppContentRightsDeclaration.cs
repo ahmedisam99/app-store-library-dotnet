@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// Your declaration of whether an app displays or contains content that a third party owns.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/app/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/app/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<AppContentRightsDeclaration>))]
 public enum AppContentRightsDeclaration
 {

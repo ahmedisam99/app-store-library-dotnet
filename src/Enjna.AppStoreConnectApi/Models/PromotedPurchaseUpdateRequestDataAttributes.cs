@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that updates a Promoted Purchases resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchaseupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchaseupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class PromotedPurchaseUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

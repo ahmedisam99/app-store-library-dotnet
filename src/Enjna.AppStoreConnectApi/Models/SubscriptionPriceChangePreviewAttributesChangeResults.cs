@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The effect of a proposed price in one territory.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricechangepreview/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricechangepreview/attributes-data.dictionary/changeresults-data.dictionary"/>
 public sealed class SubscriptionPriceChangePreviewAttributesChangeResults
 {
     /// <summary>

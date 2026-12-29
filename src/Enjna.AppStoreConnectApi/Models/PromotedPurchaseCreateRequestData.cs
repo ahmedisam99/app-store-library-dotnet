@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that creates a Promoted Purchases resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchasecreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchasecreaterequest/data-data.dictionary"/>
 public sealed class PromotedPurchaseCreateRequestData
 {
     /// <summary>

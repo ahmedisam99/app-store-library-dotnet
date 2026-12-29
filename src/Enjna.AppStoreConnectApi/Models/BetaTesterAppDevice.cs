@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// A device that a beta tester uses to test an app.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatester/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatester/attributes-data.dictionary/appdevices-data.dictionary"/>
 public sealed class BetaTesterAppDevice
 {
     /// <summary>

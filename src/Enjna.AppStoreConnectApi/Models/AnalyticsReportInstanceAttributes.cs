@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe an Analytics Report Instances resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreportinstance/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreportinstance/attributes-data.dictionary"/>
 public sealed class AnalyticsReportInstanceAttributes
 {
     /// <summary>

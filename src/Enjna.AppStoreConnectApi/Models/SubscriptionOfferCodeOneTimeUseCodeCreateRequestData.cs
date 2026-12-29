@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The data element of the request body that creates a Subscription Offer Code One-Time Use Codes
 /// resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionoffercodeonetimeusecodecreaterequest"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionoffercodeonetimeusecodecreaterequest/data-data.dictionary"/>
 public sealed class SubscriptionOfferCodeOneTimeUseCodeCreateRequestData
 {
     /// <summary>

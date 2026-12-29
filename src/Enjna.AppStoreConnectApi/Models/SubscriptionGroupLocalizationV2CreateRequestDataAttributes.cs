@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request body that creates a subscription group localization on a
 /// subscription group version.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationv2createrequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationv2createrequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionGroupLocalizationV2CreateRequestDataAttributes
 {
     /// <summary>

@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Subscription Images resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimage/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimage/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated this resource in App Store Connect API 4.4.1. Use SubscriptionImageV2Attributes instead.")]
 public sealed class SubscriptionImageAttributes
 {

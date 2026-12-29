@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The resource data of a request that updates a subscription group.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongroupupdaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongroupupdaterequest/data-data.dictionary"/>
 public sealed class SubscriptionGroupUpdateRequestData
 {
     /// <summary>

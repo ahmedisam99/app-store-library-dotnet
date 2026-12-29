@@ -20,7 +20,7 @@ public sealed class PerformanceTestResultResponse
     /// <summary>
     /// The target URL for the performance test.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/target"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/performancetestresultresponse"/>
     [JsonPropertyName("target")]
     public string? Target { get; set; }
 
@@ -34,14 +34,14 @@ public sealed class PerformanceTestResultResponse
     /// <summary>
     /// An integer that describes the success rate percentage of the performance test.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/successrate"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/performancetestresultresponse"/>
     [JsonPropertyName("successRate")]
     public long? SuccessRate { get; set; }
 
     /// <summary>
     /// An integer that describes the number of pending requests in the performance test.
     /// </summary>
-    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/numpending"/>
+    /// <seealso href="https://developer.apple.com/documentation/retentionmessaging/performancetestresultresponse"/>
     [JsonPropertyName("numPending")]
     public long? NumPending { get; set; }
 

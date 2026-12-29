@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that adds a retention message's text in one locale.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionmessagelocalizationcreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionmessagelocalizationcreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class RetentionMessageLocalizationCreateRequestDataRelationships
 {
     /// <summary>

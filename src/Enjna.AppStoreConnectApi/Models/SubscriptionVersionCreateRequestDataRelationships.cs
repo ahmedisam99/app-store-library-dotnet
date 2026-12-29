@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that creates a Subscription Versions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionversioncreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionversioncreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class SubscriptionVersionCreateRequestDataRelationships
 {
     /// <summary>

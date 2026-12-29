@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that creates an Analytics Report Requests resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreportrequestcreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/analyticsreportrequestcreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class AnalyticsReportRequestCreateRequestDataRelationships
 {
     /// <summary>

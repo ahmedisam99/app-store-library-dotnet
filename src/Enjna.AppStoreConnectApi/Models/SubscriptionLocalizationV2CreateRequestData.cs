@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The data element of the request body that creates a Subscription Localizations resource of the
 /// v2 API.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionlocalizationv2createrequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionlocalizationv2createrequest/data-data.dictionary"/>
 public sealed class SubscriptionLocalizationV2CreateRequestData
 {
     /// <summary>

@@ -17,7 +17,8 @@ public sealed class GameCenterLeaderboardSetV2CreateRequestDataRelationships
 
     /// <summary>
     /// The group of games that share the leaderboard set, of type <c>gameCenterGroups</c>. Set
-    /// this, <see cref="GameCenterDetail"/>, or <see cref="GameCenterLeaderboards"/>.
+    /// this, <see cref="GameCenterDetail"/>, or <see cref="GameCenterLeaderboards"/>. The
+    /// leaderboards you add later have to be in the same group.
     /// </summary>
     [JsonPropertyName("gameCenterGroup")]
     public RelationshipDeclaration? GameCenterGroup { get; set; }

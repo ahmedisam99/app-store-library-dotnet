@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that reserves a Subscription Images resource of the v2 API.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimagev2createrequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimagev2createrequest/data-data.dictionary"/>
 public sealed class SubscriptionImageV2CreateRequestData
 {
     /// <summary>

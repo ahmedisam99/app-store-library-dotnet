@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The platform of a device that a beta tester uses to test an app.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatester/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatester/attributes-data.dictionary/appdevices-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<BetaTesterAppDevicePlatform>))]
 public enum BetaTesterAppDevicePlatform
 {

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that creates a beta tester.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatestercreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatestercreaterequest/data-data.dictionary"/>
 public sealed class BetaTesterCreateRequestData
 {
     /// <summary>

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// Whether the App Store promotes a win-back offer on your behalf.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffer/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/winbackoffer/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<WinBackOfferPromotionIntent>))]
 public enum WinBackOfferPromotionIntent
 {

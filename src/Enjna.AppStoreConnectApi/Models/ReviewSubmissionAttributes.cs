@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Review Submissions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmission/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmission/attributes-data.dictionary"/>
 public sealed class ReviewSubmissionAttributes
 {
     /// <summary>

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe an In-App Purchase Offer Code Custom Codes resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecustomcode"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecustomcode/attributes-data.dictionary"/>
 public sealed class InAppPurchaseOfferCodeCustomCodeAttributes
 {
     /// <summary>

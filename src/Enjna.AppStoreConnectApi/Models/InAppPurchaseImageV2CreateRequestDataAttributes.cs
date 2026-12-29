@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of the request body that reserves a v2 In-App Purchase Images resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2createrequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2createrequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class InAppPurchaseImageV2CreateRequestDataAttributes
 {
     /// <summary>

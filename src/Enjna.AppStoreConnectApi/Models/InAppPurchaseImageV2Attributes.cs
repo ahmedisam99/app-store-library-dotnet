@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// carries no review state and no checksum; its upload progress is in
 /// <see cref="AssetDeliveryState"/>.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimagev2/attributes-data.dictionary"/>
 public sealed class InAppPurchaseImageV2Attributes
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data element of the request body that sets the territory availability of an in-app purchase.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseavailabilitycreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseavailabilitycreaterequest/data-data.dictionary"/>
 public sealed class InAppPurchaseAvailabilityCreateRequestData
 {
     /// <summary>

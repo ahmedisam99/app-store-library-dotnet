@@ -10,7 +10,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// other relationships to the version, experiment, or event you're submitting. To submit several
 /// things together, add one item for each of them to the same review submission.
 /// </remarks>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissionitemcreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/reviewsubmissionitemcreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class ReviewSubmissionItemCreateRequestDataRelationships
 {
     /// <summary>

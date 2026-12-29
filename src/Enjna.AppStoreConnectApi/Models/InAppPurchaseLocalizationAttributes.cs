@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe an In-App Purchase Localizations resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaselocalization/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaselocalization/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated this resource in App Store Connect API 4.4.1. Use InAppPurchaseLocalizationV2Attributes instead.")]
 public sealed class InAppPurchaseLocalizationAttributes
 {

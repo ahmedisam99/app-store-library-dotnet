@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that sends a beta tester a TestFlight invitation.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatesterinvitationcreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatesterinvitationcreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class BetaTesterInvitationCreateRequestDataRelationships
 {
     /// <summary>

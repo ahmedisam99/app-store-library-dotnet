@@ -13,7 +13,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <c>ACCEPTED</c> and <c>APPROVED</c> together, as a version that passed review, without saying how
 /// they differ.
 /// </remarks>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseversion/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseversion/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<InAppPurchaseVersionState>))]
 public enum InAppPurchaseVersionState
 {

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// A price you create inline, in the <c>included</c> array of the request body that creates an
 /// In-App Purchase Offer Codes resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecreaterequest"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseofferpriceinlinecreate"/>
 public sealed class InAppPurchaseOfferPriceInlineCreate
 {
     /// <summary>

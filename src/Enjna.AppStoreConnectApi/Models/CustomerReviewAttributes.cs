@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Customer Reviews resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/customerreview/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/customerreview/attributes-data.dictionary"/>
 public sealed class CustomerReviewAttributes
 {
     /// <summary>

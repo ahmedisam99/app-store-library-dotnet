@@ -83,7 +83,7 @@ Most code changes do not need a documentation change. You can read the code.
 - `docs/operations/` holds procedures.
 - Do not list endpoints, fields, files or counts, narrate control flow, or summarize finished work. Anything that can drift will drift.
 - When a decision changes, rewrite or delete the text where it stands. Never add a second account beside it.
-- XML doc comments ship in the packages, so every new public member gets one. Write it from Apple's description, in plain words, with a `<seealso>` to Apple's page.
+- XML doc comments ship in the packages, so every new public member gets one. Write it from Apple's description, in plain words, with a `<seealso>` to Apple's page. The address is the page's `slug` in `spec/`, and can't be guessed from the name.
 
 ## Where code lives
 

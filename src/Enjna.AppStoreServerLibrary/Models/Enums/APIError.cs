@@ -5,7 +5,7 @@ namespace Enjna.AppStoreServerLibrary.Models.Enums;
 /// <summary>
 /// Error codes that App Store Server API responses return.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/error_codes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/error-codes"/>
 public enum APIError
 {
     /// <summary>

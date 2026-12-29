@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The data element of the request body that updates a subscription group localization of the
 /// version-based workflow.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationv2updaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationv2updaterequest/data-data.dictionary"/>
 public sealed class SubscriptionGroupLocalizationV2UpdateRequestData
 {
     /// <summary>

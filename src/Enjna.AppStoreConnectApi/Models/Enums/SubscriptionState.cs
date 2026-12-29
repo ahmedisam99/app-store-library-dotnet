@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The review and availability state of an auto-renewable subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscription/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscription/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<SubscriptionState>))]
 public enum SubscriptionState
 {

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The resource data of the request that updates an auto-renewable subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionupdaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionupdaterequest/data-data.dictionary"/>
 public sealed class SubscriptionUpdateRequestData
 {
     /// <summary>

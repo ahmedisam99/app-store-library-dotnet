@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The relationships of the request body that reserves a Subscription Images resource of the v2
 /// API.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimagev2createrequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionimagev2createrequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class SubscriptionImageV2CreateRequestDataRelationships
 {
     /// <summary>

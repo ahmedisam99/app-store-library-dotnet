@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The state of a subscription group localization in the App Store review process.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalization/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalization/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated the resource this state belongs to in App Store Connect API 4.4.1. SubscriptionGroupLocalizationV2 has no state, so read the SubscriptionGroupVersionState of its version instead.")]
 [JsonConverter(typeof(JsonEnumMemberConverter<SubscriptionGroupLocalizationState>))]
 public enum SubscriptionGroupLocalizationState

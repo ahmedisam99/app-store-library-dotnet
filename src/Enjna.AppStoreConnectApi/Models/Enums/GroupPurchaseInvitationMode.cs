@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// Who hosts the seat invitations for the multiseat purchases customers make in an app.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/app/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/app/attributes-data.dictionary"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<GroupPurchaseInvitationMode>))]
 public enum GroupPurchaseInvitationMode
 {

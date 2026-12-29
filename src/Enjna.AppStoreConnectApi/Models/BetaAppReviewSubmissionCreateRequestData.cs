@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The data of a request that creates a Beta App Review Submissions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betaappreviewsubmissioncreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betaappreviewsubmissioncreaterequest/data-data.dictionary"/>
 public sealed class BetaAppReviewSubmissionCreateRequestData
 {
     /// <summary>

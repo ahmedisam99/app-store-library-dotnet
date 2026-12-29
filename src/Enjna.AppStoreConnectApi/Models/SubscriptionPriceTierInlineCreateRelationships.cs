@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of a price tier sent in the <c>included</c> array of a request.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricetierinlinecreate/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpricetierinlinecreate/relationships-data.dictionary"/>
 public sealed class SubscriptionPriceTierInlineCreateRelationships
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of a price you create inline in a price schedule request.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchasepriceinlinecreate/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchasepriceinlinecreate/relationships-data.dictionary"/>
 public sealed class InAppPurchasePriceInlineCreateRelationships
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of a promotional offer you create inline in a subscription update request.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionalofferinlinecreate/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpromotionalofferinlinecreate/relationships-data.dictionary"/>
 public sealed class SubscriptionPromotionalOfferInlineCreateRelationships
 {
     /// <summary>

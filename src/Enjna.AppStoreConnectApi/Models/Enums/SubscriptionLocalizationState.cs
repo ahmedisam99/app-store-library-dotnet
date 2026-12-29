@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// The review state of the localized metadata of an auto-renewable subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionlocalization/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionlocalization/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated the resource this state belongs to in App Store Connect API 4.4.1. SubscriptionLocalizationV2 has no state, so read the SubscriptionVersionState of its version instead.")]
 [JsonConverter(typeof(JsonEnumMemberConverter<SubscriptionLocalizationState>))]
 public enum SubscriptionLocalizationState

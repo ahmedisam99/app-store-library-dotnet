@@ -81,7 +81,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that indicates the server successfully received the subscription-renewal-date extension request.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/extend_subscription_renewal_dates_for_all_active_subscribers"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/extend-subscription-renewal-dates-for-all-active-subscribers"/>
     public async Task<MassExtendRenewalDateResponse> ExtendRenewalDateForAllActiveSubscribersAsync(
         MassExtendRenewalDateRequest request,
         string bundleId,
@@ -107,7 +107,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that indicates whether an individual renewal-date extension succeeded, and related details.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/extend_a_subscription_renewal_date"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/extend-a-subscription-renewal-date"/>
     public async Task<ExtendRenewalDateResponse> ExtendSubscriptionRenewalDateAsync(
         string originalTransactionId,
         ExtendRenewalDateRequest request,
@@ -134,7 +134,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains status information for all of a customer's auto-renewable subscriptions in your app.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get_all_subscription_statuses"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-all-subscription-statuses"/>
     public async Task<StatusResponse> GetAllSubscriptionStatusesAsync(
         string anyTransactionId,
         string bundleId,
@@ -167,7 +167,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains status information for all of a customer's auto-renewable subscriptions in your app.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get_refund_history"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-refund-history"/>
     public async Task<RefundHistoryResponse> GetRefundHistoryAsync(
         string anyTransactionId,
         string bundleId,
@@ -200,7 +200,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that indicates the current status of a request to extend the subscription renewal date to all eligible subscribers.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get_status_of_subscription_renewal_date_extensions"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-status-of-subscription-renewal-date-extensions"/>
     public async Task<MassExtendRenewalDateStatusResponse> GetStatusOfSubscriptionRenewalDateExtensionsAsync(
         string requestIdentifier,
         string productId,
@@ -226,7 +226,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains the contents of the test notification sent by the App Store server and the result from your server.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get_test_notification_status"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-test-notification-status"/>
     public async Task<CheckTestNotificationResponse> GetTestNotificationStatusAsync(
         string testNotificationToken,
         string bundleId,
@@ -252,7 +252,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains the App Store Server Notifications history for your app.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get_notification_history"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-notification-history"/>
     public async Task<NotificationHistoryResponse> GetNotificationHistoryAsync(
         NotificationHistoryRequest request,
         string bundleId,
@@ -286,7 +286,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains the customer's transaction history for an app.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get_transaction_history"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-transaction-history"/>
     public async Task<HistoryResponse> GetTransactionHistoryAsync(
         string anyTransactionId,
         string bundleId,
@@ -362,7 +362,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains signed transaction information for a single transaction.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get_transaction_info"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/get-transaction-info"/>
     public async Task<TransactionInfoResponse> GetTransactionInfoAsync(
         string transactionId,
         string bundleId,
@@ -387,7 +387,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that includes the order lookup status and an array of signed transactions for the in-app purchases in the order.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/look_up_order_id"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/look-up-order-id"/>
     public async Task<OrderLookupResponse> LookUpOrderIdAsync(
         string orderId,
         string bundleId,
@@ -411,7 +411,7 @@ public class AppStoreServerAPIClient : IDisposable
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains the test notification token.</returns>
     /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
-    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/request_a_test_notification"/>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreserverapi/request-a-test-notification"/>
     public async Task<SendTestNotificationResponse> RequestTestNotificationAsync(
         string bundleId,
         CancellationToken cancellationToken = default)

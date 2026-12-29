@@ -6,7 +6,7 @@ namespace Enjna.AppStoreServerLibrary.Models.Enums;
 /// <summary>
 /// The reason for a discount offer.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/offer"/>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/offerv1"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<AdvancedCommerceOfferReason>))]
 public enum AdvancedCommerceOfferReason
 {

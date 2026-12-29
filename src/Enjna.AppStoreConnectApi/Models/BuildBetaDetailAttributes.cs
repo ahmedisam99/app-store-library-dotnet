@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Build Beta Details resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/buildbetadetail/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/buildbetadetail/attributes-data.dictionary"/>
 public sealed class BuildBetaDetailAttributes
 {
     /// <summary>

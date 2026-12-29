@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Territories resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/territory/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/territory/attributes-data.dictionary"/>
 public sealed class TerritoryAttributes
 {
     /// <summary>

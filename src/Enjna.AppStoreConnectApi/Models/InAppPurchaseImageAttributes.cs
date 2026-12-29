@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe an In-App Purchase Images resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimage/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseimage/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated this resource in App Store Connect API 4.4.1. Use InAppPurchaseImageV2Attributes instead.")]
 public sealed class InAppPurchaseImageAttributes
 {

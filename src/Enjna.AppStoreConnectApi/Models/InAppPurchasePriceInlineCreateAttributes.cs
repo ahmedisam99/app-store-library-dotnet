@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of a price you create inline in a price schedule request.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchasepriceinlinecreate/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchasepriceinlinecreate/attributes-data.dictionary"/>
 public sealed class InAppPurchasePriceInlineCreateAttributes
 {
     /// <summary>

@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The data element of the request body that updates an In-App Purchase Offer Code Custom Codes
 /// resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecustomcodeupdaterequest"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseoffercodecustomcodeupdaterequest/data-data.dictionary"/>
 public sealed class InAppPurchaseOfferCodeCustomCodeUpdateRequestData
 {
     /// <summary>

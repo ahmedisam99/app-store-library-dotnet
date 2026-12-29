@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Beta Testers resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatester/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betatester/attributes-data.dictionary"/>
 public sealed class BetaTesterAttributes
 {
     /// <summary>

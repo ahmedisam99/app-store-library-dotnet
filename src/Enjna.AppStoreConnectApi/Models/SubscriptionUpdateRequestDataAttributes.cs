@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The attributes of the request that updates an auto-renewable subscription. The product
 /// identifier isn't among them, because you can't change it once you create the subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionupdaterequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionupdaterequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class SubscriptionUpdateRequestDataAttributes : AttributeChangeSet
 {
     /// <summary>

@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of a price you create inline in a subscription update request.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpriceinlinecreate/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionpriceinlinecreate/attributes-data.dictionary"/>
 public sealed class SubscriptionPriceInlineCreateAttributes
 {
     /// <summary>

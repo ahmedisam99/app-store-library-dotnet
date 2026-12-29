@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe an Apps resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/app/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/app/attributes-data.dictionary"/>
 public sealed class AppAttributes
 {
     /// <summary>

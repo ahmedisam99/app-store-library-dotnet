@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Retention Messages resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionmessage/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/retentionmessage/attributes-data.dictionary"/>
 public sealed class RetentionMessageAttributes
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Beta Build Localizations resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betabuildlocalization/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betabuildlocalization/attributes-data.dictionary"/>
 public sealed class BetaBuildLocalizationAttributes
 {
     /// <summary>

@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes of a request that creates a developer response to a customer review.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/customerreviewresponsev1createrequest/data/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/customerreviewresponsev1createrequest/data-data.dictionary/attributes-data.dictionary"/>
 public sealed class CustomerReviewResponseV1CreateRequestDataAttributes
 {
     /// <summary>

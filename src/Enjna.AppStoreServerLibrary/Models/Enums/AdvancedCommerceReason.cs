@@ -6,7 +6,7 @@ namespace Enjna.AppStoreServerLibrary.Models.Enums;
 /// <summary>
 /// The reason your app provides for changing an item of an auto-renewable subscription.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitem"/>
+/// <seealso href="https://developer.apple.com/documentation/advancedcommerceapi/subscriptionmodifychangeitemv1"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<AdvancedCommerceReason>))]
 public enum AdvancedCommerceReason
 {

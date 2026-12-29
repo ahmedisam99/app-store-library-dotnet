@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Promoted Purchases resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchase/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/promotedpurchase/attributes-data.dictionary"/>
 public sealed class PromotedPurchaseAttributes
 {
     /// <summary>

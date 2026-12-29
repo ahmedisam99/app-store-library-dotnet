@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// workflow. Unlike the deprecated localization, it has no state of its own; read the state of the
 /// version it belongs to instead.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationv2/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptiongrouplocalizationv2/attributes-data.dictionary"/>
 public sealed class SubscriptionGroupLocalizationV2Attributes
 {
     /// <summary>

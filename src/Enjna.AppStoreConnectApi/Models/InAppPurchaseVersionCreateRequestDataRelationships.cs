@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships of the request body that creates an In-App Purchase Versions resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseversioncreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/inapppurchaseversioncreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class InAppPurchaseVersionCreateRequestDataRelationships
 {
     /// <summary>

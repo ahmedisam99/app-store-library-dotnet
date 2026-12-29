@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// The data element of the request body that creates a Subscription Versions resource. The request
 /// carries no attributes, only the subscription the version belongs to.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionversioncreaterequest/data"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionversioncreaterequest/data-data.dictionary"/>
 public sealed class SubscriptionVersionCreateRequestData
 {
     /// <summary>

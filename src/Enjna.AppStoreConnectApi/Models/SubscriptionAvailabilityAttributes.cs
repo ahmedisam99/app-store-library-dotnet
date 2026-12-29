@@ -6,7 +6,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The attributes that describe a Subscription Availabilities resource.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionavailability/attributes"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/subscriptionavailability/attributes-data.dictionary"/>
 [Obsolete("Apple deprecated this resource. Use SubscriptionPlanAvailabilityAttributes instead.")]
 public sealed class SubscriptionAvailabilityAttributes
 {

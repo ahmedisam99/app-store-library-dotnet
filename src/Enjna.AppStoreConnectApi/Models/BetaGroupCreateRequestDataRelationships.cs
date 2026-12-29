@@ -5,7 +5,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// <summary>
 /// The relationships you set when you create a beta group.
 /// </summary>
-/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroupcreaterequest/data/relationships"/>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/betagroupcreaterequest/data-data.dictionary/relationships-data.dictionary"/>
 public sealed class BetaGroupCreateRequestDataRelationships
 {
     /// <summary>
