@@ -7,12 +7,14 @@ using System.Text.RegularExpressions;
 
 namespace AppleSpec;
 
-// Every link to Apple's documentation has to be a page in spec/, except StoreKit's, which isn't there.
-// Apple redirects some old addresses and shows an error for the rest, which only a reader who follows
-// the link would find out.
+// Every link to Apple's documentation has to be a page in spec/, except StoreKit's and Xcode's, which
+// aren't there. Apple redirects some old addresses and shows an error for the rest, which only a reader
+// who follows the link would find out.
 public static class LinkCheck
 {
     private static readonly Regex Link = new(@"https?://developer\.apple\.com/documentation/([^\s""<>)]+)", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly string[] OutsideSpec = ["StoreKit/", "Xcode/"];
 
     public static CheckReport Run(SpecPaths paths)
     {
@@ -22,7 +24,7 @@ public static class LinkCheck
 
         foreach (var file in SourceFiles(paths))
         {
-            foreach (var link in Link.Matches(File.ReadAllText(file)).Where(link => !link.Groups[1].Value.StartsWith("StoreKit/", StringComparison.OrdinalIgnoreCase)))
+            foreach (var link in Link.Matches(File.ReadAllText(file)).Where(link => !OutsideSpec.Any(framework => link.Groups[1].Value.StartsWith(framework, StringComparison.OrdinalIgnoreCase))))
             {
                 compared++;
 

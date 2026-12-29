@@ -34,6 +34,11 @@ public class ResourceIdTests
         await AssertList("/v1/buildBundles/1/relationships/betaAppClipInvocations", (client, token) => client.ListBetaAppClipInvocationIdsForBuildBundleAsync("1", query, token));
         await AssertList("/v1/bundleIds/1/relationships/bundleIdCapabilities", (client, token) => client.ListCapabilityIdsForBundleIdAsync("1", query, token));
         await AssertList("/v1/bundleIds/1/relationships/profiles", (client, token) => client.ListProfileIdsForBundleIdAsync("1", query, token));
+        await AssertList("/v1/ciMacOsVersions/1/relationships/xcodeVersions", (client, token) => client.ListXcodeVersionIdsForCiMacOsVersionAsync("1", query, token));
+        await AssertList("/v1/ciProducts/1/relationships/additionalRepositories", (client, token) => client.ListAdditionalRepositoryIdsForCiProductAsync("1", query, token));
+        await AssertList("/v1/ciProducts/1/relationships/primaryRepositories", (client, token) => client.ListPrimaryRepositoryIdsForCiProductAsync("1", query, token));
+        await AssertList("/v1/ciProducts/1/relationships/workflows", (client, token) => client.ListWorkflowIdsForCiProductAsync("1", query, token));
+        await AssertList("/v1/ciXcodeVersions/1/relationships/macOsVersions", (client, token) => client.ListMacOsVersionIdsForCiXcodeVersionAsync("1", query, token));
         await AssertList("/v1/inAppPurchaseAvailabilities/1/relationships/availableTerritories", (client, token) => client.ListAvailableTerritoryIdsForInAppPurchaseAvailabilityAsync("1", query, token));
         await AssertList("/v1/inAppPurchaseOfferCodes/1/relationships/customCodes", (client, token) => client.ListCustomCodeIdsForInAppPurchaseOfferCodeAsync("1", query, token));
         await AssertList("/v1/inAppPurchaseOfferCodes/1/relationships/oneTimeUseCodes", (client, token) => client.ListOneTimeUseCodeIdsForInAppPurchaseOfferCodeAsync("1", query, token));
@@ -48,6 +53,9 @@ public class ResourceIdTests
         await AssertList("/v1/profiles/1/relationships/certificates", (client, token) => client.ListCertificateIdsForProfileAsync("1", query, token));
         await AssertList("/v1/profiles/1/relationships/devices", (client, token) => client.ListDeviceIdsForProfileAsync("1", query, token));
         await AssertList("/v1/reviewSubmissions/1/relationships/items", (client, token) => client.ListItemIdsForReviewSubmissionAsync("1", query, token));
+        await AssertList("/v1/scmProviders/1/relationships/repositories", (client, token) => client.ListRepositoryIdsForScmProviderAsync("1", query, token));
+        await AssertList("/v1/scmRepositories/1/relationships/gitReferences", (client, token) => client.ListGitReferenceIdsForScmRepositoryAsync("1", query, token));
+        await AssertList("/v1/scmRepositories/1/relationships/pullRequests", (client, token) => client.ListPullRequestIdsForScmRepositoryAsync("1", query, token));
         await AssertList("/v1/subscriptionGroupVersions/1/relationships/localizations", (client, token) => client.ListLocalizationIdsForSubscriptionGroupVersionAsync("1", query, token));
         await AssertList("/v1/subscriptionGroups/1/relationships/subscriptions", (client, token) => client.ListSubscriptionIdsForSubscriptionGroupAsync("1", query, token));
         await AssertList("/v1/subscriptionGroups/1/relationships/versions", (client, token) => client.ListVersionIdsForSubscriptionGroupAsync("1", query, token));
@@ -84,12 +92,15 @@ public class ResourceIdTests
         await AssertRead("/v1/appStoreVersions/1/relationships/alternativeDistributionPackage", (client, token) => client.GetAlternativeDistributionPackageIdForAppStoreVersionAsync("1", token));
         await AssertRead("/v1/appStoreVersions/1/relationships/appClipDefaultExperience", (client, token) => client.GetAppClipDefaultExperienceIdForAppStoreVersionAsync("1", token));
         await AssertRead("/v1/apps/1/relationships/alternativeDistributionKey", (client, token) => client.GetAlternativeDistributionKeyIdForAppAsync("1", token));
+        await AssertRead("/v1/apps/1/relationships/ciProduct", (client, token) => client.GetCiProductIdForAppAsync("1", token));
         await AssertRead("/v1/apps/1/relationships/marketplaceSearchDetail", (client, token) => client.GetMarketplaceSearchDetailIdForAppAsync("1", token));
         await AssertRead("/v1/apps/1/relationships/subscriptionGracePeriod", (client, token) => client.GetSubscriptionGracePeriodIdForAppAsync("1", token));
         await AssertRead("/v1/buildBundles/1/relationships/appClipDomainCacheStatus", (client, token) => client.GetAppClipDomainCacheStatusIdForBuildBundleAsync("1", token));
         await AssertRead("/v1/buildBundles/1/relationships/appClipDomainDebugStatus", (client, token) => client.GetAppClipDomainDebugStatusIdForBuildBundleAsync("1", token));
         await AssertRead("/v1/bundleIds/1/relationships/app", (client, token) => client.GetAppIdForBundleIdAsync("1", token));
         await AssertRead("/v1/certificates/1/relationships/passTypeId", (client, token) => client.GetPassTypeIdIdForCertificateAsync("1", token));
+        await AssertRead("/v1/ciProducts/1/relationships/app", (client, token) => client.GetAppIdForCiProductAsync("1", token));
+        await AssertRead("/v1/ciWorkflows/1/relationships/repository", (client, token) => client.GetRepositoryIdForCiWorkflowAsync("1", token));
         await AssertRead("/v1/customerReviews/1/relationships/response", (client, token) => client.GetResponseIdForCustomerReviewAsync("1", token));
         await AssertRead("/v1/inAppPurchasePriceSchedules/1/relationships/baseTerritory", (client, token) => client.GetBaseTerritoryIdForInAppPurchasePriceScheduleAsync("1", token));
         await AssertRead("/v1/inAppPurchaseVersions/1/relationships/image", (client, token) => client.GetImageIdForInAppPurchaseVersionAsync("1", token));

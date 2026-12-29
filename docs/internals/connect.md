@@ -69,6 +69,16 @@ Apple's guides are older than its rules here. The API guide and MarketplaceKit, 
 
 The README checks a download against the manifest, and not against `fileChecksum`, which Apple barely describes. A [real manifest](https://github.com/Rhizomatica/mercury/blob/4ab44eefa3c43fd74d970845ebff96c514e89fd3/docs/altstore/adp/1.9.20/manifest.json) has a digest for every 10 MiB of a file, and an [older one](https://github.com/Michael-128/qBitControl-releases/blob/c3ac62b7455cfed2f0d742c5d29cfb9e85816c84/ADPS/1.3.3/manifest.json) has none for the encrypted file. So the README refuses a file that the digests don't cover, since its size alone proves nothing.
 
+## Xcode Cloud
+
+An update replaces the actions of a workflow as a whole, so [another client removes one by leaving it out](https://github.com/thatfactory/xcode-cloud-mcp#readme). Whether it replaces a start condition too, or merges it, nobody has shown. So callers read either, change it and send all of it back, and nothing may get lost on the way. That is why everything in them derives from `CiWorkflowPart`, which keeps the members that Apple added after this version. `check` can't see a new type that doesn't. For the same reason, `null` throws for the actions, although Apple's schema allows it: it is what a caller has who read the workflow without them.
+
+The comments say where the live API differs from Apple's reference, or says more:
+
+- `null` removes a start condition, [as someone did on a real workflow](https://github.com/alexander-bain/bainluck/issues/14278).
+- A new description alone got [a 409 that asks for `startConditions`](https://developer.apple.com/forums/thread/738938). That was in October 2023, before version 3.2 added the manual start conditions, so it may be over.
+- An app without Xcode Cloud [answers 404, as if the app didn't exist](https://github.com/rorkai/App-Store-Connect-CLI/pull/5704), and the list of products [can have old ones](https://github.com/LeiZiKang/BuildBeacon/pull/14).
+
 ## Webhook notifications
 
 An endpoint that Apple calls stays out, and the one of a webhook is the caller's too. `WebhookNotification` only reads what arrives there. It exists because callers would get two things wrong on their own: a safe comparison of the signature, and the events about background assets, which have their resource in another place than the rest.

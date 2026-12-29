@@ -41,7 +41,7 @@ Look for these yourself in `git diff spec/`:
 - **Query parameters.** Connect takes any through `AppStoreConnectQuery`, except those of the sales and finance reports, which are enums of our own. The server package names each one on its method or request type. In both, Apple can start requiring one that was optional.
 - **What an endpoint takes and returns.** `check` matches the route, not the types on it.
 - **A Connect class whose name matches none of Apple's types.** It is skipped without a word, so a field it lacks goes unseen. [`connect.md`](connect.md#envelopes) has the naming rule and what to do about an exception.
-- **Some wrong links.** StoreKit's documentation isn't in `spec/`, so open those. Elsewhere, a link to a real page that is the wrong one fails only on a Connect method, or a Connect type that `check` knows by name.
+- **Some wrong links.** The documentation of StoreKit and Xcode isn't in `spec/`, so open those. Elsewhere, a link to a real page that is the wrong one fails only on a Connect method, or a Connect type that `check` knows by name.
 - **Behavior described in prose.** Rate limits, required order, and rules on who may call are in Apple's changelogs and articles.
 - **Rules on Apple's help pages.** For which states allow an edit, or how long a phased release can pause, Apple's articles link to App Store Connect Help. It isn't in `spec/`, so read it on Apple's site, and expect no sign when it changes.
 
