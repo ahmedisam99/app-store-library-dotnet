@@ -19,11 +19,12 @@ public static class ConnectCheck
 
     private const string UpdateFlag = "--update-baseline";
 
-    // Exempt: two upload helpers that PUT to absolute URLs Apple hands back, three pagination
+    // Exempt: three upload helpers that PUT to absolute URLs Apple hands back, three pagination
     // walkers that follow an opaque cursor, one constructor shorthand, and Dispose.
     private static readonly string[] NonEndpointMethods =
     [
         "UploadAssetAsync",
+        "UploadFileAsync",
         "ComputeSourceFileChecksum",
         "GetNextPageAsync",
         "EnumeratePagesAsync",
