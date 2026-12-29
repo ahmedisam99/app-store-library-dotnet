@@ -20,21 +20,22 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    8. [App information](#app-information)
    9. [Accessibility declarations](#accessibility-declarations)
    10. [App pricing and availability](#app-pricing-and-availability)
-   11. [Uploading a build](#uploading-a-build)
-   12. [Export compliance](#export-compliance)
-   13. [Inviting external testers](#inviting-external-testers)
-   14. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
-   15. [Sandbox testers](#sandbox-testers)
-   16. [Background assets](#background-assets)
-   17. [App Asset Library](#app-asset-library)
-   18. [Custom product pages](#custom-product-pages)
-   19. [Product page experiments](#product-page-experiments)
-   20. [In-app events](#in-app-events)
-   21. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   22. [Webhooks](#webhooks)
-   23. [Game Center](#game-center)
-   24. [Deprecated endpoints](#deprecated-endpoints)
-   25. [Error Handling](#error-handling)
+   11. [Signing an app](#signing-an-app)
+   12. [Uploading a build](#uploading-a-build)
+   13. [Export compliance](#export-compliance)
+   14. [Inviting external testers](#inviting-external-testers)
+   15. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
+   16. [Sandbox testers](#sandbox-testers)
+   17. [Background assets](#background-assets)
+   18. [App Asset Library](#app-asset-library)
+   19. [Custom product pages](#custom-product-pages)
+   20. [Product page experiments](#product-page-experiments)
+   21. [In-app events](#in-app-events)
+   22. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   23. [Webhooks](#webhooks)
+   24. [Game Center](#game-center)
+   25. [Deprecated endpoints](#deprecated-endpoints)
+   26. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -700,6 +701,89 @@ await client.CreateAppAvailabilityAsync(new AppAvailabilityV2CreateRequest
 - **A pre-order ends** by itself on its release date, or as soon as you call `CreateEndAppAvailabilityPreOrderAsync`. Both release the app, and charge everyone who ordered it if it isn't free. If its price changed in the meantime, they pay the lower of the price they ordered at and the price on the release date.
 - **Withdrawing a pre-order** means the people who ordered don't get the app, and aren't charged, unless you offer it again before the release date. Apple describes this for its website, and doesn't say which attribute does it in the API. So expect it both when you set `Available` to `false` and when you set `PreOrderEnabled` to `false`. After the release date, you can't offer a pre-order there again.
 - **If people can't get the app somewhere,** the `ContentStatuses` of that territory say why.
+
+### Signing an app
+
+Before you can sign an app, your team has to register its bundle ID and turn on the capabilities the app uses. This does both for a bundle ID that uses Sign in with Apple. When you run it again, it changes nothing:
+
+```csharp
+var identifier = "com.example.trails";
+
+// 1. Find the bundle ID. The filter also finds longer ones, such as com.example.trails.widget, and the same
+//    identifier can be there a second time for the Mac.
+string? bundleIdId = null;
+var bundleIds = await client.ListBundleIdsAsync(
+    new AppStoreConnectQuery().Filter("identifier", identifier).Limit(200));
+
+await foreach (var bundleId in client.EnumerateResourcesAsync(bundleIds))
+{
+    if (string.Equals(bundleId.Attributes?.Identifier, identifier, StringComparison.OrdinalIgnoreCase)
+        && bundleId.Attributes?.Platform != BundleIdPlatform.MacOs)
+    {
+        bundleIdId = bundleId.Id;
+        break;
+    }
+}
+
+// 2. If there is none, register it.
+if (bundleIdId is null)
+{
+    var created = await client.CreateBundleIdAsync(new BundleIdCreateRequest
+    {
+        Data = new BundleIdCreateRequestData
+        {
+            Attributes = new BundleIdCreateRequestDataAttributes
+            {
+                Name = "Trails",
+                Platform = BundleIdPlatform.Ios,
+                Identifier = identifier
+            }
+        }
+    });
+
+    bundleIdId = created.Data.Id;
+}
+
+// 3. Turn on the capability, unless it is on already. Don't set a limit here. Apple has been seen refusing it.
+var isOn = false;
+var capabilities = await client.ListCapabilitiesForBundleIdAsync(bundleIdId);
+
+await foreach (var capability in client.EnumerateResourcesAsync(capabilities))
+{
+    isOn |= capability.Attributes?.CapabilityType == CapabilityType.AppleIdAuth;
+}
+
+if (!isOn)
+{
+    await client.CreateBundleIdCapabilityAsync(new BundleIdCapabilityCreateRequest
+    {
+        Data = new BundleIdCapabilityCreateRequestData
+        {
+            Attributes = new BundleIdCapabilityCreateRequestDataAttributes
+            {
+                CapabilityType = CapabilityType.AppleIdAuth,
+                Settings =
+                [
+                    new CapabilitySetting
+                    {
+                        Key = CapabilitySettingKey.AppleIdAuthAppConsent,
+                        Options = [new CapabilityOption { Key = CapabilityOptionKey.PrimaryAppConsent, Enabled = true }]
+                    }
+                ]
+            },
+            Relationships = new BundleIdCapabilityCreateRequestDataRelationships
+            {
+                BundleId = RelationshipDeclaration.To("bundleIds", bundleIdId)
+            }
+        }
+    });
+}
+```
+
+- **Use a team key.** Apple doesn't let an individual key use the endpoints in this section.
+- **Most capabilities have no settings.** Only iCloud, Data Protection and Sign in with Apple do, and `CapabilitySettingKey` says which options each one has. The API can't choose app groups, iCloud containers or merchant IDs, so do that on Apple's website.
+- **To run the app on a device before it is on the App Store,** register the device with `CreateDeviceAsync`. A team can register 100 of each kind in a membership year. One that you disable still counts, and the API can't remove any. A device's name and UDID can lead to a person, so treat them as personal data.
+- **Some changes make provisioning profiles invalid:** a capability you turn on, change or turn off, a device you disable, and a bundle ID you delete. Everyone who signs with those profiles then needs new ones.
 
 ### Uploading a build
 
@@ -2191,4 +2275,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, certificates, provisioning profiles and Xcode Cloud.
