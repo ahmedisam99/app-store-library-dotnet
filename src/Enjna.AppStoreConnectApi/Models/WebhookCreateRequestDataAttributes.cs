@@ -27,10 +27,8 @@ public sealed class WebhookCreateRequestDataAttributes
     /// </summary>
     /// <remarks>
     /// <para>
-    /// App Store Connect uses it to sign the body of each call with HMAC-SHA256, and sends the
-    /// signature as <c>hmacsha256=</c> and lowercase hexadecimal in the <c>x-apple-signature</c>
-    /// header. Compute the same signature over the raw body on your server, compare the two in
-    /// constant time, and refuse the call if they differ.
+    /// App Store Connect signs each call with it, and <see cref="WebhookNotification.Read"/> checks
+    /// that signature on your server.
     /// </para>
     /// <para>
     /// Anyone who has the secret can send your server fake events. Keep it out of logs and source

@@ -1990,28 +1990,63 @@ await client.CreateWebhookPingAsync(new WebhookPingCreateRequest
 });
 ```
 
-Anyone can call your URL, so your server has to check that a call comes from App Store Connect. The secret is for that. Make up a long random one, such as `RandomNumberGenerator.GetHexString(64)`, and keep it where you keep your passwords, since you can't read it back. App Store Connect signs each call with it, in the `x-apple-signature` header. Check that over the body exactly as it arrived, before you read any JSON, and answer 401 if it's wrong:
+Anyone can call your URL, so your server has to check that a call comes from App Store Connect. The secret is for that. Make up a long random one, such as `RandomNumberGenerator.GetHexString(64)`, and keep it where you keep your passwords, since you can't read it back. App Store Connect signs each call with it, and `WebhookNotification.Read` checks the signature before it reads the event. This is an endpoint in ASP.NET Core:
 
 ```csharp
-static bool IsFromAppStoreConnect(byte[] body, string? signatureHeader, string webhookSecret)
-{
-    var signature = HMACSHA256.HashData(Encoding.UTF8.GetBytes(webhookSecret), body);
-    var expected = $"hmacsha256={Convert.ToHexString(signature).ToLowerInvariant()}";
+// Use a database for these instead, so your server still knows them after a restart.
+var handledEventIds = new ConcurrentDictionary<string, bool>();
 
-    // Unlike ==, this takes as long for a wrong signature that is almost right.
-    return CryptographicOperations.FixedTimeEquals(
-        Encoding.UTF8.GetBytes(expected),
-        Encoding.UTF8.GetBytes(signatureHeader ?? ""));
-}
+app.MapPost("/webhooks/app-store-connect", async (HttpRequest request) =>
+{
+    // The signature is over the exact bytes, so read those. Don't take a parameter that the framework
+    // fills from the JSON.
+    using var body = new MemoryStream();
+    await request.Body.CopyToAsync(body);
+
+    WebhookNotification notification;
+
+    try
+    {
+        notification = WebhookNotification.Read(body.ToArray(), request.Headers["x-apple-signature"], webhookSecret);
+    }
+    catch (WebhookSignatureException)
+    {
+        return Results.Unauthorized();
+    }
+
+    if (notification.Id is null)
+    {
+        // Your test can look like this, since Apple doesn't document what is in one.
+        Console.WriteLine($"App Store Connect sent an event without an ID: {notification.Type ?? "no type"}.");
+        return Results.Ok();
+    }
+
+    // The same event can arrive again, with the same ID. Two copies that arrive together can both get
+    // past this, so whatever you do with an event has to be safe to do twice.
+    if (handledEventIds.ContainsKey(notification.Id))
+    {
+        return Results.Ok();
+    }
+
+    if (notification is { EventType: WebhookEventType.BuildUploadStateUpdated, Attributes.NewState: "COMPLETE" })
+    {
+        Console.WriteLine($"Build upload {notification.Instance?.Id} is processed.");
+    }
+
+    handledEventIds.TryAdd(notification.Id, true);
+
+    return Results.Ok();
+});
 ```
 
-- **Skip the events you have handled before.** The `id` in the call's `data` identifies the event, and stays the same when it is sent again. The signature doesn't stop anyone from repeating a call they have seen.
-- **What happened** is in the `type` of the call's `data`, and [Apple's page](https://developer.apple.com/documentation/appstoreconnectapi/webhook-events) shows each one. For most events, the ID of what changed is in `relationships.instance.data`. For background assets it is in `relationships.instance` itself, and a change of the territories for alternative distribution has none.
+- **Skip the events you have handled before,** as above. The signature proves who sent a call, and not that it is new, so anyone who has seen one can repeat it.
+- **What changed** is in `Instance`, which every event has except a change of the territories for alternative distribution. The new state is in `NewValue` for an App Store version, in `NewExternalBuildState` for a build in external testing, and in `NewState` for a build upload or an asset pack version. The other events have no state.
+- **An event that Apple adds later** doesn't throw. Its `EventType` is `_Unmapped`, and `Type` has Apple's name for it. Apple doesn't document what a test has in it, so expect the same there.
 - **If your server was down,** list the deliveries with `ListDeliveriesForWebhookAsync` and `Include("event")`, for every state. Take the newest delivery of each event ID, and send it again with `CreateWebhookDeliveryAsync` if it is `Failed` and its event isn't a `Ping`. `Filter("createdDateGreaterThanOrEqualTo", ...)` keeps the list short.
 - **Don't list only the failed ones.** Sending one again makes a new delivery of the same event, and App Store Connect doesn't send the first one again. That one is still in the list, so you would pick it again the next time, and fail. Apple doesn't say whether App Store Connect tries again by itself.
-- **To change the secret,** have your server accept the old and the new one first, because the new one takes effect immediately.
-- **To stop the calls for a while,** set `Enabled` to `false` with `UpdateWebhookAsync`. Running the code above doesn't turn it on again. `DeleteWebhookAsync` is for good.
-- **A webhook belongs to one app,** and an app can have 10.
+- **To change the secret,** pass both the old and the new one to `WebhookNotification.Read` first, because the new one takes effect immediately.
+- **To stop the calls for a while,** set `Enabled` to `false` with `UpdateWebhookAsync`. Running the first sample again doesn't turn it back on. `DeleteWebhookAsync` is for good.
+- **A webhook belongs to one app,** and an app can have 10. Most events don't say which app they are about, so give each app a URL of its own.
 
 ### Game Center
 
@@ -2156,4 +2191,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
