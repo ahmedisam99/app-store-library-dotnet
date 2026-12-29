@@ -1,6 +1,6 @@
 # App Store Connect API for .NET
 
-A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, customer reviews, and analytics reports.
+A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, customer reviews, and analytics reports.
 
 > This is a community-maintained library and is not affiliated with Apple.
 
@@ -16,11 +16,12 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    4. [Updating resources](#updating-resources)
    5. [Submitting in-app purchases for review](#submitting-in-app-purchases-for-review)
    6. [Retention messages](#retention-messages)
-   7. [App Asset Library](#app-asset-library)
-   8. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   9. [Game Center](#game-center)
-   10. [Deprecated endpoints](#deprecated-endpoints)
-   11. [Error Handling](#error-handling)
+   7. [App Store versions](#app-store-versions)
+   8. [App Asset Library](#app-asset-library)
+   9. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   10. [Game Center](#game-center)
+   11. [Deprecated endpoints](#deprecated-endpoints)
+   12. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -274,6 +275,88 @@ await client.ReplaceRetentionMessageForSubscriptionAsync(subscriptionId, message
 
 Submit the version for review as above, through the item's `RetentionMessageVersion`. To show a discount with the message, create it with `CreateRetentionOfferAsync`, then add it with `AddRetentionMessageOffersToSubscriptionAsync`. To show an image with it, read about the [App Asset Library](#app-asset-library) before you create the version, which can't change afterwards.
 
+### App Store versions
+
+A version is one release of an app on one platform. The text people read about it is in its localizations, one for each language. This is an update to an app that is on the App Store:
+
+```csharp
+// 1. Create the version. It starts with a copy of the metadata of the one on the App Store.
+var version = await client.CreateAppStoreVersionAsync(new AppStoreVersionCreateRequest
+{
+    Data = new AppStoreVersionCreateRequestData
+    {
+        Attributes = new AppStoreVersionCreateRequestDataAttributes
+        {
+            Platform = Platform.Ios,
+            VersionString = "1.1",
+            ReleaseType = AppStoreVersionReleaseType.Manual
+        },
+        Relationships = new AppStoreVersionCreateRequestDataRelationships
+        {
+            App = RelationshipDeclaration.To("apps", appId)
+        }
+    }
+});
+
+// 2. So its localizations are already there. Say what's new in each language the app has.
+var localizations = await client.ListLocalizationsForAppStoreVersionAsync(
+    version.Data.Id,
+    new AppStoreConnectQuery().Limit(200));
+
+foreach (var localization in localizations.Data)
+{
+    await client.UpdateAppStoreVersionLocalizationAsync(localization.Id, new AppStoreVersionLocalizationUpdateRequest
+    {
+        Data = new AppStoreVersionLocalizationUpdateRequestData
+        {
+            Id = localization.Id,
+            Attributes = new AppStoreVersionLocalizationUpdateRequestDataAttributes
+            {
+                WhatsNew = whatsNew[localization.Attributes!.Locale!] // Your own text, by locale.
+            }
+        }
+    });
+}
+
+// 3. Attach the build that people will install.
+await client.ReplaceBuildForAppStoreVersionAsync(version.Data.Id, buildId);
+```
+
+Submit the version for review [as above](#submitting-in-app-purchases-for-review), through the item's `AppStoreVersion`. Once App Review approves it, release it:
+
+```csharp
+version = await client.GetAppStoreVersionAsync(version.Data.Id);
+
+// A scheduled version waits in this state too, so check the release type, or you could release it early.
+if (version.Data.Attributes is
+    {
+        AppVersionState: AppVersionState.PendingDeveloperRelease,
+        ReleaseType: AppStoreVersionReleaseType.Manual
+    })
+{
+    // The API can't cancel this.
+    await client.CreateAppStoreVersionReleaseRequestAsync(new AppStoreVersionReleaseRequestCreateRequest
+    {
+        Data = new AppStoreVersionReleaseRequestCreateRequestData
+        {
+            Relationships = new AppStoreVersionReleaseRequestCreateRequestDataRelationships
+            {
+                AppStoreVersion = RelationshipDeclaration.To("appStoreVersions", version.Data.Id)
+            }
+        }
+    });
+}
+```
+
+- **If a version is already under way,** carry on with that one. Apple creates another only when the platform's current version is `READY_FOR_DISTRIBUTION`. Find it with `ListAppStoreVersionsForAppAsync`.
+- **If App Review rejected the version,** it is still in the submission, which is now `UNRESOLVED_ISSUES`. Find that with `ListReviewSubmissionsForAppAsync`. Fix the version, set `Resolved` on its item with `UpdateReviewSubmissionItemAsync`, then submit that same submission again.
+- **To take a version out of review,** set `Canceled` on its submission with `UpdateReviewSubmissionAsync`. The version is then `DEVELOPER_REJECTED`, and needs a new submission.
+- **The first version of an app** is there as soon as you add the app, so find it instead of creating it. It can't have `WhatsNew`. It has nothing to copy, so it needs a description, keywords, a support URL, a copyright and screenshots before you submit it. The app itself has to be complete too, with its category, age rating, content rights, price and privacy details.
+- **What you can edit** depends on the state of the version, and `AppVersionState` says what each one allows. The promotional text can change at any time.
+- **The build needs an answer on export compliance** before you submit it. Give it with `UsesNonExemptEncryption` through `UpdateBuildAsync`, or in the app's `Info.plist` file. If Apple needs documents for it, attach those to the build as well, which this library doesn't cover yet.
+- **To release an update in phases,** call `CreateAppStoreVersionPhasedReleaseAsync` before it goes live. It then reaches people with automatic updates over 7 days. Once it is live, `UpdateAppStoreVersionPhasedReleaseAsync` pauses it with `Paused`, for up to 30 days in total, resumes it with `Active`, and releases it to everyone with `Complete`.
+- **To add a language,** call `CreateAppStoreVersionLocalizationAsync`, and add the same language to the app information, or submitting the version fails. This library doesn't cover app information yet, so do that with Apple's API or on the App Store Connect website.
+
 ### App Asset Library
 
 Upload an image or a video once, then place it on as many App Store versions, custom product pages, in-app events, product page experiments and retention messages as you like. It replaces Apple's screenshot and app preview resources, which are deprecated.
@@ -339,7 +422,12 @@ var placementGroup = catalog.Data[0].Attributes!.PlacementTypes!
     .First(mapping => mapping.Specs!.Contains(specId))
     .PlacementGroupId;
 
-// 5. Place it. Repeat this step for every place the image appears.
+// 5. Find the text it goes with, in a language that the App Store version has.
+var localizations = await client.ListLocalizationsForAppStoreVersionAsync(
+    versionId,
+    new AppStoreConnectQuery().Filter("locale", "en-US"));
+
+// 6. Place it. Repeat this step for every place the image appears.
 await client.CreateAppAssetLibraryPlacementAsync(new AppAssetLibraryPlacementCreateRequest
 {
     Data = new AppAssetLibraryPlacementCreateRequestData
@@ -352,16 +440,16 @@ await client.CreateAppAssetLibraryPlacementAsync(new AppAssetLibraryPlacementCre
         Relationships = new AppAssetLibraryPlacementCreateRequestDataRelationships
         {
             Image = RelationshipDeclaration.To("appAssetLibraryImages", image.Data.Id),
-            AppStoreVersionLocalization = RelationshipDeclaration.To("appStoreVersionLocalizations", localizationId)
+            AppStoreVersionLocalization = RelationshipDeclaration.To("appStoreVersionLocalizations", localizations.Data[0].Id)
         }
     }
 });
 ```
 
-This library can't read App Store versions, custom product pages, in-app events or experiments yet, so `localizationId` has to come from Apple's API directly.
+This library can't read custom product pages, in-app events or experiments yet, so to place an image on one of those, get the ID of its localization from Apple's API directly.
 
 - **The category** has to be one that the placement type accepts, which `AcceptsAssetCategories` lists in the reference data. Look it up before you reserve anything but a screenshot or a preview, because the wrong one means uploading the file again.
-- **Videos** take the same steps, through `CreateAppAssetLibraryVideoAsync` and its siblings. Use `AppPreview` instead of `AppScreenshot` in steps 4 and 5, and `Video` instead of `Image` in step 5.
+- **Videos** take the same steps, through `CreateAppAssetLibraryVideoAsync` and its siblings. Use `AppPreview` instead of `AppScreenshot` in steps 4 and 6, and `Video` instead of `Image` in step 6.
 - **Retention messages** take an image, with `RetentionMessageAsset` as the placement type. Apple documents two ways to attach it: its guide passes a placement as the `Placement` of a new version, and its reference lets a placement name the `RetentionMessageVersion` it belongs to. It doesn't say how the two fit together.
 - **If a part fails to upload,** call `UploadAssetAsync` again before you commit. Apple asks only for the parts that failed, so pass the operations one at a time if you need to know which did. The upload URLs expire, and then you have to delete the reservation and start again.
 - **Large videos** need as much memory as the file, since `UploadAssetAsync` sends the parts in turn from memory.
@@ -528,4 +616,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered: Xcode Cloud, provisioning, and App Store versions and release management. A review submission can still carry an App Store version you created on the website, by its ID.
+Covered today: apps, App Store versions with their localizations, builds and releases, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: the details and attachments for App Review, routing app coverage files, app information, custom product pages, product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.

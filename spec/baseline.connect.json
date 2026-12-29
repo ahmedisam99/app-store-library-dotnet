@@ -212,6 +212,26 @@
       "method": "ListPlacementIdsForAppStoreVersionExperimentTreatmentLocalizationAsync"
     },
     {
+      "verb": "POST",
+      "path": "/v1/appStoreVersionLocalizations",
+      "method": "CreateAppStoreVersionLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appStoreVersionLocalizations/{id}",
+      "method": "DeleteAppStoreVersionLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionLocalizations/{id}",
+      "method": "GetAppStoreVersionLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appStoreVersionLocalizations/{id}",
+      "method": "UpdateAppStoreVersionLocalizationAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/appStoreVersionLocalizations/{id}/placements",
       "method": "ListPlacementsForAppStoreVersionLocalizationAsync"
@@ -222,9 +242,114 @@
       "method": "ListPlacementIdsForAppStoreVersionLocalizationAsync"
     },
     {
+      "verb": "DELETE",
+      "path": "/v1/appStoreVersionLocalizations/{id}/relationships/searchKeywords",
+      "method": "RemoveSearchKeywordsFromAppStoreVersionLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionLocalizations/{id}/relationships/searchKeywords",
+      "method": "ListSearchKeywordIdsForAppStoreVersionLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appStoreVersionLocalizations/{id}/relationships/searchKeywords",
+      "method": "AddSearchKeywordsToAppStoreVersionLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionLocalizations/{id}/searchKeywords",
+      "method": "ListSearchKeywordsForAppStoreVersionLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appStoreVersionPhasedReleases",
+      "method": "CreateAppStoreVersionPhasedReleaseAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appStoreVersionPhasedReleases/{id}",
+      "method": "DeleteAppStoreVersionPhasedReleaseAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appStoreVersionPhasedReleases/{id}",
+      "method": "UpdateAppStoreVersionPhasedReleaseAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appStoreVersionReleaseRequests",
+      "method": "CreateAppStoreVersionReleaseRequestAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appStoreVersions",
+      "method": "CreateAppStoreVersionAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appStoreVersions/{id}",
+      "method": "DeleteAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}",
+      "method": "GetAppStoreVersionAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appStoreVersions/{id}",
+      "method": "UpdateAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/appStoreVersionLocalizations",
+      "method": "ListLocalizationsForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/appStoreVersionPhasedRelease",
+      "method": "GetPhasedReleaseForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/build",
+      "method": "GetBuildForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/customerReviews",
+      "method": "ListCustomerReviewsForAppStoreVersionAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/gameCenterAppVersion",
       "method": "GetGameCenterAppVersionForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/appStoreVersionLocalizations",
+      "method": "ListLocalizationIdsForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/appStoreVersionPhasedRelease",
+      "method": "GetPhasedReleaseIdForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/build",
+      "method": "GetBuildIdForAppStoreVersionAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appStoreVersions/{id}/relationships/build",
+      "method": "ReplaceBuildForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/customerReviews",
+      "method": "ListCustomerReviewIdsForAppStoreVersionAsync"
     },
     {
       "verb": "GET",
@@ -260,6 +385,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/analyticsReportRequests",
       "method": "ListAnalyticsReportRequestsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/appStoreVersions",
+      "method": "ListAppStoreVersionsForAppAsync"
     },
     {
       "verb": "GET",
@@ -313,6 +443,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appStoreVersions",
+      "method": "ListAppStoreVersionIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/assetLibrary",
       "method": "GetAppAssetLibraryIdForAppAsync"
     },
@@ -333,6 +468,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/searchKeywords",
+      "method": "ListSearchKeywordIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/retentionMessages",
       "method": "ListRetentionMessagesForAppAsync"
     },
@@ -340,6 +480,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/reviewSubmissions",
       "method": "ListReviewSubmissionsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/searchKeywords",
+      "method": "ListSearchKeywordsForAppAsync"
     },
     {
       "verb": "GET",
@@ -548,6 +693,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/builds/{id}/appStoreVersion",
+      "method": "GetAppStoreVersionForBuildAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/builds/{id}/betaAppReviewSubmission",
       "method": "GetBetaAppReviewSubmissionForBuildAsync"
     },
@@ -580,6 +730,11 @@
       "verb": "GET",
       "path": "/v1/builds/{id}/preReleaseVersion",
       "method": "GetPrereleaseVersionForBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/appStoreVersion",
+      "method": "GetAppStoreVersionIdForBuildAsync"
     },
     {
       "verb": "DELETE",

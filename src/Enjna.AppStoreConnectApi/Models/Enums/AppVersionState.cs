@@ -6,7 +6,18 @@ namespace Enjna.AppStoreConnectApi.Models.Enums;
 /// <summary>
 /// Where an App Store version sits on its way through App Review and onto the App Store.
 /// </summary>
+/// <remarks>
+/// You can edit a version while it is <see cref="PrepareForSubmission"/>,
+/// <see cref="ReadyForReview"/>, <see cref="WaitingForExportCompliance"/>, <see cref="Accepted"/>,
+/// <see cref="InvalidBinary"/>, <see cref="DeveloperRejected"/>, <see cref="Rejected"/> or
+/// <see cref="MetadataRejected"/>, and only some of it while it is <see cref="WaitingForReview"/>.
+/// Once you submit it, its build can't change unless you take it out of review or App Review sends
+/// it back. Its screenshots and app previews can't change while it is <see cref="ReadyForReview"/>
+/// or <see cref="WaitingForReview"/>. The promotional text, the copyright and the details for App
+/// Review can change in any state.
+/// </remarks>
 /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/appversionstate"/>
+/// <seealso href="https://developer.apple.com/help/app-store-connect/reference/app-information/app-and-submission-statuses"/>
 [JsonConverter(typeof(JsonEnumMemberConverter<AppVersionState>))]
 public enum AppVersionState
 {
@@ -16,7 +27,8 @@ public enum AppVersionState
     _Unmapped,
 
     /// <summary>
-    /// App Review accepted the version.
+    /// App Review accepted the version, but not everything submitted with it. Fix or remove the
+    /// rejected items before it can go live.
     /// </summary>
     [EnumMember(Value = "ACCEPTED")]
     Accepted,
