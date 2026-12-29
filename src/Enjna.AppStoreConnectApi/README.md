@@ -19,11 +19,12 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    7. [App Store versions](#app-store-versions)
    8. [App information](#app-information)
    9. [App pricing and availability](#app-pricing-and-availability)
-   10. [App Asset Library](#app-asset-library)
-   11. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   12. [Game Center](#game-center)
-   13. [Deprecated endpoints](#deprecated-endpoints)
-   14. [Error Handling](#error-handling)
+   10. [Export compliance](#export-compliance)
+   11. [App Asset Library](#app-asset-library)
+   12. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   13. [Game Center](#game-center)
+   14. [Deprecated endpoints](#deprecated-endpoints)
+   15. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -357,7 +358,7 @@ if (version.Data.Attributes is
 - **What you can edit** depends on the state of the version, and `AppVersionState` says what each one allows. The promotional text can change at any time.
 - **App Review needs a contact,** and an account if it has to sign in. A version has one set of these details, and an update starts with a copy of the last one. So read them with `GetAppStoreReviewDetailForAppStoreVersionAsync`, then change them with `UpdateAppStoreReviewDetailAsync`. Only a version that has none needs `CreateAppStoreReviewDetailAsync`.
 - **To give App Review a file,** such as a demo video, reserve it with `CreateAppStoreReviewAttachmentAsync`, send it with `UploadAssetAsync`, then commit it with `UpdateAppStoreReviewAttachmentAsync` and the checksum from `ComputeSourceFileChecksum`. An app that gives directions uploads its coverage file the same way, through `CreateRoutingAppCoverageAsync`. If a part fails or the reservation expires, do what the [App Asset Library](#app-asset-library) section says.
-- **The build needs an answer on export compliance** before you submit it. Give it with `UsesNonExemptEncryption` through `UpdateBuildAsync`, or in the app's `Info.plist` file. If Apple needs documents for it, attach those to the build as well, which this library doesn't cover yet.
+- **The build needs an answer on export compliance** before you submit it. Give it with `UsesNonExemptEncryption` through `UpdateBuildAsync`, or in the app's `Info.plist` file. Some apps also need documents, which [Export compliance](#export-compliance) explains.
 - **To release an update in phases,** call `CreateAppStoreVersionPhasedReleaseAsync` before it goes live. It then reaches people with automatic updates over 7 days. Once it is live, `UpdateAppStoreVersionPhasedReleaseAsync` pauses it with `Paused`, for up to 30 days in total, resumes it with `Active`, and releases it to everyone with `Complete`.
 - **To add a language,** call `CreateAppStoreVersionLocalizationAsync`, and add the same language to the [app information](#app-information), or submitting the version fails.
 
@@ -635,6 +636,130 @@ await client.CreateAppAvailabilityAsync(new AppAvailabilityV2CreateRequest
 - **Withdrawing a pre-order** means the people who ordered don't get the app, and aren't charged, unless you offer it again before the release date. Apple describes this for its website, and doesn't say which attribute does it in the API. So expect it both when you set `Available` to `false` and when you set `PreOrderEnabled` to `false`. After the release date, you can't offer a pre-order there again.
 - **If people can't get the app somewhere,** the `ContentStatuses` of that territory say why.
 
+### Export compliance
+
+Every build needs an answer about encryption before you submit it to App Review or for external testing. What Apple asks for depends on the encryption the app uses:
+
+| The app uses | Apple needs |
+|---|---|
+| None, or only the encryption in Apple's operating systems, such as HTTPS through `URLSession` | No documents. Set `UsesNonExemptEncryption` to `false` with `UpdateBuildAsync`, or `ITSAppUsesNonExemptEncryption` to `NO` in `Info.plist` to answer for every build. |
+| A standard algorithm that isn't part of the operating system, and the app isn't on the App Store in France | No documents, so the same answer: `false`, or `NO` |
+| A standard algorithm that isn't part of the operating system, and the app is on the App Store in France | A French encryption declaration, and `true` with an approved declaration |
+| A proprietary algorithm | A US CCATS, also the French declaration if the app is on the App Store in France, and `true` with an approved declaration |
+
+Encryption that needs no documents counts as [exempt](https://developer.apple.com/help/app-store-connect/manage-app-information/determine-and-upload-app-encryption-documentation), which is why the answer is `NO`. Apple adds that an app with exempt encryption might have to send the US government a self-classification report at the end of the year.
+
+If an app needs a document, declare its encryption once and upload the file. Write the app's description and set its [availability](#app-pricing-and-availability) first, since Apple needs both to judge it:
+
+```csharp
+var declaration = await client.CreateAppEncryptionDeclarationAsync(new AppEncryptionDeclarationCreateRequest
+{
+    Data = new AppEncryptionDeclarationCreateRequestData
+    {
+        Attributes = new AppEncryptionDeclarationCreateRequestDataAttributes
+        {
+            AppDescription = "Maps for hikers, with encrypted messages between friends.",
+            ContainsProprietaryCryptography = true,
+            ContainsThirdPartyCryptography = false,
+            AvailableOnFrenchStore = false // Has to match the app's availability in France.
+        },
+        Relationships = new AppEncryptionDeclarationCreateRequestDataRelationships
+        {
+            App = RelationshipDeclaration.To("apps", appId)
+        }
+    }
+});
+
+var file = await File.ReadAllBytesAsync("ccats.pdf");
+
+var document = await client.CreateAppEncryptionDeclarationDocumentAsync(new AppEncryptionDeclarationDocumentCreateRequest
+{
+    Data = new AppEncryptionDeclarationDocumentCreateRequestData
+    {
+        Attributes = new AppEncryptionDeclarationDocumentCreateRequestDataAttributes
+        {
+            FileName = "ccats.pdf",
+            FileSize = file.Length
+        },
+        Relationships = new AppEncryptionDeclarationDocumentCreateRequestDataRelationships
+        {
+            AppEncryptionDeclaration = RelationshipDeclaration.To("appEncryptionDeclarations", declaration.Data.Id)
+        }
+    }
+});
+
+await client.UploadAssetAsync(document.Data.Attributes!.UploadOperations!, file);
+
+document = await client.UpdateAppEncryptionDeclarationDocumentAsync(document.Data.Id, new AppEncryptionDeclarationDocumentUpdateRequest
+{
+    Data = new AppEncryptionDeclarationDocumentUpdateRequestData
+    {
+        Id = document.Data.Id,
+        Attributes = new AppEncryptionDeclarationDocumentUpdateRequestDataAttributes
+        {
+            SourceFileChecksum = AppStoreConnectAPIClient.ComputeSourceFileChecksum(file),
+            Uploaded = true
+        }
+    }
+});
+
+// Wait for App Store Connect to process the file, which can take a few minutes.
+while (document.Data.Attributes!.AssetDeliveryState?.State is AppMediaAssetStateState.UploadComplete)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    document = await client.GetAppEncryptionDeclarationDocumentAsync(document.Data.Id);
+}
+
+if (document.Data.Attributes.AssetDeliveryState?.State is not AppMediaAssetStateState.Complete)
+{
+    // The API can't delete the document. Fix the file, and start again with a new declaration.
+    var state = document.Data.Attributes.AssetDeliveryState;
+    var reasons = state?.Errors?.Select(error => $"{error.Code}: {error.Description}") ?? [];
+    throw new InvalidOperationException($"The document is {state?.State}. {string.Join(" ", reasons)}");
+}
+```
+
+Apple expects to review it in about two business days. Keep the ID of the declaration until then. An app can have older ones that are approved too, so read the one you created, and attach it to the build before you submit that build:
+
+```csharp
+var declaration = await client.GetAppEncryptionDeclarationAsync(declarationId);
+
+if (declaration.Data.Attributes?.AppEncryptionDeclarationState is not AppEncryptionDeclarationState.Approved)
+{
+    throw new InvalidOperationException(
+        $"The declaration is {declaration.Data.Attributes?.AppEncryptionDeclarationState}.");
+}
+
+// Apple doesn't document it, but has been seen refusing an answer for a build that already has one,
+// even the same one. So send it only if it is missing.
+var build = await client.GetBuildAsync(buildId);
+var answer = build.Data.Attributes?.UsesNonExemptEncryption;
+
+if (answer is false)
+{
+    throw new InvalidOperationException("The build says that it needs no documents. Upload it again with the right answer.");
+}
+
+await client.UpdateBuildAsync(buildId, new BuildUpdateRequest
+{
+    Data = new BuildUpdateRequestData
+    {
+        Id = buildId,
+        Attributes = answer is null ? new BuildUpdateRequestDataAttributes { UsesNonExemptEncryption = true } : null,
+        Relationships = new BuildUpdateRequestDataRelationships
+        {
+            AppEncryptionDeclaration = RelationshipDeclaration.To("appEncryptionDeclarations", declarationId)
+        }
+    }
+});
+```
+
+- **For an update,** attach the same declaration to the new build, as long as the app's encryption hasn't changed. Or put its `CodeValue` in `Info.plist` as `ITSEncryptionExportComplianceCode`, with `ITSAppUsesNonExemptEncryption` set to `YES`, and later builds are answered for.
+- **If a build has the wrong answer,** you probably have to upload it again, because of the same refusal.
+- **If a version is `WaitingForExportCompliance`,** Apple is still reviewing the document of its build.
+- **The API can't change or delete a declaration,** so if Apple rejects one, or it expires, create another.
+- **A declaration has one document.** Apple doesn't say how to send both when an app needs the CCATS and the French declaration.
+
 ### App Asset Library
 
 Upload an image or a video once, then place it on as many App Store versions, custom product pages, in-app events, product page experiments and retention messages as you like. It replaces Apple's screenshot and app preview resources, which are deprecated.
@@ -895,4 +1020,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: export compliance documents, custom product pages, product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: custom product pages, product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.

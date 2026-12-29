@@ -48,6 +48,13 @@ public static class ConnectCheck
         ["Property"] = "GameCenterMatchmakingProperty"
     };
 
+    // Request members that Apple deprecates, still requires, and names no replacement for. Every caller
+    // has to set them, so an [Obsolete] would be a warning nobody could avoid.
+    private static readonly string[] RequiredThoughDeprecated =
+    [
+        "AppEncryptionDeclarationCreateRequest.Data.Relationships.app"
+    ];
+
     // Apple gives a library asset an attributes type for each state, and a placement one for each media
     // type. The package has one class for all of them, so each is compared with that class.
     private static readonly Regex AttributesVariant = new(@"^(AppAssetLibrary(?:Image|Video|Placement))\w+Attributes$", RegexOptions.Compiled | RegexOptions.CultureInvariant);
@@ -372,7 +379,7 @@ public static class ConnectCheck
 
             foreach (var member in MembersOf(pages, page))
             {
-                if (IsDeprecated(member) && FindProperty(models, model, member.Name) is { Obsolete: false })
+                if (IsDeprecated(member) && !(member.Required && RequiredThoughDeprecated.Contains($"{title}.{member.Name}")) && FindProperty(models, model, member.Name) is { Obsolete: false })
                 {
                     report.Failures.Add(new CheckItem("Deprecated property not marked [Obsolete]", $"{model.Name}.{member.Name}",
                         $"Apple marks `{title}.{member.Name}` deprecated."));
@@ -401,8 +408,8 @@ public static class ConnectCheck
 
                 if (FindProperty(models, model, member.Name) is not { } property)
                 {
-                    // Apple deprecated it before the package had it, so it stays out.
-                    if (IsDeprecated(member) || (!member.Required && HoldsOnlyDeprecated(pages, member)))
+                    // Apple deprecated it before the package had it, so it stays out, unless Apple requires it.
+                    if (!member.Required && (IsDeprecated(member) || HoldsOnlyDeprecated(pages, member)))
                     {
                         continue;
                     }
