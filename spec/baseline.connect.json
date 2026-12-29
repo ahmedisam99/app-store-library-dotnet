@@ -212,6 +212,26 @@
       "method": "ListSubcategoriesForAppCategoryAsync"
     },
     {
+      "verb": "POST",
+      "path": "/v1/appCustomProductPageLocalizations",
+      "method": "CreateAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appCustomProductPageLocalizations/{id}",
+      "method": "DeleteAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPageLocalizations/{id}",
+      "method": "GetAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appCustomProductPageLocalizations/{id}",
+      "method": "UpdateAppCustomProductPageLocalizationAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/appCustomProductPageLocalizations/{id}/placements",
       "method": "ListPlacementsForAppCustomProductPageLocalizationAsync"
@@ -220,6 +240,81 @@
       "verb": "GET",
       "path": "/v1/appCustomProductPageLocalizations/{id}/relationships/placements",
       "method": "ListPlacementIdsForAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appCustomProductPageLocalizations/{id}/relationships/searchKeywords",
+      "method": "RemoveSearchKeywordsFromAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPageLocalizations/{id}/relationships/searchKeywords",
+      "method": "ListSearchKeywordIdsForAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appCustomProductPageLocalizations/{id}/relationships/searchKeywords",
+      "method": "AddSearchKeywordsToAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPageLocalizations/{id}/searchKeywords",
+      "method": "ListSearchKeywordsForAppCustomProductPageLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appCustomProductPageVersions",
+      "method": "CreateAppCustomProductPageVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPageVersions/{id}",
+      "method": "GetAppCustomProductPageVersionAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appCustomProductPageVersions/{id}",
+      "method": "UpdateAppCustomProductPageVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPageVersions/{id}/appCustomProductPageLocalizations",
+      "method": "ListLocalizationsForAppCustomProductPageVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPageVersions/{id}/relationships/appCustomProductPageLocalizations",
+      "method": "ListLocalizationIdsForAppCustomProductPageVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appCustomProductPages",
+      "method": "CreateAppCustomProductPageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appCustomProductPages/{id}",
+      "method": "DeleteAppCustomProductPageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPages/{id}",
+      "method": "GetAppCustomProductPageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appCustomProductPages/{id}",
+      "method": "UpdateAppCustomProductPageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPages/{id}/appCustomProductPageVersions",
+      "method": "ListVersionsForAppCustomProductPageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCustomProductPages/{id}/relationships/appCustomProductPageVersions",
+      "method": "ListVersionIdsForAppCustomProductPageAsync"
     },
     {
       "verb": "POST",
@@ -688,6 +783,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/appCustomProductPages",
+      "method": "ListAppCustomProductPagesForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/appEncryptionDeclarations",
       "method": "ListAppEncryptionDeclarationsForAppAsync"
     },
@@ -785,6 +885,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/appAvailabilityV2",
       "method": "GetAvailabilityIdForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appCustomProductPages",
+      "method": "ListAppCustomProductPageIdsForAppAsync"
     },
     {
       "verb": "GET",

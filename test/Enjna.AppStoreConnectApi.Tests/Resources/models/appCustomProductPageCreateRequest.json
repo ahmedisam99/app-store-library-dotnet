@@ -1,0 +1,54 @@
+{
+  "data": {
+    "type": "appCustomProductPages",
+    "attributes": {
+      "name": "Customer Product Page 1"
+    },
+    "relationships": {
+      "app": {
+        "data": {
+          "type": "apps",
+          "id": "1234567890"
+        }
+      },
+      "appStoreVersionTemplate": {
+        "data": {
+          "type": "appStoreVersions",
+          "id": "3b439e1a-5647-4734-9378-5e0b2b82ccb4"
+        }
+      },
+      "appCustomProductPageVersions": {
+        "data": [
+          {
+            "type": "appCustomProductPageVersions",
+            "id": "${new-appCustomProductPageVersion-id}"
+          }
+        ]
+      }
+    }
+  },
+  "included": [
+    {
+      "type": "appCustomProductPageVersions",
+      "id": "${new-appCustomProductPageVersion-id}",
+      "relationships": {
+        "appCustomProductPageLocalizations": {
+          "data": [
+            {
+              "type": "appCustomProductPageLocalizations",
+              "id": "${new-appCustomProductPageLocalization-id}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "appCustomProductPageLocalizations",
+      "id": "${new-appCustomProductPageLocalization-id}",
+      "attributes": {
+        "locale": "en-US",
+        "promotionalText": "This app will really excite!"
+      }
+    }
+  ]
+}
