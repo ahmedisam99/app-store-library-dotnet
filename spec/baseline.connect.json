@@ -222,6 +222,16 @@
       "method": "ListPlacementIdsForAppStoreVersionLocalizationAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/gameCenterAppVersion",
+      "method": "GetGameCenterAppVersionForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/gameCenterAppVersion",
+      "method": "GetGameCenterAppVersionIdForAppStoreVersionAsync"
+    },
+    {
       "verb": "PATCH",
       "path": "/v1/appTags/{id}",
       "method": "UpdateAppTagAsync"
@@ -273,6 +283,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/gameCenterDetail",
+      "method": "GetGameCenterDetailForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/inAppPurchasesV2",
       "method": "ListInAppPurchasesForAppAsync"
     },
@@ -305,6 +320,11 @@
       "verb": "DELETE",
       "path": "/v1/apps/{id}/relationships/betaTesters",
       "method": "RemoveBetaTestersFromAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/gameCenterDetail",
+      "method": "GetGameCenterDetailIdForAppAsync"
     },
     {
       "verb": "GET",
@@ -620,6 +640,711 @@
       "verb": "GET",
       "path": "/v1/financeReports",
       "method": "GetFinanceReportAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterActivities",
+      "method": "CreateGameCenterActivityAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterActivities/{id}",
+      "method": "DeleteGameCenterActivityAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivities/{id}",
+      "method": "GetGameCenterActivityAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterActivities/{id}",
+      "method": "UpdateGameCenterActivityAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterActivities/{id}/relationships/achievementsV2",
+      "method": "RemoveAchievementsFromGameCenterActivityAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterActivities/{id}/relationships/achievementsV2",
+      "method": "AddAchievementsToGameCenterActivityAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterActivities/{id}/relationships/leaderboardsV2",
+      "method": "RemoveLeaderboardsFromGameCenterActivityAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterActivities/{id}/relationships/leaderboardsV2",
+      "method": "AddLeaderboardsToGameCenterActivityAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivities/{id}/relationships/versions",
+      "method": "ListVersionIdsForGameCenterActivityAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivities/{id}/versions",
+      "method": "ListVersionsForGameCenterActivityAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterActivityImages",
+      "method": "CreateGameCenterActivityImageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterActivityImages/{id}",
+      "method": "DeleteGameCenterActivityImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityImages/{id}",
+      "method": "GetGameCenterActivityImageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterActivityImages/{id}",
+      "method": "UpdateGameCenterActivityImageAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterActivityLocalizations",
+      "method": "CreateGameCenterActivityLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterActivityLocalizations/{id}",
+      "method": "DeleteGameCenterActivityLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityLocalizations/{id}",
+      "method": "GetGameCenterActivityLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterActivityLocalizations/{id}",
+      "method": "UpdateGameCenterActivityLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityLocalizations/{id}/image",
+      "method": "GetImageForGameCenterActivityLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityLocalizations/{id}/relationships/image",
+      "method": "GetImageIdForGameCenterActivityLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterActivityVersions",
+      "method": "CreateGameCenterActivityVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityVersions/{id}",
+      "method": "GetGameCenterActivityVersionAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterActivityVersions/{id}",
+      "method": "UpdateGameCenterActivityVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityVersions/{id}/defaultImage",
+      "method": "GetDefaultImageForGameCenterActivityVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityVersions/{id}/localizations",
+      "method": "ListLocalizationsForGameCenterActivityVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityVersions/{id}/relationships/defaultImage",
+      "method": "GetDefaultImageIdForGameCenterActivityVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterActivityVersions/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForGameCenterActivityVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterAppVersions",
+      "method": "CreateGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterAppVersions/{id}",
+      "method": "GetGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterAppVersions/{id}",
+      "method": "UpdateGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterAppVersions/{id}/appStoreVersion",
+      "method": "GetAppStoreVersionForGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterAppVersions/{id}/compatibilityVersions",
+      "method": "ListCompatibilityVersionsForGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterAppVersions/{id}/relationships/appStoreVersion",
+      "method": "GetAppStoreVersionIdForGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterAppVersions/{id}/relationships/compatibilityVersions",
+      "method": "RemoveCompatibilityVersionsFromGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterAppVersions/{id}/relationships/compatibilityVersions",
+      "method": "ListCompatibilityVersionIdsForGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterAppVersions/{id}/relationships/compatibilityVersions",
+      "method": "AddCompatibilityVersionsToGameCenterAppVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterChallengeImages",
+      "method": "CreateGameCenterChallengeImageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterChallengeImages/{id}",
+      "method": "DeleteGameCenterChallengeImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeImages/{id}",
+      "method": "GetGameCenterChallengeImageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterChallengeImages/{id}",
+      "method": "UpdateGameCenterChallengeImageAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterChallengeLocalizations",
+      "method": "CreateGameCenterChallengeLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterChallengeLocalizations/{id}",
+      "method": "DeleteGameCenterChallengeLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeLocalizations/{id}",
+      "method": "GetGameCenterChallengeLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterChallengeLocalizations/{id}",
+      "method": "UpdateGameCenterChallengeLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeLocalizations/{id}/image",
+      "method": "GetImageForGameCenterChallengeLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeLocalizations/{id}/relationships/image",
+      "method": "GetImageIdForGameCenterChallengeLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterChallengeVersions",
+      "method": "CreateGameCenterChallengeVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeVersions/{id}",
+      "method": "GetGameCenterChallengeVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeVersions/{id}/defaultImage",
+      "method": "GetDefaultImageForGameCenterChallengeVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeVersions/{id}/localizations",
+      "method": "ListLocalizationsForGameCenterChallengeVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeVersions/{id}/relationships/defaultImage",
+      "method": "GetDefaultImageIdForGameCenterChallengeVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallengeVersions/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForGameCenterChallengeVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterChallenges",
+      "method": "CreateGameCenterChallengeAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterChallenges/{id}",
+      "method": "DeleteGameCenterChallengeAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallenges/{id}",
+      "method": "GetGameCenterChallengeAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterChallenges/{id}",
+      "method": "UpdateGameCenterChallengeAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterChallenges/{id}/relationships/leaderboardV2",
+      "method": "ReplaceLeaderboardForGameCenterChallengeAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallenges/{id}/relationships/versions",
+      "method": "ListVersionIdsForGameCenterChallengeAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterChallenges/{id}/versions",
+      "method": "ListVersionsForGameCenterChallengeAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterDetailPlayers/{id}",
+      "method": "UpdateGameCenterDetailPlayerAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterDetails",
+      "method": "CreateGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}",
+      "method": "GetGameCenterDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterDetails/{id}",
+      "method": "UpdateGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/blockedPlayers",
+      "method": "ListBlockedPlayersForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/gameCenterAchievementsV2",
+      "method": "ListAchievementsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/gameCenterActivities",
+      "method": "ListActivitiesForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/gameCenterAppVersions",
+      "method": "ListAppVersionsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/gameCenterChallenges",
+      "method": "ListChallengesForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/gameCenterGroup",
+      "method": "GetGroupForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/gameCenterLeaderboardSetsV2",
+      "method": "ListLeaderboardSetsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/gameCenterLeaderboardsV2",
+      "method": "ListLeaderboardsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/metrics/classicMatchmakingRequests",
+      "method": "ListClassicMatchmakingRequestMetricsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/metrics/ruleBasedMatchmakingRequests",
+      "method": "ListRuleBasedMatchmakingRequestMetricsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/relationships/blockedPlayers",
+      "method": "ListBlockedPlayerIdsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterDetails/{id}/relationships/challengesMinimumPlatformVersions",
+      "method": "ReplaceChallengesMinimumPlatformVersionsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterAchievementsV2",
+      "method": "ListAchievementIdsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterAchievementsV2",
+      "method": "ReplaceAchievementsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterActivities",
+      "method": "ListActivityIdsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterAppVersions",
+      "method": "ListAppVersionIdsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterChallenges",
+      "method": "ListChallengeIdsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterGroup",
+      "method": "GetGroupIdForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterLeaderboardSetsV2",
+      "method": "ListLeaderboardSetIdsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterLeaderboardSetsV2",
+      "method": "ReplaceLeaderboardSetsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterLeaderboardsV2",
+      "method": "ListLeaderboardIdsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterDetails/{id}/relationships/gameCenterLeaderboardsV2",
+      "method": "ReplaceLeaderboardsForGameCenterDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups",
+      "method": "ListGameCenterGroupsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterGroups",
+      "method": "CreateGameCenterGroupAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterGroups/{id}",
+      "method": "DeleteGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}",
+      "method": "GetGameCenterGroupAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterGroups/{id}",
+      "method": "UpdateGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/gameCenterAchievementsV2",
+      "method": "ListAchievementsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/gameCenterActivities",
+      "method": "ListActivitiesForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/gameCenterChallenges",
+      "method": "ListChallengesForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/gameCenterDetails",
+      "method": "ListDetailsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/gameCenterLeaderboardSetsV2",
+      "method": "ListLeaderboardSetsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/gameCenterLeaderboardsV2",
+      "method": "ListLeaderboardsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterAchievementsV2",
+      "method": "ListAchievementIdsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterAchievementsV2",
+      "method": "ReplaceAchievementsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterActivities",
+      "method": "ListActivityIdsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterChallenges",
+      "method": "ListChallengeIdsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterDetails",
+      "method": "ListDetailIdsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterLeaderboardSetsV2",
+      "method": "ListLeaderboardSetIdsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterLeaderboardSetsV2",
+      "method": "ReplaceLeaderboardSetsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterLeaderboardsV2",
+      "method": "ListLeaderboardIdsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterGroups/{id}/relationships/gameCenterLeaderboardsV2",
+      "method": "ReplaceLeaderboardsForGameCenterGroupAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterLeaderboardEntrySubmissions",
+      "method": "CreateGameCenterLeaderboardEntrySubmissionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterLeaderboardSetMemberLocalizations",
+      "method": "ListGameCenterLeaderboardSetMemberLocalizationsAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterLeaderboardSetMemberLocalizations/{id}",
+      "method": "DeleteGameCenterLeaderboardSetMemberLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingQueues",
+      "method": "ListGameCenterMatchmakingQueuesAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterMatchmakingQueues",
+      "method": "CreateGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterMatchmakingQueues/{id}",
+      "method": "DeleteGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingQueues/{id}",
+      "method": "GetGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterMatchmakingQueues/{id}",
+      "method": "UpdateGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingQueues/{id}/metrics/experimentMatchmakingQueueSizes",
+      "method": "ListExperimentQueueSizeMetricsForGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingQueues/{id}/metrics/experimentMatchmakingRequests",
+      "method": "ListExperimentRequestMetricsForGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingQueues/{id}/metrics/matchmakingQueueSizes",
+      "method": "ListQueueSizeMetricsForGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingQueues/{id}/metrics/matchmakingRequests",
+      "method": "ListRequestMetricsForGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingQueues/{id}/metrics/matchmakingSessions",
+      "method": "ListSessionMetricsForGameCenterMatchmakingQueueAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterMatchmakingRuleSetTests",
+      "method": "CreateGameCenterMatchmakingRuleSetTestAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRuleSets",
+      "method": "ListGameCenterMatchmakingRuleSetsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterMatchmakingRuleSets",
+      "method": "CreateGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}",
+      "method": "DeleteGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}",
+      "method": "GetGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}",
+      "method": "UpdateGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}/matchmakingQueues",
+      "method": "ListQueuesForGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}/relationships/matchmakingQueues",
+      "method": "ListQueueIdsForGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}/relationships/rules",
+      "method": "ListRuleIdsForGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}/relationships/teams",
+      "method": "ListTeamIdsForGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}/rules",
+      "method": "ListRulesForGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRuleSets/{id}/teams",
+      "method": "ListTeamsForGameCenterMatchmakingRuleSetAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterMatchmakingRules",
+      "method": "CreateGameCenterMatchmakingRuleAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterMatchmakingRules/{id}",
+      "method": "DeleteGameCenterMatchmakingRuleAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterMatchmakingRules/{id}",
+      "method": "UpdateGameCenterMatchmakingRuleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRules/{id}/metrics/matchmakingBooleanRuleResults",
+      "method": "ListBooleanResultMetricsForGameCenterMatchmakingRuleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRules/{id}/metrics/matchmakingNumberRuleResults",
+      "method": "ListNumberResultMetricsForGameCenterMatchmakingRuleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/gameCenterMatchmakingRules/{id}/metrics/matchmakingRuleErrors",
+      "method": "ListErrorMetricsForGameCenterMatchmakingRuleAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterMatchmakingTeams",
+      "method": "CreateGameCenterMatchmakingTeamAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/gameCenterMatchmakingTeams/{id}",
+      "method": "DeleteGameCenterMatchmakingTeamAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterMatchmakingTeams/{id}",
+      "method": "UpdateGameCenterMatchmakingTeamAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/gameCenterPlayerAchievementSubmissions",
+      "method": "CreateGameCenterPlayerAchievementSubmissionAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/gameCenterScoreModerations/{id}",
+      "method": "UpdateGameCenterScoreModerationAsync"
     },
     {
       "verb": "POST",
@@ -1550,6 +2275,356 @@
       "verb": "GET",
       "path": "/v1/winBackOffers/{id}/prices",
       "method": "ListPricesForWinBackOfferAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterAchievementImages",
+      "method": "CreateGameCenterAchievementImageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterAchievementImages/{id}",
+      "method": "DeleteGameCenterAchievementImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievementImages/{id}",
+      "method": "GetGameCenterAchievementImageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterAchievementImages/{id}",
+      "method": "UpdateGameCenterAchievementImageAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterAchievementLocalizations",
+      "method": "CreateGameCenterAchievementLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterAchievementLocalizations/{id}",
+      "method": "DeleteGameCenterAchievementLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievementLocalizations/{id}",
+      "method": "GetGameCenterAchievementLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterAchievementLocalizations/{id}",
+      "method": "UpdateGameCenterAchievementLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievementLocalizations/{id}/image",
+      "method": "GetImageForGameCenterAchievementLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievementLocalizations/{id}/relationships/image",
+      "method": "GetImageIdForGameCenterAchievementLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterAchievementVersions",
+      "method": "CreateGameCenterAchievementVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievementVersions/{id}",
+      "method": "GetGameCenterAchievementVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievementVersions/{id}/localizations",
+      "method": "ListLocalizationsForGameCenterAchievementVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievementVersions/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForGameCenterAchievementVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterAchievements",
+      "method": "CreateGameCenterAchievementAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterAchievements/{id}",
+      "method": "DeleteGameCenterAchievementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievements/{id}",
+      "method": "GetGameCenterAchievementAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterAchievements/{id}",
+      "method": "UpdateGameCenterAchievementAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterAchievements/{id}/relationships/activity",
+      "method": "ReplaceActivityForGameCenterAchievementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievements/{id}/relationships/versions",
+      "method": "ListVersionIdsForGameCenterAchievementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterAchievements/{id}/versions",
+      "method": "ListVersionsForGameCenterAchievementAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboardImages",
+      "method": "CreateGameCenterLeaderboardImageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterLeaderboardImages/{id}",
+      "method": "DeleteGameCenterLeaderboardImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardImages/{id}",
+      "method": "GetGameCenterLeaderboardImageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboardImages/{id}",
+      "method": "UpdateGameCenterLeaderboardImageAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboardLocalizations",
+      "method": "CreateGameCenterLeaderboardLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterLeaderboardLocalizations/{id}",
+      "method": "DeleteGameCenterLeaderboardLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardLocalizations/{id}",
+      "method": "GetGameCenterLeaderboardLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboardLocalizations/{id}",
+      "method": "UpdateGameCenterLeaderboardLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardLocalizations/{id}/image",
+      "method": "GetImageForGameCenterLeaderboardLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardLocalizations/{id}/relationships/image",
+      "method": "GetImageIdForGameCenterLeaderboardLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboardSetImages",
+      "method": "CreateGameCenterLeaderboardSetImageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterLeaderboardSetImages/{id}",
+      "method": "DeleteGameCenterLeaderboardSetImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSetImages/{id}",
+      "method": "GetGameCenterLeaderboardSetImageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboardSetImages/{id}",
+      "method": "UpdateGameCenterLeaderboardSetImageAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboardSetLocalizations",
+      "method": "CreateGameCenterLeaderboardSetLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterLeaderboardSetLocalizations/{id}",
+      "method": "DeleteGameCenterLeaderboardSetLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSetLocalizations/{id}",
+      "method": "GetGameCenterLeaderboardSetLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboardSetLocalizations/{id}",
+      "method": "UpdateGameCenterLeaderboardSetLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSetLocalizations/{id}/image",
+      "method": "GetImageForGameCenterLeaderboardSetLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSetLocalizations/{id}/relationships/image",
+      "method": "GetImageIdForGameCenterLeaderboardSetLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboardSetVersions",
+      "method": "CreateGameCenterLeaderboardSetVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSetVersions/{id}",
+      "method": "GetGameCenterLeaderboardSetVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSetVersions/{id}/localizations",
+      "method": "ListLocalizationsForGameCenterLeaderboardSetVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSetVersions/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForGameCenterLeaderboardSetVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboardSets",
+      "method": "CreateGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterLeaderboardSets/{id}",
+      "method": "DeleteGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSets/{id}",
+      "method": "GetGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboardSets/{id}",
+      "method": "UpdateGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSets/{id}/gameCenterLeaderboards",
+      "method": "ListLeaderboardsForGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterLeaderboardSets/{id}/relationships/gameCenterLeaderboards",
+      "method": "RemoveLeaderboardsFromGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSets/{id}/relationships/gameCenterLeaderboards",
+      "method": "ListLeaderboardIdsForGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboardSets/{id}/relationships/gameCenterLeaderboards",
+      "method": "ReplaceLeaderboardsForGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboardSets/{id}/relationships/gameCenterLeaderboards",
+      "method": "AddLeaderboardsToGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSets/{id}/relationships/versions",
+      "method": "ListVersionIdsForGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardSets/{id}/versions",
+      "method": "ListVersionsForGameCenterLeaderboardSetAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboardVersions",
+      "method": "CreateGameCenterLeaderboardVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardVersions/{id}",
+      "method": "GetGameCenterLeaderboardVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardVersions/{id}/localizations",
+      "method": "ListLocalizationsForGameCenterLeaderboardVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboardVersions/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForGameCenterLeaderboardVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/gameCenterLeaderboards",
+      "method": "CreateGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/gameCenterLeaderboards/{id}",
+      "method": "DeleteGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboards/{id}",
+      "method": "GetGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboards/{id}",
+      "method": "UpdateGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboards/{id}/gameCenterScoreModerations",
+      "method": "ListScoreModerationsForGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboards/{id}/relationships/activity",
+      "method": "ReplaceActivityForGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/gameCenterLeaderboards/{id}/relationships/challenge",
+      "method": "ReplaceChallengeForGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboards/{id}/relationships/gameCenterScoreModerations",
+      "method": "ListScoreModerationIdsForGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboards/{id}/relationships/versions",
+      "method": "ListVersionIdsForGameCenterLeaderboardAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/gameCenterLeaderboards/{id}/versions",
+      "method": "ListVersionsForGameCenterLeaderboardAsync"
     },
     {
       "verb": "POST",

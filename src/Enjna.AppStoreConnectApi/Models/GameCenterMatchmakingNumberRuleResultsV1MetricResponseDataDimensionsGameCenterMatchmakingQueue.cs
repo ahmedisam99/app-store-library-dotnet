@@ -1,0 +1,23 @@
+using System.Text.Json.Serialization;
+
+namespace Enjna.AppStoreConnectApi.Models;
+
+/// <summary>
+/// One dimension of a series of measurements of the results of a rule that returns a number: the
+/// queue the rule ran in.
+/// </summary>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/gamecentermatchmakingnumberruleresultsv1metricresponse/data-data.dictionary/dimensions-data.dictionary/gamecentermatchmakingqueue-data.dictionary"/>
+public sealed class GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataDimensionsGameCenterMatchmakingQueue
+{
+    /// <summary>
+    /// The links to more of the metric.
+    /// </summary>
+    [JsonPropertyName("links")]
+    public GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataDimensionsGameCenterMatchmakingQueueLinks? Links { get; set; }
+
+    /// <summary>
+    /// The resource ID of the queue.
+    /// </summary>
+    [JsonPropertyName("data")]
+    public string? Data { get; set; }
+}
