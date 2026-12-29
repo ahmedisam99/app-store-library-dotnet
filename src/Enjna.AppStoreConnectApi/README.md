@@ -30,9 +30,10 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    18. [Product page experiments](#product-page-experiments)
    19. [In-app events](#in-app-events)
    20. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   21. [Game Center](#game-center)
-   22. [Deprecated endpoints](#deprecated-endpoints)
-   23. [Error Handling](#error-handling)
+   21. [Webhooks](#webhooks)
+   22. [Game Center](#game-center)
+   23. [Deprecated endpoints](#deprecated-endpoints)
+   24. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -1850,6 +1851,112 @@ foreach (var signature in signatures.Data)
 
 The metrics, the overview and the logs aren't resources, so they have no `Data` and no next page. Apple reports nothing until an app has seen enough use, which can take a few days after a release.
 
+### Webhooks
+
+A webhook is a URL on your server that App Store Connect calls when something happens to an app, such as when a build is processed or App Review is done. This creates one and sends it a test. When you run it again, it changes the one that is there:
+
+```csharp
+var name = "Trails production"; // Your own name, which finds the webhook again.
+var url = "https://example.com/webhooks/app-store-connect";
+WebhookEventType[] eventTypes =
+[
+    WebhookEventType.BuildUploadStateUpdated,
+    WebhookEventType.AppStoreVersionAppVersionStateUpdated
+];
+
+string? webhookId = null;
+var webhooks = await client.ListWebhooksForAppAsync(appId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var webhook in client.EnumerateResourcesAsync(webhooks))
+{
+    if (webhook.Attributes?.Name != name)
+    {
+        continue;
+    }
+
+    if (webhookId is not null)
+    {
+        throw new InvalidOperationException($"The app has several webhooks called {name}. Delete all but one.");
+    }
+
+    webhookId = webhook.Id;
+}
+
+if (webhookId is null)
+{
+    var created = await client.CreateWebhookAsync(new WebhookCreateRequest
+    {
+        Data = new WebhookCreateRequestData
+        {
+            Attributes = new WebhookCreateRequestDataAttributes
+            {
+                Name = name,
+                Url = url,
+                Secret = webhookSecret, // Your server needs the same one. See below.
+                EventTypes = eventTypes,
+                Enabled = true
+            },
+            Relationships = new WebhookCreateRequestDataRelationships
+            {
+                App = RelationshipDeclaration.To("apps", appId)
+            }
+        }
+    });
+
+    webhookId = created.Data.Id;
+}
+else
+{
+    await client.UpdateWebhookAsync(webhookId, new WebhookUpdateRequest
+    {
+        Data = new WebhookUpdateRequestData
+        {
+            Id = webhookId,
+            Attributes = new WebhookUpdateRequestDataAttributes
+            {
+                Url = url,
+                Secret = webhookSecret,
+                EventTypes = eventTypes
+            }
+        }
+    });
+}
+
+await client.CreateWebhookPingAsync(new WebhookPingCreateRequest
+{
+    Data = new WebhookPingCreateRequestData
+    {
+        Relationships = new WebhookPingCreateRequestDataRelationships
+        {
+            Webhook = RelationshipDeclaration.To("webhooks", webhookId)
+        }
+    }
+});
+```
+
+Anyone can call your URL, so your server has to check that a call comes from App Store Connect. The secret is for that. Make up a long random one, such as `RandomNumberGenerator.GetHexString(64)`, and keep it where you keep your passwords, since you can't read it back. App Store Connect signs each call with it, in the `x-apple-signature` header. Check that over the body exactly as it arrived, before you read any JSON, and answer 401 if it's wrong:
+
+```csharp
+static bool IsFromAppStoreConnect(byte[] body, string? signatureHeader, string webhookSecret)
+{
+    var signature = HMACSHA256.HashData(Encoding.UTF8.GetBytes(webhookSecret), body);
+    var expected = $"hmacsha256={Convert.ToHexString(signature).ToLowerInvariant()}";
+
+    // Unlike ==, this takes as long for a wrong signature that is almost right.
+    return CryptographicOperations.FixedTimeEquals(
+        Encoding.UTF8.GetBytes(expected),
+        Encoding.UTF8.GetBytes(signatureHeader ?? ""));
+}
+```
+
+- **Skip the events you have handled before.** The `id` in the call's `data` identifies the event, and stays the same when it is sent again. The signature doesn't stop anyone from repeating a call they have seen.
+- **What happened** is in the `type` of the call's `data`, and [Apple's page](https://developer.apple.com/documentation/appstoreconnectapi/webhook-events) shows each one. For most events, the ID of what changed is in `relationships.instance.data`. For background assets it is in `relationships.instance` itself, and a change of the territories for alternative distribution has none.
+- **If your server was down,** list the deliveries with `ListDeliveriesForWebhookAsync` and `Include("event")`, for every state. Take the newest delivery of each event ID, and send it again with `CreateWebhookDeliveryAsync` if it is `Failed` and its event isn't a `Ping`. `Filter("createdDateGreaterThanOrEqualTo", ...)` keeps the list short.
+- **Don't list only the failed ones.** Sending one again makes a new delivery of the same event, and App Store Connect doesn't send the first one again. That one is still in the list, so you would pick it again the next time, and fail. Apple doesn't say whether App Store Connect tries again by itself.
+- **To change the secret,** have your server accept the old and the new one first, because the new one takes effect immediately.
+- **To stop the calls for a while,** set `Enabled` to `false` with `UpdateWebhookAsync`. Running the code above doesn't turn it on again. `DeleteWebhookAsync` is for good.
+- **A webhook belongs to one app,** and an app can have 10.
+
 ### Game Center
 
 Achievements, leaderboards, leaderboard sets, activities and challenges belong to a game's Game Center detail, or to a group of games that share them. `CreateGameCenterDetailAsync` enables Game Center for an app, and `GetGameCenterDetailForAppAsync` finds the detail of one that has it.
@@ -1993,4 +2100,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
