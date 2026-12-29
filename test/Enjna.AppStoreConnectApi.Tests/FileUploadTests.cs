@@ -230,12 +230,12 @@ public class FileUploadTests
     public async Task StopsReadingTheFileBeforeItThrows()
     {
         var handler = new CopyingHandler { DelayOfEachWrite = TimeSpan.FromMilliseconds(20), BreaksWhileCopying = true };
-        var file = new FakeFile(FileLength);
+        var file = new FakeFile(FileLength) { DelayOfEachRead = TimeSpan.FromMilliseconds(500) };
 
         await Assert.ThrowsAsync<HttpRequestException>(
             () => CreateClient(handler).UploadFileAsync([Part("one", 0, FileLength)], file, TestContext.Current.CancellationToken));
 
-        Assert.True(handler.Copying!.IsCompleted);
+        Assert.False(file.IsReading);
     }
 
     private static DeliveryFileUploadOperation Part(string name, long offset, long? length)
@@ -271,6 +271,13 @@ public class FileUploadTests
     {
         public bool IsDisposed { get; private set; }
 
+        /// <summary>
+        /// How long a read takes. Like a read from a disk that is under way, it can't be canceled.
+        /// </summary>
+        public TimeSpan DelayOfEachRead { get; init; }
+
+        public bool IsReading { get; private set; }
+
         public override bool CanRead => canRead;
 
         public override bool CanSeek => canSeek;
@@ -299,9 +306,19 @@ public class FileUploadTests
             return count;
         }
 
-        public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
         {
-            return ValueTask.FromResult(Read(buffer.Span));
+            IsReading = true;
+
+            if (DelayOfEachRead != TimeSpan.Zero)
+            {
+                await Task.Delay(DelayOfEachRead, CancellationToken.None);
+            }
+
+            var read = Read(buffer.Span);
+            IsReading = false;
+
+            return read;
         }
 
         public override int Read(byte[] buffer, int offset, int count) => Read(buffer.AsSpan(offset, count));
@@ -340,13 +357,11 @@ public class FileUploadTests
 
         public TimeSpan Elapsed { get; private set; }
 
-        public Task? Copying { get; private set; }
-
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var started = DateTime.UtcNow;
             ContentLength = request.Content!.Headers.ContentLength;
-            Copying = request.Content.CopyToAsync(new Connection(this), cancellationToken);
+            var copying = request.Content.CopyToAsync(new Connection(this), cancellationToken);
 
             if (BreaksWhileCopying)
             {
@@ -354,7 +369,7 @@ public class FileUploadTests
                 throw new HttpRequestException("The connection broke.");
             }
 
-            await Copying;
+            await copying;
             Elapsed = DateTime.UtcNow - started;
 
             return new HttpResponseMessage(HttpStatusCode.OK);
