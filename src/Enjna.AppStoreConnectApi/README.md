@@ -22,10 +22,11 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    10. [Export compliance](#export-compliance)
    11. [App Asset Library](#app-asset-library)
    12. [Custom product pages](#custom-product-pages)
-   13. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   14. [Game Center](#game-center)
-   15. [Deprecated endpoints](#deprecated-endpoints)
-   16. [Error Handling](#error-handling)
+   13. [Product page experiments](#product-page-experiments)
+   14. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   15. [Game Center](#game-center)
+   16. [Deprecated endpoints](#deprecated-endpoints)
+   17. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -850,7 +851,7 @@ await client.CreateAppAssetLibraryPlacementAsync(new AppAssetLibraryPlacementCre
 });
 ```
 
-To place it on a [custom product page](#custom-product-pages) instead, use the ID of one of the page's localizations in step 6, with `AppCustomProductPageLocalization`. This library can't read in-app events or experiments yet, so to place an image on one of those, get the ID of its localization from Apple's API directly.
+To place it on a [custom product page](#custom-product-pages) or in a [product page experiment](#product-page-experiments) instead, use the ID of one of its localizations in step 6, with `AppCustomProductPageLocalization` or `AppStoreVersionExperimentTreatmentLocalization`. This library can't read in-app events yet, so to place an image on one, get the ID of its localization from Apple's API directly.
 
 - **The category** has to be one that the placement type accepts, which `AcceptsAssetCategories` lists in the reference data. Look it up before you reserve anything but a screenshot or a preview, because the wrong one means uploading the file again.
 - **Videos** take the same steps, through `CreateAppAssetLibraryVideoAsync` and its siblings. Use `AppPreview` instead of `AppScreenshot` in steps 4 and 6, and `Video` instead of `Image` in step 6.
@@ -1005,6 +1006,164 @@ A new page starts empty, so place its screenshots with the [App Asset Library](#
 - **To show the page in search results,** give a localization some of the app's keywords with `AddSearchKeywordsToAppCustomProductPageLocalizationAsync`. `ListSearchKeywordsForAppAsync` has them, filtered by `platform` and `locale`. People who search for one of them then see this page instead of the default one, once it is approved and visible.
 - **To take a page down,** set `Visible` to `false` with `UpdateAppCustomProductPageAsync`. Its address then opens the default product page, and you can bring the page back. `DeleteAppCustomProductPageAsync` does the same for good.
 - **Custom product pages are for iPhone and iPad,** and an app can have up to 70.
+
+### Product page experiments
+
+An experiment shows some of the people who visit an app's product page a treatment, which is another version of the page, so you can find out which one brings more downloads. App Store Connect calls it a product page optimization test. The app has to be on the App Store, or available for pre-order. This sets up an experiment, and carries on with it when you run it again:
+
+```csharp
+// 1. Find the experiment you are preparing, or create it. An app has one at a time.
+string? experimentId = null;
+var experiments = await client.ListAppStoreVersionExperimentsForAppAsync(appId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var experiment in client.EnumerateResourcesAsync(experiments))
+{
+    var attributes = experiment.Attributes;
+
+    switch (attributes?.State)
+    {
+        case AppStoreVersionExperimentState.PrepareForSubmission or AppStoreVersionExperimentState.Rejected
+            when attributes.Name == "Winter screenshots" && attributes.StartDate is null:
+            experimentId = experiment.Id;
+            break;
+
+        case AppStoreVersionExperimentState.Completed or AppStoreVersionExperimentState.Stopped:
+            break;
+
+        default:
+            throw new InvalidOperationException($"The experiment {attributes?.Name} is {attributes?.State}. See below for what to do.");
+    }
+}
+
+if (experimentId is null)
+{
+    var created = await client.CreateAppStoreVersionExperimentAsync(new AppStoreVersionExperimentV2CreateRequest
+    {
+        Data = new AppStoreVersionExperimentV2CreateRequestData
+        {
+            Attributes = new AppStoreVersionExperimentV2CreateRequestDataAttributes
+            {
+                Name = "Winter screenshots",
+                Platform = Platform.Ios,
+                TrafficProportion = 30 // 30% of people see a treatment, and the rest your product page.
+            },
+            Relationships = new AppStoreVersionExperimentV2CreateRequestDataRelationships
+            {
+                App = RelationshipDeclaration.To("apps", appId)
+            }
+        }
+    });
+
+    experimentId = created.Data.Id;
+}
+
+// 2. Add a treatment. Repeat this for each one, up to three, with different names. They share the 30%.
+var treatments = await client.ListTreatmentsForAppStoreVersionExperimentAsync(experimentId, new AppStoreConnectQuery().Limit(200));
+var treatmentId = treatments.Data.FirstOrDefault(treatment => treatment.Attributes?.Name == "Snow first")?.Id;
+
+if (treatmentId is null)
+{
+    var added = await client.CreateAppStoreVersionExperimentTreatmentAsync(new AppStoreVersionExperimentTreatmentCreateRequest
+    {
+        Data = new AppStoreVersionExperimentTreatmentCreateRequestData
+        {
+            Attributes = new AppStoreVersionExperimentTreatmentCreateRequestDataAttributes { Name = "Snow first" },
+            Relationships = new AppStoreVersionExperimentTreatmentCreateRequestDataRelationships
+            {
+                AppStoreVersionExperimentV2 = RelationshipDeclaration.To("appStoreVersionExperiments", experimentId)
+            }
+        }
+    });
+
+    treatmentId = added.Data.Id;
+}
+
+// 3. Add a language. Repeat this for each one you want to test. People who see the product page in
+//    another language aren't part of the experiment.
+var localizations = await client.ListLocalizationsForAppStoreVersionExperimentTreatmentAsync(
+    treatmentId,
+    new AppStoreConnectQuery().Filter("locale", "en-US"));
+
+var localizationId = localizations.Data.FirstOrDefault()?.Id;
+
+if (localizationId is null)
+{
+    var added = await client.CreateAppStoreVersionExperimentTreatmentLocalizationAsync(new AppStoreVersionExperimentTreatmentLocalizationCreateRequest
+    {
+        Data = new AppStoreVersionExperimentTreatmentLocalizationCreateRequestData
+        {
+            Attributes = new AppStoreVersionExperimentTreatmentLocalizationCreateRequestDataAttributes { Locale = "en-US" },
+            Relationships = new AppStoreVersionExperimentTreatmentLocalizationCreateRequestDataRelationships
+            {
+                AppStoreVersionExperimentTreatment = RelationshipDeclaration.To("appStoreVersionExperimentTreatments", treatmentId)
+            }
+        }
+    });
+
+    localizationId = added.Data.Id;
+}
+```
+
+Now change the screenshots of that `localizationId` with the [App Asset Library](#app-asset-library). Apple doesn't document it, but a new localization has been seen starting with the screenshots of the product page. So list its placements with `ListPlacementsForAppStoreVersionExperimentTreatmentLocalizationAsync`, and delete the ones you don't want with `DeleteAppAssetLibraryPlacementAsync`.
+
+If the `ReviewRequired` of the experiment is `true`, submit it for review [as above](#submitting-in-app-purchases-for-review), for `Platform.Ios`, through the item's `AppStoreVersionExperimentV2`. Then start it:
+
+```csharp
+var experiment = await client.GetAppStoreVersionExperimentAsync(experimentId);
+
+// No state says that an experiment is running, so look at the start date. While App Review isn't done,
+// this does nothing.
+if (experiment.Data.Attributes
+    is { StartDate: null, State: AppStoreVersionExperimentState.Approved }
+    or { StartDate: null, State: AppStoreVersionExperimentState.PrepareForSubmission, ReviewRequired: false })
+{
+    // People see the treatments from now on, and you can't change the experiment anymore.
+    await client.UpdateAppStoreVersionExperimentAsync(experimentId, new AppStoreVersionExperimentV2UpdateRequest
+    {
+        Data = new AppStoreVersionExperimentV2UpdateRequestData
+        {
+            Id = experimentId,
+            Attributes = new AppStoreVersionExperimentV2UpdateRequestDataAttributes { Started = true }
+        }
+    });
+}
+```
+
+It runs for up to 90 days, and App Analytics in App Store Connect shows how each treatment does. When one wins, apply it to the version that is on the App Store. **You can't undo this.** Everyone sees its screenshots and app previews from then on, and the experiment ends:
+
+```csharp
+// App Store Connect Help says you can apply one treatment of each experiment.
+var treatments = await client.ListTreatmentsForAppStoreVersionExperimentAsync(experimentId, new AppStoreConnectQuery().Limit(200));
+
+if (treatments.Data.Any(treatment => treatment.Attributes?.PromotedDate is not null))
+{
+    throw new InvalidOperationException("You already applied a treatment of this experiment.");
+}
+
+var winner = treatments.Data.First(treatment => treatment.Attributes?.Name == "Snow first");
+
+// versionId has to be the version on the App Store, or the live page stays as it is. Find it with
+// ListAppStoreVersionsForAppAsync, by the platform IOS and the appVersionState READY_FOR_DISTRIBUTION.
+await client.CreateAppStoreVersionPromotionAsync(new AppStoreVersionPromotionCreateRequest
+{
+    Data = new AppStoreVersionPromotionCreateRequestData
+    {
+        Relationships = new AppStoreVersionPromotionCreateRequestDataRelationships
+        {
+            AppStoreVersion = RelationshipDeclaration.To("appStoreVersions", versionId),
+            AppStoreVersionExperimentTreatment = RelationshipDeclaration.To("appStoreVersionExperimentTreatments", winner.Id)
+        }
+    }
+});
+```
+
+- **If your experiment is `Approved`,** start it. If it is still in review, wait.
+- **If App Review rejected the experiment,** it is still in its submission. Edit it as above, and submit that same submission again, as for an [App Store version](#app-store-versions).
+- **If another experiment is in the way,** finish that one first. Delete it with `DeleteAppStoreVersionExperimentAsync` if it hasn't started. Take it out of review before that, as for a [custom product page](#custom-product-pages). If it is running, apply a treatment, stop it, or wait for its end.
+- **To stop an experiment without applying a treatment,** set `Started` to `false`. Apple doesn't say what `false` does, so check that the `State` is `Stopped` afterwards, or stop it on the App Store Connect website. You can't start it again. Apple doesn't say how soon everyone sees the original product page, or which icon people keep who downloaded the app from a treatment with another one.
+- **If you are already preparing the next version of the app,** it has a copy of the old screenshots, which come back when you release it. App Store Connect can apply a treatment to both versions at once. Apple doesn't say whether the API takes a second request for the other version, so check its screenshots before you submit it.
+- **To test an app icon,** set `AppIconName` on a treatment to the name of an alternate icon in the build that is on the App Store. Applying the treatment doesn't change the icon of the app. Make it the default icon in your next version.
+- **If you release a version during an experiment,** and it changes what you are testing, the results can be off.
 
 ### Performance metrics and diagnostics
 
@@ -1167,4 +1326,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.
