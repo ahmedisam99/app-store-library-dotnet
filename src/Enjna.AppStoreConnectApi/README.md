@@ -23,14 +23,15 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    11. [Export compliance](#export-compliance)
    12. [Inviting external testers](#inviting-external-testers)
    13. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
-   14. [App Asset Library](#app-asset-library)
-   15. [Custom product pages](#custom-product-pages)
-   16. [Product page experiments](#product-page-experiments)
-   17. [In-app events](#in-app-events)
-   18. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   19. [Game Center](#game-center)
-   20. [Deprecated endpoints](#deprecated-endpoints)
-   21. [Error Handling](#error-handling)
+   14. [Sandbox testers](#sandbox-testers)
+   15. [App Asset Library](#app-asset-library)
+   16. [Custom product pages](#custom-product-pages)
+   17. [Product page experiments](#product-page-experiments)
+   18. [In-app events](#in-app-events)
+   19. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   20. [Game Center](#game-center)
+   21. [Deprecated endpoints](#deprecated-endpoints)
+   22. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -1117,6 +1118,62 @@ await foreach (var crash in client.EnumerateResourcesAsync(crashes))
 - **To count what testers do,** use `ListBetaTesterUsageMetricsForAppAsync`. Apple requires `groupBy` or a tester, so pass `new AppStoreConnectQuery().Parameter("groupBy", "betaTesters")`, or `Filter("betaTesters", testerId)`. There are metrics for a group, a tester, a build and a public link too.
 - **To limit who can join through a public link,** give its group recruitment criteria with `CreateBetaRecruitmentCriterionAsync`. `ListBetaRecruitmentCriterionOptionsAsync` has the devices and versions to choose from. If you delete the criteria, expect that anyone who has the link can join.
 
+### Sandbox testers
+
+A sandbox tester is an Apple Account that buys without paying, in a build you signed for development or one from TestFlight. This prepares one for a new test of a subscription:
+
+```csharp
+// 1. Find the account by its email address. The endpoint has no filter for it.
+string? sandboxTesterId = null;
+var sandboxTesters = await client.ListSandboxTestersAsync(new AppStoreConnectQuery().Limit(200));
+
+await foreach (var sandboxTester in client.EnumerateResourcesAsync(sandboxTesters))
+{
+    if (string.Equals(sandboxTester.Attributes?.AcAccountName, "hiker@example.com", StringComparison.OrdinalIgnoreCase))
+    {
+        sandboxTesterId = sandboxTester.Id;
+        break;
+    }
+}
+
+if (sandboxTesterId is null)
+{
+    throw new InvalidOperationException("Create the account on the App Store Connect website first. The API can't.");
+}
+
+// 2. Buy in Canada, and renew a monthly subscription every three minutes.
+await client.UpdateSandboxTesterAsync(sandboxTesterId, new SandboxTesterV2UpdateRequest
+{
+    Data = new SandboxTesterV2UpdateRequestData
+    {
+        Id = sandboxTesterId,
+        Attributes = new SandboxTesterV2UpdateRequestDataAttributes
+        {
+            Territory = TerritoryCode.Can,
+            SubscriptionRenewalRate = SandboxTesterSubscriptionRenewalRate.MonthlyRenewalEveryThreeMinutes,
+            InterruptPurchases = false
+        }
+    }
+});
+
+// 3. Delete every purchase the account made, in all your apps. You can't undo this.
+await client.CreateSandboxTestersClearPurchaseHistoryRequestAsync(new SandboxTestersClearPurchaseHistoryRequestV2CreateRequest
+{
+    Data = new SandboxTestersClearPurchaseHistoryRequestV2CreateRequestData
+    {
+        Relationships = new SandboxTestersClearPurchaseHistoryRequestV2CreateRequestDataRelationships
+        {
+            SandboxTesters = RelationshipDeclarationList.To("sandboxTesters", sandboxTesterId)
+        }
+    }
+});
+```
+
+- **Clearing the purchases takes a while** for an account with many of them. Nothing in the API says when it is done. Sign out of the account on the device and in again, which clears what the device remembers, then check in the app before you start a test. Your customers aren't affected.
+- **After the territory changes,** the tester has to sign in again on the device. An account in a Sandbox Test Family has to leave it first.
+- **Interrupted purchases** go on until you turn them off, or the tester agrees to the terms on the device.
+- **These aren't your TestFlight testers.** Those are `BetaTester` resources, as [above](#inviting-external-testers).
+
 ### App Asset Library
 
 Upload an image or a video once, then place it on as many App Store versions, custom product pages, in-app events, product page experiments and retention messages as you like. It replaces Apple's screenshot and app preview resources, which are deprecated.
@@ -1820,4 +1877,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: sandbox testers, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
