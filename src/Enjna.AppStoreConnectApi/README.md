@@ -19,17 +19,18 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    7. [App Store versions](#app-store-versions)
    8. [App information](#app-information)
    9. [App pricing and availability](#app-pricing-and-availability)
-   10. [Export compliance](#export-compliance)
-   11. [Inviting external testers](#inviting-external-testers)
-   12. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
-   13. [App Asset Library](#app-asset-library)
-   14. [Custom product pages](#custom-product-pages)
-   15. [Product page experiments](#product-page-experiments)
-   16. [In-app events](#in-app-events)
-   17. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   18. [Game Center](#game-center)
-   19. [Deprecated endpoints](#deprecated-endpoints)
-   20. [Error Handling](#error-handling)
+   10. [Uploading a build](#uploading-a-build)
+   11. [Export compliance](#export-compliance)
+   12. [Inviting external testers](#inviting-external-testers)
+   13. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
+   14. [App Asset Library](#app-asset-library)
+   15. [Custom product pages](#custom-product-pages)
+   16. [Product page experiments](#product-page-experiments)
+   17. [In-app events](#in-app-events)
+   18. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   19. [Game Center](#game-center)
+   20. [Deprecated endpoints](#deprecated-endpoints)
+   21. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -640,6 +641,122 @@ await client.CreateAppAvailabilityAsync(new AppAvailabilityV2CreateRequest
 - **A pre-order ends** by itself on its release date, or as soon as you call `CreateEndAppAvailabilityPreOrderAsync`. Both release the app, and charge everyone who ordered it if it isn't free. If its price changed in the meantime, they pay the lower of the price they ordered at and the price on the release date.
 - **Withdrawing a pre-order** means the people who ordered don't get the app, and aren't charged, unless you offer it again before the release date. Apple describes this for its website, and doesn't say which attribute does it in the API. So expect it both when you set `Available` to `false` and when you set `PreOrderEnabled` to `false`. After the release date, you can't offer a pre-order there again.
 - **If people can't get the app somewhere,** the `ContentStatuses` of that territory say why.
+
+### Uploading a build
+
+This uploads an `.ipa` file, on any operating system, and waits for App Store Connect to process it. When you run it again, it doesn't upload a build twice:
+
+```csharp
+var path = "Trails.ipa";
+var version = "1.4.0"; // The CFBundleShortVersionString of the build.
+var buildNumber = "57"; // Its CFBundleVersion.
+
+// 1. Look for an earlier upload of this build. One that failed doesn't count, since the next can have the same number.
+string? uploadId = null;
+var uploads = await client.ListBuildUploadsForAppAsync(appId, new AppStoreConnectQuery()
+    .Filter("cfBundleShortVersionString", version)
+    .Filter("cfBundleVersion", buildNumber)
+    .Filter("platform", "IOS")
+    .Limit(200));
+
+await foreach (var upload in client.EnumerateResourcesAsync(uploads))
+{
+    switch (upload.Attributes?.State?.State)
+    {
+        case BuildUploadState.Processing or BuildUploadState.Complete:
+            uploadId = upload.Id;
+            break;
+
+        case BuildUploadState.AwaitingUpload:
+            // An earlier run stopped halfway, so start over.
+            await client.DeleteBuildUploadAsync(upload.Id);
+            break;
+    }
+}
+
+// 2. If there is none, reserve the file, send it and commit it.
+if (uploadId is null)
+{
+    var created = await client.CreateBuildUploadAsync(new BuildUploadCreateRequest
+    {
+        Data = new BuildUploadCreateRequestData
+        {
+            Attributes = new BuildUploadCreateRequestDataAttributes
+            {
+                CfBundleShortVersionString = version,
+                CfBundleVersion = buildNumber,
+                Platform = Platform.Ios
+            },
+            Relationships = new BuildUploadCreateRequestDataRelationships
+            {
+                App = RelationshipDeclaration.To("apps", appId)
+            }
+        }
+    });
+
+    uploadId = created.Data.Id;
+
+    await using var file = File.OpenRead(path);
+
+    var reserved = await client.CreateBuildUploadFileAsync(new BuildUploadFileCreateRequest
+    {
+        Data = new BuildUploadFileCreateRequestData
+        {
+            Attributes = new BuildUploadFileCreateRequestDataAttributes
+            {
+                AssetType = BuildUploadFileAssetType.Asset,
+                FileName = Path.GetFileName(path),
+                FileSize = file.Length,
+                Uti = BuildUploadFileUti.Ipa
+            },
+            Relationships = new BuildUploadFileCreateRequestDataRelationships
+            {
+                BuildUpload = RelationshipDeclaration.To("buildUploads", uploadId)
+            }
+        }
+    });
+
+    await client.UploadFileAsync(reserved.Data.Attributes!.UploadOperations!, file);
+
+    await client.UpdateBuildUploadFileAsync(reserved.Data.Id, new BuildUploadFileUpdateRequest
+    {
+        Data = new BuildUploadFileUpdateRequestData
+        {
+            Id = reserved.Data.Id,
+            Attributes = new BuildUploadFileUpdateRequestDataAttributes { Uploaded = true }
+        }
+    });
+}
+
+// 3. Wait for App Store Connect to process the build.
+var includeBuild = new AppStoreConnectQuery().Include("build");
+var result = await client.GetBuildUploadAsync(uploadId, includeBuild);
+
+while (result.Data.Attributes?.State?.State is BuildUploadState.AwaitingUpload or BuildUploadState.Processing)
+{
+    await Task.Delay(TimeSpan.FromSeconds(30));
+    result = await client.GetBuildUploadAsync(uploadId, includeBuild);
+}
+
+var state = result.Data.Attributes?.State;
+
+if (state?.State is not BuildUploadState.Complete)
+{
+    var errors = state?.Errors?.Select(error => $"{error.Code}: {error.Description}") ?? [];
+    throw new InvalidOperationException($"The upload is {state?.State}. {string.Join(" ", errors)}");
+}
+
+var buildId = result.Data.Relationships!["build"].ToOne()!.Id;
+```
+
+Next, answer the build's [export compliance](#export-compliance), and hand it to [testers](#inviting-external-testers) or attach it to an [App Store version](#app-store-versions).
+
+- **Run it once at a time for a build,** because it deletes an upload of that build that isn't finished. If a run stops right after it commits the file, the next one might upload the build again.
+- **If the build fails,** solve all the errors, and run this again. The number can stay the same.
+- **If sending the file fails,** running this again starts over. To carry on instead, call `UploadFileAsync` with the operations that didn't go through, before you commit the file. Pass them one at a time to know which those are.
+- **For a Mac app,** upload a `.pkg` file, with `Platform.MacOs`, `BuildUploadFileUti.Pkg` and `MAC_OS` in the filter.
+- **An app can be** up to 4 GB for iOS, tvOS and visionOS, and 200 GB for macOS, [uncompressed](https://developer.apple.com/help/app-store-connect/reference/app-uploads/maximum-build-file-sizes). `UploadFileAsync` doesn't hold the file in memory.
+- **If a build is `Processing` for more than 24 hours,** contact Apple.
 
 ### Export compliance
 
@@ -1703,4 +1820,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: build uploads, sandbox testers, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: sandbox testers, App Clips, alternative distribution, provisioning and Xcode Cloud.

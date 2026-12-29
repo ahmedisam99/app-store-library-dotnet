@@ -47,4 +47,6 @@ Apple's next-page link is an opaque cursor. Follow it as given and never rebuild
 
 ## Uploads
 
-Files go to URLs Apple hands back when an asset is reserved, on other hosts. They use an `HttpClient` of their own, so the App Store Connect token never leaves for them. After the bytes are sent, the caller marks the asset as uploaded with an update request. Apple's guide says that request carries `uploaded` and, where the resource takes one, the checksum, so make both `required`. The older resources leave them optional, and changing that would break callers.
+Files go to URLs Apple hands back when an asset is reserved, on other hosts. They use an `HttpClient` of their own, so the App Store Connect token never leaves for them. After the bytes are sent, the caller marks the asset as uploaded with an update request. Apple's guide says that request carries `uploaded` and, where the resource takes one, the checksum, so make both `required`. The older resources leave them optional, and changing that would break callers. A build file requires only `uploaded`: the guide doesn't cover builds, and Apple's walkthrough in WWDC25 session 324 commits one without a checksum.
+
+A build doesn't fit in a `byte[]`, and its upload operations are a type of their own with 64-bit offsets, so `UploadFileAsync` streams them. The shared `HttpClient` has no timeout, because its timeout covers a whole request and Apple decides how large a part is. `UploadAssetAsync` limits each request instead, and `UploadFileAsync` limits the time without progress.

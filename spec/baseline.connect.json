@@ -973,6 +973,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/buildUploads",
+      "method": "ListBuildUploadsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/builds",
       "method": "ListBuildsForAppAsync"
     },
@@ -1120,6 +1125,11 @@
       "verb": "DELETE",
       "path": "/v1/apps/{id}/relationships/betaTesters",
       "method": "RemoveBetaTestersFromAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/buildUploads",
+      "method": "ListBuildUploadIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -1640,6 +1650,46 @@
       "verb": "GET",
       "path": "/v1/buildBundles/{id}/relationships/buildBundleFileSizes",
       "method": "ListFileSizeIdsForBuildBundleAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/buildUploadFiles",
+      "method": "CreateBuildUploadFileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildUploadFiles/{id}",
+      "method": "GetBuildUploadFileAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/buildUploadFiles/{id}",
+      "method": "UpdateBuildUploadFileAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/buildUploads",
+      "method": "CreateBuildUploadAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/buildUploads/{id}",
+      "method": "DeleteBuildUploadAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildUploads/{id}",
+      "method": "GetBuildUploadAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildUploads/{id}/buildUploadFiles",
+      "method": "ListFilesForBuildUploadAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildUploads/{id}/relationships/buildUploadFiles",
+      "method": "ListFileIdsForBuildUploadAsync"
     },
     {
       "verb": "GET",
