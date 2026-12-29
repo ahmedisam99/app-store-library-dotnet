@@ -357,6 +357,26 @@
       "method": "GetDocumentIdForAppEncryptionDeclarationAsync"
     },
     {
+      "verb": "POST",
+      "path": "/v1/appEventLocalizations",
+      "method": "CreateAppEventLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appEventLocalizations/{id}",
+      "method": "DeleteAppEventLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEventLocalizations/{id}",
+      "method": "GetAppEventLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appEventLocalizations/{id}",
+      "method": "UpdateAppEventLocalizationAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/appEventLocalizations/{id}/placements",
       "method": "ListPlacementsForAppEventLocalizationAsync"
@@ -365,6 +385,36 @@
       "verb": "GET",
       "path": "/v1/appEventLocalizations/{id}/relationships/placements",
       "method": "ListPlacementIdsForAppEventLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appEvents",
+      "method": "CreateAppEventAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appEvents/{id}",
+      "method": "DeleteAppEventAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEvents/{id}",
+      "method": "GetAppEventAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appEvents/{id}",
+      "method": "UpdateAppEventAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEvents/{id}/localizations",
+      "method": "ListLocalizationsForAppEventAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEvents/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForAppEventAsync"
     },
     {
       "verb": "POST",
@@ -853,6 +903,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/appEvents",
+      "method": "ListAppEventsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/appInfos",
       "method": "ListAppInfosForAppAsync"
     },
@@ -960,6 +1015,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/appEncryptionDeclarations",
       "method": "ListAppEncryptionDeclarationIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appEvents",
+      "method": "ListAppEventIdsForAppAsync"
     },
     {
       "verb": "GET",

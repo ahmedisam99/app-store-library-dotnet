@@ -23,10 +23,11 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    11. [App Asset Library](#app-asset-library)
    12. [Custom product pages](#custom-product-pages)
    13. [Product page experiments](#product-page-experiments)
-   14. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   15. [Game Center](#game-center)
-   16. [Deprecated endpoints](#deprecated-endpoints)
-   17. [Error Handling](#error-handling)
+   14. [In-app events](#in-app-events)
+   15. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   16. [Game Center](#game-center)
+   17. [Deprecated endpoints](#deprecated-endpoints)
+   18. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -851,7 +852,7 @@ await client.CreateAppAssetLibraryPlacementAsync(new AppAssetLibraryPlacementCre
 });
 ```
 
-To place it on a [custom product page](#custom-product-pages) or in a [product page experiment](#product-page-experiments) instead, use the ID of one of its localizations in step 6, with `AppCustomProductPageLocalization` or `AppStoreVersionExperimentTreatmentLocalization`. This library can't read in-app events yet, so to place an image on one, get the ID of its localization from Apple's API directly.
+To place it on a [custom product page](#custom-product-pages), in a [product page experiment](#product-page-experiments) or on an [in-app event](#in-app-events) instead, use the ID of one of its localizations in step 6, with `AppCustomProductPageLocalization`, `AppStoreVersionExperimentTreatmentLocalization` or `AppEventLocalization`. An event takes other placement types and another category, which its section names.
 
 - **The category** has to be one that the placement type accepts, which `AcceptsAssetCategories` lists in the reference data. Look it up before you reserve anything but a screenshot or a preview, because the wrong one means uploading the file again.
 - **Videos** take the same steps, through `CreateAppAssetLibraryVideoAsync` and its siblings. Use `AppPreview` instead of `AppScreenshot` in steps 4 and 6, and `Video` instead of `Image` in step 6.
@@ -1165,6 +1166,145 @@ await client.CreateAppStoreVersionPromotionAsync(new AppStoreVersionPromotionCre
 - **To test an app icon,** set `AppIconName` on a treatment to the name of an alternate icon in the build that is on the App Store. Applying the treatment doesn't change the icon of the app. Make it the default icon in your next version.
 - **If you release a version during an experiment,** and it changes what you are testing, the results can be off.
 
+### In-app events
+
+An in-app event shows people on the App Store that something is happening in your app, such as a competition or a premiere, on iPhone and iPad. This creates one as a draft, and carries on with the draft when you run it again:
+
+```csharp
+// 1. Find the event by its reference name, which only you see. Each event of an app needs a different one.
+string? eventId = null;
+var events = await client.ListAppEventsForAppAsync(appId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var appEvent in client.EnumerateResourcesAsync(events))
+{
+    if (appEvent.Attributes?.ReferenceName != "Winter challenge")
+    {
+        continue;
+    }
+
+    if (appEvent.Attributes.EventState is not (AppEventState.Draft or AppEventState.Rejected))
+    {
+        throw new InvalidOperationException($"The event is {appEvent.Attributes.EventState}. See below for what you can change.");
+    }
+
+    eventId = appEvent.Id;
+    break;
+}
+
+// 2. If there is none, create it, in every territory. It appears only where the app is available. A
+//    draft that is there keeps its dates, so check those before you submit it.
+if (eventId is null)
+{
+    var territoryIds = new List<string>();
+    var territories = await client.ListTerritoriesAsync(new AppStoreConnectQuery().Limit(200));
+
+    await foreach (var territory in client.EnumerateResourcesAsync(territories))
+    {
+        territoryIds.Add(territory.Id);
+    }
+
+    var start = new DateTimeOffset(DateTime.UtcNow.Date.AddDays(21), TimeSpan.Zero); // Your own date.
+
+    var created = await client.CreateAppEventAsync(new AppEventCreateRequest
+    {
+        Data = new AppEventCreateRequestData
+        {
+            Attributes = new AppEventCreateRequestDataAttributes
+            {
+                ReferenceName = "Winter challenge",
+                Badge = AppEventBadge.Challenge,
+                Purpose = AppEventPurpose.AppropriateForAllUsers,
+                Priority = AppEventPriority.Normal,
+                PurchaseRequirement = "NO_COST_ASSOCIATED", // Or IN_APP_PURCHASE.
+                PrimaryLocale = "en-US",
+                DeepLink = "https://example.com/challenges/winter",
+                TerritorySchedules =
+                [
+                    new AppEventCreateRequestDataAttributesTerritorySchedules
+                    {
+                        Territories = territoryIds.ToArray(),
+                        PublishStart = start.AddDays(-7), // When people first see it, up to 14 days ahead.
+                        EventStart = start,
+                        EventEnd = start.AddDays(14) // Up to 31 days later.
+                    }
+                ]
+            },
+            Relationships = new AppEventCreateRequestDataRelationships
+            {
+                App = RelationshipDeclaration.To("apps", appId)
+            }
+        }
+    });
+
+    eventId = created.Data.Id;
+}
+
+// 3. Write the text of a language, or change the one that is there. Repeat this for each language,
+//    and start with the primary one, which people see when theirs is missing.
+string? localizationId = null;
+var localizations = await client.ListLocalizationsForAppEventAsync(eventId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var localization in client.EnumerateResourcesAsync(localizations))
+{
+    if (localization.Attributes?.Locale == "en-US")
+    {
+        localizationId = localization.Id;
+        break;
+    }
+}
+
+if (localizationId is null)
+{
+    var added = await client.CreateAppEventLocalizationAsync(new AppEventLocalizationCreateRequest
+    {
+        Data = new AppEventLocalizationCreateRequestData
+        {
+            Attributes = new AppEventLocalizationCreateRequestDataAttributes
+            {
+                Locale = "en-US",
+                Name = "Winter Trail Challenge",
+                ShortDescription = "Hike five snowy trails.",
+                LongDescription = "Hike five snowy trails in two weeks, and earn a badge."
+            },
+            Relationships = new AppEventLocalizationCreateRequestDataRelationships
+            {
+                AppEvent = RelationshipDeclaration.To("appEvents", eventId)
+            }
+        }
+    });
+
+    localizationId = added.Data.Id;
+}
+else
+{
+    await client.UpdateAppEventLocalizationAsync(localizationId, new AppEventLocalizationUpdateRequest
+    {
+        Data = new AppEventLocalizationUpdateRequestData
+        {
+            Id = localizationId,
+            Attributes = new AppEventLocalizationUpdateRequestDataAttributes
+            {
+                Name = "Winter Trail Challenge",
+                ShortDescription = "Hike five snowy trails.",
+                LongDescription = "Hike five snowy trails in two weeks, and earn a badge."
+            }
+        }
+    });
+}
+```
+
+The event needs an image or a video for its card and another one for its page. Upload them to the [App Asset Library](#app-asset-library) with `CreativeAssets` as the category. Then place them on that `localizationId`, as `EventCardAsset`, which is 16:9, and `EventDetailsPageAsset`, which is 9:16. `ListPlacementsForAppEventLocalizationAsync` shows the ones that are there. Then submit the event for review [as above](#submitting-in-app-purchases-for-review), for `Platform.Ios`, through the item's `AppEvent`. Once App Review approves it, it appears on the App Store on its publish date by itself.
+
+- **To change an event that is in review,** take it out first, as for a [custom product page](#custom-product-pages). Only its schedules can change without that.
+- **If App Review rejected the event,** it is still in its submission. Edit it as above, and submit that same submission again, as for an [App Store version](#app-store-versions).
+- **Once App Review approved it,** `UpdateAppEventAsync` can still change its priority and its schedules, as long as the dates are in the future. Once people can see it, only the start and the end can change, and after it starts, only the end.
+- **To change a schedule,** send all the schedules of the event, with all their territories. Apple doesn't say what happens to what you leave out.
+- **To start at another time in some territories,** add a second schedule for those. All the start times have to be within 48 hours of each other.
+- **If the event is over,** create another one, with a new reference name.
+- **To cancel an event,** delete it with `DeleteAppEventAsync`. You can't undo this. Apple allows it for a draft, an approved event and an archived one, and doesn't say what people see who asked to be notified.
+- **For an app that isn't on the App Store yet,** submit the event together with the first iOS version.
+- **An app can have** 10 events on the App Store at a time, 15 approved ones and 50 drafts. At most 10 approved events and drafts can overlap.
+
 ### Performance metrics and diagnostics
 
 `GetPerfPowerMetricsForAppAsync` and `GetPerfPowerMetricsForBuildAsync` read the power and performance figures Xcode shows, and `GetPerformanceOverviewForAppAsync` reads a summary of them. To find the code behind a problem, list the diagnostic signatures of a build, then read the logs of one.
@@ -1326,4 +1466,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
