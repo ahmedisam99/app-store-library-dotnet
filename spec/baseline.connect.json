@@ -263,6 +263,141 @@
     },
     {
       "verb": "POST",
+      "path": "/v1/appClipAppStoreReviewDetails",
+      "method": "CreateAppClipAppStoreReviewDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipAppStoreReviewDetails/{id}",
+      "method": "GetAppClipAppStoreReviewDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appClipAppStoreReviewDetails/{id}",
+      "method": "UpdateAppClipAppStoreReviewDetailAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appClipDefaultExperienceLocalizations",
+      "method": "CreateAppClipDefaultExperienceLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appClipDefaultExperienceLocalizations/{id}",
+      "method": "DeleteAppClipDefaultExperienceLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperienceLocalizations/{id}",
+      "method": "GetAppClipDefaultExperienceLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appClipDefaultExperienceLocalizations/{id}",
+      "method": "UpdateAppClipDefaultExperienceLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperienceLocalizations/{id}/appClipHeaderImage",
+      "method": "GetHeaderImageForAppClipDefaultExperienceLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperienceLocalizations/{id}/relationships/appClipHeaderImage",
+      "method": "GetHeaderImageIdForAppClipDefaultExperienceLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appClipDefaultExperiences",
+      "method": "CreateAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appClipDefaultExperiences/{id}",
+      "method": "DeleteAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperiences/{id}",
+      "method": "GetAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appClipDefaultExperiences/{id}",
+      "method": "UpdateAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperiences/{id}/appClipAppStoreReviewDetail",
+      "method": "GetAppStoreReviewDetailForAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperiences/{id}/appClipDefaultExperienceLocalizations",
+      "method": "ListLocalizationsForAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperiences/{id}/relationships/appClipAppStoreReviewDetail",
+      "method": "GetAppStoreReviewDetailIdForAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperiences/{id}/relationships/appClipDefaultExperienceLocalizations",
+      "method": "ListLocalizationIdsForAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperiences/{id}/relationships/releaseWithAppStoreVersion",
+      "method": "GetAppStoreVersionIdForAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appClipDefaultExperiences/{id}/relationships/releaseWithAppStoreVersion",
+      "method": "ReplaceAppStoreVersionForAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipDefaultExperiences/{id}/releaseWithAppStoreVersion",
+      "method": "GetAppStoreVersionForAppClipDefaultExperienceAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appClipHeaderImages",
+      "method": "CreateAppClipHeaderImageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appClipHeaderImages/{id}",
+      "method": "DeleteAppClipHeaderImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipHeaderImages/{id}",
+      "method": "GetAppClipHeaderImageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appClipHeaderImages/{id}",
+      "method": "UpdateAppClipHeaderImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClips/{id}",
+      "method": "GetAppClipAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClips/{id}/appClipDefaultExperiences",
+      "method": "ListDefaultExperiencesForAppClipAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClips/{id}/relationships/appClipDefaultExperiences",
+      "method": "ListDefaultExperienceIdsForAppClipAsync"
+    },
+    {
+      "verb": "POST",
       "path": "/v1/appCustomProductPageLocalizations",
       "method": "CreateAppCustomProductPageLocalizationAsync"
     },
@@ -823,6 +958,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/appClipDefaultExperience",
+      "method": "GetAppClipDefaultExperienceForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/appStoreReviewDetail",
       "method": "GetAppStoreReviewDetailForAppStoreVersionAsync"
     },
@@ -855,6 +995,16 @@
       "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/gameCenterAppVersion",
       "method": "GetGameCenterAppVersionForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/appClipDefaultExperience",
+      "method": "GetAppClipDefaultExperienceIdForAppStoreVersionAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appStoreVersions/{id}/relationships/appClipDefaultExperience",
+      "method": "ReplaceAppClipDefaultExperienceForAppStoreVersionAsync"
     },
     {
       "verb": "GET",
@@ -950,6 +1100,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/appAvailabilityV2",
       "method": "GetAvailabilityForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/appClips",
+      "method": "ListAppClipsForAppAsync"
     },
     {
       "verb": "GET",
@@ -1115,6 +1270,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/appAvailabilityV2",
       "method": "GetAvailabilityIdForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appClips",
+      "method": "ListAppClipIdsForAppAsync"
     },
     {
       "verb": "GET",

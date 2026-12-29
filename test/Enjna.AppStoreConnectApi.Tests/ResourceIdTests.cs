@@ -17,7 +17,10 @@ public class ResourceIdTests
         await AssertList("/v1/analyticsReportInstances/1/relationships/segments", (client, token) => client.ListSegmentIdsForAnalyticsReportInstanceAsync("1", query, token));
         await AssertList("/v1/analyticsReportRequests/1/relationships/reports", (client, token) => client.ListReportIdsForAnalyticsReportRequestAsync("1", query, token));
         await AssertList("/v1/analyticsReports/1/relationships/instances", (client, token) => client.ListInstanceIdsForAnalyticsReportAsync("1", query, token));
+        await AssertList("/v1/appClipDefaultExperiences/1/relationships/appClipDefaultExperienceLocalizations", (client, token) => client.ListLocalizationIdsForAppClipDefaultExperienceAsync("1", query, token));
+        await AssertList("/v1/appClips/1/relationships/appClipDefaultExperiences", (client, token) => client.ListDefaultExperienceIdsForAppClipAsync("1", query, token));
         await AssertList("/v1/apps/1/relationships/analyticsReportRequests", (client, token) => client.ListAnalyticsReportRequestIdsForAppAsync("1", query, token));
+        await AssertList("/v1/apps/1/relationships/appClips", (client, token) => client.ListAppClipIdsForAppAsync("1", query, token));
         await AssertList("/v1/apps/1/relationships/appTags", (client, token) => client.ListAppTagIdsForAppAsync("1", query, token));
         await AssertList("/v1/apps/1/relationships/customerReviews", (client, token) => client.ListCustomerReviewIdsForAppAsync("1", query, token));
         await AssertList("/v1/apps/1/relationships/inAppPurchasesV2", (client, token) => client.ListInAppPurchaseIdsForAppAsync("1", query, token));
@@ -70,6 +73,10 @@ public class ResourceIdTests
     [Fact]
     public async Task ReadsTheIdOfEveryRoute()
     {
+        await AssertRead("/v1/appClipDefaultExperienceLocalizations/1/relationships/appClipHeaderImage", (client, token) => client.GetHeaderImageIdForAppClipDefaultExperienceLocalizationAsync("1", token));
+        await AssertRead("/v1/appClipDefaultExperiences/1/relationships/appClipAppStoreReviewDetail", (client, token) => client.GetAppStoreReviewDetailIdForAppClipDefaultExperienceAsync("1", token));
+        await AssertRead("/v1/appClipDefaultExperiences/1/relationships/releaseWithAppStoreVersion", (client, token) => client.GetAppStoreVersionIdForAppClipDefaultExperienceAsync("1", token));
+        await AssertRead("/v1/appStoreVersions/1/relationships/appClipDefaultExperience", (client, token) => client.GetAppClipDefaultExperienceIdForAppStoreVersionAsync("1", token));
         await AssertRead("/v1/apps/1/relationships/subscriptionGracePeriod", (client, token) => client.GetSubscriptionGracePeriodIdForAppAsync("1", token));
         await AssertRead("/v1/bundleIds/1/relationships/app", (client, token) => client.GetAppIdForBundleIdAsync("1", token));
         await AssertRead("/v1/certificates/1/relationships/passTypeId", (client, token) => client.GetPassTypeIdIdForCertificateAsync("1", token));
