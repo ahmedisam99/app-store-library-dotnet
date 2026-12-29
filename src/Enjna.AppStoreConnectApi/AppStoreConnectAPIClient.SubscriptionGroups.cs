@@ -134,6 +134,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the subscriptions in a subscription group.
+    /// </summary>
+    /// <param name="subscriptionGroupId">The opaque resource ID of the subscription group to read the subscriptions of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the subscriptions.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptiongroups-_id_-relationships-subscriptions"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListSubscriptionIdsForSubscriptionGroupAsync(
+        string subscriptionGroupId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionGroups/{subscriptionGroupId}/relationships/subscriptions",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the versions of a subscription group. Each version carries its state, so you can find
     /// the current draft, the most recently approved version, and any version in review. Filter by
     /// state, or include each version's localizations, through the query.
@@ -156,6 +180,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<SubscriptionGroupVersion>>(
                 path: $"/v1/subscriptionGroups/{subscriptionGroupId}/versions",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the versions of a subscription group.
+    /// </summary>
+    /// <param name="subscriptionGroupId">The opaque resource ID of the subscription group to read the versions of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the versions.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptiongroups-_id_-relationships-versions"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListVersionIdsForSubscriptionGroupAsync(
+        string subscriptionGroupId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionGroups/{subscriptionGroupId}/relationships/versions",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -246,6 +294,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<SubscriptionGroupLocalizationV2>>(
                 path: $"/v1/subscriptionGroupVersions/{subscriptionGroupVersionId}/localizations",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the localizations of a subscription group version.
+    /// </summary>
+    /// <param name="subscriptionGroupVersionId">The opaque resource ID of the subscription group version to read the localizations of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the localizations.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptiongroupversions-_id_-relationships-localizations"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListLocalizationIdsForSubscriptionGroupVersionAsync(
+        string subscriptionGroupVersionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionGroupVersions/{subscriptionGroupVersionId}/relationships/localizations",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,

@@ -233,6 +233,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the price points of other territories that are equivalent to a price point.
+    /// </summary>
+    /// <param name="subscriptionPricePointId">The opaque resource ID of the price point to equalize.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the equivalent price points.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionpricepoints-_id_-relationships-equalizations"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListEqualizationIdsForSubscriptionPricePointAsync(
+        string subscriptionPricePointId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionPricePoints/{subscriptionPricePointId}/relationships/equalizations",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the price points of other territories that are equivalent to a price point, adjusted in
     /// the territories where the direct equalization would break a local pricing rule. Use it
     /// instead of <see cref="ListEqualizationsForSubscriptionPricePointAsync"/> when you plan a price
@@ -498,6 +522,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the territories one billing plan of a subscription is for sale in.
+    /// </summary>
+    /// <param name="subscriptionPlanAvailabilityId">The opaque resource ID of the plan availability.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the territories.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionplanavailabilities-_id_-relationships-availableterritories"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListAvailableTerritoryIdsForSubscriptionPlanAvailabilityAsync(
+        string subscriptionPlanAvailabilityId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionPlanAvailabilities/{subscriptionPlanAvailabilityId}/relationships/availableTerritories",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Replaces the territories a billing plan is for sale in with the ones you pass. Territories
     /// you leave out stop selling the plan.
     /// </summary>
@@ -624,8 +672,13 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
-    /// Deletes an introductory offer that hasn't started yet.
+    /// Deletes an introductory offer.
     /// </summary>
+    /// <remarks>
+    /// Apple doesn't say whether it deletes an offer that has already started, or what people who
+    /// are using the offer pay after that. To end an offer on a day you choose instead, set its end
+    /// date with <see cref="UpdateSubscriptionIntroductoryOfferAsync"/>.
+    /// </remarks>
     /// <param name="subscriptionIntroductoryOfferId">The opaque resource ID of the introductory offer to delete.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A task that completes once the App Store Connect API accepted the deletion.</returns>
@@ -763,6 +816,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the prices of a promotional offer.
+    /// </summary>
+    /// <param name="subscriptionPromotionalOfferId">The opaque resource ID of the promotional offer.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the prices.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionpromotionaloffers-_id_-relationships-prices"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPriceIdsForSubscriptionPromotionalOfferAsync(
+        string subscriptionPromotionalOfferId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionPromotionalOffers/{subscriptionPromotionalOfferId}/relationships/prices",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Creates a win-back offer for a subscription, which the App Store presents to customers whose
     /// subscription lapsed and who match the offer's eligibility rules.
     /// </summary>
@@ -872,6 +949,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<WinBackOfferPrice>>(
                 path: $"/v1/winBackOffers/{winBackOfferId}/prices",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the prices of a win-back offer.
+    /// </summary>
+    /// <param name="winBackOfferId">The opaque resource ID of the win-back offer.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the prices.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-winbackoffers-_id_-relationships-prices"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPriceIdsForWinBackOfferAsync(
+        string winBackOfferId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/winBackOffers/{winBackOfferId}/relationships/prices",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,

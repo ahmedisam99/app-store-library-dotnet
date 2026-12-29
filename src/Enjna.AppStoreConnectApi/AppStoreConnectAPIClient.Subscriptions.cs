@@ -156,6 +156,74 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the prices of an auto-renewable subscription, across territories and
+    /// billing plans.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the prices.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-prices"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPriceIdsForSubscriptionAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/prices",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Cancels scheduled price changes of an auto-renewable subscription, by deleting their prices.
+    /// </summary>
+    /// <remarks>
+    /// This works only for a price that hasn't taken effect yet, so one with a
+    /// <see cref="SubscriptionPriceAttributes.StartDate"/> in the future. The subscription goes back
+    /// to how it was before you scheduled the price. Apple doesn't say what it tells the people it
+    /// already notified about an increase, or asked to agree to one.
+    /// <para>
+    /// Apple doesn't let you delete a price that is in effect. To change the current price, schedule
+    /// another one with <see cref="CreateSubscriptionPriceAsync"/>. Each billing plan can have only
+    /// one scheduled price at a time in a territory, so delete that one first. Apple doesn't say
+    /// whether it deletes the other prices of a request when it refuses one of them.
+    /// </para>
+    /// <para>
+    /// A new price doesn't change what people pay whose price you preserved. Only the App Store
+    /// Connect website can stop preserving a price, and that can't be undone.
+    /// </para>
+    /// </remarks>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="subscriptionPriceIds">The opaque resource IDs of the scheduled prices to delete.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A task that completes once the App Store Connect API accepts the deletion.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when the subscription price IDs are <c>null</c>.</exception>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/delete-v1-subscriptions-_id_-relationships-prices"/>
+    public async Task RemovePricesFromSubscriptionAsync(
+        string subscriptionId,
+        string[] subscriptionPriceIds,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(subscriptionPriceIds);
+
+        await MakeRequestAsync<object>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/prices",
+                method: HttpMethod.Delete,
+                queryParameters: null,
+                body: RelationshipDeclarationList.To("subscriptionPrices", subscriptionPriceIds),
+                parseResponse: false,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the price points available to an auto-renewable subscription. You set a subscription price
     /// by pointing at one of these price points rather than by naming an amount.
     /// </summary>
@@ -172,6 +240,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<SubscriptionPricePoint>>(
                 path: $"/v1/subscriptions/{subscriptionId}/pricePoints",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the price points available to an auto-renewable subscription.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the price points.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-pricepoints"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPricePointIdsForSubscriptionAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/pricePoints",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -205,6 +297,62 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the introductory offers of an auto-renewable subscription.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the introductory offers.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-introductoryoffers"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListIntroductoryOfferIdsForSubscriptionAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/introductoryOffers",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Deletes introductory offers of an auto-renewable subscription.
+    /// </summary>
+    /// <remarks>
+    /// Apple doesn't say whether it deletes an offer that has already started, or what people who
+    /// are using the offer pay after that. To end an offer on a day you choose instead, set its end
+    /// date with <see cref="UpdateSubscriptionIntroductoryOfferAsync"/>.
+    /// </remarks>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="subscriptionIntroductoryOfferIds">The opaque resource IDs of the introductory offers to delete.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A task that completes once the App Store Connect API accepts the deletion.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when the introductory offer IDs are <c>null</c>.</exception>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/delete-v1-subscriptions-_id_-relationships-introductoryoffers"/>
+    public async Task RemoveIntroductoryOffersFromSubscriptionAsync(
+        string subscriptionId,
+        string[] subscriptionIntroductoryOfferIds,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(subscriptionIntroductoryOfferIds);
+
+        await MakeRequestAsync<object>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/introductoryOffers",
+                method: HttpMethod.Delete,
+                queryParameters: null,
+                body: RelationshipDeclarationList.To("subscriptionIntroductoryOffers", subscriptionIntroductoryOfferIds),
+                parseResponse: false,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the promotional offers of an auto-renewable subscription.
     /// </summary>
     /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
@@ -220,6 +368,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<SubscriptionPromotionalOffer>>(
                 path: $"/v1/subscriptions/{subscriptionId}/promotionalOffers",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the promotional offers of an auto-renewable subscription.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the promotional offers.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-promotionaloffers"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPromotionalOfferIdsForSubscriptionAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/promotionalOffers",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -253,6 +425,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the offer codes of an auto-renewable subscription.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the offer codes.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-offercodes"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListOfferCodeIdsForSubscriptionAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/offerCodes",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the win-back offers of an auto-renewable subscription, which win back customers who
     /// previously let the subscription lapse.
     /// </summary>
@@ -269,6 +465,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<WinBackOffer>>(
                 path: $"/v1/subscriptions/{subscriptionId}/winBackOffers",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the win-back offers of an auto-renewable subscription.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the win-back offers.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-winbackoffers"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListWinBackOfferIdsForSubscriptionAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/winBackOffers",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -333,6 +553,31 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the plan availabilities of an auto-renewable subscription, one for each
+    /// billing plan.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the plan availabilities.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-planavailabilities"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPlanAvailabilityIdsForSubscriptionAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/planAvailabilities",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Reads the App Review screenshot of an auto-renewable subscription.
     /// </summary>
     /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
@@ -350,6 +595,28 @@ public partial class AppStoreConnectAPIClient
                 path: $"/v1/subscriptions/{subscriptionId}/appStoreReviewScreenshot",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the App Review screenshot of an auto-renewable subscription.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the screenshot.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-appstorereviewscreenshot"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetAppStoreReviewScreenshotIdForSubscriptionAsync(
+        string subscriptionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/appStoreReviewScreenshot",
+                method: HttpMethod.Get,
+                queryParameters: null,
                 body: null,
                 parseResponse: true,
                 cancellationToken: cancellationToken)
@@ -416,6 +683,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the versions of an auto-renewable subscription.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the versions.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-versions"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListVersionIdsForSubscriptionAsync(
+        string subscriptionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/versions",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Reads the promotion of an auto-renewable subscription, which is how the subscription appears
     /// as a promoted in-app purchase on your App Store product page.
     /// </summary>
@@ -434,6 +725,28 @@ public partial class AppStoreConnectAPIClient
                 path: $"/v1/subscriptions/{subscriptionId}/promotedPurchase",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the promotion of an auto-renewable subscription.
+    /// </summary>
+    /// <param name="subscriptionId">The opaque resource ID of the subscription.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the promoted purchase.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptions-_id_-relationships-promotedpurchase"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetPromotedPurchaseIdForSubscriptionAsync(
+        string subscriptionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptions/{subscriptionId}/relationships/promotedPurchase",
+                method: HttpMethod.Get,
+                queryParameters: null,
                 body: null,
                 parseResponse: true,
                 cancellationToken: cancellationToken)
@@ -857,6 +1170,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the localizations of a subscription version.
+    /// </summary>
+    /// <param name="subscriptionVersionId">The opaque resource ID of the subscription version.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the localizations.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionversions-_id_-relationships-localizations"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListLocalizationIdsForSubscriptionVersionAsync(
+        string subscriptionVersionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionVersions/{subscriptionVersionId}/relationships/localizations",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the promotional images of a subscription version.
     /// </summary>
     /// <param name="subscriptionVersionId">The opaque resource ID of the subscription version.</param>
@@ -872,6 +1209,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<SubscriptionImageV2>>(
                 path: $"/v1/subscriptionVersions/{subscriptionVersionId}/images",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the promotional images of a subscription version.
+    /// </summary>
+    /// <param name="subscriptionVersionId">The opaque resource ID of the subscription version.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the images.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionversions-_id_-relationships-images"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListImageIdsForSubscriptionVersionAsync(
+        string subscriptionVersionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionVersions/{subscriptionVersionId}/relationships/images",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -898,6 +1259,28 @@ public partial class AppStoreConnectAPIClient
                 path: $"/v1/subscriptionVersions/{subscriptionVersionId}/image",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the promotional image attached to a subscription version.
+    /// </summary>
+    /// <param name="subscriptionVersionId">The opaque resource ID of the subscription version.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the image.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionversions-_id_-relationships-image"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetImageIdForSubscriptionVersionAsync(
+        string subscriptionVersionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionVersions/{subscriptionVersionId}/relationships/image",
+                method: HttpMethod.Get,
+                queryParameters: null,
                 body: null,
                 parseResponse: true,
                 cancellationToken: cancellationToken)

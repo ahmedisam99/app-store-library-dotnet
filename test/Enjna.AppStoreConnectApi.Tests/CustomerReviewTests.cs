@@ -188,4 +188,48 @@ public class CustomerReviewTests
             request.RequestUri!.AbsolutePath);
         Assert.Null(handler.CapturedRequestBody);
     }
+
+    [Fact]
+    public async Task ReadsTheSummaryOfTheReviewsInATerritory()
+    {
+        var (client, handler) = TestUtilities.GetClientWithBody(
+            """
+            {"data":[{"type":"customerReviewSummarizations","id":"summary-1","attributes":{"createdDate":"2026-12-01T09:30:00-08:00",
+            "locale":"en-US","platform":"VISION_OS","text":"People like the maps."},
+            "relationships":{"territory":{"data":{"type":"territories","id":"USA"}}}}],
+            "links":{"self":"https://api.appstoreconnect.apple.com/v1/apps/1/customerReviewSummarizations"}}
+            """);
+
+        var response = await client.ListCustomerReviewSummarizationsForAppAsync(
+            "1",
+            Platform.VisionOs,
+            new AppStoreConnectQuery().Filter("territory", "USA").Include("territory"),
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
+        Assert.Equal(
+            TestUtilities.BaseUrl + "/v1/apps/1/customerReviewSummarizations?filter[territory]=USA&include=territory&filter[platform]=VISION_OS",
+            handler.CapturedRequest.RequestUri!.ToString());
+
+        var summary = Assert.Single(response.Data);
+        Assert.Equal("customerReviewSummarizations", summary.Type);
+        Assert.Equal("summary-1", summary.Id);
+        Assert.Equal(DateTimeOffset.Parse("2026-12-01T09:30:00-08:00"), summary.Attributes!.CreatedDate);
+        Assert.Equal("en-US", summary.Attributes.Locale);
+        Assert.Equal(Platform.VisionOs, summary.Attributes.Platform);
+        Assert.Equal("People like the maps.", summary.Attributes.Text);
+        Assert.Equal("USA", summary.Relationships!["territory"].ToOne()!.Id);
+    }
+
+    [Fact]
+    public async Task RefusesAQueryForTheSummariesOfAnotherPlatform()
+    {
+        var client = TestUtilities.CreateClient(new TestHttpMessageHandler());
+
+        await Assert.ThrowsAsync<ArgumentException>(() => client.ListCustomerReviewSummarizationsForAppAsync(
+            "1",
+            Platform.Ios,
+            new AppStoreConnectQuery().Filter("platform", "MAC_OS"),
+            TestContext.Current.CancellationToken));
+    }
 }

@@ -181,6 +181,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the analytics reports of an analytics report request.
+    /// </summary>
+    /// <param name="analyticsReportRequestId">The ID of the analytics report request to read the reports of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the analytics reports.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-analyticsreportrequests-_id_-relationships-reports"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListReportIdsForAnalyticsReportRequestAsync(
+        string analyticsReportRequestId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/analyticsReportRequests/{analyticsReportRequestId}/relationships/reports",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Reads a single analytics report.
     /// </summary>
     /// <param name="analyticsReportId">The ID of the analytics report to read.</param>
@@ -220,6 +244,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<AnalyticsReportInstance>>(
                 path: $"/v1/analyticsReports/{analyticsReportId}/instances",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the instances of an analytics report.
+    /// </summary>
+    /// <param name="analyticsReportId">The ID of the analytics report to read the instances of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the analytics report instances.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-analyticsreports-_id_-relationships-instances"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListInstanceIdsForAnalyticsReportAsync(
+        string analyticsReportId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/analyticsReports/{analyticsReportId}/relationships/instances",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -278,6 +326,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the segments of an analytics report instance.
+    /// </summary>
+    /// <param name="analyticsReportInstanceId">The ID of the analytics report instance to read the segments of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the segments.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-analyticsreportinstances-_id_-relationships-segments"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListSegmentIdsForAnalyticsReportInstanceAsync(
+        string analyticsReportInstanceId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/analyticsReportInstances/{analyticsReportInstanceId}/relationships/segments",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Reads a single segment of an analytics report instance.
     /// </summary>
     /// <param name="analyticsReportSegmentId">The ID of the analytics report segment to read.</param>
@@ -317,6 +389,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<AnalyticsReportRequest>>(
                 path: $"/v1/apps/{appId}/analyticsReportRequests",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the analytics report requests of an app.
+    /// </summary>
+    /// <param name="appId">The ID of the app to read the analytics report requests of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the analytics report requests.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-relationships-analyticsreportrequests"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListAnalyticsReportRequestIdsForAppAsync(
+        string appId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/apps/{appId}/relationships/analyticsReportRequests",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,

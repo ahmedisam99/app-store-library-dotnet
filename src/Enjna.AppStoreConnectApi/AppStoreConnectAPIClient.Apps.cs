@@ -1,3 +1,4 @@
+using System;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
@@ -103,6 +104,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the in-app purchases of an app, excluding its auto-renewable subscriptions.
+    /// </summary>
+    /// <param name="appId">The opaque resource ID of the app.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the in-app purchases.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-relationships-inapppurchasesv2"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListInAppPurchaseIdsForAppAsync(
+        string appId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/apps/{appId}/relationships/inAppPurchasesV2",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the subscription groups of an app.
     /// </summary>
     /// <param name="appId">The opaque resource ID of the app.</param>
@@ -118,6 +143,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<SubscriptionGroup>>(
                 path: $"/v1/apps/{appId}/subscriptionGroups",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the subscription groups of an app.
+    /// </summary>
+    /// <param name="appId">The opaque resource ID of the app.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the subscription groups.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-relationships-subscriptiongroups"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListSubscriptionGroupIdsForAppAsync(
+        string appId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/apps/{appId}/relationships/subscriptionGroups",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -152,6 +201,63 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the promoted purchases of an app.
+    /// </summary>
+    /// <param name="appId">The opaque resource ID of the app.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the promoted purchases.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-relationships-promotedpurchases"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPromotedPurchaseIdsForAppAsync(
+        string appId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/apps/{appId}/relationships/promotedPurchases",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Sets the order of the promoted purchases on an app's product page.
+    /// </summary>
+    /// <remarks>
+    /// Pass every promoted purchase of the app, in the order you want, after reading all the pages of
+    /// <see cref="ListPromotedPurchasesForAppAsync"/>. Apple doesn't say what happens to one you leave
+    /// out, so it could stop appearing on the product page, and people could no longer buy it there.
+    /// An empty array leaves out all of them. A change can take up to 24 hours to appear.
+    /// </remarks>
+    /// <param name="appId">The opaque resource ID of the app.</param>
+    /// <param name="promotedPurchaseIds">The opaque resource IDs of all the promoted purchases, in order.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A task that completes once the App Store Connect API accepts the change.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when the promoted purchase IDs are <c>null</c>.</exception>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/patch-v1-apps-_id_-relationships-promotedpurchases"/>
+    public async Task ReplacePromotedPurchasesForAppAsync(
+        string appId,
+        string[] promotedPurchaseIds,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(promotedPurchaseIds);
+
+        await MakeRequestAsync<object>(
+                path: $"/v1/apps/{appId}/relationships/promotedPurchases",
+                method: HttpMethod.Patch,
+                queryParameters: null,
+                body: RelationshipDeclarationList.To("promotedPurchases", promotedPurchaseIds),
+                parseResponse: false,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Reads the billing grace period settings that apply to the subscriptions of an app.
     /// </summary>
     /// <param name="appId">The opaque resource ID of the app.</param>
@@ -169,6 +275,28 @@ public partial class AppStoreConnectAPIClient
                 path: $"/v1/apps/{appId}/subscriptionGracePeriod",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the billing grace period settings of an app.
+    /// </summary>
+    /// <param name="appId">The opaque resource ID of the app.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the subscription grace period.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-relationships-subscriptiongraceperiod"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetSubscriptionGracePeriodIdForAppAsync(
+        string appId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/apps/{appId}/relationships/subscriptionGracePeriod",
+                method: HttpMethod.Get,
+                queryParameters: null,
                 body: null,
                 parseResponse: true,
                 cancellationToken: cancellationToken)
