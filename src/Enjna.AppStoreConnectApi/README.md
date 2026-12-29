@@ -2330,6 +2330,73 @@ Then submit the version for review [as above](#submitting-in-app-purchases-for-r
 - **To help App Review try it,** send up to three links that open it with `CreateAppClipAppStoreReviewDetailAsync`. `GetAppStoreReviewDetailForAppClipDefaultExperienceAsync` reads the ones it has, and `UpdateAppClipAppStoreReviewDetailAsync` replaces them.
 - **To share it without a website,** use `https://appclip.apple.com/id?p=` with the bundle ID of the App Clip. The link works from iOS 16.4, once the version is approved.
 
+An advanced experience gives one link a card of its own, for example for each restaurant of a chain. Unlike the default one, it doesn't wait for a version of the app, and Apple documents no review for it. You can't change its link later. So this looks for the link first:
+
+```csharp
+var link = "https://example.com/stores/1";
+AppClipAdvancedExperience? store = null;
+var experiences = await client.ListAdvancedExperiencesForAppClipAsync(appClipId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var candidate in client.EnumerateResourcesAsync(experiences))
+{
+    if (candidate.Attributes?.Link == link)
+    {
+        store = candidate;
+        break;
+    }
+}
+
+if (store is null)
+{
+    // Upload an image only now, as in steps 6 and 7 above, but with CreateAppClipAdvancedExperienceImageAsync. The API
+    // can't list or delete these images, so this method of your own has to save the ID, and return it the next time.
+    var imageId = await GetOrUploadImageAsync(link);
+
+    store = (await client.CreateAppClipAdvancedExperienceAsync(new AppClipAdvancedExperienceCreateRequest
+    {
+        Data = new AppClipAdvancedExperienceCreateRequestData
+        {
+            Attributes = new AppClipAdvancedExperienceCreateRequestDataAttributes
+            {
+                Link = link,
+                Action = AppClipAction.Open,
+                DefaultLanguage = AppClipAdvancedExperienceLanguage.En,
+                IsPoweredBy = false // The experience is for your own business.
+            },
+            Relationships = new AppClipAdvancedExperienceCreateRequestDataRelationships
+            {
+                AppClip = RelationshipDeclaration.To("appClips", appClipId),
+                HeaderImage = RelationshipDeclaration.To("appClipAdvancedExperienceImages", imageId),
+                Localizations = RelationshipDeclarationList.To("appClipAdvancedExperienceLocalizations", "${EN}")
+            }
+        },
+        Included =
+        [
+            // You make up the ID, but it needs the ${...} around it.
+            new AppClipAdvancedExperienceLocalizationInlineCreate
+            {
+                Id = "${EN}",
+                Attributes = new AppClipAdvancedExperienceLocalizationInlineCreateAttributes
+                {
+                    Language = AppClipAdvancedExperienceLanguage.En,
+                    Title = "Order at Main Street", // Up to 30 characters.
+                    Subtitle = "Skip the line at our first store."
+                }
+            }
+        ]
+    })).Data;
+}
+```
+
+Nobody can use it before the App Clip itself is on the App Store, so release the version from the section above first. From then on, people can use an experience once its `Status` is `Received`, though developers have reported waiting days after that.
+
+- **The primary language of the app** has to be one of the languages here too, and Apple asks for every language the app has. Add an entry to `Included` for each, and its ID to `Localizations`.
+- **The link** has to be on a domain that is in the Associated Domains entitlement of the app and the App Clip, and that hosts an `apple-app-site-association` file naming the App Clip. It covers every link that starts with it, and the experience that matches the most of a link wins, so you often need only a few.
+- **To check the domains,** read the build with `buildBundles` in its `include`, and find the bundle whose `BundleType` is `AppClip`. `GetAppClipDomainDebugStatusForBuildBundleAsync` checks them now, and `GetAppClipDomainCacheStatusForBuildBundleAsync` says what devices go by.
+- **To change one,** use `UpdateAppClipAdvancedExperienceAsync`, and expect people to see it without a review. If you change the text, send every language again, since the ones you leave out may be gone.
+- **To remove one,** set `Removed` with the same method, and read its `Status` afterwards. Apple says in one place that you can do this at any time, and in others only before it is released. A developer has reported an App Clip that still opened 48 hours later, and others that the link stays taken, also for their other apps. The code above finds a removed one as `Deactivated` and leaves it alone.
+- **To let testers try links** in TestFlight, give the same bundle up to three with `CreateBetaAppClipInvocationAsync`. They open the App Clip without its card.
+
 ### Performance metrics and diagnostics
 
 `GetPerfPowerMetricsForAppAsync` and `GetPerfPowerMetricsForBuildAsync` read the power and performance figures Xcode shows, and `GetPerformanceOverviewForAppAsync` reads a summary of them. To find the code behind a problem, list the diagnostic signatures of a build, then read the logs of one.
@@ -2702,4 +2769,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, App Clips with their default experiences, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, users, their invitations and actors, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: advanced App Clip experiences, alternative distribution and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, App Clips with their default and advanced experiences, TestFlight links and domain statuses, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, users, their invitations and actors, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: alternative distribution and Xcode Cloud.

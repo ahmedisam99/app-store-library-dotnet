@@ -25,6 +25,10 @@ Request types carry Apple's name with the dots removed: `ReviewSubmissionCreateR
 
 Apple sometimes splits the attributes of one resource into a type for each state, as it does for the images and videos of the App Asset Library. We keep one class with the attributes of all of them, so a state Apple adds later still decodes. `check` compares each of Apple's types with that class, through `AttributesVariant` in `ConnectCheck.cs`.
 
+A request can create other resources in its `included` array, under IDs that the caller makes up. Each needs `${...}` around it, and Apple answers 409 to one without. The reference doesn't say so, only [Apple's answer on its forum](https://developer.apple.com/forums/thread/810505), so say it in the comment of the `Id`.
+
+The `version` of an advanced App Clip experience is a `long`. Apple describes a build version, but a [real response](https://github.com/rorkai/App-Store-Connect-CLI/issues/3218) has a 13-digit number, and an `int` would lose the whole response. `check` can't see this.
+
 ## Responses that aren't JSON:API
 
 The performance metrics, the performance overview and the diagnostic logs are plain documents. Each is modelled under Apple's own names, which start with a capital here (`xcodeMetrics` is `XcodeMetrics`), and none can be paged. Pass their media type as `accept:`, since Apple answers 406 to one an endpoint doesn't support.
