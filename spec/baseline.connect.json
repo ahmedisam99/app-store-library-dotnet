@@ -1208,6 +1208,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/webhooks",
+      "method": "ListWebhookIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/retentionMessages",
       "method": "ListRetentionMessagesForAppAsync"
     },
@@ -1230,6 +1235,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/subscriptionGroups",
       "method": "ListSubscriptionGroupsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/webhooks",
+      "method": "ListWebhooksForAppAsync"
     },
     {
       "verb": "POST",
@@ -3825,6 +3835,46 @@
       "verb": "PATCH",
       "path": "/v1/territoryAvailabilities/{id}",
       "method": "UpdateTerritoryAvailabilityAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/webhookDeliveries",
+      "method": "CreateWebhookDeliveryAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/webhookPings",
+      "method": "CreateWebhookPingAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/webhooks",
+      "method": "CreateWebhookAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/webhooks/{id}",
+      "method": "DeleteWebhookAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/webhooks/{id}",
+      "method": "GetWebhookAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/webhooks/{id}",
+      "method": "UpdateWebhookAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/webhooks/{id}/deliveries",
+      "method": "ListDeliveriesForWebhookAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/webhooks/{id}/relationships/deliveries",
+      "method": "ListDeliveryIdsForWebhookAsync"
     },
     {
       "verb": "POST",
