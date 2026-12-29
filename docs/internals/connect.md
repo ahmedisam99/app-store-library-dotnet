@@ -39,9 +39,13 @@ To Apple, a missing attribute means "leave it" and `null` asks to clear it, whic
 
 Everywhere else a null property is left out of the request, unless null means something to Apple. Then the property is marked `JsonIgnoreCondition.Never`: a relationship's `data`, where null clears it, the `startDate` of a new price, where null means now, and the `endDate` of a new app price, which Apple's example sends as null.
 
+`required` also applies when we read. So a type that Apple uses in requests and responses alike, such as `CapabilitySetting`, has no required members, or one that is missing would lose the whole response. Say in its comment what a request needs.
+
 ## Enums
 
 Every enum starts with `_Unmapped`, for a value Apple added after this version. It has no wire value, so sending one throws rather than sending Apple something meaningless.
+
+Apple also sends values that neither its reference nor its OpenAPI document has, such as `PROCESSING` for the status of a device. They stay `_Unmapped`, since a name we make up can't be taken back, and `check` fails once Apple documents one. Say in the comment of the property which ones have been seen.
 
 ## Paging
 
