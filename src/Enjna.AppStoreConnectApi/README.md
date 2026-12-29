@@ -31,12 +31,13 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    19. [Custom product pages](#custom-product-pages)
    20. [Product page experiments](#product-page-experiments)
    21. [In-app events](#in-app-events)
-   22. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   23. [Webhooks](#webhooks)
-   24. [Users and access](#users-and-access)
-   25. [Game Center](#game-center)
-   26. [Deprecated endpoints](#deprecated-endpoints)
-   27. [Error Handling](#error-handling)
+   22. [App Clips](#app-clips)
+   23. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   24. [Webhooks](#webhooks)
+   25. [Users and access](#users-and-access)
+   26. [Game Center](#game-center)
+   27. [Deprecated endpoints](#deprecated-endpoints)
+   28. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -2108,6 +2109,227 @@ The event needs an image or a video for its card and another one for its page. U
 - **For an app that isn't on the App Store yet,** submit the event together with the first iOS version.
 - **An app can have** 10 events on the App Store at a time, 15 approved ones and 50 drafts. At most 10 approved events and drafts can overlap.
 
+### App Clips
+
+An App Clip is a small part of an app that people can open without installing it. Each one needs a default experience, which is the card they see first, and it goes live together with an App Store version. This prepares the experience of the next iOS version, in one language:
+
+```csharp
+var file = await File.ReadAllBytesAsync("app-clip.png"); // 1800 x 1200 pixels, without transparency.
+var subtitle = "Order a coffee in seconds."; // Up to 56 characters.
+var checksum = AppStoreConnectAPIClient.ComputeSourceFileChecksum(file);
+
+if (file.Length == 0 || string.IsNullOrWhiteSpace(subtitle))
+{
+    throw new InvalidOperationException("The card needs an image and a subtitle.");
+}
+
+// 1. Check that the version isn't in review or live. The section on App Store versions creates one.
+var version = await client.GetAppStoreVersionAsync(versionId);
+
+if (version.Data.Attributes?.AppVersionState is not (AppVersionState.PrepareForSubmission
+    or AppVersionState.DeveloperRejected or AppVersionState.Rejected or AppVersionState.MetadataRejected
+    or AppVersionState.InvalidBinary))
+{
+    throw new InvalidOperationException($"The version is {version.Data.Attributes?.AppVersionState}.");
+}
+
+// 2. Find the App Clip. It is there once you upload a build that has it.
+string? appClipId = null;
+var appClips = await client.ListAppClipsForAppAsync(appId, new AppStoreConnectQuery().Limit(200));
+
+await foreach (var appClip in client.EnumerateResourcesAsync(appClips))
+{
+    if (appClip.Attributes?.BundleId == "com.example.app.Clip")
+    {
+        appClipId = appClip.Id;
+        break;
+    }
+}
+
+if (appClipId is null)
+{
+    throw new InvalidOperationException("Upload a build that has the App Clip first.");
+}
+
+// 3. Find the experience of the version, or create it. Stop unless it belongs to this App Clip.
+AppClipDefaultExperience? experience = null;
+
+try
+{
+    experience = (await client.GetAppClipDefaultExperienceForAppStoreVersionAsync(
+        versionId,
+        new AppStoreConnectQuery().Include("appClip"))).Data;
+}
+catch (APIException exception) when (exception.HttpStatusCode == 404)
+{
+    // Apple doesn't say whether a version without an experience answers like this or without data.
+}
+
+if (experience is not null && experience.Relationships?.GetValueOrDefault("appClip")?.ToOne()?.Id != appClipId)
+{
+    throw new InvalidOperationException("The version has the experience of another App Clip, or Apple didn't say whose it is.");
+}
+
+if (experience is null)
+{
+    experience = (await client.CreateAppClipDefaultExperienceAsync(new AppClipDefaultExperienceCreateRequest
+    {
+        Data = new AppClipDefaultExperienceCreateRequestData
+        {
+            Attributes = new AppClipDefaultExperienceCreateRequestDataAttributes { Action = AppClipAction.Open },
+            Relationships = new AppClipDefaultExperienceCreateRequestDataRelationships
+            {
+                AppClip = RelationshipDeclaration.To("appClips", appClipId),
+                ReleaseWithAppStoreVersion = RelationshipDeclaration.To("appStoreVersions", versionId)
+            }
+        }
+    })).Data;
+}
+else if (experience.Attributes?.Action is not AppClipAction.Open)
+{
+    await client.UpdateAppClipDefaultExperienceAsync(experience.Id, new AppClipDefaultExperienceUpdateRequest
+    {
+        Data = new AppClipDefaultExperienceUpdateRequestData
+        {
+            Id = experience.Id,
+            Attributes = new AppClipDefaultExperienceUpdateRequestDataAttributes { Action = AppClipAction.Open }
+        }
+    });
+}
+
+// 4. Write the subtitle, or change the one that is there. Repeat the rest for each language.
+string? localizationId = null;
+var localizations = await client.ListLocalizationsForAppClipDefaultExperienceAsync(
+    experience.Id,
+    new AppStoreConnectQuery().Limit(200));
+
+await foreach (var localization in client.EnumerateResourcesAsync(localizations))
+{
+    if (localization.Attributes?.Locale == "en-US")
+    {
+        localizationId = localization.Id;
+        break;
+    }
+}
+
+if (localizationId is null)
+{
+    var added = await client.CreateAppClipDefaultExperienceLocalizationAsync(new AppClipDefaultExperienceLocalizationCreateRequest
+    {
+        Data = new AppClipDefaultExperienceLocalizationCreateRequestData
+        {
+            Attributes = new AppClipDefaultExperienceLocalizationCreateRequestDataAttributes
+            {
+                Locale = "en-US",
+                Subtitle = subtitle
+            },
+            Relationships = new AppClipDefaultExperienceLocalizationCreateRequestDataRelationships
+            {
+                AppClipDefaultExperience = RelationshipDeclaration.To("appClipDefaultExperiences", experience.Id)
+            }
+        }
+    });
+
+    localizationId = added.Data.Id;
+}
+else
+{
+    await client.UpdateAppClipDefaultExperienceLocalizationAsync(localizationId, new AppClipDefaultExperienceLocalizationUpdateRequest
+    {
+        Data = new AppClipDefaultExperienceLocalizationUpdateRequestData
+        {
+            Id = localizationId,
+            Attributes = new AppClipDefaultExperienceLocalizationUpdateRequestDataAttributes { Subtitle = subtitle }
+        }
+    });
+}
+
+// 5. Look at the header image it has. Keep the same file, and delete another one or an unfinished one.
+AppClipHeaderImage? image = null;
+
+try
+{
+    image = (await client.GetHeaderImageForAppClipDefaultExperienceLocalizationAsync(localizationId)).Data;
+}
+catch (APIException exception) when (exception.HttpStatusCode == 404)
+{
+    // Apple doesn't say whether a language without an image answers like this or without data.
+}
+
+if (image is not null)
+{
+    var replace = image.Attributes?.AssetDeliveryState?.State switch
+    {
+        AppMediaAssetStateState.AwaitingUpload or AppMediaAssetStateState.Failed => true,
+        AppMediaAssetStateState.UploadComplete or AppMediaAssetStateState.Complete
+            when image.Attributes.SourceFileChecksum is { } sent => !sent.Equals(checksum, StringComparison.OrdinalIgnoreCase),
+        var state => throw new InvalidOperationException($"Can't tell which file the image is. It is {state}.")
+    };
+
+    if (replace)
+    {
+        await client.DeleteAppClipHeaderImageAsync(image.Id);
+        image = null;
+    }
+}
+
+// 6. Reserve the image, send it and commit it.
+if (image is null)
+{
+    image = (await client.CreateAppClipHeaderImageAsync(new AppClipHeaderImageCreateRequest
+    {
+        Data = new AppClipHeaderImageCreateRequestData
+        {
+            Attributes = new AppClipHeaderImageCreateRequestDataAttributes
+            {
+                FileName = "app-clip.png",
+                FileSize = file.Length
+            },
+            Relationships = new AppClipHeaderImageCreateRequestDataRelationships
+            {
+                AppClipDefaultExperienceLocalization = RelationshipDeclaration.To("appClipDefaultExperienceLocalizations", localizationId)
+            }
+        }
+    })).Data;
+
+    await client.UploadAssetAsync(image.Attributes!.UploadOperations!, file);
+
+    image = (await client.UpdateAppClipHeaderImageAsync(image.Id, new AppClipHeaderImageUpdateRequest
+    {
+        Data = new AppClipHeaderImageUpdateRequestData
+        {
+            Id = image.Id,
+            Attributes = new AppClipHeaderImageUpdateRequestDataAttributes
+            {
+                SourceFileChecksum = checksum,
+                Uploaded = true
+            }
+        }
+    })).Data;
+}
+
+// 7. Wait for App Store Connect to process it, which takes from a few seconds to a few minutes.
+while (image.Attributes?.AssetDeliveryState?.State is AppMediaAssetStateState.UploadComplete)
+{
+    await Task.Delay(TimeSpan.FromSeconds(5));
+    image = (await client.GetAppClipHeaderImageAsync(image.Id)).Data;
+}
+
+if (image.Attributes?.AssetDeliveryState is not { State: AppMediaAssetStateState.Complete })
+{
+    var errors = image.Attributes?.AssetDeliveryState?.Errors?.Select(error => $"{error.Code}: {error.Description}") ?? [];
+    throw new InvalidOperationException($"The image is {image.Attributes?.AssetDeliveryState?.State}. {string.Join(" ", errors)}");
+}
+```
+
+Then submit the version for review [as above](#submitting-in-app-purchases-for-review). People see the card once App Review approves the version and it is released. Until then nothing changes for them.
+
+- **The primary language of the app** has to be one of the languages. If the app has more, Apple asks for the same ones here, each with a subtitle and an image.
+- **To change a card that is live,** give the next version an experience of its own, as above. Apple doesn't let you change or delete one that is released. To start from a copy, name the live one as the `AppClipDefaultExperienceTemplate` when you create it.
+- **Each later build needs the App Clip too,** or it is gone from the App Store with that version. That is also how you stop offering it.
+- **To help App Review try it,** send up to three links that open it with `CreateAppClipAppStoreReviewDetailAsync`. `GetAppStoreReviewDetailForAppClipDefaultExperienceAsync` reads the ones it has, and `UpdateAppClipAppStoreReviewDetailAsync` replaces them.
+- **To share it without a website,** use `https://appclip.apple.com/id?p=` with the bundle ID of the App Clip. The link works from iOS 16.4, once the version is approved.
+
 ### Performance metrics and diagnostics
 
 `GetPerfPowerMetricsForAppAsync` and `GetPerfPowerMetricsForBuildAsync` read the power and performance figures Xcode shows, and `GetPerformanceOverviewForAppAsync` reads a summary of them. To find the code behind a problem, list the diagnostic signatures of a build, then read the logs of one.
@@ -2480,4 +2702,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, users, their invitations and actors, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, App Clips with their default experiences, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, users, their invitations and actors, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: advanced App Clip experiences, alternative distribution and Xcode Cloud.
