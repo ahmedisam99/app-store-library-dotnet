@@ -5,7 +5,7 @@
 `check` reads the client's source to learn which operations it covers, so each endpoint keeps a shape it can follow. It fails on any call it can't read.
 
 - One public method makes one request, and no two methods make the same one.
-- `path:` and `method:` are passed by name. The path is a literal, or a string with only plain parameters in its holes. The method is `HttpMethod.X`.
+- `path:` and `method:` are passed by name. The path is a literal, or a string with only plain parameters in its holes, which `RequestPath` escapes. The method is `HttpMethod.X`.
 - The `<seealso>` links to Apple's page for that exact route.
 - A method takes the `V2` of its route only when the package has the version 1 method too. So `CreateGameCenterAchievementAsync` calls version 2, while its types keep Apple's name, `GameCenterAchievementV2`.
 

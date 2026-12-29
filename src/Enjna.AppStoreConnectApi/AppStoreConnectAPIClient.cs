@@ -238,7 +238,7 @@ public partial class AppStoreConnectAPIClient : IDisposable
     }
 
     private async Task<T> MakeRequestAsync<T>(
-        string path,
+        RequestPath path,
         HttpMethod method,
         Dictionary<string, string[]>? queryParameters,
         object? body,
@@ -263,7 +263,7 @@ public partial class AppStoreConnectAPIClient : IDisposable
     }
 
     private async Task<byte[]> MakeRawRequestAsync(
-        string path,
+        RequestPath path,
         HttpMethod method,
         Dictionary<string, string[]>? queryParameters,
         string accept,
@@ -281,7 +281,7 @@ public partial class AppStoreConnectAPIClient : IDisposable
     }
 
     private async Task<string> MakeRawTextRequestAsync(
-        string path,
+        RequestPath path,
         HttpMethod method,
         Dictionary<string, string[]>? queryParameters,
         string accept,
@@ -354,9 +354,9 @@ public partial class AppStoreConnectAPIClient : IDisposable
         }
     }
 
-    private string BuildRequestUrl(string path, Dictionary<string, string[]>? queryParameters)
+    private string BuildRequestUrl(RequestPath path, Dictionary<string, string[]>? queryParameters)
     {
-        var url = new StringBuilder(_urlBase).Append(path);
+        var url = new StringBuilder(_urlBase).Append(path.ToString());
 
         if (queryParameters is not { Count: > 0 })
         {

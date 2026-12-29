@@ -533,4 +533,33 @@ public class AppStoreConnectAPIClientTests
         Assert.Throws<ArgumentNullException>(() => RelationshipDeclaration.To("apps", null!));
         Assert.Throws<ArgumentNullException>(() => RelationshipDeclarationList.To("builds", null!));
     }
+
+    // An ID often comes from a user, so it must not be able to choose the endpoint.
+    [Theory]
+    [InlineData("../apps/1/builds", "/v1/apps/..%2Fapps%2F1%2Fbuilds")]
+    [InlineData(@"..\apps\1", "/v1/apps/..%5Capps%5C1")]
+    [InlineData(".. ", "/v1/apps/..%20")]
+    [InlineData("1?x=1#y%2F", "/v1/apps/1%3Fx=1%23y%252F")]
+    [InlineData("6446939457", "/v1/apps/6446939457")]
+    public async Task EscapesAnIdInThePath(string appId, string expected)
+    {
+        var (client, handler) = TestUtilities.GetClientWithBody("""{"data":{"type":"apps","id":"1"}}""");
+
+        await client.GetAppAsync(appId, cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(expected, handler.CapturedRequest!.RequestUri!.PathAndQuery);
+    }
+
+    [Theory]
+    [InlineData(".")]
+    [InlineData("..")]
+    public async Task RefusesAnIdThatChangesThePath(string appId)
+    {
+        var (client, handler) = TestUtilities.GetClientWithBody("""{"data":[]}""");
+
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            client.ListAppStoreVersionsForAppAsync(appId, cancellationToken: TestContext.Current.CancellationToken));
+
+        Assert.Null(handler.CapturedRequest);
+    }
 }
