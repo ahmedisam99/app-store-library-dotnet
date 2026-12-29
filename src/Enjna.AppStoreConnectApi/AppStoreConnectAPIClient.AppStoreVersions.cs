@@ -387,9 +387,9 @@ public partial class AppStoreConnectAPIClient
     /// Adds a language to an App Store version.
     /// </summary>
     /// <remarks>
-    /// Add the same language to the app information too, or Apple answers with an error when you
-    /// submit the version. This library can't do that yet, so use Apple's API or the App Store
-    /// Connect website.
+    /// Add the same language to the app information too, with
+    /// <see cref="CreateAppInfoLocalizationAsync"/>, or Apple answers with an error when you submit
+    /// the version.
     /// </remarks>
     /// <param name="request">The localization to create, and the version it belongs to.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
@@ -463,7 +463,9 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
-    /// Deletes a language from an App Store version.
+    /// Deletes a language from an App Store version. Delete it from the app information too, with
+    /// <see cref="DeleteAppInfoLocalizationAsync"/>, since both need the same languages. Keep it
+    /// there if the version of another platform still has it, because they share that information.
     /// </summary>
     /// <param name="appStoreVersionLocalizationId">The opaque resource ID of the App Store version localization.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>

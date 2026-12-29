@@ -17,11 +17,12 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    5. [Submitting in-app purchases for review](#submitting-in-app-purchases-for-review)
    6. [Retention messages](#retention-messages)
    7. [App Store versions](#app-store-versions)
-   8. [App Asset Library](#app-asset-library)
-   9. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   10. [Game Center](#game-center)
-   11. [Deprecated endpoints](#deprecated-endpoints)
-   12. [Error Handling](#error-handling)
+   8. [App information](#app-information)
+   9. [App Asset Library](#app-asset-library)
+   10. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   11. [Game Center](#game-center)
+   12. [Deprecated endpoints](#deprecated-endpoints)
+   13. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -351,13 +352,114 @@ if (version.Data.Attributes is
 - **If a version is already under way,** carry on with that one. Apple creates another only when the platform's current version is `READY_FOR_DISTRIBUTION`. Find it with `ListAppStoreVersionsForAppAsync`.
 - **If App Review rejected the version,** it is still in the submission, which is now `UNRESOLVED_ISSUES`. Find that with `ListReviewSubmissionsForAppAsync`. Fix the version, set `Resolved` on its item with `UpdateReviewSubmissionItemAsync`, then submit that same submission again.
 - **To take a version out of review,** set `Canceled` on its submission with `UpdateReviewSubmissionAsync`. The version is then `DEVELOPER_REJECTED`, and needs a new submission.
-- **The first version of an app** is there as soon as you add the app, so find it instead of creating it. It can't have `WhatsNew`. It has nothing to copy, so it needs a description, keywords, a support URL, a copyright and screenshots before you submit it. The app itself has to be complete too, with its category, age rating, content rights, price and privacy details.
+- **The first version of an app** is there as soon as you add the app, so find it instead of creating it. It can't have `WhatsNew`. It has nothing to copy, so it needs a description, keywords, a support URL, a copyright and screenshots before you submit it. The app itself has to be complete too, with its [category, age rating and privacy policy](#app-information), its content rights through `UpdateAppAsync`, and a price. Its privacy details have no endpoint, so give those on the App Store Connect website.
 - **What you can edit** depends on the state of the version, and `AppVersionState` says what each one allows. The promotional text can change at any time.
 - **App Review needs a contact,** and an account if it has to sign in. A version has one set of these details, and an update starts with a copy of the last one. So read them with `GetAppStoreReviewDetailForAppStoreVersionAsync`, then change them with `UpdateAppStoreReviewDetailAsync`. Only a version that has none needs `CreateAppStoreReviewDetailAsync`.
 - **To give App Review a file,** such as a demo video, reserve it with `CreateAppStoreReviewAttachmentAsync`, send it with `UploadAssetAsync`, then commit it with `UpdateAppStoreReviewAttachmentAsync` and the checksum from `ComputeSourceFileChecksum`. An app that gives directions uploads its coverage file the same way, through `CreateRoutingAppCoverageAsync`. If a part fails or the reservation expires, do what the [App Asset Library](#app-asset-library) section says.
 - **The build needs an answer on export compliance** before you submit it. Give it with `UsesNonExemptEncryption` through `UpdateBuildAsync`, or in the app's `Info.plist` file. If Apple needs documents for it, attach those to the build as well, which this library doesn't cover yet.
 - **To release an update in phases,** call `CreateAppStoreVersionPhasedReleaseAsync` before it goes live. It then reaches people with automatic updates over 7 days. Once it is live, `UpdateAppStoreVersionPhasedReleaseAsync` pauses it with `Paused`, for up to 30 days in total, resumes it with `Active`, and releases it to everyone with `Complete`.
-- **To add a language,** call `CreateAppStoreVersionLocalizationAsync`, and add the same language to the app information, or submitting the version fails. This library doesn't cover app information yet, so do that with Apple's API or on the App Store Connect website.
+- **To add a language,** call `CreateAppStoreVersionLocalizationAsync`, and add the same language to the [app information](#app-information), or submitting the version fails.
+
+### App information
+
+The name, subtitle, privacy policy, categories and age rating belong to the app, and all its platforms share them. They still go live with a version, so an app on the App Store has two sets while you prepare an update: the live one, and the one for that update. You can edit only the second. This works for a new app and for an update:
+
+```csharp
+// 1. Find the app information you can edit.
+var appInfos = await client.ListAppInfosForAppAsync(appId);
+
+var appInfo = appInfos.Data.FirstOrDefault(info => info.Attributes?.State
+        is AppInfoState.PrepareForSubmission
+        or AppInfoState.ReadyForReview
+        or AppInfoState.Accepted
+        or AppInfoState.DeveloperRejected
+        or AppInfoState.Rejected)
+    ?? throw new InvalidOperationException("There is none to edit. See below for what to do.");
+
+// 2. Add a language, or change the one that is there. A new app already has its primary language,
+//    without a privacy policy. The version needs the same languages.
+var localizations = await client.ListLocalizationsForAppInfoAsync(
+    appInfo.Id,
+    new AppStoreConnectQuery().Filter("locale", "fr-FR"));
+
+if (localizations.Data.Length == 0)
+{
+    await client.CreateAppInfoLocalizationAsync(new AppInfoLocalizationCreateRequest
+    {
+        Data = new AppInfoLocalizationCreateRequestData
+        {
+            Attributes = new AppInfoLocalizationCreateRequestDataAttributes
+            {
+                Locale = "fr-FR",
+                Name = "Forest Explorer",
+                Subtitle = "Randonnées et cartes",
+                PrivacyPolicyUrl = "https://example.com/fr/privacy"
+            },
+            Relationships = new AppInfoLocalizationCreateRequestDataRelationships
+            {
+                AppInfo = RelationshipDeclaration.To("appInfos", appInfo.Id)
+            }
+        }
+    });
+}
+else
+{
+    var localizationId = localizations.Data[0].Id;
+
+    await client.UpdateAppInfoLocalizationAsync(localizationId, new AppInfoLocalizationUpdateRequest
+    {
+        Data = new AppInfoLocalizationUpdateRequestData
+        {
+            Id = localizationId,
+            Attributes = new AppInfoLocalizationUpdateRequestDataAttributes
+            {
+                Subtitle = "Randonnées et cartes",
+                PrivacyPolicyUrl = "https://example.com/fr/privacy"
+            }
+        }
+    });
+}
+
+// 3. Choose the categories. ListAppCategoriesAsync has their IDs.
+await client.UpdateAppInfoAsync(appInfo.Id, new AppInfoUpdateRequest
+{
+    Data = new AppInfoUpdateRequestData
+    {
+        Id = appInfo.Id,
+        Relationships = new AppInfoUpdateRequestDataRelationships
+        {
+            PrimaryCategory = RelationshipDeclaration.To("appCategories", "GAMES"),
+            PrimarySubcategoryOne = RelationshipDeclaration.To("appCategories", "GAMES_ROLE_PLAYING")
+        }
+    }
+});
+
+// 4. Change two answers about the age rating, and keep the rest. That is enough once every question has
+//    an answer. A new app has none yet, and Apple adds questions over time, so answer the ones that are
+//    null in the declaration too, before you submit.
+var declaration = await client.GetAgeRatingDeclarationForAppInfoAsync(appInfo.Id);
+
+await client.UpdateAgeRatingDeclarationAsync(declaration.Data.Id, new AgeRatingDeclarationUpdateRequest
+{
+    Data = new AgeRatingDeclarationUpdateRequestData
+    {
+        Id = declaration.Data.Id,
+        Attributes = new AgeRatingDeclarationUpdateRequestDataAttributes
+        {
+            UserGeneratedContent = true,
+            ViolenceCartoonOrFantasy = AgeRatingDeclarationFrequency.Infrequent
+        }
+    }
+});
+```
+
+- **If there is none to edit,** and only one that is `ReadyForDistribution`, [create the next version](#app-store-versions) and edit the app information that comes with it. Otherwise, look at the other one:
+  - `InReview`: take the version out of review.
+  - `WaitingForReview`: Apple accepts some changes, but doesn't say which. For the rest, take the version out of review.
+  - `PendingRelease`: to correct it before people see it, take the approved version out of review on the App Store Connect website, then edit it and submit again. Or release it as it is, and make the change in the next version.
+- **The questions about the age rating** are all the attributes of the declaration except the overrides, the Kids age band, the GRAC number and the web page, which are optional.
+- **App Store Connect works out the age rating** from your answers, and it can differ by territory. Read it with `ListTerritoryAgeRatingsForAppInfoAsync`, `Include("territory")` and `Limit(200)`. `AgeRatingOverrideV2` raises it.
+- **Your own license agreement** applies only in the territories you name, and Apple's standard one in the rest. Create it with `CreateEndUserLicenseAgreementAsync`. You can change it at any time, without a new version, and new territories replace the old ones.
 
 ### App Asset Library
 
@@ -546,6 +648,7 @@ When Apple deprecates an endpoint or a type, this library keeps it working and m
 | `ListLocalizationsForSubscriptionAsync`, `ListImagesForSubscriptionAsync`, `ListLocalizationsForSubscriptionGroupAsync` | `ListLocalizationsForSubscriptionVersionAsync`, `ListImagesForSubscriptionVersionAsync`, `ListLocalizationsForSubscriptionGroupVersionAsync` |
 | `CreateInAppPurchaseSubmissionAsync`, `CreateSubscriptionSubmissionAsync`, `CreateSubscriptionGroupSubmissionAsync` | A review submission, as above |
 | `CreateSubscriptionAvailabilityAsync`, `GetSubscriptionAvailabilityAsync`, `ListAvailableTerritoriesForSubscriptionAvailabilityAsync`, `GetAvailabilityForSubscriptionAsync` | The `SubscriptionPlanAvailability` methods, such as `CreateSubscriptionPlanAvailabilityAsync` and `ListPlanAvailabilitiesForSubscriptionAsync` |
+| `AgeRatingDeclarationFrequency.InfrequentOrMild`, `AgeRatingDeclarationFrequency.FrequentOrIntense` | `Infrequent`, `Frequent`. Apple can still return the old values for an older declaration. |
 
 Apple named no replacement for these, which are marked the same way:
 
@@ -618,4 +721,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: app information, custom product pages, product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: app pricing and availability, export compliance documents, custom product pages, product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.

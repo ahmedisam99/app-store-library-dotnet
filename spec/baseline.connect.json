@@ -2,6 +2,11 @@
   "specVersion": "4.6.1",
   "implemented": [
     {
+      "verb": "PATCH",
+      "path": "/v1/ageRatingDeclarations/{id}",
+      "method": "UpdateAgeRatingDeclarationAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/analyticsReportInstances/{id}",
       "method": "GetAnalyticsReportInstanceAsync"
@@ -178,6 +183,16 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/appCategories/{id}/relationships/parent",
+      "method": "GetParentIdForAppCategoryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appCategories/{id}/relationships/subcategories",
+      "method": "ListSubcategoryIdsForAppCategoryAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/appCategories/{id}/subcategories",
       "method": "ListSubcategoriesForAppCategoryAsync"
     },
@@ -200,6 +215,126 @@
       "verb": "GET",
       "path": "/v1/appEventLocalizations/{id}/relationships/placements",
       "method": "ListPlacementIdsForAppEventLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appInfoLocalizations",
+      "method": "CreateAppInfoLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appInfoLocalizations/{id}",
+      "method": "DeleteAppInfoLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfoLocalizations/{id}",
+      "method": "GetAppInfoLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appInfoLocalizations/{id}",
+      "method": "UpdateAppInfoLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}",
+      "method": "GetAppInfoAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appInfos/{id}",
+      "method": "UpdateAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/ageRatingDeclaration",
+      "method": "GetAgeRatingDeclarationForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/appInfoLocalizations",
+      "method": "ListLocalizationsForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/primaryCategory",
+      "method": "GetPrimaryCategoryForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/primarySubcategoryOne",
+      "method": "GetPrimarySubcategoryOneForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/primarySubcategoryTwo",
+      "method": "GetPrimarySubcategoryTwoForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/ageRatingDeclaration",
+      "method": "GetAgeRatingDeclarationIdForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/appInfoLocalizations",
+      "method": "ListLocalizationIdsForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/primaryCategory",
+      "method": "GetPrimaryCategoryIdForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/primarySubcategoryOne",
+      "method": "GetPrimarySubcategoryOneIdForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/primarySubcategoryTwo",
+      "method": "GetPrimarySubcategoryTwoIdForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/secondaryCategory",
+      "method": "GetSecondaryCategoryIdForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/secondarySubcategoryOne",
+      "method": "GetSecondarySubcategoryOneIdForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/secondarySubcategoryTwo",
+      "method": "GetSecondarySubcategoryTwoIdForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/relationships/territoryAgeRatings",
+      "method": "ListTerritoryAgeRatingIdsForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/secondaryCategory",
+      "method": "GetSecondaryCategoryForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/secondarySubcategoryOne",
+      "method": "GetSecondarySubcategoryOneForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/secondarySubcategoryTwo",
+      "method": "GetSecondarySubcategoryTwoForAppInfoAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appInfos/{id}/territoryAgeRatings",
+      "method": "ListTerritoryAgeRatingsForAppInfoAsync"
     },
     {
       "verb": "POST",
@@ -453,6 +588,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/appInfos",
+      "method": "ListAppInfosForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/appStoreVersions",
       "method": "ListAppStoreVersionsForAppAsync"
     },
@@ -475,6 +615,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/customerReviews",
       "method": "ListCustomerReviewsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/endUserLicenseAgreement",
+      "method": "GetEndUserLicenseAgreementForAppAsync"
     },
     {
       "verb": "GET",
@@ -508,6 +653,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appInfos",
+      "method": "ListAppInfoIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/appStoreVersions",
       "method": "ListAppStoreVersionIdsForAppAsync"
     },
@@ -520,6 +670,11 @@
       "verb": "DELETE",
       "path": "/v1/apps/{id}/relationships/betaTesters",
       "method": "RemoveBetaTestersFromAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/endUserLicenseAgreement",
+      "method": "GetEndUserLicenseAgreementIdForAppAsync"
     },
     {
       "verb": "GET",
@@ -855,6 +1010,36 @@
       "verb": "GET",
       "path": "/v1/diagnosticSignatures/{id}/logs",
       "method": "GetLogsForDiagnosticSignatureAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/endUserLicenseAgreements",
+      "method": "CreateEndUserLicenseAgreementAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/endUserLicenseAgreements/{id}",
+      "method": "DeleteEndUserLicenseAgreementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/endUserLicenseAgreements/{id}",
+      "method": "GetEndUserLicenseAgreementAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/endUserLicenseAgreements/{id}",
+      "method": "UpdateEndUserLicenseAgreementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/endUserLicenseAgreements/{id}/relationships/territories",
+      "method": "ListTerritoryIdsForEndUserLicenseAgreementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/endUserLicenseAgreements/{id}/territories",
+      "method": "ListTerritoriesForEndUserLicenseAgreementAsync"
     },
     {
       "verb": "GET",
