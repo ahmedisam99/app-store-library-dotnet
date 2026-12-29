@@ -16,8 +16,14 @@ public sealed class BuildUpdateRequestDataAttributes : AttributeChangeSet
 
     /// <summary>
     /// A Boolean value that declares whether the build uses encryption that export compliance
-    /// doesn't exempt.
+    /// doesn't exempt. If it does, attach an approved declaration as well, with
+    /// <see cref="BuildUpdateRequestDataRelationships.AppEncryptionDeclaration"/>. Encryption that
+    /// needs no documents is exempt.
     /// </summary>
+    /// <remarks>
+    /// Send this only for a build without an answer, which <see cref="BuildAttributes"/> shows.
+    /// Apple doesn't document it, but has been seen refusing to set it again, even to the same value.
+    /// </remarks>
     [JsonPropertyName("usesNonExemptEncryption")]
     public bool? UsesNonExemptEncryption { get => Get<bool?>(); set => Set(value); }
 }

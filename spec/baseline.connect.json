@@ -207,6 +207,46 @@
       "method": "ListPlacementIdsForAppCustomProductPageLocalizationAsync"
     },
     {
+      "verb": "POST",
+      "path": "/v1/appEncryptionDeclarationDocuments",
+      "method": "CreateAppEncryptionDeclarationDocumentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEncryptionDeclarationDocuments/{id}",
+      "method": "GetAppEncryptionDeclarationDocumentAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appEncryptionDeclarationDocuments/{id}",
+      "method": "UpdateAppEncryptionDeclarationDocumentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEncryptionDeclarations",
+      "method": "ListAppEncryptionDeclarationsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appEncryptionDeclarations",
+      "method": "CreateAppEncryptionDeclarationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEncryptionDeclarations/{id}",
+      "method": "GetAppEncryptionDeclarationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEncryptionDeclarations/{id}/appEncryptionDeclarationDocument",
+      "method": "GetDocumentForAppEncryptionDeclarationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appEncryptionDeclarations/{id}/relationships/appEncryptionDeclarationDocument",
+      "method": "GetDocumentIdForAppEncryptionDeclarationAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/appEventLocalizations/{id}/placements",
       "method": "ListPlacementsForAppEventLocalizationAsync"
@@ -633,6 +673,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/appEncryptionDeclarations",
+      "method": "ListAppEncryptionDeclarationsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/appInfos",
       "method": "ListAppInfosForAppAsync"
     },
@@ -710,6 +755,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/appAvailabilityV2",
       "method": "GetAvailabilityIdForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appEncryptionDeclarations",
+      "method": "ListAppEncryptionDeclarationIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -983,6 +1033,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/builds/{id}/appEncryptionDeclaration",
+      "method": "GetAppEncryptionDeclarationForBuildAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/builds/{id}/appStoreVersion",
       "method": "GetAppStoreVersionForBuildAsync"
     },
@@ -1020,6 +1075,11 @@
       "verb": "GET",
       "path": "/v1/builds/{id}/preReleaseVersion",
       "method": "GetPrereleaseVersionForBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/appEncryptionDeclaration",
+      "method": "GetAppEncryptionDeclarationIdForBuildAsync"
     },
     {
       "verb": "GET",

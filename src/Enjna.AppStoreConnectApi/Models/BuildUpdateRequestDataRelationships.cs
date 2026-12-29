@@ -9,7 +9,9 @@ namespace Enjna.AppStoreConnectApi.Models;
 public sealed class BuildUpdateRequestDataRelationships
 {
     /// <summary>
-    /// The related App Encryption Declarations resource to attach to the build.
+    /// The app encryption declaration to attach to the build, of type
+    /// <c>appEncryptionDeclarations</c>. Apple has to approve it first. Find one with
+    /// <see cref="AppStoreConnectAPIClient.ListAppEncryptionDeclarationsForAppAsync"/>.
     /// </summary>
     [JsonPropertyName("appEncryptionDeclaration")]
     public RelationshipDeclaration? AppEncryptionDeclaration { get; set; }
