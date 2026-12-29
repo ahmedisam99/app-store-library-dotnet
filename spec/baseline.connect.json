@@ -2,6 +2,26 @@
   "specVersion": "4.6.1",
   "implemented": [
     {
+      "verb": "POST",
+      "path": "/v1/accessibilityDeclarations",
+      "method": "CreateAccessibilityDeclarationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/accessibilityDeclarations/{id}",
+      "method": "DeleteAccessibilityDeclarationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/accessibilityDeclarations/{id}",
+      "method": "GetAccessibilityDeclarationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/accessibilityDeclarations/{id}",
+      "method": "UpdateAccessibilityDeclarationAsync"
+    },
+    {
       "verb": "PATCH",
       "path": "/v1/ageRatingDeclarations/{id}",
       "method": "UpdateAgeRatingDeclarationAsync"
@@ -65,6 +85,26 @@
       "verb": "GET",
       "path": "/v1/analyticsReports/{id}/relationships/instances",
       "method": "ListInstanceIdsForAnalyticsReportAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/androidToIosAppMappingDetails",
+      "method": "CreateAndroidToIosAppMappingDetailAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/androidToIosAppMappingDetails/{id}",
+      "method": "DeleteAndroidToIosAppMappingDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/androidToIosAppMappingDetails/{id}",
+      "method": "GetAndroidToIosAppMappingDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/androidToIosAppMappingDetails/{id}",
+      "method": "UpdateAndroidToIosAppMappingDetailAsync"
     },
     {
       "verb": "GET",
@@ -883,8 +923,18 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/accessibilityDeclarations",
+      "method": "ListAccessibilityDeclarationsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/analyticsReportRequests",
       "method": "ListAnalyticsReportRequestsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/androidToIosAppMappingDetails",
+      "method": "ListAndroidToIosAppMappingDetailsForAppAsync"
     },
     {
       "verb": "GET",
@@ -1038,8 +1088,18 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/accessibilityDeclarations",
+      "method": "ListAccessibilityDeclarationIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/analyticsReportRequests",
       "method": "ListAnalyticsReportRequestIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/androidToIosAppMappingDetails",
+      "method": "ListAndroidToIosAppMappingDetailIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -2970,6 +3030,31 @@
       "verb": "GET",
       "path": "/v1/inAppPurchaseVersions/{id}/relationships/localizations",
       "method": "ListLocalizationIdsForInAppPurchaseVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/nominations",
+      "method": "ListNominationsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/nominations",
+      "method": "CreateNominationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/nominations/{id}",
+      "method": "DeleteNominationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/nominations/{id}",
+      "method": "GetNominationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/nominations/{id}",
+      "method": "UpdateNominationAsync"
     },
     {
       "verb": "GET",

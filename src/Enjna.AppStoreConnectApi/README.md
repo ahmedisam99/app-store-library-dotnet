@@ -18,22 +18,23 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    6. [Retention messages](#retention-messages)
    7. [App Store versions](#app-store-versions)
    8. [App information](#app-information)
-   9. [App pricing and availability](#app-pricing-and-availability)
-   10. [Uploading a build](#uploading-a-build)
-   11. [Export compliance](#export-compliance)
-   12. [Inviting external testers](#inviting-external-testers)
-   13. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
-   14. [Sandbox testers](#sandbox-testers)
-   15. [Background assets](#background-assets)
-   16. [App Asset Library](#app-asset-library)
-   17. [Custom product pages](#custom-product-pages)
-   18. [Product page experiments](#product-page-experiments)
-   19. [In-app events](#in-app-events)
-   20. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   21. [Webhooks](#webhooks)
-   22. [Game Center](#game-center)
-   23. [Deprecated endpoints](#deprecated-endpoints)
-   24. [Error Handling](#error-handling)
+   9. [Accessibility declarations](#accessibility-declarations)
+   10. [App pricing and availability](#app-pricing-and-availability)
+   11. [Uploading a build](#uploading-a-build)
+   12. [Export compliance](#export-compliance)
+   13. [Inviting external testers](#inviting-external-testers)
+   14. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
+   15. [Sandbox testers](#sandbox-testers)
+   16. [Background assets](#background-assets)
+   17. [App Asset Library](#app-asset-library)
+   18. [Custom product pages](#custom-product-pages)
+   19. [Product page experiments](#product-page-experiments)
+   20. [In-app events](#in-app-events)
+   21. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   22. [Webhooks](#webhooks)
+   23. [Game Center](#game-center)
+   24. [Deprecated endpoints](#deprecated-endpoints)
+   25. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -471,6 +472,61 @@ await client.UpdateAgeRatingDeclarationAsync(declaration.Data.Id, new AgeRatingD
 - **The questions about the age rating** are all the attributes of the declaration except the overrides, the Kids age band, the GRAC number and the web page, which are optional.
 - **App Store Connect works out the age rating** from your answers, and it can differ by territory. Read it with `ListTerritoryAgeRatingsForAppInfoAsync`, `Include("territory")` and `Limit(200)`. `AgeRatingOverrideV2` raises it.
 - **Your own license agreement** applies only in the territories you name, and Apple's standard one in the rest. Create it with `CreateEndUserLicenseAgreementAsync`. You can change it at any time, without a new version, and new territories replace the old ones.
+- **To nominate an app for featuring,** tell the App Store editors what is coming with `CreateNominationAsync`, at least three weeks ahead. Set `Submitted` to `false` to keep it as a draft. You can't undo archiving or deleting a nomination.
+- **If the app is on Android too,** map the two with `CreateAndroidToIosAppMappingDetailAsync`, so people who move to an iPhone get the iOS app and their data. The app has to use AppMigrationKit, and you have to [set it up with Google](https://developer.apple.com/help/app-store-connect/manage-your-team/set-up-os-data-transfer) too.
+
+### Accessibility declarations
+
+An accessibility declaration says which accessibility features an app supports on one kind of device. The App Store shows it on the app's page, as an Accessibility Nutrition Label. Check the app against [Apple's criteria](https://developer.apple.com/help/app-store-connect/manage-app-accessibility/overview-of-accessibility-nutrition-labels) for each feature first. This writes a declaration for iPhone and publishes it:
+
+```csharp
+// 1. Delete a draft that an earlier run or a teammate left, since this writes a new one.
+var drafts = await client.ListAccessibilityDeclarationsForAppAsync(appId, new AppStoreConnectQuery()
+    .Filter("deviceFamily", "IPHONE")
+    .Filter("state", "DRAFT")
+    .Limit(200));
+
+await foreach (var draft in client.EnumerateResourcesAsync(drafts))
+{
+    await client.DeleteAccessibilityDeclarationAsync(draft.Id);
+}
+
+// 2. Write the draft. A feature you leave out counts as one the app doesn't support.
+var declaration = await client.CreateAccessibilityDeclarationAsync(new AccessibilityDeclarationCreateRequest
+{
+    Data = new AccessibilityDeclarationCreateRequestData
+    {
+        Attributes = new AccessibilityDeclarationCreateRequestDataAttributes
+        {
+            DeviceFamily = DeviceFamily.Iphone,
+            SupportsVoiceover = true,
+            SupportsLargerText = true,
+            SupportsDarkInterface = true
+        },
+        Relationships = new AccessibilityDeclarationCreateRequestDataRelationships
+        {
+            App = RelationshipDeclaration.To("apps", appId)
+        }
+    }
+});
+
+// 3. Publish it to everyone on the App Store. You can't take it back, only publish another one.
+await client.UpdateAccessibilityDeclarationAsync(declaration.Data.Id, new AccessibilityDeclarationUpdateRequest
+{
+    Data = new AccessibilityDeclarationUpdateRequestData
+    {
+        Id = declaration.Data.Id,
+        Attributes = new AccessibilityDeclarationUpdateRequestDataAttributes { Publish = true }
+    }
+});
+```
+
+- **People see it** within 24 hours.
+- **To correct a published declaration,** run this again with the right features. The new one takes its place. Apple doesn't let you change or delete one that is published.
+- **Repeat this for each kind of device.** You can only publish for one that has a version of the app on the App Store. Until then, the draft stays a draft.
+- **To change a draft,** send all its features with `UpdateAccessibilityDeclarationAsync`. Apple says that those you leave out go back to `false`.
+- **Some features aren't on every device:** Voice Control isn't on Apple TV and Apple Watch, and Larger Text isn't on the Mac.
+- **To link to a page with more,** set `AccessibilityUrl` with `UpdateAppAsync`.
 
 ### App pricing and availability
 
@@ -2100,4 +2156,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, provisioning and Xcode Cloud.
