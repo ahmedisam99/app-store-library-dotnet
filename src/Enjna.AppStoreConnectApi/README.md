@@ -1,6 +1,6 @@
 # App Store Connect API for .NET
 
-A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, customer reviews, and analytics reports.
+A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, code signing, customer reviews, and analytics reports.
 
 > This is a community-maintained library and is not affiliated with Apple.
 
@@ -704,10 +704,16 @@ await client.CreateAppAvailabilityAsync(new AppAvailabilityV2CreateRequest
 
 ### Signing an app
 
-Before you can sign an app, your team has to register its bundle ID and turn on the capabilities the app uses. This does both for a bundle ID that uses Sign in with Apple. When you run it again, it changes nothing:
+To sign an app, a build machine needs a certificate with its private key, and a provisioning profile that ties the app to the certificate. This makes both for the App Store, on any operating system, and starts from nothing. When you run it again, it keeps everything that still works:
 
 ```csharp
 var identifier = "com.example.trails";
+var password = Environment.GetEnvironmentVariable("SIGNING_PASSWORD"); // For the files with the private key.
+
+if (string.IsNullOrWhiteSpace(password)) // A build system can turn a missing secret into an empty string.
+{
+    throw new InvalidOperationException("Set SIGNING_PASSWORD to a long random password.");
+}
 
 // 1. Find the bundle ID. The filter also finds longer ones, such as com.example.trails.widget, and the same
 //    identifier can be there a second time for the Mac.
@@ -744,7 +750,8 @@ if (bundleIdId is null)
     bundleIdId = created.Data.Id;
 }
 
-// 3. Turn on the capability, unless it is on already. Don't set a limit here. Apple has been seen refusing it.
+// 3. Turn on what the app uses, here Sign in with Apple. Do it before you make a profile, since it makes
+//    every profile of the bundle ID invalid. Don't set a limit here. Apple has been seen refusing it.
 var isOn = false;
 var capabilities = await client.ListCapabilitiesForBundleIdAsync(bundleIdId);
 
@@ -778,12 +785,139 @@ if (!isOn)
         }
     });
 }
+
+// 4. Make the private key once, and save it before you ask for the certificate, which is useless without it.
+using var key = RSA.Create(2048);
+
+if (File.Exists("distribution.pem"))
+{
+    key.ImportFromEncryptedPem(await File.ReadAllTextAsync("distribution.pem"), password);
+}
+else if (File.Exists("distribution.p12"))
+{
+    // It may be the last copy of the old key, and step 7 would replace it.
+    throw new InvalidOperationException("distribution.pem is missing. Restore it, then run this again.");
+}
+else
+{
+    await File.WriteAllTextAsync("distribution.pem", key.ExportEncryptedPkcs8PrivateKeyPem(
+        password,
+        new PbeParameters(PbeEncryptionAlgorithm.Aes256Cbc, HashAlgorithmName.SHA256, 100_000)));
+}
+
+// 5. Look for a certificate of this key. A team can have only a few, so don't make one on every run.
+Certificate? certificate = null;
+var certificates = await client.ListCertificatesAsync(
+    new AppStoreConnectQuery().Filter("certificateType", "DISTRIBUTION").Limit(200));
+
+await foreach (var candidate in client.EnumerateResourcesAsync(certificates))
+{
+    using var content = ReadCertificate(candidate);
+
+    if (content.NotAfter > DateTime.Now
+        && content.PublicKey.ExportSubjectPublicKeyInfo().SequenceEqual(key.ExportSubjectPublicKeyInfo()))
+    {
+        certificate = candidate;
+        break;
+    }
+}
+
+// 6. If there is none, ask for it. Only the signing request goes to Apple, and the private key stays here.
+if (certificate is null)
+{
+    var signingRequest = new CertificateRequest(
+        "CN=Trails build machine", key, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+
+    var created = await client.CreateCertificateAsync(new CertificateCreateRequest
+    {
+        Data = new CertificateCreateRequestData
+        {
+            Attributes = new CertificateCreateRequestDataAttributes
+            {
+                CertificateType = CertificateType.Distribution,
+                CsrContent = signingRequest.CreateSigningRequestPem()
+            }
+        }
+    });
+
+    certificate = created.Data;
+}
+
+// 7. Save the certificate with its private key. Keep the default format, since a Mac may refuse a newer one.
+using var publicCertificate = ReadCertificate(certificate);
+using var signingCertificate = publicCertificate.CopyWithPrivateKey(key);
+await File.WriteAllBytesAsync("distribution.p12", signingCertificate.Export(X509ContentType.Pkcs12, password));
+
+// 8. Look for the profile. One that no longer works has to go first, since its name is taken. The name has
+//    the certificate in it, so someone with another certificate doesn't replace your profile.
+var profileName = $"{identifier} App Store {certificate.Id}";
+Profile? profile = null;
+var profiles = await client.ListProfilesAsync(
+    new AppStoreConnectQuery().Filter("name", profileName).Limit(200));
+
+await foreach (var candidate in client.EnumerateResourcesAsync(profiles))
+{
+    if (candidate.Attributes?.Name != profileName)
+    {
+        continue; // The filter also matches a part of a name.
+    }
+
+    if (candidate.Attributes.ProfileState != ProfileState.Active
+        || candidate.Attributes.ExpirationDate <= DateTimeOffset.UtcNow)
+    {
+        await client.DeleteProfileAsync(candidate.Id);
+    }
+    else
+    {
+        profile = candidate;
+    }
+}
+
+// 9. If there is none, create it. Then save it.
+if (profile is null)
+{
+    var created = await client.CreateProfileAsync(new ProfileCreateRequest
+    {
+        Data = new ProfileCreateRequestData
+        {
+            Attributes = new ProfileCreateRequestDataAttributes
+            {
+                Name = profileName,
+                ProfileType = ProfileType.IosAppStore
+            },
+            Relationships = new ProfileCreateRequestDataRelationships
+            {
+                BundleId = RelationshipDeclaration.To("bundleIds", bundleIdId),
+                Certificates = RelationshipDeclarationList.To("certificates", certificate.Id)
+            }
+        }
+    });
+
+    profile = created.Data;
+}
+
+await File.WriteAllBytesAsync(
+    "Trails.mobileprovision",
+    Convert.FromBase64String(profile.Attributes!.ProfileContent!));
+
+// Apple sends the bytes of a .cer file, as Base64.
+static X509Certificate2 ReadCertificate(Certificate certificate)
+{
+    return X509Certificate2.CreateFromPem(
+        $"-----BEGIN CERTIFICATE-----\n{certificate.Attributes!.CertificateContent}\n-----END CERTIFICATE-----");
+}
 ```
 
+- **Run this in one place, and keep `distribution.pem` there.** Give the build machine `distribution.p12`, its password and the profile. A machine that starts empty would make another key and certificate on every run, until Apple refuses.
+- **Whoever has one of these two files and the password can sign as your team.** Use a long random password and a folder that only you can read, and keep both files out of git.
+- **If you lose `distribution.pem`,** the `.p12` file has the same key. `openssl pkcs12 -in distribution.p12 -nocerts -out distribution.pem` gets it out. Add `-legacy` only if OpenSSL 3 says `unsupported`. Use the same password for the new file.
+- **If Apple refuses the certificate,** the team may have as many of this kind as it can. Ask whoever made one for its `.p12` file, and get the key out of it as above. Don't revoke one before you know who signs with it.
+- **`DeleteCertificateAsync` revokes a certificate for everyone, and you can't undo that.** Apps on the App Store keep working, but nobody can upload a build that is signed with it. For other kinds it is worse: people can't install apps with a revoked Developer ID, Apple Pay payments fail, and Wallet passes stop working properly.
 - **Use a team key.** Apple doesn't let an individual key use the endpoints in this section.
 - **Most capabilities have no settings.** Only iCloud, Data Protection and Sign in with Apple do, and `CapabilitySettingKey` says which options each one has. The API can't choose app groups, iCloud containers or merchant IDs, so do that on Apple's website.
-- **To run the app on a device before it is on the App Store,** register the device with `CreateDeviceAsync`. A team can register 100 of each kind in a membership year. One that you disable still counts, and the API can't remove any. A device's name and UDID can lead to a person, so treat them as personal data.
-- **Some changes make provisioning profiles invalid:** a capability you turn on, change or turn off, a device you disable, and a bundle ID you delete. Everyone who signs with those profiles then needs new ones.
+- **To run the app on a device before it is on the App Store,** register the device with `CreateDeviceAsync`, and create an ad hoc or development profile with it in `Devices`. A team can register 100 of each kind in a membership year. One that you disable still counts, and the API can't remove any. A device's name and UDID can lead to a person, so treat them as personal data.
+- **Some changes make provisioning profiles invalid:** a capability you turn on, change or turn off, a device you disable, and a certificate you revoke. Run this again to make new ones.
+- **Apple Pay and Wallet have certificates of their own.** They belong to a merchant ID or a pass type ID, which you create first with `CreateMerchantIdAsync` or `CreatePassTypeIdAsync`, and then set in the `Relationships` of the certificate. A Payment Processing certificate needs an elliptic curve key on P-256. A merchant ID can have several and uses one, which `UpdateCertificateAsync` chooses.
 
 ### Uploading a build
 
@@ -2275,4 +2409,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, certificates, provisioning profiles and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, users and access, and Xcode Cloud.

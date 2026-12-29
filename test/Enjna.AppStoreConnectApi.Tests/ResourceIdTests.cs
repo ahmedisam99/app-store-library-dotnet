@@ -25,6 +25,7 @@ public class ResourceIdTests
         await AssertList("/v1/apps/1/relationships/reviewSubmissions", (client, token) => client.ListReviewSubmissionIdsForAppAsync("1", query, token));
         await AssertList("/v1/apps/1/relationships/subscriptionGroups", (client, token) => client.ListSubscriptionGroupIdsForAppAsync("1", query, token));
         await AssertList("/v1/bundleIds/1/relationships/bundleIdCapabilities", (client, token) => client.ListCapabilityIdsForBundleIdAsync("1", query, token));
+        await AssertList("/v1/bundleIds/1/relationships/profiles", (client, token) => client.ListProfileIdsForBundleIdAsync("1", query, token));
         await AssertList("/v1/inAppPurchaseAvailabilities/1/relationships/availableTerritories", (client, token) => client.ListAvailableTerritoryIdsForInAppPurchaseAvailabilityAsync("1", query, token));
         await AssertList("/v1/inAppPurchaseOfferCodes/1/relationships/customCodes", (client, token) => client.ListCustomCodeIdsForInAppPurchaseOfferCodeAsync("1", query, token));
         await AssertList("/v1/inAppPurchaseOfferCodes/1/relationships/oneTimeUseCodes", (client, token) => client.ListOneTimeUseCodeIdsForInAppPurchaseOfferCodeAsync("1", query, token));
@@ -34,6 +35,10 @@ public class ResourceIdTests
         await AssertList("/v1/inAppPurchasePriceSchedules/1/relationships/manualPrices", (client, token) => client.ListManualPriceIdsForInAppPurchasePriceScheduleAsync("1", query, token));
         await AssertList("/v1/inAppPurchaseVersions/1/relationships/images", (client, token) => client.ListImageIdsForInAppPurchaseVersionAsync("1", query, token));
         await AssertList("/v1/inAppPurchaseVersions/1/relationships/localizations", (client, token) => client.ListLocalizationIdsForInAppPurchaseVersionAsync("1", query, token));
+        await AssertList("/v1/merchantIds/1/relationships/certificates", (client, token) => client.ListCertificateIdsForMerchantIdAsync("1", query, token));
+        await AssertList("/v1/passTypeIds/1/relationships/certificates", (client, token) => client.ListCertificateIdsForPassTypeIdAsync("1", query, token));
+        await AssertList("/v1/profiles/1/relationships/certificates", (client, token) => client.ListCertificateIdsForProfileAsync("1", query, token));
+        await AssertList("/v1/profiles/1/relationships/devices", (client, token) => client.ListDeviceIdsForProfileAsync("1", query, token));
         await AssertList("/v1/reviewSubmissions/1/relationships/items", (client, token) => client.ListItemIdsForReviewSubmissionAsync("1", query, token));
         await AssertList("/v1/subscriptionGroupVersions/1/relationships/localizations", (client, token) => client.ListLocalizationIdsForSubscriptionGroupVersionAsync("1", query, token));
         await AssertList("/v1/subscriptionGroups/1/relationships/subscriptions", (client, token) => client.ListSubscriptionIdsForSubscriptionGroupAsync("1", query, token));
@@ -65,9 +70,11 @@ public class ResourceIdTests
     {
         await AssertRead("/v1/apps/1/relationships/subscriptionGracePeriod", (client, token) => client.GetSubscriptionGracePeriodIdForAppAsync("1", token));
         await AssertRead("/v1/bundleIds/1/relationships/app", (client, token) => client.GetAppIdForBundleIdAsync("1", token));
+        await AssertRead("/v1/certificates/1/relationships/passTypeId", (client, token) => client.GetPassTypeIdIdForCertificateAsync("1", token));
         await AssertRead("/v1/customerReviews/1/relationships/response", (client, token) => client.GetResponseIdForCustomerReviewAsync("1", token));
         await AssertRead("/v1/inAppPurchasePriceSchedules/1/relationships/baseTerritory", (client, token) => client.GetBaseTerritoryIdForInAppPurchasePriceScheduleAsync("1", token));
         await AssertRead("/v1/inAppPurchaseVersions/1/relationships/image", (client, token) => client.GetImageIdForInAppPurchaseVersionAsync("1", token));
+        await AssertRead("/v1/profiles/1/relationships/bundleId", (client, token) => client.GetBundleIdIdForProfileAsync("1", token));
         await AssertRead("/v1/subscriptionVersions/1/relationships/image", (client, token) => client.GetImageIdForSubscriptionVersionAsync("1", token));
         await AssertRead("/v1/subscriptions/1/relationships/appStoreReviewScreenshot", (client, token) => client.GetAppStoreReviewScreenshotIdForSubscriptionAsync("1", token));
         await AssertRead("/v1/subscriptions/1/relationships/promotedPurchase", (client, token) => client.GetPromotedPurchaseIdForSubscriptionAsync("1", token));
