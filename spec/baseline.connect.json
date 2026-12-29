@@ -263,6 +263,36 @@
     },
     {
       "verb": "POST",
+      "path": "/v1/appClipAdvancedExperienceImages",
+      "method": "CreateAppClipAdvancedExperienceImageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipAdvancedExperienceImages/{id}",
+      "method": "GetAppClipAdvancedExperienceImageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appClipAdvancedExperienceImages/{id}",
+      "method": "UpdateAppClipAdvancedExperienceImageAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appClipAdvancedExperiences",
+      "method": "CreateAppClipAdvancedExperienceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClipAdvancedExperiences/{id}",
+      "method": "GetAppClipAdvancedExperienceAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appClipAdvancedExperiences/{id}",
+      "method": "UpdateAppClipAdvancedExperienceAsync"
+    },
+    {
+      "verb": "POST",
       "path": "/v1/appClipAppStoreReviewDetails",
       "method": "CreateAppClipAppStoreReviewDetailAsync"
     },
@@ -388,8 +418,18 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/appClips/{id}/appClipAdvancedExperiences",
+      "method": "ListAdvancedExperiencesForAppClipAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/appClips/{id}/appClipDefaultExperiences",
       "method": "ListDefaultExperiencesForAppClipAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appClips/{id}/relationships/appClipAdvancedExperiences",
+      "method": "ListAdvancedExperienceIdsForAppClipAsync"
     },
     {
       "verb": "GET",
@@ -1547,6 +1587,41 @@
       "method": "ListVersionsForBackgroundAssetAsync"
     },
     {
+      "verb": "POST",
+      "path": "/v1/betaAppClipInvocationLocalizations",
+      "method": "CreateBetaAppClipInvocationLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/betaAppClipInvocationLocalizations/{id}",
+      "method": "DeleteBetaAppClipInvocationLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/betaAppClipInvocationLocalizations/{id}",
+      "method": "UpdateBetaAppClipInvocationLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/betaAppClipInvocations",
+      "method": "CreateBetaAppClipInvocationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/betaAppClipInvocations/{id}",
+      "method": "DeleteBetaAppClipInvocationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppClipInvocations/{id}",
+      "method": "GetBetaAppClipInvocationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/betaAppClipInvocations/{id}",
+      "method": "UpdateBetaAppClipInvocationAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/betaAppLocalizations",
       "method": "ListBetaAppLocalizationsAsync"
@@ -1968,8 +2043,38 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/buildBundles/{id}/appClipDomainCacheStatus",
+      "method": "GetAppClipDomainCacheStatusForBuildBundleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBundles/{id}/appClipDomainDebugStatus",
+      "method": "GetAppClipDomainDebugStatusForBuildBundleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBundles/{id}/betaAppClipInvocations",
+      "method": "ListBetaAppClipInvocationsForBuildBundleAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/buildBundles/{id}/buildBundleFileSizes",
       "method": "ListFileSizesForBuildBundleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBundles/{id}/relationships/appClipDomainCacheStatus",
+      "method": "GetAppClipDomainCacheStatusIdForBuildBundleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBundles/{id}/relationships/appClipDomainDebugStatus",
+      "method": "GetAppClipDomainDebugStatusIdForBuildBundleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBundles/{id}/relationships/betaAppClipInvocations",
+      "method": "ListBetaAppClipInvocationIdsForBuildBundleAsync"
     },
     {
       "verb": "GET",

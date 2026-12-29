@@ -81,4 +81,117 @@ public partial class AppStoreConnectAPIClient
                 cancellationToken: cancellationToken)
             .ConfigureAwait(false);
     }
+
+    /// <summary>
+    /// Reads whether the domains of an App Clip are verified, as the devices of people see it.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// This result is cached, so a fix on your server takes a while to show.
+    /// <see cref="GetAppClipDomainDebugStatusForBuildBundleAsync"/> checks now.
+    /// </para>
+    /// <para>
+    /// To find the ID, see <see cref="ListBetaAppClipInvocationsForBuildBundleAsync"/>.
+    /// </para>
+    /// </remarks>
+    /// <param name="buildBundleId">The opaque resource ID of the App Clip in the build.</param>
+    /// <param name="query">Optional query parameters such as fields.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the App Clip Domain Statuses resource.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-appclipdomaincachestatus"/>
+    /// <seealso href="https://developer.apple.com/help/app-store-connect/offer-app-clip-experiences/view-domain-url-status"/>
+    public async Task<ResourceResponse<AppClipDomainStatus>> GetAppClipDomainCacheStatusForBuildBundleAsync(
+        string buildBundleId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<AppClipDomainStatus>>(
+                path: $"/v1/buildBundles/{buildBundleId}/appClipDomainCacheStatus",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the cached domain status of an App Clip.
+    /// </summary>
+    /// <param name="buildBundleId">The opaque resource ID of the App Clip in the build.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the domain status.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-relationships-appclipdomaincachestatus"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetAppClipDomainCacheStatusIdForBuildBundleAsync(
+        string buildBundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/buildBundles/{buildBundleId}/relationships/appClipDomainCacheStatus",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads whether the domains of an App Clip can be verified right now, and what is wrong if
+    /// not.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// Use it while you work on the <c>apple-app-site-association</c> file. What people get follows
+    /// the cached result, which <see cref="GetAppClipDomainCacheStatusForBuildBundleAsync"/> reads.
+    /// </para>
+    /// <para>
+    /// To find the ID, see <see cref="ListBetaAppClipInvocationsForBuildBundleAsync"/>.
+    /// </para>
+    /// </remarks>
+    /// <param name="buildBundleId">The opaque resource ID of the App Clip in the build.</param>
+    /// <param name="query">Optional query parameters such as fields.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the App Clip Domain Statuses resource.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-appclipdomaindebugstatus"/>
+    /// <seealso href="https://developer.apple.com/help/app-store-connect/offer-app-clip-experiences/view-domain-url-status"/>
+    public async Task<ResourceResponse<AppClipDomainStatus>> GetAppClipDomainDebugStatusForBuildBundleAsync(
+        string buildBundleId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<AppClipDomainStatus>>(
+                path: $"/v1/buildBundles/{buildBundleId}/appClipDomainDebugStatus",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the debug domain status of an App Clip.
+    /// </summary>
+    /// <param name="buildBundleId">The opaque resource ID of the App Clip in the build.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the domain status.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-relationships-appclipdomaindebugstatus"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetAppClipDomainDebugStatusIdForBuildBundleAsync(
+        string buildBundleId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/buildBundles/{buildBundleId}/relationships/appClipDomainDebugStatus",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
 }
