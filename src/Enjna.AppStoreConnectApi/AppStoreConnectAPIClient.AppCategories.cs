@@ -80,6 +80,28 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Reads the ID of the App Store category a subcategory belongs to.
+    /// </summary>
+    /// <param name="appCategoryId">The opaque resource ID of the app category.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the parent category.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appcategories-_id_-relationships-parent"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetParentIdForAppCategoryAsync(
+        string appCategoryId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/appCategories/{appCategoryId}/relationships/parent",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the subcategories that belong to an App Store category.
     /// </summary>
     /// <param name="appCategoryId">The opaque resource ID of the app category.</param>
@@ -95,6 +117,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<AppCategory>>(
                 path: $"/v1/appCategories/{appCategoryId}/subcategories",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the subcategories that belong to an App Store category.
+    /// </summary>
+    /// <param name="appCategoryId">The opaque resource ID of the app category.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the subcategories.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-appcategories-_id_-relationships-subcategories"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListSubcategoryIdsForAppCategoryAsync(
+        string appCategoryId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/appCategories/{appCategoryId}/relationships/subcategories",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,

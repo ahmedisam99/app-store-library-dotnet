@@ -153,6 +153,17 @@ public class AppCategoryTests
     }
 
     [Fact]
+    public async Task ReadsTheIdsOfTheParentAndSubcategoriesOfAppCategory()
+    {
+        await TestUtilities.AssertRead(
+            "/v1/appCategories/GAMES_PUZZLE/relationships/parent",
+            (client, token) => client.GetParentIdForAppCategoryAsync(SubcategoryId, token));
+        await TestUtilities.AssertList(
+            "/v1/appCategories/GAMES/relationships/subcategories",
+            (client, token) => client.ListSubcategoryIdsForAppCategoryAsync(ParentCategoryId, new AppStoreConnectQuery().Limit(5), token));
+    }
+
+    [Fact]
     public async Task SendsFilterIncludeAndLimitQueryParametersForAppCategories()
     {
         var (client, handler) = TestUtilities.GetClientWithJson("models.appcategoryListResponse.json");
