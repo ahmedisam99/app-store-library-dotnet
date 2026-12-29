@@ -2043,6 +2043,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/bundleIds/{id}/profiles",
+      "method": "ListProfilesForBundleIdAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/bundleIds/{id}/relationships/app",
       "method": "GetAppIdForBundleIdAsync"
     },
@@ -2050,6 +2055,46 @@
       "verb": "GET",
       "path": "/v1/bundleIds/{id}/relationships/bundleIdCapabilities",
       "method": "ListCapabilityIdsForBundleIdAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/bundleIds/{id}/relationships/profiles",
+      "method": "ListProfileIdsForBundleIdAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/certificates",
+      "method": "ListCertificatesAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/certificates",
+      "method": "CreateCertificateAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/certificates/{id}",
+      "method": "DeleteCertificateAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/certificates/{id}",
+      "method": "GetCertificateAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/certificates/{id}",
+      "method": "UpdateCertificateAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/certificates/{id}/passTypeId",
+      "method": "GetPassTypeIdForCertificateAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/certificates/{id}/relationships/passTypeId",
+      "method": "GetPassTypeIdIdForCertificateAsync"
     },
     {
       "verb": "POST",
@@ -3113,6 +3158,41 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/merchantIds",
+      "method": "ListMerchantIdsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/merchantIds",
+      "method": "CreateMerchantIdAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/merchantIds/{id}",
+      "method": "DeleteMerchantIdAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/merchantIds/{id}",
+      "method": "GetMerchantIdAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/merchantIds/{id}",
+      "method": "UpdateMerchantIdAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/merchantIds/{id}/certificates",
+      "method": "ListCertificatesForMerchantIdAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/merchantIds/{id}/relationships/certificates",
+      "method": "ListCertificateIdsForMerchantIdAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/nominations",
       "method": "ListNominationsAsync"
     },
@@ -3135,6 +3215,41 @@
       "verb": "PATCH",
       "path": "/v1/nominations/{id}",
       "method": "UpdateNominationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/passTypeIds",
+      "method": "ListPassTypeIdsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/passTypeIds",
+      "method": "CreatePassTypeIdAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/passTypeIds/{id}",
+      "method": "DeletePassTypeIdAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/passTypeIds/{id}",
+      "method": "GetPassTypeIdAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/passTypeIds/{id}",
+      "method": "UpdatePassTypeIdAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/passTypeIds/{id}/certificates",
+      "method": "ListCertificatesForPassTypeIdAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/passTypeIds/{id}/relationships/certificates",
+      "method": "ListCertificateIdsForPassTypeIdAsync"
     },
     {
       "verb": "GET",
@@ -3165,6 +3280,56 @@
       "verb": "GET",
       "path": "/v1/preReleaseVersions/{id}/relationships/builds",
       "method": "ListBuildIdsForPrereleaseVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/profiles",
+      "method": "ListProfilesAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/profiles",
+      "method": "CreateProfileAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/profiles/{id}",
+      "method": "DeleteProfileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/profiles/{id}",
+      "method": "GetProfileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/profiles/{id}/bundleId",
+      "method": "GetBundleIdForProfileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/profiles/{id}/certificates",
+      "method": "ListCertificatesForProfileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/profiles/{id}/devices",
+      "method": "ListDevicesForProfileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/profiles/{id}/relationships/bundleId",
+      "method": "GetBundleIdIdForProfileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/profiles/{id}/relationships/certificates",
+      "method": "ListCertificateIdsForProfileAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/profiles/{id}/relationships/devices",
+      "method": "ListDeviceIdsForProfileAsync"
     },
     {
       "verb": "POST",
