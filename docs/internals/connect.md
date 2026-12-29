@@ -78,6 +78,13 @@ The comments say where the live API differs from Apple's reference, or says more
 - `null` removes a start condition, [as someone did on a real workflow](https://github.com/alexander-bain/bainluck/issues/14278).
 - A new description alone got [a 409 that asks for `startConditions`](https://developer.apple.com/forums/thread/738938). That was in October 2023, before version 3.2 added the manual start conditions, so it may be over.
 - An app without Xcode Cloud [answers 404, as if the app didn't exist](https://github.com/rorkai/App-Store-Connect-CLI/pull/5704), and the list of products [can have old ones](https://github.com/LeiZiKang/BuildBeacon/pull/14).
+- A build without a branch [builds the default branch of the repository](https://github.com/isopen-io/meeshy/issues/7589), and nothing says so. Apple's own example leaves the branch out. So `SourceBranchOrTag` is `required` and nullable: a caller has to write `null` to do without. Don't make it plain optional.
+- Running an earlier build again needs its workflow too, [as another client found in a live test](https://github.com/rorkai/App-Store-Connect-CLI/pull/863). So `Workflow` is `required`, although Apple's schema leaves it optional. Nobody has shown whether the new build is of the same commit.
+- A branch that the start conditions of the workflow don't cover [gets a 409](https://github.com/isopen-io/meeshy/pull/8778).
+- A build that was just started has [empty strings in its commit](https://github.com/AvdLee/appstoreconnect-swift-sdk/issues/297), so every URL in there stays a `string`.
+- Builds are listed [oldest first](https://github.com/rorkai/App-Store-Connect-CLI/issues/1052).
+
+`LineNumber` is a `long`. Apple gives no limit, and one number that doesn't fit an `int` would lose the whole page of issues.
 
 ## Webhook notifications
 

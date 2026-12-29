@@ -2508,6 +2508,91 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/ciArtifacts/{id}",
+      "method": "GetCiArtifactAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}",
+      "method": "GetCiBuildActionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}/artifacts",
+      "method": "ListArtifactsForCiBuildActionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}/buildRun",
+      "method": "GetBuildRunForCiBuildActionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}/issues",
+      "method": "ListIssuesForCiBuildActionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}/relationships/artifacts",
+      "method": "ListArtifactIdsForCiBuildActionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}/relationships/buildRun",
+      "method": "GetBuildRunIdForCiBuildActionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}/relationships/issues",
+      "method": "ListIssueIdsForCiBuildActionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}/relationships/testResults",
+      "method": "ListTestResultIdsForCiBuildActionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildActions/{id}/testResults",
+      "method": "ListTestResultsForCiBuildActionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/ciBuildRuns",
+      "method": "CreateCiBuildRunAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildRuns/{id}",
+      "method": "GetCiBuildRunAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildRuns/{id}/actions",
+      "method": "ListActionsForCiBuildRunAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildRuns/{id}/builds",
+      "method": "ListBuildsForCiBuildRunAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildRuns/{id}/relationships/actions",
+      "method": "ListActionIdsForCiBuildRunAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciBuildRuns/{id}/relationships/builds",
+      "method": "ListBuildIdsForCiBuildRunAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciIssues/{id}",
+      "method": "GetCiIssueAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/ciMacOsVersions",
       "method": "ListCiMacOsVersionsAsync"
     },
@@ -2553,6 +2638,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/ciProducts/{id}/buildRuns",
+      "method": "ListBuildRunsForCiProductAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/ciProducts/{id}/primaryRepositories",
       "method": "ListPrimaryRepositoriesForCiProductAsync"
     },
@@ -2568,6 +2658,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/ciProducts/{id}/relationships/buildRuns",
+      "method": "ListBuildRunIdsForCiProductAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/ciProducts/{id}/relationships/primaryRepositories",
       "method": "ListPrimaryRepositoryIdsForCiProductAsync"
     },
@@ -2580,6 +2675,11 @@
       "verb": "GET",
       "path": "/v1/ciProducts/{id}/workflows",
       "method": "ListWorkflowsForCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciTestResults/{id}",
+      "method": "GetCiTestResultAsync"
     },
     {
       "verb": "POST",
@@ -2600,6 +2700,16 @@
       "verb": "PATCH",
       "path": "/v1/ciWorkflows/{id}",
       "method": "UpdateCiWorkflowAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciWorkflows/{id}/buildRuns",
+      "method": "ListBuildRunsForCiWorkflowAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciWorkflows/{id}/relationships/buildRuns",
+      "method": "ListBuildRunIdsForCiWorkflowAsync"
     },
     {
       "verb": "GET",

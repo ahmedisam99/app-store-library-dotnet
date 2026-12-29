@@ -25,7 +25,7 @@ dotnet run --project tools/AppleSpec -- check
 
 A **failure** means a package is wrong, or `check` can no longer read it. A **report** is something for you to judge. The first screen lists the counts, and a count that drops for no reason means it stopped seeing something.
 
-A link into one of these documentation sets fails when its page isn't in `spec/`. Beyond that, the two packages are held to different standards, because one is nearly complete and the other isn't yet:
+A link into one of these documentation sets fails when its page isn't in `spec/`. Beyond that, the two packages are held to different standards, because Apple adds to App Store Connect in most releases, and a new area waits for the maintainer's yes:
 
 - **Server:** anything Apple documents that is neither implemented nor excused fails, error codes included. Excuses are in [`coverage.server.json`](../../spec/coverage.server.json), each with its reason, and an excuse for something Apple removed fails too.
 - **Connect:** an operation we lack is only reported, and marked "New in this release" when [`baseline.connect.json`](../../spec/baseline.connect.json) has not seen it. In what we do have, a missing field, a missing enum value, a wrong link or a missing `[Obsolete]` fails.
