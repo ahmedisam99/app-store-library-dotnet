@@ -501,8 +501,12 @@ public class AppStoreConnectAPIClientTests
 
         Assert.Equal(AppContentRightsDeclaration._Unmapped, decoded!.ContentRightsDeclaration);
 
-        Assert.Throws<JsonException>(() => JsonSerializer.Serialize(
+        var exception = Assert.Throws<JsonException>(() => JsonSerializer.Serialize(
             new AppUpdateRequestDataAttributes { ContentRightsDeclaration = decoded.ContentRightsDeclaration }));
+
+        // In an update request, null asks Apple to clear the value.
+        Assert.Contains("Leave the property unassigned", exception.Message);
+        Assert.DoesNotContain("null", exception.Message);
     }
 
     [Fact]

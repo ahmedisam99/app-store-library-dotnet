@@ -62,8 +62,8 @@ internal sealed class JsonEnumMemberConverter<TEnum> : JsonConverter<TEnum> wher
         {
             throw new JsonException(
                 $"Can't serialize {typeof(TEnum)}._Unmapped. It stands for a value this version of the library "
-                    + "doesn't recognize, so it has no value to send. Set the property to null, or to a value this "
-                    + "version recognizes, before sending it.");
+                    + "doesn't recognize, so it has no value to send. Leave the property unassigned, or set it to "
+                    + "a value this version recognizes.");
         }
 
         if (ValueToName.TryGetValue(value, out var name))
