@@ -1,0 +1,29 @@
+using System.Text.Json.Serialization;
+
+namespace Enjna.AppStoreConnectApi.Models;
+
+/// <summary>
+/// The data element of the request body that creates a Game Center challenge.
+/// </summary>
+/// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/gamecenterchallengecreaterequest/data-data.dictionary"/>
+public sealed class GameCenterChallengeCreateRequestData
+{
+    /// <summary>
+    /// The resource type. The value is always <c>gameCenterChallenges</c>.
+    /// </summary>
+    [JsonPropertyName("type")]
+    public string Type { get; set; } = "gameCenterChallenges";
+
+    /// <summary>
+    /// The attributes that describe the Game Center challenge to create. This member is required.
+    /// </summary>
+    [JsonPropertyName("attributes")]
+    public required GameCenterChallengeCreateRequestDataAttributes Attributes { get; set; }
+
+    /// <summary>
+    /// The relationships to other resources that you set with this request. This member is
+    /// required.
+    /// </summary>
+    [JsonPropertyName("relationships")]
+    public required GameCenterChallengeCreateRequestDataRelationships Relationships { get; set; }
+}
