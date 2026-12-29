@@ -20,11 +20,20 @@ public sealed class XcodeOverviewCategoriesSectionsDatasetsPoints
     [JsonPropertyName("value")]
     public double? Value { get; set; }
 
+    // The live API's name for it.
+    [JsonInclude]
+    [JsonPropertyName("summary")]
+    private double? Summary { set => Value ??= value; }
+
     /// <summary>
     /// The estimated margin of error.
     /// </summary>
     [JsonPropertyName("errorMargin")]
     public double? ErrorMargin { get; set; }
+
+    [JsonInclude]
+    [JsonPropertyName("error_margin")]
+    private double? LiveErrorMargin { set => ErrorMargin ??= value; }
 
     /// <summary>
     /// How much each metric subtype contributes to the value. This library reads a single object or a

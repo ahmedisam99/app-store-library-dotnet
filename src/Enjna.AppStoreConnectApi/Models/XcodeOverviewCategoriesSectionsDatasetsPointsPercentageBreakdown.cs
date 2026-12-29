@@ -19,4 +19,9 @@ public sealed class XcodeOverviewCategoriesSectionsDatasetsPointsPercentageBreak
     /// </summary>
     [JsonPropertyName("subSystemLabel")]
     public string? SubSystemLabel { get; set; }
+
+    // The live API's name for it in a performance overview.
+    [JsonInclude]
+    [JsonPropertyName("label")]
+    private string? Label { set => SubSystemLabel ??= value; }
 }

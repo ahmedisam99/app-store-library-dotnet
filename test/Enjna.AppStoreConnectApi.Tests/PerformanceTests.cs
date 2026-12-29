@@ -192,6 +192,27 @@ public class PerformanceTests
         Assert.Equal("Processing", breakdown.SubSystemLabel);
     }
 
+    // The live API has other names than Apple's reference for these three, as a real response shows.
+    [Fact]
+    public async Task ReadsAnOverviewWithTheNamesOfTheLiveApi()
+    {
+        var (client, _) = GetClient(
+            """
+            {"insights":{"regressions":[{"metric":"onScreen","label":"Display"}]},
+            "categories":[{"sections":[{"datasets":[{"points":[{"version":"1.3.0","summary":0.22,"rawSummary":0.37,"low_sample_count":true,"error_margin":5,
+            "percentageBreakdown":[{"label":"Display","value":30},{"label":"Networking","value":70}]}]}]}]}]}
+            """,
+            OverviewMediaType);
+
+        var overview = await client.GetPerformanceOverviewForAppAsync("1234567890", cancellationToken: TestContext.Current.CancellationToken);
+
+        var point = Assert.Single(overview.Categories![0].Sections![0].Datasets![0].Points!);
+        Assert.Equal(0.22, point.Value);
+        Assert.Equal(5, point.ErrorMargin);
+        Assert.Equal(["Display", "Networking"], point.PercentageBreakdown!.Select(part => part.SubSystemLabel));
+        Assert.Equal("Display", Assert.Single(overview.Insights!.Regressions!).SubSystemLabel);
+    }
+
     [Fact]
     public async Task ReadsThePerformanceOverviewOfAnApp()
     {
