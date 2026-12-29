@@ -31,6 +31,8 @@ The performance metrics, the performance overview and the diagnostic logs are pl
 
 Apple's types for them are wrong in places. Where its own example or description shows a list and the type says a single value, `JsonSingleOrArrayConverter` reads both, because one mismatched type fails the whole response.
 
+The live performance overview also has other names than Apple's reference, as a [real response](https://github.com/MortenGregersen/Bagbutik/issues/381) shows: `summary`, `error_margin` and `label` for `value`, `errorMargin` and `subSystemLabel`. A private setter reads each into the documented member. `check` can't see this, and without them the values are lost with no error.
+
 ## Partial updates
 
 To Apple, a missing attribute means "leave it" and `null` asks to clear it, which some endpoints refuse or ignore. C# can't tell the two apart on a plain property, so the attributes of every **update** request derive from `AttributeChangeSet` and declare each property with `Get` and `Set`. Without them, callers could never clear a value.
