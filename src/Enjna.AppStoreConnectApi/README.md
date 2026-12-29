@@ -1,6 +1,6 @@
 # App Store Connect API for .NET
 
-A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, code signing, users, customer reviews, and analytics reports.
+A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, code signing, alternative distribution, users, customer reviews, and analytics reports.
 
 > This is a community-maintained library and is not affiliated with Apple.
 
@@ -32,12 +32,13 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    20. [Product page experiments](#product-page-experiments)
    21. [In-app events](#in-app-events)
    22. [App Clips](#app-clips)
-   23. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   24. [Webhooks](#webhooks)
-   25. [Users and access](#users-and-access)
-   26. [Game Center](#game-center)
-   27. [Deprecated endpoints](#deprecated-endpoints)
-   28. [Error Handling](#error-handling)
+   23. [Alternative distribution](#alternative-distribution)
+   24. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   25. [Webhooks](#webhooks)
+   26. [Users and access](#users-and-access)
+   27. [Game Center](#game-center)
+   28. [Deprecated endpoints](#deprecated-endpoints)
+   29. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -2397,6 +2398,216 @@ Nobody can use it before the App Clip itself is on the App Store, so release the
 - **To remove one,** set `Removed` with the same method, and read its `Status` afterwards. Apple says in one place that you can do this at any time, and in others only before it is released. A developer has reported an App Clip that still opened 48 hours later, and others that the link stays taken, also for their other apps. The code above finds a removed one as `Deactivated` and leaves it alone.
 - **To let testers try links** in TestFlight, give the same bundle up to three with `CreateBetaAppClipInvocationAsync`. They open the App Clip without its card.
 
+### Alternative distribution
+
+People can also install an app from an alternative app marketplace, or from your own website. Apple offers the two in different regions, and [keeps track of them here](https://support.apple.com/en-us/118110). What you need depends on what you do:
+
+- **Your app on the marketplace of someone else** needs no key and no domain. Add the marketplace in App Store Connect with the token it gives you, and turn on its notifications, or send it the ID of each package. Steps 1 and 2 of the second sample find that ID.
+- **Your app on your own website** needs a domain, a key, and the files of each package. Apple has to approve you first.
+- **Your own marketplace** needs the same, since people install the marketplace app from your website. Apple has to approve you here too.
+
+Add the domain of your website once, with `CreateAlternativeDistributionDomainAsync`. It counts for all your apps. Then set up the key, once for each app. If your account has a key for all its apps and your server signs with it, skip this:
+
+```csharp
+var keyFile = $"alternative-distribution-{appId}.pem";
+var password = Environment.GetEnvironmentVariable("DISTRIBUTION_KEY_PASSWORD"); // For the file with the private key.
+
+if (string.IsNullOrWhiteSpace(appId) || string.IsNullOrWhiteSpace(password))
+{
+    throw new InvalidOperationException("Set the app, and DISTRIBUTION_KEY_PASSWORD to a long random password.");
+}
+
+// 1. Read the key in use. This never replaces one, since people may have installed the app with it.
+AlternativeDistributionKey? appKey = null;
+
+try
+{
+    appKey = (await client.GetAlternativeDistributionKeyForAppAsync(appId)).Data;
+}
+catch (APIException exception) when (exception.HttpStatusCode == 404)
+{
+    // Apple doesn't say whether an app without a key answers like this or without data.
+}
+
+// A key without an app is for all of them. This throws if there are several.
+appKey ??= (await client.ListAlternativeDistributionKeysAsync(
+    new AppStoreConnectQuery().Exists("app", "false").Limit(200))).Data.SingleOrDefault();
+
+// 2. Make the private key once, and save it before you add its public key, which is all that Apple gets.
+using var key = ECDsa.Create(ECCurve.NamedCurves.nistP256);
+
+if (File.Exists(keyFile))
+{
+    key.ImportFromEncryptedPem(await File.ReadAllTextAsync(keyFile), password);
+}
+else if (appKey is not null)
+{
+    throw new InvalidOperationException($"There is a key already. Put its private key in {keyFile}.");
+}
+else
+{
+    await File.WriteAllTextAsync(keyFile, key.ExportEncryptedPkcs8PrivateKeyPem(
+        password,
+        new PbeParameters(PbeEncryptionAlgorithm.Aes256Cbc, HashAlgorithmName.SHA256, 100_000)));
+}
+
+// 3. Add the public key, or check that it is the one in use.
+if (appKey is null)
+{
+    appKey = (await client.CreateAlternativeDistributionKeyAsync(new AlternativeDistributionKeyCreateRequest
+    {
+        Data = new AlternativeDistributionKeyCreateRequestData
+        {
+            Attributes = new AlternativeDistributionKeyCreateRequestDataAttributes { PublicKey = key.ExportSubjectPublicKeyInfoPem() },
+            Relationships = new AlternativeDistributionKeyCreateRequestDataRelationships { App = RelationshipDeclaration.To("apps", appId) }
+        }
+    })).Data;
+}
+else
+{
+    using var uploadedKey = ECDsa.Create();
+    uploadedKey.ImportFromPem(appKey.Attributes?.PublicKey);
+
+    if (!uploadedKey.ExportSubjectPublicKeyInfo().SequenceEqual(key.ExportSubjectPublicKeyInfo()))
+    {
+        throw new InvalidOperationException($"The key in use isn't the one in {keyFile}.");
+    }
+}
+
+Console.WriteLine($"Sign your tokens with this key, and {appKey.Id} as their kid.");
+```
+
+Get the package of each version once it is approved. This doesn't need the sample above:
+
+```csharp
+// 1. Check that the version belongs to the app, and that it is approved.
+var version = (await client.GetAppStoreVersionAsync(versionId, new AppStoreConnectQuery().Include("app"))).Data;
+
+if (string.IsNullOrWhiteSpace(appId)
+    || version.Relationships?.GetValueOrDefault("app")?.ToOne()?.Id != appId
+    || version.Attributes?.AppVersionState is not (AppVersionState.PendingDeveloperRelease or AppVersionState.PendingAppleRelease
+        or AppVersionState.ProcessingForDistribution or AppVersionState.ReadyForDistribution))
+{
+    throw new InvalidOperationException($"The version has to belong to the app and be approved. It is {version.Attributes?.AppVersionState}.");
+}
+
+// 2. Find its package. App Store Connect usually makes one, so create it only if there is none.
+AlternativeDistributionPackage? package = null;
+
+try
+{
+    package = (await client.GetAlternativeDistributionPackageForAppStoreVersionAsync(versionId)).Data;
+}
+catch (APIException exception) when (exception.HttpStatusCode == 404)
+{
+    // Apple doesn't say whether a version without a package answers like this or without data.
+}
+
+package ??= (await client.CreateAlternativeDistributionPackageAsync(new AlternativeDistributionPackageCreateRequest
+{
+    Data = new AlternativeDistributionPackageCreateRequestData
+    {
+        Relationships = new AlternativeDistributionPackageCreateRequestDataRelationships
+        {
+            AppStoreVersion = RelationshipDeclaration.To("appStoreVersions", versionId)
+        }
+    }
+})).Data;
+
+// 3. Find the current version of the package. This throws if there are several, since only one can be current.
+var packageVersion = (await client.ListVersionsForAlternativeDistributionPackageAsync(
+        package.Id,
+        new AppStoreConnectQuery().Filter("state", "COMPLETED").Limit(200))).Data.SingleOrDefault()
+    ?? throw new InvalidOperationException("The package isn't ready, and Apple doesn't say how long it takes. Run this again later.");
+
+// 4. Download its manifest and signature. The folder gets its final name once everything in it is checked, so don't
+//    run this twice at once.
+var folder = Path.Combine("packages", packageVersion.Id);
+
+if (Directory.Exists(folder))
+{
+    return; // You have this one already.
+}
+
+var files = Path.Combine($"{folder}.partial", "files"); // Publish these.
+var keyBlobs = Path.Combine($"{folder}.partial", "key-blobs"); // Your license server needs these. Don't publish them.
+Directory.CreateDirectory(keyBlobs);
+
+using var http = new HttpClient(); // The URLs work without your token, so don't log them.
+ZipFile.ExtractToDirectory(await http.GetStreamAsync(packageVersion.Attributes?.Url), files, overwriteFiles: true);
+
+// 5. Download the files that the manifest lists. A URL expires, so ask for each one right before you use it.
+var manifest = JsonSerializer.Deserialize<Manifest>(
+    await File.ReadAllTextAsync(Path.Combine(files, "manifest.json")),
+    new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
+
+foreach (var asset in manifest.Variants.Concat(manifest.Deltas))
+{
+    // Each checksum is for one part of the file. Together they have to cover all of it.
+    var details = asset.VariantDetails ?? asset.DeltaDetails;
+    var hash = details?.Hashes?.SingleOrDefault(entry => entry.Algorithm == "sha256");
+
+    if (hash is not { ChunkSize: > 0, EncryptedChunkDigests: { Length: > 0 } digests }
+        || digests.Length != (details?.CompressedSize + hash.ChunkSize - 1) / hash.ChunkSize)
+    {
+        throw new InvalidOperationException($"The manifest has no checksums for all of {asset.AssetPath}.");
+    }
+
+    string? url, keyBlob;
+
+    if (asset.VariantDetails is not null)
+    {
+        var variant = (await client.GetAlternativeDistributionPackageVariantAsync(asset.PublicId)).Data.Attributes;
+        (url, keyBlob) = (variant?.Url, variant?.AlternativeDistributionKeyBlob);
+    }
+    else
+    {
+        var delta = (await client.GetAlternativeDistributionPackageDeltaAsync(asset.PublicId)).Data.Attributes;
+        (url, keyBlob) = (delta?.Url, delta?.AlternativeDistributionKeyBlob);
+    }
+
+    await File.WriteAllTextAsync(
+        Path.Combine(keyBlobs, asset.PublicId),
+        keyBlob ?? throw new InvalidOperationException($"Apple sent no key blob for {asset.AssetPath}."));
+
+    var path = Path.Combine(files, asset.AssetPath);
+    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+    await using var source = await http.GetStreamAsync(url);
+    await using var target = File.Create(path);
+    var part = new byte[hash.ChunkSize];
+
+    foreach (var digest in digests)
+    {
+        var length = await source.ReadAtLeastAsync(part, part.Length, throwOnEndOfStream: false);
+
+        if (!Convert.ToHexString(SHA256.HashData(part.AsSpan(0, length))).Equals(digest, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException($"{asset.AssetPath} arrived damaged. Run this again.");
+        }
+
+        await target.WriteAsync(part.AsMemory(0, length));
+    }
+}
+
+Directory.Move($"{folder}.partial", folder);
+
+// The parts of the manifest that this reads.
+record Manifest(Asset[] Variants, Asset[] Deltas);
+record Asset(string PublicId, string AssetPath, AssetDetails? VariantDetails, AssetDetails? DeltaDetails);
+record AssetDetails(long CompressedSize, AssetHash[]? Hashes);
+record AssetHash(string Algorithm, int ChunkSize, string[]? EncryptedChunkDigests);
+```
+
+On a Mac, `dist_package_tool validate` checks the `files` folder and its signature. [Apple's guide](https://developer.apple.com/documentation/appstoreconnectapi/configuring-apps-for-web-distribution) leads to the rest: the install link, the tokens in it, and the servers that answer it.
+
+- **Smaller updates come later.** Apple sends the variants first, which are the whole app for each group of devices. The deltas, which have only what changed since an earlier version, follow in another version of the package. You can publish without them. Run the second sample again later to get them, in a folder of their own.
+- **Keep the private key safe,** out of git, and in one place. Whoever has the file and the password can sign installs as you. If you lose it, the app needs another key.
+- **Don't delete a key or a domain that is in use.** The key signs the token for every install, update and repeated download, and people can install only from a domain that you registered. A domain counts for all your apps, and so does a key without an app. Apple doesn't say what happens to the apps that people have already, or whether you can undo it.
+- **A marketplace hears about new packages** through a [webhook](#webhooks) of its marketplace app, with `AlternativeDistributionPackageVersionCreated`. Read the version in `Instance` with `GetAlternativeDistributionPackageVersionAsync`, and go on with step 4 of the second sample. If the developer didn't turn on notifications, ask them for the package ID and go on with step 3. App Store Connect sends nothing about your own marketplace app.
+- **Two events say where a marketplace can offer an app,** in `Available` and `Territories`: `AlternativeDistributionPackageAvailableUpdated` for one package, and `AlternativeDistributionTerritoryAvailabilityUpdated` for the app in `AppId`. Apple only shows examples of them. We read `false` as a request to stop offering it in those territories.
+- **To show the apps of your marketplace in Spotlight,** give Apple the URL of your sitemap with `CreateMarketplaceSearchDetailAsync`.
+- **To offer a version only outside the App Store,** set its `ReviewType` to `Notarization` before you submit it.
+
 ### Performance metrics and diagnostics
 
 `GetPerfPowerMetricsForAppAsync` and `GetPerfPowerMetricsForBuildAsync` read the power and performance figures Xcode shows, and `GetPerformanceOverviewForAppAsync` reads a summary of them. To find the code behind a problem, list the diagnostic signatures of a build, then read the logs of one.
@@ -2769,4 +2980,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, App Clips with their default and advanced experiences, TestFlight links and domain statuses, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, users, their invitations and actors, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: alternative distribution and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, App Clips with their default and advanced experiences, TestFlight links and domain statuses, alternative distribution with its keys, domains, packages and marketplace search, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, users, their invitations and actors, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: Xcode Cloud.

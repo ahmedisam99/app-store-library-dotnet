@@ -61,6 +61,14 @@ Files go to URLs Apple hands back when an asset is reserved, on other hosts. The
 
 A build doesn't fit in a `byte[]`, and its upload operations are a type of their own with 64-bit offsets, so `UploadFileAsync` streams them. The shared `HttpClient` has no timeout, because its timeout covers a whole request and Apple decides how large a part is. `UploadAssetAsync` limits each request instead, and `UploadFileAsync` limits the time without progress.
 
+## Alternative distribution
+
+Apple's guides are older than its rules here. The API guide and MarketplaceKit, which isn't in `spec/`, still ask for an addendum for the EU that the program license agreement replaced on October 1, 2026, and still describe notifications that Apple deprecated. So take who may do what, and in which region, from Apple's support and help pages.
+
+`GetAlternativeDistributionKeyForAppAsync` returns one key, as Apple's reference has it. The release notes of version 3.7 say that the endpoint shows several, which would make `data` a list and throw a `JsonException`. Nobody has shown such a response, so the comment only warns of it. The 409 in the comment of `CreateAlternativeDistributionKeyAsync` comes from [Apple's forum](https://developer.apple.com/forums/thread/852610).
+
+The README checks a download against the manifest, and not against `fileChecksum`, which Apple barely describes. A [real manifest](https://github.com/Rhizomatica/mercury/blob/4ab44eefa3c43fd74d970845ebff96c514e89fd3/docs/altstore/adp/1.9.20/manifest.json) has a digest for every 10 MiB of a file, and an [older one](https://github.com/Michael-128/qBitControl-releases/blob/c3ac62b7455cfed2f0d742c5d29cfb9e85816c84/ADPS/1.3.3/manifest.json) has none for the encrypted file. So the README refuses a file that the digests don't cover, since its size alone proves nothing.
+
 ## Webhook notifications
 
 An endpoint that Apple calls stays out, and the one of a webhook is the caller's too. `WebhookNotification` only reads what arrives there. It exists because callers would get two things wrong on their own: a safe comparison of the signature, and the events about background assets, which have their resource in another place than the rest.
