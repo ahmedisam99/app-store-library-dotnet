@@ -105,6 +105,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the custom codes of an in-app purchase offer code.
+    /// </summary>
+    /// <param name="inAppPurchaseOfferCodeId">The opaque resource ID of the In-App Purchase Offer Codes resource.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the custom codes.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-inapppurchaseoffercodes-_id_-relationships-customcodes"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListCustomCodeIdsForInAppPurchaseOfferCodeAsync(
+        string inAppPurchaseOfferCodeId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/inAppPurchaseOfferCodes/{inAppPurchaseOfferCodeId}/relationships/customCodes",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the batches of one-time use codes of an in-app purchase offer code.
     /// </summary>
     /// <param name="inAppPurchaseOfferCodeId">The opaque resource ID of the In-App Purchase Offer Codes resource.</param>
@@ -120,6 +144,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<InAppPurchaseOfferCodeOneTimeUseCode>>(
                 path: $"/v1/inAppPurchaseOfferCodes/{inAppPurchaseOfferCodeId}/oneTimeUseCodes",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the batches of one-time use codes of an in-app purchase offer code.
+    /// </summary>
+    /// <param name="inAppPurchaseOfferCodeId">The opaque resource ID of the In-App Purchase Offer Codes resource.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the batches of one-time use codes.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-inapppurchaseoffercodes-_id_-relationships-onetimeusecodes"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListOneTimeUseCodeIdsForInAppPurchaseOfferCodeAsync(
+        string inAppPurchaseOfferCodeId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/inAppPurchaseOfferCodes/{inAppPurchaseOfferCodeId}/relationships/oneTimeUseCodes",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -145,6 +193,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<InAppPurchaseOfferPrice>>(
                 path: $"/v1/inAppPurchaseOfferCodes/{inAppPurchaseOfferCodeId}/prices",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the prices of an in-app purchase offer code.
+    /// </summary>
+    /// <param name="inAppPurchaseOfferCodeId">The opaque resource ID of the In-App Purchase Offer Codes resource.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the prices.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-inapppurchaseoffercodes-_id_-relationships-prices"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPriceIdsForInAppPurchaseOfferCodeAsync(
+        string inAppPurchaseOfferCodeId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/inAppPurchaseOfferCodes/{inAppPurchaseOfferCodeId}/relationships/prices",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -345,6 +417,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the offer codes of an in-app purchase.
+    /// </summary>
+    /// <param name="inAppPurchaseId">The opaque resource ID of the In-App Purchases resource.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the offer codes.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v2-inapppurchases-_id_-relationships-offercodes"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListOfferCodeIdsForInAppPurchaseAsync(
+        string inAppPurchaseId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v2/inAppPurchases/{inAppPurchaseId}/relationships/offerCodes",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Creates an offer code for an auto-renewable subscription, along with the prices customers
     /// pay in each territory.
     /// </summary>
@@ -442,6 +538,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the custom codes of a subscription offer code.
+    /// </summary>
+    /// <param name="subscriptionOfferCodeId">The opaque resource ID of the Subscription Offer Codes resource.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the custom codes.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionoffercodes-_id_-relationships-customcodes"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListCustomCodeIdsForSubscriptionOfferCodeAsync(
+        string subscriptionOfferCodeId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionOfferCodes/{subscriptionOfferCodeId}/relationships/customCodes",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the batches of one-time use codes of a subscription offer code.
     /// </summary>
     /// <param name="subscriptionOfferCodeId">The opaque resource ID of the Subscription Offer Codes resource.</param>
@@ -457,6 +577,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<SubscriptionOfferCodeOneTimeUseCode>>(
                 path: $"/v1/subscriptionOfferCodes/{subscriptionOfferCodeId}/oneTimeUseCodes",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the batches of one-time use codes of a subscription offer code.
+    /// </summary>
+    /// <param name="subscriptionOfferCodeId">The opaque resource ID of the Subscription Offer Codes resource.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the batches of one-time use codes.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionoffercodes-_id_-relationships-onetimeusecodes"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListOneTimeUseCodeIdsForSubscriptionOfferCodeAsync(
+        string subscriptionOfferCodeId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionOfferCodes/{subscriptionOfferCodeId}/relationships/oneTimeUseCodes",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -482,6 +626,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<SubscriptionOfferCodePrice>>(
                 path: $"/v1/subscriptionOfferCodes/{subscriptionOfferCodeId}/prices",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the prices of a subscription offer code.
+    /// </summary>
+    /// <param name="subscriptionOfferCodeId">The opaque resource ID of the Subscription Offer Codes resource.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the prices.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-subscriptionoffercodes-_id_-relationships-prices"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListPriceIdsForSubscriptionOfferCodeAsync(
+        string subscriptionOfferCodeId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/subscriptionOfferCodes/{subscriptionOfferCodeId}/relationships/prices",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,

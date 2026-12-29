@@ -64,6 +64,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the review submissions of an app.
+    /// </summary>
+    /// <param name="appId">The opaque resource ID of the app to list the review submissions of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the review submissions.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-apps-_id_-relationships-reviewsubmissions"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListReviewSubmissionIdsForAppAsync(
+        string appId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/apps/{appId}/relationships/reviewSubmissions",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Creates a review submission for an app, the first of the three steps that send versions to
     /// App Review. Add each version to it with
     /// <see cref="CreateReviewSubmissionItemAsync(ReviewSubmissionItemCreateRequest, CancellationToken)"/>,
@@ -169,6 +193,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<ReviewSubmissionItem>>(
                 path: $"/v1/reviewSubmissions/{reviewSubmissionId}/items",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the items in a review submission.
+    /// </summary>
+    /// <param name="reviewSubmissionId">The opaque resource ID of the review submission to list the items of.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the review submission items.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-reviewsubmissions-_id_-relationships-items"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListItemIdsForReviewSubmissionAsync(
+        string reviewSubmissionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/reviewSubmissions/{reviewSubmissionId}/relationships/items",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,

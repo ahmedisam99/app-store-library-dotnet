@@ -190,6 +190,31 @@ public class AppCategoryTests
     }
 
     [Fact]
+    public async Task ListsTheTagsTheAppStoreShowsForAnApp()
+    {
+        var (client, handler) = TestUtilities.GetClientWithBody(
+            """
+            {"data":[{"type":"appTags","id":"tag-1","attributes":{"name":"Journaling","visibleInAppStore":true}}],
+            "links":{"self":"https://api.appstoreconnect.apple.com/v1/apps/1/appTags"}}
+            """);
+
+        var response = await client.ListAppTagsForAppAsync(
+            "1",
+            new AppStoreConnectQuery().Filter("visibleInAppStore", "true").Limit(200),
+            TestContext.Current.CancellationToken);
+
+        Assert.Equal(HttpMethod.Get, handler.CapturedRequest!.Method);
+        Assert.Equal(
+            "https://api.appstoreconnect.apple.com/v1/apps/1/appTags?filter[visibleInAppStore]=true&limit=200",
+            handler.CapturedRequest.RequestUri!.ToString());
+
+        var tag = Assert.Single(response.Data);
+        Assert.Equal("tag-1", tag.Id);
+        Assert.Equal("Journaling", tag.Attributes!.Name);
+        Assert.True(tag.Attributes.VisibleInAppStore);
+    }
+
+    [Fact]
     public async Task SendsAppTagUpdateRequestBody()
     {
         var (client, handler) = TestUtilities.GetClientWithJson("models.apptagResponse.json");

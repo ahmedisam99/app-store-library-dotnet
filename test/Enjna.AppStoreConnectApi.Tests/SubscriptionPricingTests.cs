@@ -855,4 +855,24 @@ public class SubscriptionPricingTests
         Assert.Equal(SubscriptionMultiSeatStatus.Disabled, response.Data.Attributes!.MultiSeatStatus);
         Assert.Equal([SubscriptionMarket.AppStore, SubscriptionMarket._Unmapped], response.Data.Attributes.MarketSettings!);
     }
+
+    [Fact]
+    public async Task CancelsScheduledPrices()
+    {
+        await TestUtilities.AssertLinkage(
+            HttpMethod.Delete,
+            "/v1/subscriptions/1/relationships/prices",
+            """{"data":[{"type":"subscriptionPrices","id":"price-1"},{"type":"subscriptionPrices","id":"price-2"}]}""",
+            (client, token) => client.RemovePricesFromSubscriptionAsync("1", ["price-1", "price-2"], token));
+    }
+
+    [Fact]
+    public async Task DeletesIntroductoryOffersOfASubscription()
+    {
+        await TestUtilities.AssertLinkage(
+            HttpMethod.Delete,
+            "/v1/subscriptions/1/relationships/introductoryOffers",
+            """{"data":[{"type":"subscriptionIntroductoryOffers","id":"offer-1"},{"type":"subscriptionIntroductoryOffers","id":"offer-2"}]}""",
+            (client, token) => client.RemoveIntroductoryOffersFromSubscriptionAsync("1", ["offer-1", "offer-2"], token));
+    }
 }

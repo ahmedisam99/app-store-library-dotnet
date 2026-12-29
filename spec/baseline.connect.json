@@ -13,6 +13,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/analyticsReportInstances/{id}/relationships/segments",
+      "method": "ListSegmentIdsForAnalyticsReportInstanceAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/analyticsReportInstances/{id}/segments",
       "method": "ListSegmentsForAnalyticsReportInstanceAsync"
     },
@@ -33,6 +38,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/analyticsReportRequests/{id}/relationships/reports",
+      "method": "ListReportIdsForAnalyticsReportRequestAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/analyticsReportRequests/{id}/reports",
       "method": "ListReportsForAnalyticsReportRequestAsync"
     },
@@ -50,6 +60,11 @@
       "verb": "GET",
       "path": "/v1/analyticsReports/{id}/instances",
       "method": "ListInstancesForAnalyticsReportAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/analyticsReports/{id}/relationships/instances",
+      "method": "ListInstanceIdsForAnalyticsReportAsync"
     },
     {
       "verb": "GET",
@@ -698,6 +713,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/appTags",
+      "method": "ListAppTagsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/assetLibrary",
       "method": "GetAppAssetLibraryForAppAsync"
     },
@@ -710,6 +730,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/builds",
       "method": "ListBuildsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/customerReviewSummarizations",
+      "method": "ListCustomerReviewSummarizationsForAppAsync"
     },
     {
       "verb": "GET",
@@ -753,6 +778,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/analyticsReportRequests",
+      "method": "ListAnalyticsReportRequestIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/appAvailabilityV2",
       "method": "GetAvailabilityIdForAppAsync"
     },
@@ -783,6 +813,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appTags",
+      "method": "ListAppTagIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/assetLibrary",
       "method": "GetAppAssetLibraryIdForAppAsync"
     },
@@ -790,6 +825,11 @@
       "verb": "DELETE",
       "path": "/v1/apps/{id}/relationships/betaTesters",
       "method": "RemoveBetaTestersFromAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/customerReviews",
+      "method": "ListCustomerReviewIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -803,13 +843,43 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/inAppPurchasesV2",
+      "method": "ListInAppPurchaseIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/promotedPurchases",
+      "method": "ListPromotedPurchaseIdsForAppAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/apps/{id}/relationships/promotedPurchases",
+      "method": "ReplacePromotedPurchasesForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/retentionMessages",
       "method": "ListRetentionMessageIdsForAppAsync"
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/reviewSubmissions",
+      "method": "ListReviewSubmissionIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/searchKeywords",
       "method": "ListSearchKeywordIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/subscriptionGracePeriod",
+      "method": "GetSubscriptionGracePeriodIdForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/subscriptionGroups",
+      "method": "ListSubscriptionGroupIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -1130,6 +1200,11 @@
       "verb": "GET",
       "path": "/v1/customerReviews/{id}",
       "method": "GetCustomerReviewAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/customerReviews/{id}/relationships/response",
+      "method": "GetResponseIdForCustomerReviewAsync"
     },
     {
       "verb": "GET",
@@ -1923,6 +1998,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/inAppPurchaseAvailabilities/{id}/relationships/availableTerritories",
+      "method": "ListAvailableTerritoryIdsForInAppPurchaseAvailabilityAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/inAppPurchaseContents/{id}",
       "method": "GetInAppPurchaseContentAsync"
     },
@@ -2033,8 +2113,28 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/inAppPurchaseOfferCodes/{id}/relationships/customCodes",
+      "method": "ListCustomCodeIdsForInAppPurchaseOfferCodeAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchaseOfferCodes/{id}/relationships/oneTimeUseCodes",
+      "method": "ListOneTimeUseCodeIdsForInAppPurchaseOfferCodeAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchaseOfferCodes/{id}/relationships/prices",
+      "method": "ListPriceIdsForInAppPurchaseOfferCodeAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/inAppPurchasePricePoints/{id}/equalizations",
       "method": "ListEqualizationsForInAppPurchasePricePointAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchasePricePoints/{id}/relationships/equalizations",
+      "method": "ListEqualizationIdsForInAppPurchasePricePointAsync"
     },
     {
       "verb": "POST",
@@ -2060,6 +2160,21 @@
       "verb": "GET",
       "path": "/v1/inAppPurchasePriceSchedules/{id}/manualPrices",
       "method": "ListManualPricesForInAppPurchasePriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchasePriceSchedules/{id}/relationships/automaticPrices",
+      "method": "ListAutomaticPriceIdsForInAppPurchasePriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchasePriceSchedules/{id}/relationships/baseTerritory",
+      "method": "GetBaseTerritoryIdForInAppPurchasePriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchasePriceSchedules/{id}/relationships/manualPrices",
+      "method": "ListManualPriceIdsForInAppPurchasePriceScheduleAsync"
     },
     {
       "verb": "POST",
@@ -2090,6 +2205,21 @@
       "verb": "GET",
       "path": "/v1/inAppPurchaseVersions/{id}/localizations",
       "method": "ListLocalizationsForInAppPurchaseVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchaseVersions/{id}/relationships/image",
+      "method": "GetImageIdForInAppPurchaseVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchaseVersions/{id}/relationships/images",
+      "method": "ListImageIdsForInAppPurchaseVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/inAppPurchaseVersions/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForInAppPurchaseVersionAsync"
     },
     {
       "verb": "GET",
@@ -2282,6 +2412,11 @@
       "method": "ListItemsForReviewSubmissionAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/reviewSubmissions/{id}/relationships/items",
+      "method": "ListItemIdsForReviewSubmissionAsync"
+    },
+    {
       "verb": "POST",
       "path": "/v1/routingAppCoverages",
       "method": "CreateRoutingAppCoverageAsync"
@@ -2392,6 +2527,11 @@
       "method": "ListLocalizationsForSubscriptionGroupVersionAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/subscriptionGroupVersions/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForSubscriptionGroupVersionAsync"
+    },
+    {
       "verb": "POST",
       "path": "/v1/subscriptionGroups",
       "method": "CreateSubscriptionGroupAsync"
@@ -2410,6 +2550,16 @@
       "verb": "PATCH",
       "path": "/v1/subscriptionGroups/{id}",
       "method": "UpdateSubscriptionGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionGroups/{id}/relationships/subscriptions",
+      "method": "ListSubscriptionIdsForSubscriptionGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionGroups/{id}/relationships/versions",
+      "method": "ListVersionIdsForSubscriptionGroupAsync"
     },
     {
       "verb": "GET",
@@ -2547,6 +2697,21 @@
       "method": "ListPricesForSubscriptionOfferCodeAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/subscriptionOfferCodes/{id}/relationships/customCodes",
+      "method": "ListCustomCodeIdsForSubscriptionOfferCodeAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionOfferCodes/{id}/relationships/oneTimeUseCodes",
+      "method": "ListOneTimeUseCodeIdsForSubscriptionOfferCodeAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionOfferCodes/{id}/relationships/prices",
+      "method": "ListPriceIdsForSubscriptionOfferCodeAsync"
+    },
+    {
       "verb": "POST",
       "path": "/v1/subscriptionPlanAvailabilities",
       "method": "CreateSubscriptionPlanAvailabilityAsync"
@@ -2565,6 +2730,11 @@
       "verb": "GET",
       "path": "/v1/subscriptionPlanAvailabilities/{id}/availableTerritories",
       "method": "ListAvailableTerritoriesForSubscriptionPlanAvailabilityAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionPlanAvailabilities/{id}/relationships/availableTerritories",
+      "method": "ListAvailableTerritoryIdsForSubscriptionPlanAvailabilityAsync"
     },
     {
       "verb": "PATCH",
@@ -2590,6 +2760,11 @@
       "verb": "GET",
       "path": "/v1/subscriptionPricePoints/{id}/equalizations",
       "method": "ListEqualizationsForSubscriptionPricePointAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionPricePoints/{id}/relationships/equalizations",
+      "method": "ListEqualizationIdsForSubscriptionPricePointAsync"
     },
     {
       "verb": "POST",
@@ -2647,6 +2822,11 @@
       "method": "ListPricesForSubscriptionPromotionalOfferAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/subscriptionPromotionalOffers/{id}/relationships/prices",
+      "method": "ListPriceIdsForSubscriptionPromotionalOfferAsync"
+    },
+    {
       "verb": "POST",
       "path": "/v1/subscriptionSubmissions",
       "method": "CreateSubscriptionSubmissionAsync"
@@ -2675,6 +2855,21 @@
       "verb": "GET",
       "path": "/v1/subscriptionVersions/{id}/localizations",
       "method": "ListLocalizationsForSubscriptionVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionVersions/{id}/relationships/image",
+      "method": "GetImageIdForSubscriptionVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionVersions/{id}/relationships/images",
+      "method": "ListImageIdsForSubscriptionVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptionVersions/{id}/relationships/localizations",
+      "method": "ListLocalizationIdsForSubscriptionVersionAsync"
     },
     {
       "verb": "POST",
@@ -2743,6 +2938,56 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/appStoreReviewScreenshot",
+      "method": "GetAppStoreReviewScreenshotIdForSubscriptionAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/subscriptions/{id}/relationships/introductoryOffers",
+      "method": "RemoveIntroductoryOffersFromSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/introductoryOffers",
+      "method": "ListIntroductoryOfferIdsForSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/offerCodes",
+      "method": "ListOfferCodeIdsForSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/planAvailabilities",
+      "method": "ListPlanAvailabilityIdsForSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/pricePoints",
+      "method": "ListPricePointIdsForSubscriptionAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/subscriptions/{id}/relationships/prices",
+      "method": "RemovePricesFromSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/prices",
+      "method": "ListPriceIdsForSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/promotedPurchase",
+      "method": "GetPromotedPurchaseIdForSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/promotionalOffers",
+      "method": "ListPromotionalOfferIdsForSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/subscriptions/{id}/relationships/retentionMessage",
       "method": "GetRetentionMessageIdForSubscriptionAsync"
     },
@@ -2770,6 +3015,16 @@
       "verb": "GET",
       "path": "/v1/subscriptions/{id}/relationships/retentionOffers",
       "method": "ListRetentionOfferIdsForSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/versions",
+      "method": "ListVersionIdsForSubscriptionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/subscriptions/{id}/relationships/winBackOffers",
+      "method": "ListWinBackOfferIdsForSubscriptionAsync"
     },
     {
       "verb": "GET",
@@ -2840,6 +3095,11 @@
       "verb": "GET",
       "path": "/v1/winBackOffers/{id}/prices",
       "method": "ListPricesForWinBackOfferAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/winBackOffers/{id}/relationships/prices",
+      "method": "ListPriceIdsForWinBackOfferAsync"
     },
     {
       "verb": "POST",
@@ -3315,6 +3575,46 @@
       "verb": "GET",
       "path": "/v2/inAppPurchases/{id}/promotedPurchase",
       "method": "GetPromotedPurchaseForInAppPurchaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/inAppPurchases/{id}/relationships/appStoreReviewScreenshot",
+      "method": "GetAppStoreReviewScreenshotIdForInAppPurchaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/inAppPurchases/{id}/relationships/content",
+      "method": "GetContentIdForInAppPurchaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/inAppPurchases/{id}/relationships/iapPriceSchedule",
+      "method": "GetPriceScheduleIdForInAppPurchaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/inAppPurchases/{id}/relationships/inAppPurchaseAvailability",
+      "method": "GetAvailabilityIdForInAppPurchaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/inAppPurchases/{id}/relationships/offerCodes",
+      "method": "ListOfferCodeIdsForInAppPurchaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/inAppPurchases/{id}/relationships/pricePoints",
+      "method": "ListPricePointIdsForInAppPurchaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/inAppPurchases/{id}/relationships/promotedPurchase",
+      "method": "GetPromotedPurchaseIdForInAppPurchaseAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/inAppPurchases/{id}/relationships/versions",
+      "method": "ListVersionIdsForInAppPurchaseAsync"
     },
     {
       "verb": "GET",

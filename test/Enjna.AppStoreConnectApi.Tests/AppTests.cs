@@ -321,4 +321,14 @@ public class AppTests
             handler.CapturedRequestBody);
         Assert.Equal(GroupPurchaseInvitationMode.DeveloperHosted, response.Data.Attributes!.GroupPurchaseInvitationMode);
     }
+
+    [Fact]
+    public async Task OrdersThePromotedPurchases()
+    {
+        await TestUtilities.AssertLinkage(
+            HttpMethod.Patch,
+            "/v1/apps/1/relationships/promotedPurchases",
+            """{"data":[{"type":"promotedPurchases","id":"promotion-2"},{"type":"promotedPurchases","id":"promotion-1"}]}""",
+            (client, token) => client.ReplacePromotedPurchasesForAppAsync("1", ["promotion-2", "promotion-1"], token));
+    }
 }
