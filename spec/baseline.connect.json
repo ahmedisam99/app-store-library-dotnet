@@ -572,6 +572,21 @@
       "method": "ListAttachmentIdsForAppStoreReviewDetailAsync"
     },
     {
+      "verb": "POST",
+      "path": "/v1/appStoreVersionExperimentTreatmentLocalizations",
+      "method": "CreateAppStoreVersionExperimentTreatmentLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}",
+      "method": "DeleteAppStoreVersionExperimentTreatmentLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}",
+      "method": "GetAppStoreVersionExperimentTreatmentLocalizationAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/placements",
       "method": "ListPlacementsForAppStoreVersionExperimentTreatmentLocalizationAsync"
@@ -580,6 +595,36 @@
       "verb": "GET",
       "path": "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/relationships/placements",
       "method": "ListPlacementIdsForAppStoreVersionExperimentTreatmentLocalizationAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appStoreVersionExperimentTreatments",
+      "method": "CreateAppStoreVersionExperimentTreatmentAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appStoreVersionExperimentTreatments/{id}",
+      "method": "DeleteAppStoreVersionExperimentTreatmentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionExperimentTreatments/{id}",
+      "method": "GetAppStoreVersionExperimentTreatmentAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appStoreVersionExperimentTreatments/{id}",
+      "method": "UpdateAppStoreVersionExperimentTreatmentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionExperimentTreatments/{id}/appStoreVersionExperimentTreatmentLocalizations",
+      "method": "ListLocalizationsForAppStoreVersionExperimentTreatmentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersionExperimentTreatments/{id}/relationships/appStoreVersionExperimentTreatmentLocalizations",
+      "method": "ListLocalizationIdsForAppStoreVersionExperimentTreatmentAsync"
     },
     {
       "verb": "POST",
@@ -648,6 +693,11 @@
     },
     {
       "verb": "POST",
+      "path": "/v1/appStoreVersionPromotions",
+      "method": "CreateAppStoreVersionPromotionAsync"
+    },
+    {
+      "verb": "POST",
       "path": "/v1/appStoreVersionReleaseRequests",
       "method": "CreateAppStoreVersionReleaseRequestAsync"
     },
@@ -678,6 +728,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/appStoreVersionExperimentsV2",
+      "method": "ListAppStoreVersionExperimentsForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/appStoreVersionLocalizations",
       "method": "ListLocalizationsForAppStoreVersionAsync"
     },
@@ -705,6 +760,11 @@
       "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/relationships/appStoreReviewDetail",
       "method": "GetAppStoreReviewDetailIdForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/appStoreVersionExperimentsV2",
+      "method": "ListAppStoreVersionExperimentIdsForAppStoreVersionAsync"
     },
     {
       "verb": "GET",
@@ -805,6 +865,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/appPriceSchedule",
       "method": "GetPriceScheduleForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/appStoreVersionExperimentsV2",
+      "method": "ListAppStoreVersionExperimentsForAppAsync"
     },
     {
       "verb": "GET",
@@ -910,6 +975,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/appPriceSchedule",
       "method": "GetPriceScheduleIdForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appStoreVersionExperimentsV2",
+      "method": "ListAppStoreVersionExperimentIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -3225,6 +3295,36 @@
       "verb": "GET",
       "path": "/v2/appAvailabilities/{id}/territoryAvailabilities",
       "method": "ListTerritoryAvailabilitiesForAppAvailabilityAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/appStoreVersionExperiments",
+      "method": "CreateAppStoreVersionExperimentAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v2/appStoreVersionExperiments/{id}",
+      "method": "DeleteAppStoreVersionExperimentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/appStoreVersionExperiments/{id}",
+      "method": "GetAppStoreVersionExperimentAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v2/appStoreVersionExperiments/{id}",
+      "method": "UpdateAppStoreVersionExperimentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/appStoreVersionExperiments/{id}/appStoreVersionExperimentTreatments",
+      "method": "ListTreatmentsForAppStoreVersionExperimentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/appStoreVersionExperiments/{id}/relationships/appStoreVersionExperimentTreatments",
+      "method": "ListTreatmentIdsForAppStoreVersionExperimentAsync"
     },
     {
       "verb": "POST",
