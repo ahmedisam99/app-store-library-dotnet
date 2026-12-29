@@ -7,7 +7,7 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// the same request can point at it.
 /// </summary>
 /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/territoryinlinecreate"/>
-public sealed class TerritoryInlineCreate : IInAppPurchasePriceScheduleCreateRequestIncludedResource
+public sealed class TerritoryInlineCreate : IInAppPurchasePriceScheduleCreateRequestIncludedResource, IAppPriceScheduleCreateRequestIncludedResource
 {
     /// <summary>
     /// The resource type. The value is always <c>territories</c>.

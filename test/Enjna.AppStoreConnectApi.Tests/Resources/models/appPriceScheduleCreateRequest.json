@@ -1,0 +1,105 @@
+{
+  "data": {
+    "type": "appPriceSchedules",
+    "relationships": {
+      "app": {
+        "data": {
+          "type": "apps",
+          "id": "1234567890"
+        }
+      },
+      "manualPrices": {
+        "data": [
+          {
+            "type": "appPrices",
+            "id": "${newprice-0}"
+          },
+          {
+            "type": "appPrices",
+            "id": "${newprice-1}"
+          },
+          {
+            "type": "appPrices",
+            "id": "${newprice-2}"
+          },
+          {
+            "type": "appPrices",
+            "id": "${newprice-3}"
+          }
+        ]
+      },
+      "baseTerritory": {
+        "data": {
+          "type": "territories",
+          "id": "CAN"
+        }
+      }
+    }
+  },
+  "included": [
+    {
+      "id": "${newprice-0}",
+      "relationships": {
+        "appPricePoint": {
+          "data": {
+            "type": "appPricePoints",
+            "id": "eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJBTEIiLCJwIjoiMTAwMTQifQ"
+          }
+        }
+      },
+      "type": "appPrices",
+      "attributes": {
+        "startDate": null,
+        "endDate": "2023-03-11"
+      }
+    },
+    {
+      "id": "${newprice-1}",
+      "relationships": {
+        "appPricePoint": {
+          "data": {
+            "type": "appPricePoints",
+            "id": "eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJBUkciLCJwIjoiMTAwMzQifQ"
+          }
+        }
+      },
+      "type": "appPrices",
+      "attributes": {
+        "startDate": null,
+        "endDate": "2023-03-11"
+      }
+    },
+    {
+      "id": "${newprice-2}",
+      "relationships": {
+        "appPricePoint": {
+          "data": {
+            "type": "appPricePoints",
+            "id": "eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDcifQ"
+          }
+        }
+      },
+      "type": "appPrices",
+      "attributes": {
+        "startDate": null,
+        "endDate": "2023-03-11"
+      }
+    },
+    {
+      "id": "${newprice-3}",
+      "relationships": {
+        "appPricePoint": {
+          "data": {
+            "type": "appPricePoints",
+            "id": "eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMTAifQ"
+          }
+        }
+      },
+      "type": "appPrices",
+      "attributes": {
+        "startDate": "2023-03-11",
+        "endDate": null
+      }
+    }
+  ]
+}

@@ -16,8 +16,8 @@ public sealed class InAppPurchasePriceInlineCreate : IInAppPurchasePriceSchedule
     public string Type { get; set; } = "inAppPurchasePrices";
 
     /// <summary>
-    /// The placeholder ID that ties this price to the entry that refers to it. Any string works as
-    /// long as it is unique within the request, such as <c>${price1}</c>.
+    /// The placeholder ID that ties this price to the entry that refers to it. Write it as a dollar
+    /// sign and a name in braces, such as <c>${price1}</c>, and use each one once.
     /// </summary>
     [JsonPropertyName("id")]
     public string? Id { get; set; }

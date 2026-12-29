@@ -1,0 +1,76 @@
+{
+  "data": [
+    {
+      "type": "appPricePoints",
+      "id": "eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDAifQ",
+      "attributes": {
+        "customerPrice": "0.0",
+        "proceeds": "0.0"
+      },
+      "relationships": {
+        "equalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v3/appPricePoints/eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDAifQ/relationships/equalizations",
+            "related": "https://api.appstoreconnect.apple.com/v3/appPricePoints/eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDAifQ/equalizations"
+          }
+        },
+        "territory": {
+          "data": {
+            "type": "territories",
+            "id": "CAN"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v3/appPricePoints/eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDAifQ"
+      }
+    },
+    {
+      "type": "appPricePoints",
+      "id": "eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDEifQ",
+      "attributes": {
+        "customerPrice": "1.39",
+        "proceeds": "0.97"
+      },
+      "relationships": {
+        "equalizations": {
+          "links": {
+            "self": "https://api.appstoreconnect.apple.com/v3/appPricePoints/eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDEifQ/relationships/equalizations",
+            "related": "https://api.appstoreconnect.apple.com/v3/appPricePoints/eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDEifQ/equalizations"
+          }
+        },
+        "territory": {
+          "data": {
+            "type": "territories",
+            "id": "CAN"
+          }
+        }
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v3/appPricePoints/eyJzIjoiMTIzNDU2Nzg5MCIsInQiOiJDQU4iLCJwIjoiMTAwMDEifQ"
+      }
+    }
+  ],
+  "included": [
+    {
+      "type": "territories",
+      "id": "CAN",
+      "attributes": {
+        "currency": "CAD"
+      },
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/territories/CAN"
+      }
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/apps/1234567890/appPricePoints?include=territory&filter%5Bterritory%5D=CAN%2CUSA&limit=5",
+    "next": "https://api.appstoreconnect.apple.com/v1/apps/1234567890/appPricePoints?cursor=BQ.AMN1C2M&include=territory&filter%5Bterritory%5D=CAN%2CUSA&limit=5"
+  },
+  "meta": {
+    "paging": {
+      "total": 1602,
+      "limit": 5
+    }
+  }
+}
