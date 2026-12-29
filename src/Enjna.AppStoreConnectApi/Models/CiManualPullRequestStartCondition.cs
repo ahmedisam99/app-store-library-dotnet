@@ -6,8 +6,9 @@ namespace Enjna.AppStoreConnectApi.Models;
 /// Lets people start a build of a pull request by hand.
 /// </summary>
 /// <remarks>
-/// People start it in Xcode or App Store Connect, and you with <c>POST /v1/ciBuildRuns</c>, which
-/// Apple counts as a manual start too.
+/// People start it in Xcode or App Store Connect, and you with
+/// <see cref="AppStoreConnectAPIClient.CreateCiBuildRunAsync"/>, which Apple counts as a manual
+/// start too.
 /// </remarks>
 /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/cimanualpullrequeststartcondition"/>
 /// <seealso href="https://developer.apple.com/documentation/xcode/configuring-start-conditions"/>

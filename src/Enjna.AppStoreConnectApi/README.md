@@ -1,6 +1,6 @@
 # App Store Connect API for .NET
 
-A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, code signing, alternative distribution, users, customer reviews, and analytics reports.
+A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, Xcode Cloud, code signing, alternative distribution, users, customer reviews, and analytics reports.
 
 > This is a community-maintained library and is not affiliated with Apple.
 
@@ -35,10 +35,11 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    23. [Alternative distribution](#alternative-distribution)
    24. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
    25. [Webhooks](#webhooks)
-   26. [Users and access](#users-and-access)
-   27. [Game Center](#game-center)
-   28. [Deprecated endpoints](#deprecated-endpoints)
-   29. [Error Handling](#error-handling)
+   26. [Xcode Cloud](#xcode-cloud)
+   27. [Users and access](#users-and-access)
+   28. [Game Center](#game-center)
+   29. [Deprecated endpoints](#deprecated-endpoints)
+   30. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -2767,6 +2768,101 @@ app.MapPost("/webhooks/app-store-connect", async (HttpRequest request) =>
 - **To stop the calls for a while,** set `Enabled` to `false` with `UpdateWebhookAsync`. Running the first sample again doesn't turn it back on. `DeleteWebhookAsync` is for good.
 - **A webhook belongs to one app,** and an app can have 10. Most events don't say which app they are about, so give each app a URL of its own.
 
+### Xcode Cloud
+
+This starts a build of the newest commit of a branch. **Every run starts one,** which costs compute hours of your team and does all that the workflow does, such as sending the app to testers. The API can't cancel it. If the connection breaks while it starts one, the build may be there all the same. So before you run it again, look in App Store Connect, or at the newest of `ListBuildRunsForCiWorkflowAsync`, sorted by `-number`:
+
+```csharp
+var branch = "main";
+var repositoryId = (await client.GetRepositoryIdForCiWorkflowAsync(workflowId)).Data.Id;
+var references = await client.ListGitReferencesForScmRepositoryAsync(repositoryId, new AppStoreConnectQuery().Limit(200));
+string? branchId = null;
+
+await foreach (var reference in client.EnumerateResourcesAsync(references))
+{
+    // A tag can have the same name, but not the same canonical name.
+    if (reference.Attributes?.CanonicalName == $"refs/heads/{branch}" && reference.Attributes.IsDeleted != true)
+    {
+        branchId = reference.Id;
+        break;
+    }
+}
+
+ArgumentNullException.ThrowIfNull(branchId); // Xcode Cloud doesn't know the branch.
+
+var started = await client.CreateCiBuildRunAsync(new CiBuildRunCreateRequest
+{
+    Data = new CiBuildRunCreateRequestData
+    {
+        Relationships = new CiBuildRunCreateRequestDataRelationships
+        {
+            Workflow = RelationshipDeclaration.To("ciWorkflows", workflowId),
+            SourceBranchOrTag = RelationshipDeclaration.To("scmGitReferences", branchId)
+        }
+    }
+});
+
+Console.WriteLine($"Started build {started.Data.Attributes?.Number}, with the ID {started.Data.Id}.");
+```
+
+This waits for a build, shows what failed, and downloads its files. It needs only the ID and starts nothing, so you can stop it and run it again at any time:
+
+```csharp
+var all = new AppStoreConnectQuery().Limit(200);
+var run = (await client.GetCiBuildRunAsync(buildRunId)).Data;
+
+while (run.Attributes?.ExecutionProgress is CiExecutionProgress.Pending or CiExecutionProgress.Running)
+{
+    await Task.Delay(TimeSpan.FromMinutes(1));
+    run = (await client.GetCiBuildRunAsync(buildRunId)).Data;
+}
+
+var result = $"Build {run.Attributes?.Number} of commit {run.Attributes?.SourceCommit?.CommitSha} is {run.Attributes?.CompletionStatus}.";
+Console.WriteLine(result);
+
+var folder = Directory.CreateDirectory(Path.Combine("xcode-cloud", buildRunId)).FullName;
+using var http = new HttpClient(); // The download URLs work without your token, so don't log them.
+
+foreach (var action in (await client.ListActionsForCiBuildRunAsync(buildRunId, all)).Data)
+{
+    await foreach (var issue in client.EnumerateResourcesAsync(await client.ListIssuesForCiBuildActionAsync(action.Id, all)))
+    {
+        if (issue.Attributes?.IssueType is CiIssueType.Error or CiIssueType.TestFailure)
+        {
+            Console.WriteLine($"{action.Attributes?.Name}: {issue.Attributes.FileSource?.Path} {issue.Attributes.Message}");
+        }
+    }
+
+    await foreach (var artifact in client.EnumerateResourcesAsync(await client.ListArtifactsForCiBuildActionAsync(action.Id, all)))
+    {
+        var path = Path.Combine(folder, $"{artifact.Id} {Path.GetFileName(artifact.Attributes?.FileName)}");
+
+        if (!File.Exists(path))
+        {
+            // A URL expires, so ask for a new one right before you use it.
+            var url = (await client.GetCiArtifactAsync(artifact.Id)).Data.Attributes?.DownloadUrl;
+
+            await using (var file = File.Create($"{path}.partial"))
+            {
+                await (await http.GetStreamAsync(url)).CopyToAsync(file);
+            }
+
+            File.Move($"{path}.partial", path);
+        }
+    }
+}
+
+if (run.Attributes?.CompletionStatus is not CiCompletionStatus.Succeeded)
+{
+    throw new InvalidOperationException(result);
+}
+```
+
+- **The workflow needs a manual start condition** that covers the branch, since Apple counts a build from the API as a manual one. To find the ID of the workflow, call `GetCiProductForAppAsync` and then `ListWorkflowsForCiProductAsync`. The API can't add an app to Xcode Cloud, so do that in Xcode.
+- **For a tag,** look for `refs/tags/` instead. For a pull request, set `PullRequest`, and `SourceBranchOrTag` to `null`. To run an earlier build again, set `BuildRun` the same way. Apple doesn't say whether that builds the same commit, but the second sample shows which one it was.
+- **Keep the files you need,** since Apple deletes them after 30 days. They, and the errors, can have private data of your team, so keep them out of public logs.
+- **To change a workflow,** read it, change its actions or a start condition, and send all of that back with `UpdateCiWorkflowAsync`. Set `IsEnabled` to `false` to stop one. Deleting a workflow or a product deletes its builds too, for good.
+
 ### Users and access
 
 Nobody joins your team until they accept an invitation, which Apple sends by email. This invites a developer who sees a single app. When you run it again, it doesn't send a second invitation while the first one is open:
@@ -2978,6 +3074,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 ## Coverage
 
-Built against the App Store Connect API specification 4.6.1.
-
-Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, App Clips with their default and advanced experiences, TestFlight links and domain statuses, alternative distribution with its keys, domains, packages and marketplace search, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, Xcode Cloud with its products, workflows, Xcode and macOS versions and Git repositories, users, their invitations and actors, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet: the builds of Xcode Cloud and their results.
+This covers every operation of version 4.6.1 of the App Store Connect API that isn't deprecated. Of the deprecated ones, it has only those that Apple deprecated after this library had them. What stays out is mostly the older version of Game Center, and the screenshots and previews that the [App Asset Library](#app-asset-library) replaced.

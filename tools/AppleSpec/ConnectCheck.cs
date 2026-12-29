@@ -9,8 +9,8 @@ using System.Text.RegularExpressions;
 
 namespace AppleSpec;
 
-// A documented path the client does not implement never fails, since the client covers only part of
-// Apple's API so far and Apple adds more every release.
+// A documented path the client does not implement never fails, since Apple adds more in most releases
+// and a new area waits for the maintainer's yes.
 public static class ConnectCheck
 {
     private const string Framework = "appstoreconnectapi";
