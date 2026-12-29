@@ -22,6 +22,16 @@
       "method": "UpdateAccessibilityDeclarationAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/actors",
+      "method": "ListActorsAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/actors/{id}",
+      "method": "GetActorAsync"
+    },
+    {
       "verb": "PATCH",
       "path": "/v1/ageRatingDeclarations/{id}",
       "method": "UpdateAgeRatingDeclarationAsync"
@@ -4165,6 +4175,81 @@
       "verb": "PATCH",
       "path": "/v1/territoryAvailabilities/{id}",
       "method": "UpdateTerritoryAvailabilityAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/userInvitations",
+      "method": "ListUserInvitationsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/userInvitations",
+      "method": "CreateUserInvitationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/userInvitations/{id}",
+      "method": "DeleteUserInvitationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/userInvitations/{id}",
+      "method": "GetUserInvitationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/userInvitations/{id}/relationships/visibleApps",
+      "method": "ListVisibleAppIdsForUserInvitationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/userInvitations/{id}/visibleApps",
+      "method": "ListVisibleAppsForUserInvitationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/users",
+      "method": "ListUsersAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/users/{id}",
+      "method": "DeleteUserAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/users/{id}",
+      "method": "GetUserAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/users/{id}",
+      "method": "UpdateUserAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/users/{id}/relationships/visibleApps",
+      "method": "RemoveVisibleAppsFromUserAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/users/{id}/relationships/visibleApps",
+      "method": "ListVisibleAppIdsForUserAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/users/{id}/relationships/visibleApps",
+      "method": "ReplaceVisibleAppsForUserAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/users/{id}/relationships/visibleApps",
+      "method": "AddVisibleAppsToUserAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/users/{id}/visibleApps",
+      "method": "ListVisibleAppsForUserAsync"
     },
     {
       "verb": "POST",

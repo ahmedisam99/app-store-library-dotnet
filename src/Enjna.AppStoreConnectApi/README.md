@@ -1,6 +1,6 @@
 # App Store Connect API for .NET
 
-A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, code signing, customer reviews, and analytics reports.
+A .NET library for the [App Store Connect API](https://developer.apple.com/documentation/appstoreconnectapi) — the API that manages apps, App Store versions, in-app purchases, subscriptions, App Review submissions, Game Center, TestFlight, code signing, users, customer reviews, and analytics reports.
 
 > This is a community-maintained library and is not affiliated with Apple.
 
@@ -33,9 +33,10 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    21. [In-app events](#in-app-events)
    22. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
    23. [Webhooks](#webhooks)
-   24. [Game Center](#game-center)
-   25. [Deprecated endpoints](#deprecated-endpoints)
-   26. [Error Handling](#error-handling)
+   24. [Users and access](#users-and-access)
+   25. [Game Center](#game-center)
+   26. [Deprecated endpoints](#deprecated-endpoints)
+   27. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -2266,6 +2267,76 @@ app.MapPost("/webhooks/app-store-connect", async (HttpRequest request) =>
 - **To stop the calls for a while,** set `Enabled` to `false` with `UpdateWebhookAsync`. Running the first sample again doesn't turn it back on. `DeleteWebhookAsync` is for good.
 - **A webhook belongs to one app,** and an app can have 10. Most events don't say which app they are about, so give each app a URL of its own.
 
+### Users and access
+
+Nobody joins your team until they accept an invitation, which Apple sends by email. This invites a developer who sees a single app. When you run it again, it doesn't send a second invitation while the first one is open:
+
+```csharp
+var email = "new.developer@example.com";
+
+// 1. Stop if this person is on the team. The filters also match a part of an address, so compare it.
+var users = await client.ListUsersAsync(new AppStoreConnectQuery().Filter("username", email).Limit(200));
+
+await foreach (var user in client.EnumerateResourcesAsync(users))
+{
+    if (string.Equals(user.Attributes?.Username, email, StringComparison.OrdinalIgnoreCase))
+    {
+        return;
+    }
+}
+
+// 2. An invitation is open for three days. Cancel one that expired, to make room for another.
+var isInvited = false;
+var invitations = await client.ListUserInvitationsAsync(new AppStoreConnectQuery().Filter("email", email).Limit(200));
+
+await foreach (var invitation in client.EnumerateResourcesAsync(invitations))
+{
+    if (!string.Equals(invitation.Attributes?.Email, email, StringComparison.OrdinalIgnoreCase))
+    {
+        continue;
+    }
+
+    if (invitation.Attributes!.ExpirationDate <= DateTimeOffset.UtcNow)
+    {
+        await client.DeleteUserInvitationAsync(invitation.Id);
+    }
+    else
+    {
+        isInvited = true;
+    }
+}
+
+// 3. Invite them.
+if (!isInvited)
+{
+    await client.CreateUserInvitationAsync(new UserInvitationCreateRequest
+    {
+        Data = new UserInvitationCreateRequestData
+        {
+            Attributes = new UserInvitationCreateRequestDataAttributes
+            {
+                Email = email,
+                FirstName = "New",
+                LastName = "Developer",
+                Roles = [UserRole.Developer],
+                AllAppsVisible = false // They see only the apps below.
+            },
+            Relationships = new UserInvitationCreateRequestDataRelationships
+            {
+                VisibleApps = RelationshipDeclarationList.To("apps", appId)
+            }
+        }
+    });
+}
+```
+
+- **Someone can accept with another Apple Account.** Their `Username` is then not the address you invited, and running this again would invite them again. So keep a record of whom you invited.
+- **Some people see all your apps,** whatever you send: an Admin, someone with the Finance role, anyone with `ProvisioningAllowed`, who can use certificates, identifiers and profiles, and anyone with access to reports. Apple deprecated that last one, so it reads as `UserRole._Unmapped`.
+- **To change which apps a user sees,** use `AddVisibleAppsToUserAsync` or `RemoveVisibleAppsFromUserAsync`, which leave the other apps alone. `ReplaceVisibleAppsForUserAsync` replaces the whole list, so they lose every app you leave out. The `Roles` in `UpdateUserAsync` replace all roles too. If someone has `UserRole._Unmapped`, change their roles in App Store Connect, since a list without it takes that role away.
+- **`DeleteUserAsync` removes someone from the team.** Apple says it can take up to 10 minutes. To undo it, invite them again.
+- **To see who submitted an app for review,** add `submittedByActor` to the `include` of a review submission, and read it as an `Actor`. It can also be an API key.
+- **Users, invitations and actors are personal data.** They have names and email addresses.
+
 ### Game Center
 
 Achievements, leaderboards, leaderboard sets, activities and challenges belong to a game's Game Center detail, or to a group of games that share them. `CreateGameCenterDetailAsync` enables Game Center for an app, and `GetGameCenterDetailForAppAsync` finds the detail of one that has it.
@@ -2409,4 +2480,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution, users and access, and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, accessibility declarations, featuring nominations, Android-to-iOS app mappings, app pricing and availability with pre-orders, bundle IDs with their capabilities, devices, certificates, provisioning profiles, merchant IDs and pass type IDs, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, build uploads, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, sandbox testers, Apple-hosted background assets, webhooks and the notifications they send, users, their invitations and actors, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: App Clips, alternative distribution and Xcode Cloud.
