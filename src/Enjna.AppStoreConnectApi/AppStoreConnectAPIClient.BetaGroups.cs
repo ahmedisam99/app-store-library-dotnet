@@ -147,6 +147,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the beta testers a beta group contains.
+    /// </summary>
+    /// <param name="betaGroupId">The opaque resource ID of the beta group.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the beta testers.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betagroups-_id_-relationships-betatesters"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListBetaTesterIdsForBetaGroupAsync(
+        string betaGroupId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/betaGroups/{betaGroupId}/relationships/betaTesters",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the builds a beta group can test.
     /// </summary>
     /// <param name="betaGroupId">The opaque resource ID of the beta group.</param>
@@ -162,6 +186,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<Build>>(
                 path: $"/v1/betaGroups/{betaGroupId}/builds",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the builds a beta group can test.
+    /// </summary>
+    /// <param name="betaGroupId">The opaque resource ID of the beta group.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the builds.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betagroups-_id_-relationships-builds"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListBuildIdsForBetaGroupAsync(
+        string betaGroupId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/betaGroups/{betaGroupId}/relationships/builds",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -188,6 +236,28 @@ public partial class AppStoreConnectAPIClient
                 path: $"/v1/betaGroups/{betaGroupId}/app",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the app a beta group belongs to.
+    /// </summary>
+    /// <param name="betaGroupId">The opaque resource ID of the beta group.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the app.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betagroups-_id_-relationships-app"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetAppIdForBetaGroupAsync(
+        string betaGroupId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/betaGroups/{betaGroupId}/relationships/app",
+                method: HttpMethod.Get,
+                queryParameters: null,
                 body: null,
                 parseResponse: true,
                 cancellationToken: cancellationToken)
@@ -383,7 +453,8 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
-    /// Removes a beta tester's ability to test all apps.
+    /// Removes a beta tester's ability to test all apps. A build they installed works until it
+    /// expires.
     /// </summary>
     /// <param name="betaTesterId">The opaque resource ID of the beta tester.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
@@ -429,6 +500,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the apps a beta tester can test.
+    /// </summary>
+    /// <param name="betaTesterId">The opaque resource ID of the beta tester.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the apps.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betatesters-_id_-relationships-apps"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListAppIdsForBetaTesterAsync(
+        string betaTesterId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/betaTesters/{betaTesterId}/relationships/apps",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the beta groups a beta tester belongs to.
     /// </summary>
     /// <param name="betaTesterId">The opaque resource ID of the beta tester.</param>
@@ -453,6 +548,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the beta groups a beta tester belongs to.
+    /// </summary>
+    /// <param name="betaTesterId">The opaque resource ID of the beta tester.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the beta groups.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betatesters-_id_-relationships-betagroups"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListBetaGroupIdsForBetaTesterAsync(
+        string betaTesterId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/betaTesters/{betaTesterId}/relationships/betaGroups",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the builds an individually assigned beta tester can test.
     /// </summary>
     /// <param name="betaTesterId">The opaque resource ID of the beta tester.</param>
@@ -468,6 +587,31 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<Build>>(
                 path: $"/v1/betaTesters/{betaTesterId}/builds",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the builds you assigned to a beta tester individually. The builds the
+    /// tester gets through a group aren't in the list.
+    /// </summary>
+    /// <param name="betaTesterId">The opaque resource ID of the beta tester.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the builds.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betatesters-_id_-relationships-builds"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListBuildIdsForBetaTesterAsync(
+        string betaTesterId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/betaTesters/{betaTesterId}/relationships/builds",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -598,7 +742,51 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
-    /// Removes one or more beta testers' access to test any builds of an app.
+    /// Takes away a beta tester's access to every build of one or more apps, whether it came from a
+    /// group or from an individual build.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The tester gets no new builds of those apps, but keeps a build that is already installed
+    /// until it expires.
+    /// </para>
+    /// <para>
+    /// To stop one group or one build only, use <see cref="RemoveBetaGroupsFromBetaTesterAsync"/>
+    /// or <see cref="RemoveBuildsFromBetaTesterAsync"/>. App Store Connect Help says that you can
+    /// invite a tester you removed again. Apple doesn't say whether they return to their old
+    /// groups, so expect to add them yourself.
+    /// </para>
+    /// </remarks>
+    /// <param name="betaTesterId">The opaque resource ID of the beta tester.</param>
+    /// <param name="appIds">The opaque resource IDs of the apps to take the tester off.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A task that completes once the App Store Connect API accepts the change, which Apple can finish later.</returns>
+    /// <exception cref="ArgumentNullException">Thrown when the app IDs are <c>null</c>.</exception>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/delete-v1-betatesters-_id_-relationships-apps"/>
+    public async Task RemoveAppsFromBetaTesterAsync(
+        string betaTesterId,
+        string[] appIds,
+        CancellationToken cancellationToken = default)
+    {
+        if (appIds is null)
+        {
+            throw new ArgumentNullException(nameof(appIds));
+        }
+
+        await MakeRequestAsync<object>(
+                path: $"/v1/betaTesters/{betaTesterId}/relationships/apps",
+                method: HttpMethod.Delete,
+                queryParameters: null,
+                body: RelationshipDeclarationList.To("apps", appIds),
+                parseResponse: false,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Removes one or more beta testers' access to test any builds of an app. A build they installed
+    /// works until it expires.
     /// </summary>
     /// <param name="appId">The opaque resource ID of the app.</param>
     /// <param name="betaTesterIds">The opaque resource IDs of the beta testers to remove.</param>
@@ -628,8 +816,8 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
-    /// Sends a beta tester the TestFlight invitation for an app again. Use it for a tester who never
-    /// opened the invitation App Store Connect sent when you added them to the app.
+    /// Sends a beta tester the TestFlight invitation for an app. Use it when automatic notifications
+    /// are off, or to send it again to a tester who never opened the first one.
     /// </summary>
     /// <param name="request">The request body that describes the invitation to send.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>

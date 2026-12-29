@@ -104,6 +104,28 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Reads the ID of the app a build belongs to.
+    /// </summary>
+    /// <param name="buildId">The opaque resource ID of the build.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the app.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-relationships-app"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetAppIdForBuildAsync(
+        string buildId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/builds/{buildId}/relationships/app",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Reads the TestFlight details, such as the internal and external testing states, of a build.
     /// </summary>
     /// <param name="buildId">The opaque resource ID of the build.</param>
@@ -128,6 +150,28 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Reads the ID of the TestFlight details of a build.
+    /// </summary>
+    /// <param name="buildId">The opaque resource ID of the build.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the build beta detail.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-relationships-buildbetadetail"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetBetaDetailIdForBuildAsync(
+        string buildId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/builds/{buildId}/relationships/buildBetaDetail",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the localized "What to Test" text of a build, one entry per locale.
     /// </summary>
     /// <param name="buildId">The opaque resource ID of the build.</param>
@@ -143,6 +187,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<BetaBuildLocalization>>(
                 path: $"/v1/builds/{buildId}/betaBuildLocalizations",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the localized "What to Test" texts of a build.
+    /// </summary>
+    /// <param name="buildId">The opaque resource ID of the build.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the localizations.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-relationships-betabuildlocalizations"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListBetaBuildLocalizationIdsForBuildAsync(
+        string buildId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/builds/{buildId}/relationships/betaBuildLocalizations",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -176,6 +244,30 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Lists the IDs of the individual testers you assigned to a build directly.
+    /// </summary>
+    /// <param name="buildId">The opaque resource ID of the build.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the beta testers.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-relationships-individualtesters"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListIndividualTesterIdsForBuildAsync(
+        string buildId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/builds/{buildId}/relationships/individualTesters",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Reads the pre-release version a build belongs to.
     /// </summary>
     /// <param name="buildId">The opaque resource ID of the build.</param>
@@ -200,6 +292,28 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Reads the ID of the pre-release version a build belongs to.
+    /// </summary>
+    /// <param name="buildId">The opaque resource ID of the build.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the pre-release version.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-relationships-prereleaseversion"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetPrereleaseVersionIdForBuildAsync(
+        string buildId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/builds/{buildId}/relationships/preReleaseVersion",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Reads the beta app review submission of a build, which tells you where the build stands in
     /// Apple's review for external testing.
     /// </summary>
@@ -216,6 +330,128 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceResponse<BetaAppReviewSubmission>>(
                 path: $"/v1/builds/{buildId}/betaAppReviewSubmission",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the beta app review submission of a build.
+    /// </summary>
+    /// <param name="buildId">The opaque resource ID of the build.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the beta app review submission.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-relationships-betaappreviewsubmission"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetBetaAppReviewSubmissionIdForBuildAsync(
+        string buildId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/builds/{buildId}/relationships/betaAppReviewSubmission",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the icons that came with a build, for each of its platforms.
+    /// </summary>
+    /// <param name="buildId">The opaque resource ID of the build.</param>
+    /// <param name="query">Optional query parameters such as fields and paging limits.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a list of Build Icons resources.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-icons"/>
+    public async Task<ResourceListResponse<BuildIcon>> ListIconsForBuildAsync(
+        string buildId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<BuildIcon>>(
+                path: $"/v1/builds/{buildId}/icons",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the icons that came with a build.
+    /// </summary>
+    /// <param name="buildId">The opaque resource ID of the build.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the build icons.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-builds-_id_-relationships-icons"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListIconIdsForBuildAsync(
+        string buildId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/builds/{buildId}/relationships/icons",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists how much a bundle of a build downloads and takes up on each device model.
+    /// </summary>
+    /// <remarks>
+    /// No endpoint lists the bundles of a build. Read the build with <c>buildBundles</c> in its
+    /// <c>include</c>, and find their IDs in the relationship of that name.
+    /// </remarks>
+    /// <param name="buildBundleId">The opaque resource ID of the build bundle.</param>
+    /// <param name="query">Optional query parameters such as fields and paging limits.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a list of Build Bundle File Sizes resources.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-buildbundlefilesizes"/>
+    public async Task<ResourceListResponse<BuildBundleFileSize>> ListFileSizesForBuildBundleAsync(
+        string buildBundleId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<BuildBundleFileSize>>(
+                path: $"/v1/buildBundles/{buildBundleId}/buildBundleFileSizes",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the file sizes of a bundle of a build.
+    /// </summary>
+    /// <param name="buildBundleId">The opaque resource ID of the build bundle.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the file sizes.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbundles-_id_-relationships-buildbundlefilesizes"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListFileSizeIdsForBuildBundleAsync(
+        string buildBundleId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/buildBundles/{buildBundleId}/relationships/buildBundleFileSizes",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,
@@ -415,6 +651,90 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Reads the build that TestFlight details belong to.
+    /// </summary>
+    /// <param name="buildBetaDetailId">The opaque resource ID of the build beta detail.</param>
+    /// <param name="query">Optional query parameters such as fields, includes, and related-resource limits.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a single Builds resource.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbetadetails-_id_-build"/>
+    public async Task<ResourceResponse<Build>> GetBuildForBuildBetaDetailAsync(
+        string buildBetaDetailId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<Build>>(
+                path: $"/v1/buildBetaDetails/{buildBetaDetailId}/build",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the build that TestFlight details belong to.
+    /// </summary>
+    /// <param name="buildBetaDetailId">The opaque resource ID of the build beta detail.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the build.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-buildbetadetails-_id_-relationships-build"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetBuildIdForBuildBetaDetailAsync(
+        string buildBetaDetailId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/buildBetaDetails/{buildBetaDetailId}/relationships/build",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Notifies every tester assigned to a build that it is available to test.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// This reaches people as soon as Apple accepts it, in every group and individually, and you
+    /// can't take it back. Apple doesn't say whether calling it again notifies them again, so
+    /// expect that it does.
+    /// </para>
+    /// <para>
+    /// You need it only when <see cref="BuildBetaDetailAttributes.AutoNotifyEnabled"/> is off. For
+    /// external testers, App Review has to approve the build first. App Store Connect Help says
+    /// that notifying them is then what moves the build into testing.
+    /// </para>
+    /// <para>
+    /// To reach a single tester, such as one you just added, use
+    /// <see cref="CreateBetaTesterInvitationAsync"/>.
+    /// </para>
+    /// </remarks>
+    /// <param name="request">The build to notify its testers about.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the Build Beta Notifications resource you created.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/post-v1-buildbetanotifications"/>
+    public async Task<ResourceResponse<BuildBetaNotification>> CreateBuildBetaNotificationAsync(
+        BuildBetaNotificationCreateRequest request,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<BuildBetaNotification>>(
+                path: "/v1/buildBetaNotifications",
+                method: HttpMethod.Post,
+                queryParameters: null,
+                body: request,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Finds and lists beta build localizations, the localized "What to Test" text of your builds.
     /// </summary>
     /// <param name="query">Optional query parameters such as filters, fields, includes, and paging limits.</param>
@@ -529,6 +849,52 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Reads the build a "What to Test" text belongs to.
+    /// </summary>
+    /// <param name="betaBuildLocalizationId">The opaque resource ID of the localization.</param>
+    /// <param name="query">Optional query parameters such as fields.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a single Builds resource.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betabuildlocalizations-_id_-build"/>
+    public async Task<ResourceResponse<Build>> GetBuildForBetaBuildLocalizationAsync(
+        string betaBuildLocalizationId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<Build>>(
+                path: $"/v1/betaBuildLocalizations/{betaBuildLocalizationId}/build",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the build a "What to Test" text belongs to.
+    /// </summary>
+    /// <param name="betaBuildLocalizationId">The opaque resource ID of the localization.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the build.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betabuildlocalizations-_id_-relationships-build"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetBuildIdForBetaBuildLocalizationAsync(
+        string betaBuildLocalizationId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/betaBuildLocalizations/{betaBuildLocalizationId}/relationships/build",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Finds and lists the beta app review submissions of one or more builds.
     /// </summary>
     /// <param name="buildIds">The opaque resource IDs of the builds to list submissions for. At least one build ID is required.</param>
@@ -622,6 +988,52 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Reads the build you submitted for beta review.
+    /// </summary>
+    /// <param name="betaAppReviewSubmissionId">The opaque resource ID of the submission.</param>
+    /// <param name="query">Optional query parameters such as fields.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a single Builds resource.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betaappreviewsubmissions-_id_-build"/>
+    public async Task<ResourceResponse<Build>> GetBuildForBetaAppReviewSubmissionAsync(
+        string betaAppReviewSubmissionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<Build>>(
+                path: $"/v1/betaAppReviewSubmissions/{betaAppReviewSubmissionId}/build",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the build you submitted for beta review.
+    /// </summary>
+    /// <param name="betaAppReviewSubmissionId">The opaque resource ID of the submission.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the build.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-betaappreviewsubmissions-_id_-relationships-build"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetBuildIdForBetaAppReviewSubmissionAsync(
+        string betaAppReviewSubmissionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/betaAppReviewSubmissions/{betaAppReviewSubmissionId}/relationships/build",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Finds and lists the pre-release versions of your apps, the version numbers you uploaded
     /// builds for.
     /// </summary>
@@ -669,6 +1081,52 @@ public partial class AppStoreConnectAPIClient
     }
 
     /// <summary>
+    /// Reads the app a pre-release version belongs to.
+    /// </summary>
+    /// <param name="prereleaseVersionId">The opaque resource ID of the pre-release version.</param>
+    /// <param name="query">Optional query parameters such as fields.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains a single Apps resource.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-prereleaseversions-_id_-app"/>
+    public async Task<ResourceResponse<App>> GetAppForPrereleaseVersionAsync(
+        string prereleaseVersionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<App>>(
+                path: $"/v1/preReleaseVersions/{prereleaseVersionId}/app",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Reads the ID of the app a pre-release version belongs to.
+    /// </summary>
+    /// <param name="prereleaseVersionId">The opaque resource ID of the pre-release version.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource ID of the app.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-prereleaseversions-_id_-relationships-app"/>
+    public async Task<ResourceResponse<ResourceIdentifier>> GetAppIdForPrereleaseVersionAsync(
+        string prereleaseVersionId,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceResponse<ResourceIdentifier>>(
+                path: $"/v1/preReleaseVersions/{prereleaseVersionId}/relationships/app",
+                method: HttpMethod.Get,
+                queryParameters: null,
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
     /// Lists the builds you uploaded for one pre-release version.
     /// </summary>
     /// <param name="prereleaseVersionId">The opaque resource ID of the pre-release version.</param>
@@ -684,6 +1142,30 @@ public partial class AppStoreConnectAPIClient
     {
         return await MakeRequestAsync<ResourceListResponse<Build>>(
                 path: $"/v1/preReleaseVersions/{prereleaseVersionId}/builds",
+                method: HttpMethod.Get,
+                queryParameters: query?.ToQueryParameters(),
+                body: null,
+                parseResponse: true,
+                cancellationToken: cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Lists the IDs of the builds you uploaded for one pre-release version.
+    /// </summary>
+    /// <param name="prereleaseVersionId">The opaque resource ID of the pre-release version.</param>
+    /// <param name="query">Optional query parameters such as a paging limit.</param>
+    /// <param name="cancellationToken">A token to cancel the operation.</param>
+    /// <returns>A response that contains the resource IDs of the builds.</returns>
+    /// <exception cref="APIException">Thrown if a response was returned indicating the request could not be processed.</exception>
+    /// <seealso href="https://developer.apple.com/documentation/appstoreconnectapi/get-v1-prereleaseversions-_id_-relationships-builds"/>
+    public async Task<ResourceListResponse<ResourceIdentifier>> ListBuildIdsForPrereleaseVersionAsync(
+        string prereleaseVersionId,
+        AppStoreConnectQuery? query = null,
+        CancellationToken cancellationToken = default)
+    {
+        return await MakeRequestAsync<ResourceListResponse<ResourceIdentifier>>(
+                path: $"/v1/preReleaseVersions/{prereleaseVersionId}/relationships/builds",
                 method: HttpMethod.Get,
                 queryParameters: query?.ToQueryParameters(),
                 body: null,

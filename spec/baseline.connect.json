@@ -943,8 +943,23 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/betaAppLocalizations",
+      "method": "ListBetaAppLocalizationsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/betaAppReviewDetail",
+      "method": "GetBetaAppReviewDetailForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/betaGroups",
       "method": "ListBetaGroupsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/betaLicenseAgreement",
+      "method": "GetBetaLicenseAgreementForAppAsync"
     },
     {
       "verb": "GET",
@@ -1057,9 +1072,34 @@
       "method": "GetAppAssetLibraryIdForAppAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/betaAppLocalizations",
+      "method": "ListBetaAppLocalizationIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/betaAppReviewDetail",
+      "method": "GetBetaAppReviewDetailIdForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/betaGroups",
+      "method": "ListBetaGroupIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/betaLicenseAgreement",
+      "method": "GetBetaLicenseAgreementIdForAppAsync"
+    },
+    {
       "verb": "DELETE",
       "path": "/v1/apps/{id}/relationships/betaTesters",
       "method": "RemoveBetaTestersFromAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/builds",
+      "method": "ListBuildIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -1080,6 +1120,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/inAppPurchasesV2",
       "method": "ListInAppPurchaseIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/preReleaseVersions",
+      "method": "ListPrereleaseVersionIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -1143,6 +1188,66 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/betaAppLocalizations",
+      "method": "ListBetaAppLocalizationsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/betaAppLocalizations",
+      "method": "CreateBetaAppLocalizationAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/betaAppLocalizations/{id}",
+      "method": "DeleteBetaAppLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppLocalizations/{id}",
+      "method": "GetBetaAppLocalizationAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/betaAppLocalizations/{id}",
+      "method": "UpdateBetaAppLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppLocalizations/{id}/app",
+      "method": "GetAppForBetaAppLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppLocalizations/{id}/relationships/app",
+      "method": "GetAppIdForBetaAppLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppReviewDetails",
+      "method": "ListBetaAppReviewDetailsAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppReviewDetails/{id}",
+      "method": "GetBetaAppReviewDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/betaAppReviewDetails/{id}",
+      "method": "UpdateBetaAppReviewDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppReviewDetails/{id}/app",
+      "method": "GetAppForBetaAppReviewDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppReviewDetails/{id}/relationships/app",
+      "method": "GetAppIdForBetaAppReviewDetailAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/betaAppReviewSubmissions",
       "method": "ListBetaAppReviewSubmissionsAsync"
     },
@@ -1155,6 +1260,16 @@
       "verb": "GET",
       "path": "/v1/betaAppReviewSubmissions/{id}",
       "method": "GetBetaAppReviewSubmissionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppReviewSubmissions/{id}/build",
+      "method": "GetBuildForBetaAppReviewSubmissionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaAppReviewSubmissions/{id}/relationships/build",
+      "method": "GetBuildIdForBetaAppReviewSubmissionAsync"
     },
     {
       "verb": "GET",
@@ -1180,6 +1295,16 @@
       "verb": "PATCH",
       "path": "/v1/betaBuildLocalizations/{id}",
       "method": "UpdateBetaBuildLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaBuildLocalizations/{id}/build",
+      "method": "GetBuildForBetaBuildLocalizationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaBuildLocalizations/{id}/relationships/build",
+      "method": "GetBuildIdForBetaBuildLocalizationAsync"
     },
     {
       "verb": "GET",
@@ -1222,9 +1347,19 @@
       "method": "ListBuildsForBetaGroupAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/betaGroups/{id}/relationships/app",
+      "method": "GetAppIdForBetaGroupAsync"
+    },
+    {
       "verb": "DELETE",
       "path": "/v1/betaGroups/{id}/relationships/betaTesters",
       "method": "RemoveBetaTestersFromBetaGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaGroups/{id}/relationships/betaTesters",
+      "method": "ListBetaTesterIdsForBetaGroupAsync"
     },
     {
       "verb": "POST",
@@ -1237,9 +1372,39 @@
       "method": "RemoveBuildsFromBetaGroupAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/betaGroups/{id}/relationships/builds",
+      "method": "ListBuildIdsForBetaGroupAsync"
+    },
+    {
       "verb": "POST",
       "path": "/v1/betaGroups/{id}/relationships/builds",
       "method": "AddBuildsToBetaGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaLicenseAgreements",
+      "method": "ListBetaLicenseAgreementsAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaLicenseAgreements/{id}",
+      "method": "GetBetaLicenseAgreementAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/betaLicenseAgreements/{id}",
+      "method": "UpdateBetaLicenseAgreementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaLicenseAgreements/{id}/app",
+      "method": "GetAppForBetaLicenseAgreementAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaLicenseAgreements/{id}/relationships/app",
+      "method": "GetAppIdForBetaLicenseAgreementAsync"
     },
     {
       "verb": "POST",
@@ -1283,8 +1448,23 @@
     },
     {
       "verb": "DELETE",
+      "path": "/v1/betaTesters/{id}/relationships/apps",
+      "method": "RemoveAppsFromBetaTesterAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaTesters/{id}/relationships/apps",
+      "method": "ListAppIdsForBetaTesterAsync"
+    },
+    {
+      "verb": "DELETE",
       "path": "/v1/betaTesters/{id}/relationships/betaGroups",
       "method": "RemoveBetaGroupsFromBetaTesterAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaTesters/{id}/relationships/betaGroups",
+      "method": "ListBetaGroupIdsForBetaTesterAsync"
     },
     {
       "verb": "POST",
@@ -1295,6 +1475,11 @@
       "verb": "DELETE",
       "path": "/v1/betaTesters/{id}/relationships/builds",
       "method": "RemoveBuildsFromBetaTesterAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaTesters/{id}/relationships/builds",
+      "method": "ListBuildIdsForBetaTesterAsync"
     },
     {
       "verb": "POST",
@@ -1315,6 +1500,31 @@
       "verb": "PATCH",
       "path": "/v1/buildBetaDetails/{id}",
       "method": "UpdateBuildBetaDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBetaDetails/{id}/build",
+      "method": "GetBuildForBuildBetaDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBetaDetails/{id}/relationships/build",
+      "method": "GetBuildIdForBuildBetaDetailAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/buildBetaNotifications",
+      "method": "CreateBuildBetaNotificationAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBundles/{id}/buildBundleFileSizes",
+      "method": "ListFileSizesForBuildBundleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/buildBundles/{id}/relationships/buildBundleFileSizes",
+      "method": "ListFileSizeIdsForBuildBundleAsync"
     },
     {
       "verb": "GET",
@@ -1368,6 +1578,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/builds/{id}/icons",
+      "method": "ListIconsForBuildAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/builds/{id}/individualTesters",
       "method": "ListIndividualTestersForBuildAsync"
     },
@@ -1383,6 +1598,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/app",
+      "method": "GetAppIdForBuildAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/builds/{id}/relationships/appEncryptionDeclaration",
       "method": "GetAppEncryptionDeclarationIdForBuildAsync"
     },
@@ -1390,6 +1610,16 @@
       "verb": "GET",
       "path": "/v1/builds/{id}/relationships/appStoreVersion",
       "method": "GetAppStoreVersionIdForBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/betaAppReviewSubmission",
+      "method": "GetBetaAppReviewSubmissionIdForBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/betaBuildLocalizations",
+      "method": "ListBetaBuildLocalizationIdsForBuildAsync"
     },
     {
       "verb": "DELETE",
@@ -1403,8 +1633,18 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/buildBetaDetail",
+      "method": "GetBetaDetailIdForBuildAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/builds/{id}/relationships/diagnosticSignatures",
       "method": "ListDiagnosticSignatureIdsForBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/icons",
+      "method": "ListIconIdsForBuildAsync"
     },
     {
       "verb": "DELETE",
@@ -1412,9 +1652,19 @@
       "method": "RemoveIndividualTestersFromBuildAsync"
     },
     {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/individualTesters",
+      "method": "ListIndividualTesterIdsForBuildAsync"
+    },
+    {
       "verb": "POST",
       "path": "/v1/builds/{id}/relationships/individualTesters",
       "method": "AddIndividualTestersToBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/relationships/preReleaseVersion",
+      "method": "GetPrereleaseVersionIdForBuildAsync"
     },
     {
       "verb": "POST",
@@ -2468,8 +2718,23 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/preReleaseVersions/{id}/app",
+      "method": "GetAppForPrereleaseVersionAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/preReleaseVersions/{id}/builds",
       "method": "ListBuildsForPrereleaseVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/preReleaseVersions/{id}/relationships/app",
+      "method": "GetAppIdForPrereleaseVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/preReleaseVersions/{id}/relationships/builds",
+      "method": "ListBuildIdsForPrereleaseVersionAsync"
     },
     {
       "verb": "POST",
