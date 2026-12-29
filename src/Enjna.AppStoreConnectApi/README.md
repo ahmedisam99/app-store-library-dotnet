@@ -21,14 +21,15 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    9. [App pricing and availability](#app-pricing-and-availability)
    10. [Export compliance](#export-compliance)
    11. [Inviting external testers](#inviting-external-testers)
-   12. [App Asset Library](#app-asset-library)
-   13. [Custom product pages](#custom-product-pages)
-   14. [Product page experiments](#product-page-experiments)
-   15. [In-app events](#in-app-events)
-   16. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   17. [Game Center](#game-center)
-   18. [Deprecated endpoints](#deprecated-endpoints)
-   19. [Error Handling](#error-handling)
+   12. [TestFlight feedback and metrics](#testflight-feedback-and-metrics)
+   13. [App Asset Library](#app-asset-library)
+   14. [Custom product pages](#custom-product-pages)
+   15. [Product page experiments](#product-page-experiments)
+   16. [In-app events](#in-app-events)
+   17. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   18. [Game Center](#game-center)
+   19. [Deprecated endpoints](#deprecated-endpoints)
+   20. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -969,6 +970,36 @@ Follow the review with `GetBetaDetailForBuildAsync`. Once the build is approved,
 - **To remove a tester,** use `RemoveBetaTestersFromBetaGroupAsync` for one group, or `RemoveAppsFromBetaTesterAsync` for everything they test of an app. They keep a build they installed until it expires.
 - **An app can have** 10,000 external testers. It needs an internal group before its first external one.
 
+### TestFlight feedback and metrics
+
+Testers send feedback from TestFlight, about a crash or with screenshots. This reads the crashes of an app, the latest first, with the log of each:
+
+```csharp
+var crashes = await client.ListBetaFeedbackCrashSubmissionsForAppAsync(
+    appId, new AppStoreConnectQuery().Sort("-createdDate").Limit(200));
+
+await foreach (var crash in client.EnumerateResourcesAsync(crashes))
+{
+    Console.WriteLine($"{crash.Attributes?.CreatedDate} {crash.Attributes?.DeviceModel}: {crash.Attributes?.Comment}");
+
+    try
+    {
+        var log = await client.GetCrashLogForBetaFeedbackCrashSubmissionAsync(crash.Id);
+        Console.WriteLine(log.Data.Attributes?.LogText);
+    }
+    catch (APIException exception) when (exception.HttpStatusCode == 404)
+    {
+        Console.WriteLine("This crash has no log.");
+    }
+}
+```
+
+- **Some crashes have no log.** App Store Connect Help says that logs can be downloaded for 120 days, and that there is none when the crash left the app unresponsive.
+- **Feedback is personal data.** It has a tester's email address, comment and device, the logs describe that device, and a screenshot shows whatever was on the screen. `ListBetaFeedbackScreenshotSubmissionsForAppAsync` returns the URLs of the images, which expire.
+- **No endpoint brings back feedback you delete.** The tester stays in TestFlight.
+- **To count what testers do,** use `ListBetaTesterUsageMetricsForAppAsync`. Apple requires `groupBy` or a tester, so pass `new AppStoreConnectQuery().Parameter("groupBy", "betaTesters")`, or `Filter("betaTesters", testerId)`. There are metrics for a group, a tester, a build and a public link too.
+- **To limit who can join through a public link,** give its group recruitment criteria with `CreateBetaRecruitmentCriterionAsync`. `ListBetaRecruitmentCriterionOptionsAsync` has the devices and versions to choose from. If you delete the criteria, expect that anyone who has the link can join.
+
 ### App Asset Library
 
 Upload an image or a video once, then place it on as many App Store versions, custom product pages, in-app events, product page experiments and retention messages as you like. It replaces Apple's screenshot and app preview resources, which are deprecated.
@@ -1672,4 +1703,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information and beta reviews, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: tester feedback and the usage metrics of TestFlight, build uploads, sandbox testers, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, export compliance, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, custom product pages, product page experiments, in-app events, review submissions, offer codes, customer reviews and their summaries, analytics reports, performance metrics and diagnostics, TestFlight with its builds, groups, testers, test information, beta reviews, tester feedback, recruitment criteria and usage metrics, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: build uploads, sandbox testers, App Clips, alternative distribution, provisioning and Xcode Cloud.

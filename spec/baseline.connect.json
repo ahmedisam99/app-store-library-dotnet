@@ -953,6 +953,16 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/betaFeedbackCrashSubmissions",
+      "method": "ListBetaFeedbackCrashSubmissionsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/betaFeedbackScreenshotSubmissions",
+      "method": "ListBetaFeedbackScreenshotSubmissionsForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/betaGroups",
       "method": "ListBetaGroupsForAppAsync"
     },
@@ -990,6 +1000,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/inAppPurchasesV2",
       "method": "ListInAppPurchasesForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/metrics/betaTesterUsages",
+      "method": "ListBetaTesterUsageMetricsForAppAsync"
     },
     {
       "verb": "GET",
@@ -1080,6 +1095,16 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/betaAppReviewDetail",
       "method": "GetBetaAppReviewDetailIdForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/betaFeedbackCrashSubmissions",
+      "method": "ListBetaFeedbackCrashSubmissionIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/betaFeedbackScreenshotSubmissions",
+      "method": "ListBetaFeedbackScreenshotSubmissionIdsForAppAsync"
     },
     {
       "verb": "GET",
@@ -1308,6 +1333,41 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/betaCrashLogs/{id}",
+      "method": "GetBetaCrashLogAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/betaFeedbackCrashSubmissions/{id}",
+      "method": "DeleteBetaFeedbackCrashSubmissionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaFeedbackCrashSubmissions/{id}",
+      "method": "GetBetaFeedbackCrashSubmissionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaFeedbackCrashSubmissions/{id}/crashLog",
+      "method": "GetCrashLogForBetaFeedbackCrashSubmissionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaFeedbackCrashSubmissions/{id}/relationships/crashLog",
+      "method": "GetCrashLogIdForBetaFeedbackCrashSubmissionAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/betaFeedbackScreenshotSubmissions/{id}",
+      "method": "DeleteBetaFeedbackScreenshotSubmissionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaFeedbackScreenshotSubmissions/{id}",
+      "method": "GetBetaFeedbackScreenshotSubmissionAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/betaGroups",
       "method": "ListBetaGroupsAsync"
     },
@@ -1338,6 +1398,16 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/betaGroups/{id}/betaRecruitmentCriteria",
+      "method": "GetBetaRecruitmentCriterionForBetaGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaGroups/{id}/betaRecruitmentCriterionCompatibleBuildCheck",
+      "method": "GetCompatibleBuildCheckForBetaGroupAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/betaGroups/{id}/betaTesters",
       "method": "ListBetaTestersForBetaGroupAsync"
     },
@@ -1348,8 +1418,28 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/betaGroups/{id}/metrics/betaTesterUsages",
+      "method": "ListBetaTesterUsageMetricsForBetaGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaGroups/{id}/metrics/publicLinkUsages",
+      "method": "ListPublicLinkUsageMetricsForBetaGroupAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/betaGroups/{id}/relationships/app",
       "method": "GetAppIdForBetaGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaGroups/{id}/relationships/betaRecruitmentCriteria",
+      "method": "GetBetaRecruitmentCriterionIdForBetaGroupAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaGroups/{id}/relationships/betaRecruitmentCriterionCompatibleBuildCheck",
+      "method": "GetCompatibleBuildCheckIdForBetaGroupAsync"
     },
     {
       "verb": "DELETE",
@@ -1408,6 +1498,26 @@
     },
     {
       "verb": "POST",
+      "path": "/v1/betaRecruitmentCriteria",
+      "method": "CreateBetaRecruitmentCriterionAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/betaRecruitmentCriteria/{id}",
+      "method": "DeleteBetaRecruitmentCriterionAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/betaRecruitmentCriteria/{id}",
+      "method": "UpdateBetaRecruitmentCriterionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaRecruitmentCriterionOptions",
+      "method": "ListBetaRecruitmentCriterionOptionsAsync"
+    },
+    {
+      "verb": "POST",
       "path": "/v1/betaTesterInvitations",
       "method": "CreateBetaTesterInvitationAsync"
     },
@@ -1445,6 +1555,11 @@
       "verb": "GET",
       "path": "/v1/betaTesters/{id}/builds",
       "method": "ListBuildsForBetaTesterAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/betaTesters/{id}/metrics/betaTesterUsages",
+      "method": "ListUsageMetricsForBetaTesterAsync"
     },
     {
       "verb": "DELETE",
@@ -1585,6 +1700,11 @@
       "verb": "GET",
       "path": "/v1/builds/{id}/individualTesters",
       "method": "ListIndividualTestersForBuildAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/builds/{id}/metrics/betaBuildUsages",
+      "method": "ListBetaUsageMetricsForBuildAsync"
     },
     {
       "verb": "GET",

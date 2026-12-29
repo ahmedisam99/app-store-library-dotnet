@@ -135,7 +135,7 @@ public class GameCenterMatchmakingMetricTests
             """
             {"data":[{"dataPoints":[{"start":"2026-10-05T04:00:00Z","end":"2026-10-05T05:00:00Z",
             "values":{"count":14,"averageSecondsInQueue":2.5,"p50SecondsInQueue":3.25,"p95SecondsInQueue":4.75}}],"dimensions":{"result":{"links":{"groupBy":"https://api.appstoreconnect.apple.com/v1/by-result"},"data":"SOMETHING_NEW"},
-            "gameCenterDetail":{"links":{"groupBy":"https://api.appstoreconnect.apple.com/v1/by-gameCenterDetail","related":"https://api.appstoreconnect.apple.com/v1/detail"},"data":"detail-1"}},
+            "gameCenterDetail":{"links":{"groupBy":"https://api.appstoreconnect.apple.com/v1/by-gameCenterDetail","related":"https://api.appstoreconnect.apple.com/v1/detail"},"data":{"type":"gameCenterDetails","id":"detail-1"}}},
             "granularity":"PT1H"}],
             "links":{"self":"https://api.appstoreconnect.apple.com/v1/self"}}
             """);
@@ -251,7 +251,7 @@ public class GameCenterMatchmakingMetricTests
             """
             {"data":[{"dataPoints":[{"start":"2026-10-05T04:00:00Z","end":"2026-10-05T05:00:00Z",
             "values":{"count":14}}],"dimensions":{"result":{"links":{"groupBy":"https://api.appstoreconnect.apple.com/v1/by-result"},"data":"true"},
-            "gameCenterMatchmakingQueue":{"links":{"groupBy":"https://api.appstoreconnect.apple.com/v1/by-gameCenterMatchmakingQueue","related":"https://api.appstoreconnect.apple.com/v1/queue"},"data":"queue-1"}},
+            "gameCenterMatchmakingQueue":{"links":{"groupBy":"https://api.appstoreconnect.apple.com/v1/by-gameCenterMatchmakingQueue","related":"https://api.appstoreconnect.apple.com/v1/queue"},"data":{"type":"gameCenterMatchmakingQueues","id":"queue-1"}}},
             "granularity":"PT1H"}],
             "links":{"self":"https://api.appstoreconnect.apple.com/v1/self"}}
             """);
@@ -322,7 +322,7 @@ public class GameCenterMatchmakingMetricTests
         var (client, handler) = GetClientWithBody(
             """
             {"data":[{"dataPoints":[{"start":"2026-10-05T04:00:00Z","end":"2026-10-05T05:00:00Z",
-            "values":{"count":14}}],"dimensions":{"gameCenterMatchmakingQueue":{"links":{"groupBy":"https://api.appstoreconnect.apple.com/v1/by-gameCenterMatchmakingQueue","related":"https://api.appstoreconnect.apple.com/v1/queue"},"data":"queue-1"}},
+            "values":{"count":14}}],"dimensions":{"gameCenterMatchmakingQueue":{"links":{"groupBy":"https://api.appstoreconnect.apple.com/v1/by-gameCenterMatchmakingQueue","related":"https://api.appstoreconnect.apple.com/v1/queue"},"data":{"type":"gameCenterMatchmakingQueues","id":"queue-1"}}},
             "granularity":"PT1H"}],
             "links":{"self":"https://api.appstoreconnect.apple.com/v1/self"}}
             """);

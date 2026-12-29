@@ -17,6 +17,7 @@ public sealed class GameCenterMatchmakingRuleErrorsV1MetricResponseDataDimension
     /// <summary>
     /// The resource ID of the queue.
     /// </summary>
+    [JsonConverter(typeof(ResourceIdOrStringConverter))]
     [JsonPropertyName("data")]
     public string? Data { get; set; }
 }
