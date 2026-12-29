@@ -18,6 +18,7 @@ public sealed class GameCenterMatchmakingNumberRuleResultsV1MetricResponseDataDi
     /// <summary>
     /// The resource ID of the queue.
     /// </summary>
+    [JsonConverter(typeof(ResourceIdOrStringConverter))]
     [JsonPropertyName("data")]
     public string? Data { get; set; }
 }

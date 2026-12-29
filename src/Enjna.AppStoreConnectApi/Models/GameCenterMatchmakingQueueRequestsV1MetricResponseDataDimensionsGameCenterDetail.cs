@@ -18,6 +18,7 @@ public sealed class GameCenterMatchmakingQueueRequestsV1MetricResponseDataDimens
     /// <summary>
     /// The resource ID of the Game Center detail of the game.
     /// </summary>
+    [JsonConverter(typeof(ResourceIdOrStringConverter))]
     [JsonPropertyName("data")]
     public string? Data { get; set; }
 }
