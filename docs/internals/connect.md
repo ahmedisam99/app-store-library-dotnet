@@ -45,4 +45,4 @@ Apple's next-page link is an opaque cursor. Follow it as given and never rebuild
 
 ## Uploads
 
-Files go to URLs Apple hands back when an asset is reserved, on other hosts. They use an `HttpClient` of their own, so the App Store Connect token never leaves for them. After the bytes are sent, the caller marks the asset as uploaded with an update request.
+Files go to URLs Apple hands back when an asset is reserved, on other hosts. They use an `HttpClient` of their own, so the App Store Connect token never leaves for them. After the bytes are sent, the caller marks the asset as uploaded with an update request. Apple's guide says that request carries `uploaded` and, where the resource takes one, the checksum, so make both `required`. The older resources leave them optional, and changing that would break callers.

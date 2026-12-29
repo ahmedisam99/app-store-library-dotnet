@@ -202,6 +202,51 @@
       "method": "ListPlacementIdsForAppEventLocalizationAsync"
     },
     {
+      "verb": "POST",
+      "path": "/v1/appStoreReviewAttachments",
+      "method": "CreateAppStoreReviewAttachmentAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/appStoreReviewAttachments/{id}",
+      "method": "DeleteAppStoreReviewAttachmentAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreReviewAttachments/{id}",
+      "method": "GetAppStoreReviewAttachmentAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appStoreReviewAttachments/{id}",
+      "method": "UpdateAppStoreReviewAttachmentAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/appStoreReviewDetails",
+      "method": "CreateAppStoreReviewDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreReviewDetails/{id}",
+      "method": "GetAppStoreReviewDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/appStoreReviewDetails/{id}",
+      "method": "UpdateAppStoreReviewDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreReviewDetails/{id}/appStoreReviewAttachments",
+      "method": "ListAttachmentsForAppStoreReviewDetailAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreReviewDetails/{id}/relationships/appStoreReviewAttachments",
+      "method": "ListAttachmentIdsForAppStoreReviewDetailAsync"
+    },
+    {
       "verb": "GET",
       "path": "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/placements",
       "method": "ListPlacementsForAppStoreVersionExperimentTreatmentLocalizationAsync"
@@ -303,6 +348,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/appStoreReviewDetail",
+      "method": "GetAppStoreReviewDetailForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/appStoreVersionLocalizations",
       "method": "ListLocalizationsForAppStoreVersionAsync"
     },
@@ -325,6 +375,11 @@
       "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/gameCenterAppVersion",
       "method": "GetGameCenterAppVersionForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/appStoreReviewDetail",
+      "method": "GetAppStoreReviewDetailIdForAppStoreVersionAsync"
     },
     {
       "verb": "GET",
@@ -355,6 +410,16 @@
       "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/relationships/gameCenterAppVersion",
       "method": "GetGameCenterAppVersionIdForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/routingAppCoverage",
+      "method": "GetRoutingAppCoverageIdForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/routingAppCoverage",
+      "method": "GetRoutingAppCoverageForAppStoreVersionAsync"
     },
     {
       "verb": "PATCH",
@@ -1895,6 +1960,26 @@
       "verb": "GET",
       "path": "/v1/reviewSubmissions/{id}/items",
       "method": "ListItemsForReviewSubmissionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/routingAppCoverages",
+      "method": "CreateRoutingAppCoverageAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/routingAppCoverages/{id}",
+      "method": "DeleteRoutingAppCoverageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/routingAppCoverages/{id}",
+      "method": "GetRoutingAppCoverageAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/routingAppCoverages/{id}",
+      "method": "UpdateRoutingAppCoverageAsync"
     },
     {
       "verb": "GET",
