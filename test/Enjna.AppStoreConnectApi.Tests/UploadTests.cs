@@ -142,6 +142,7 @@ public class UploadTests
             .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryImageCommitted.json"))
             .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryImage.json"))
             .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryRefData.json"))
+            .EnqueueJson("""{"data":[{"type":"appStoreVersionLocalizations","id":"b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1"}]}""")
             .EnqueueJson(TestUtilities.ReadResourceAsString("models.assetlibraryPlacementCreated.json"), HttpStatusCode.Created);
         var client = CreateClientWithUploadHandler(apiHandler, uploadHandler);
         var file = new byte[1284736];
@@ -192,6 +193,11 @@ public class UploadTests
             .First(mapping => mapping.Specs!.Contains(image.Data.Attributes.SpecId))
             .PlacementGroupId;
 
+        var localizations = await client.ListLocalizationsForAppStoreVersionAsync(
+            "version-1",
+            new AppStoreConnectQuery().Filter("locale", "en-US"),
+            token);
+
         await client.CreateAppAssetLibraryPlacementAsync(
             new AppAssetLibraryPlacementCreateRequest
             {
@@ -205,9 +211,7 @@ public class UploadTests
                     Relationships = new AppAssetLibraryPlacementCreateRequestDataRelationships
                     {
                         Image = RelationshipDeclaration.To("appAssetLibraryImages", image.Data.Id),
-                        AppStoreVersionLocalization = RelationshipDeclaration.To(
-                            "appStoreVersionLocalizations",
-                            "b3a9b4c2-d2de-43f4-ad8c-71c5ebe301d1")
+                        AppStoreVersionLocalization = RelationshipDeclaration.To("appStoreVersionLocalizations", localizations.Data[0].Id)
                     }
                 }
             },
@@ -222,7 +226,7 @@ public class UploadTests
             apiHandler.CapturedRequestBodies[1]);
         TestUtilities.AssertJsonEquivalent(
             TestUtilities.ReadResourceAsString("models.assetlibraryPlacementCreateRequest.json"),
-            apiHandler.CapturedRequestBodies[4]);
+            apiHandler.CapturedRequestBodies[5]);
 
         var part = Assert.Single(uploadHandler.CapturedRequests);
         Assert.Equal(HttpMethod.Put, part.Method);

@@ -43,6 +43,7 @@ Look for these yourself in `git diff spec/`:
 - **A Connect class whose name matches none of Apple's types.** It is skipped without a word, so a field it lacks goes unseen. [`connect.md`](connect.md#envelopes) has the naming rule and what to do about an exception.
 - **Some wrong links.** StoreKit's documentation isn't in `spec/`, so open those. Elsewhere, a link to a real page that is the wrong one fails only on a Connect method, or a Connect type that `check` knows by name.
 - **Behavior described in prose.** Rate limits, required order, and rules on who may call are in Apple's changelogs and articles.
+- **Rules on Apple's help pages.** For which states allow an edit, or how long a phased release can pause, Apple's articles link to App Store Connect Help. It isn't in `spec/`, so read it on Apple's site, and expect no sign when it changes.
 
 ## False alarms
 

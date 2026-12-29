@@ -28,7 +28,8 @@ public enum AppStoreVersionReleaseType
     AfterApproval,
 
     /// <summary>
-    /// The version goes live after approval, no earlier than the date you set.
+    /// The version goes live after approval, no earlier than the date you set. If it is approved
+    /// before then, it waits as <see cref="AppVersionState.PendingDeveloperRelease"/>.
     /// </summary>
     [EnumMember(Value = "SCHEDULED")]
     Scheduled
