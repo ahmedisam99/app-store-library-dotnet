@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Net;
 using System.Net.Http;
 using System.Reflection;
@@ -35,6 +36,8 @@ public class AppStoreServerAPIClientTests
         public HttpRequestMessage? CapturedRequest { get; private set; }
         public string? CapturedRequestBody { get; private set; }
 
+        public string? RetryAfter { get; set; }
+
         public TestHttpMessageHandler(HttpStatusCode statusCode, string? responseBody)
         {
             _statusCode = statusCode;
@@ -54,6 +57,11 @@ public class AppStoreServerAPIClientTests
             if (_responseBody is not null)
             {
                 response.Content = new StringContent(_responseBody, Encoding.UTF8, "application/json");
+            }
+
+            if (RetryAfter is not null)
+            {
+                response.Headers.TryAddWithoutValidation("Retry-After", RetryAfter);
             }
 
             return response;
@@ -694,6 +702,69 @@ public class AppStoreServerAPIClientTests
         Assert.Equal(429, ex.HttpStatusCode);
         Assert.Equal(APIError.RateLimitExceeded, ex.ApiError);
         Assert.Equal("Rate limit exceeded.", ex.ErrorMessage);
+    }
+
+    // Apple sends the time to retry at, as a UNIX time in milliseconds.
+    [Theory]
+    [InlineData(60_000, 50, 60)]
+    [InlineData(-60_000, 0, 0)]
+    public async Task ApiError_RateLimitExceeded_SaysHowLongToWait(int offset, int atLeast, int atMost)
+    {
+        var (client, handler) = GetClientWithBody("models.apiTooManyRequestsException.json", (HttpStatusCode)429);
+        handler.RetryAfter = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + offset).ToString(CultureInfo.InvariantCulture);
+
+        var ex = await Assert.ThrowsAsync<APIException>(() =>
+            client.GetTestNotificationStatusAsync("test-token", BundleId,
+                cancellationToken: TestContext.Current.CancellationToken));
+
+        Assert.InRange(ex.RetryAfter!.Value, TimeSpan.FromSeconds(atLeast), TimeSpan.FromSeconds(atMost));
+        Assert.Equal(APIError.RateLimitExceeded, ex.ApiError);
+    }
+
+    // A header that can't be read must not replace Apple's error.
+    [Theory]
+    [InlineData(null)]
+    [InlineData("1798550000000000")]
+    public async Task ApiError_WithoutAUsableRetryAfter(string? retryAfter)
+    {
+        var (client, handler) = GetClientWithBody("models.apiException.json", HttpStatusCode.InternalServerError);
+        handler.RetryAfter = retryAfter;
+
+        var ex = await Assert.ThrowsAsync<APIException>(() =>
+            client.GetTestNotificationStatusAsync("test-token", BundleId,
+                cancellationToken: TestContext.Current.CancellationToken));
+
+        Assert.Null(ex.RetryAfter);
+        Assert.Equal(APIError.GeneralInternal, ex.ApiError);
+    }
+
+    // An ID often comes from a device, so it must not be able to choose the endpoint.
+    [Theory]
+    [InlineData("../notifications/test/abc", "/inApps/v1/transactions/..%2Fnotifications%2Ftest%2Fabc")]
+    [InlineData(@"..\notifications\test", "/inApps/v1/transactions/..%5Cnotifications%5Ctest")]
+    [InlineData(".. ", "/inApps/v1/transactions/..%20")]
+    [InlineData("1?x=1#y%2F", "/inApps/v1/transactions/1%3Fx=1%23y%252F")]
+    [InlineData("2000000123456789", "/inApps/v1/transactions/2000000123456789")]
+    public async Task EscapesAnIdInThePath(string transactionId, string expected)
+    {
+        var (client, handler) = GetClientWithBody("models.transactionInfoResponse.json", HttpStatusCode.OK);
+
+        await client.GetTransactionInfoAsync(transactionId, BundleId, cancellationToken: TestContext.Current.CancellationToken);
+
+        Assert.Equal(expected, handler.CapturedRequest!.RequestUri!.PathAndQuery);
+    }
+
+    [Theory]
+    [InlineData(".")]
+    [InlineData("..")]
+    public async Task RefusesAnIdThatChangesThePath(string transactionId)
+    {
+        var (client, handler) = GetClientWithBody("models.transactionInfoResponse.json", HttpStatusCode.OK);
+
+        await Assert.ThrowsAsync<ArgumentException>(() =>
+            client.GetTransactionInfoAsync(transactionId, BundleId, cancellationToken: TestContext.Current.CancellationToken));
+
+        Assert.Null(handler.CapturedRequest);
     }
 
     // 25. Error: Unknown error code (ApiError is null)

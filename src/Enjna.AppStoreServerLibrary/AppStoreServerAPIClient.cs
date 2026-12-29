@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Headers;
@@ -1397,7 +1398,7 @@ public class AppStoreServerAPIClient : IDisposable
     }
 
     private async Task<T> MakeRequestAsync<T>(
-        string path,
+        RequestPath path,
         HttpMethod method,
         Dictionary<string, string[]>? queryParameters,
         object? body,
@@ -1405,7 +1406,7 @@ public class AppStoreServerAPIClient : IDisposable
         string bundleId,
         CancellationToken cancellationToken = default)
     {
-        var uriBuilder = new UriBuilder(_urlBase + path);
+        var uriBuilder = new UriBuilder(_urlBase + path.ToString());
 
         if (queryParameters is { Count: > 0 })
         {
@@ -1458,6 +1459,8 @@ public class AppStoreServerAPIClient : IDisposable
             return responseBody;
         }
 
+        var retryAfter = ReadRetryAfter(response);
+
         try
         {
             var errorBody = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
@@ -1470,10 +1473,10 @@ public class AppStoreServerAPIClient : IDisposable
                     ? (APIError?)rawApiError
                     : null;
 
-                throw new APIException((int)response.StatusCode, rawApiError, apiError, error.ErrorMessage);
+                throw new APIException((int)response.StatusCode, rawApiError, apiError, error.ErrorMessage, retryAfter);
             }
 
-            throw new APIException((int)response.StatusCode);
+            throw new APIException((int)response.StatusCode, null, null, null, retryAfter);
         }
         catch (APIException)
         {
@@ -1481,8 +1484,26 @@ public class AppStoreServerAPIClient : IDisposable
         }
         catch
         {
-            throw new APIException((int)response.StatusCode);
+            throw new APIException((int)response.StatusCode, null, null, null, retryAfter);
         }
+    }
+
+    private static TimeSpan? ReadRetryAfter(HttpResponseMessage response)
+    {
+        var retryAfter = response.Headers.RetryAfter;
+        var delay = retryAfter?.Delta ?? (retryAfter?.Date ?? ReadRetryTime(response)) - DateTimeOffset.UtcNow;
+
+        return delay < TimeSpan.Zero ? TimeSpan.Zero : delay;
+    }
+
+    // Apple sends a UNIX time in milliseconds. HTTP defines seconds or a date, so .NET can't read it.
+    private static DateTimeOffset? ReadRetryTime(HttpResponseMessage response)
+    {
+        return response.Headers.NonValidated.TryGetValues("Retry-After", out var values)
+            && long.TryParse(values.ToString(), NumberStyles.None, CultureInfo.InvariantCulture, out var time)
+            && time <= DateTimeOffset.MaxValue.ToUnixTimeMilliseconds()
+                ? DateTimeOffset.FromUnixTimeMilliseconds(time)
+                : null;
     }
 
     private string CreateBearerToken(string bundleId)
