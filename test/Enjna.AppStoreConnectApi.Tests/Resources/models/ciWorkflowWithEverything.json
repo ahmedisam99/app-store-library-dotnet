@@ -1,0 +1,94 @@
+{
+  "data": {
+    "type": "ciWorkflows",
+    "id": "3fa0575f-4de0-44cb-bf0f-9aa2651c2f1f",
+    "attributes": {
+      "branchStartCondition": {
+        "source": {
+          "isAllMatch": false,
+          "patterns": [{ "pattern": "release/", "isPrefix": true, "addedLater": 1 }],
+          "addedLater": 2
+        },
+        "filesAndFoldersRule": {
+          "mode": "DO_NOT_START_IF_ALL_FILES_MATCH",
+          "matchers": [{ "directory": "docs", "fileExtension": "md", "fileName": "README.md", "addedLater": 3 }],
+          "addedLater": 4
+        },
+        "autoCancel": false,
+        "addedLater": 5
+      },
+      "tagStartCondition": {
+        "source": {
+          "isAllMatch": false,
+          "patterns": [{ "pattern": "v1", "isPrefix": true, "addedLater": 6 }],
+          "addedLater": 7
+        },
+        "filesAndFoldersRule": { "mode": "START_IF_ANY_FILE_MATCHES", "matchers": [] },
+        "autoCancel": true,
+        "addedLater": 8
+      },
+      "pullRequestStartCondition": {
+        "source": { "isAllMatch": true, "patterns": [] },
+        "destination": { "isAllMatch": false, "patterns": [{ "pattern": "main", "isPrefix": false }] },
+        "filesAndFoldersRule": { "mode": "START_IF_ANY_FILE_MATCHES", "matchers": [] },
+        "autoCancel": true,
+        "addedLater": 9
+      },
+      "scheduledStartCondition": {
+        "source": { "isAllMatch": false, "patterns": [{ "pattern": "main", "isPrefix": false }] },
+        "schedule": {
+          "frequency": "WEEKLY",
+          "days": ["MONDAY", "FRIDAY"],
+          "hour": 0,
+          "minute": 30,
+          "timezone": "Europe/Berlin",
+          "addedLater": 10
+        },
+        "addedLater": 11
+      },
+      "manualBranchStartCondition": { "source": { "isAllMatch": true, "patterns": [] }, "addedLater": 12 },
+      "manualTagStartCondition": { "source": { "isAllMatch": true, "patterns": [] }, "addedLater": 13 },
+      "manualPullRequestStartCondition": {
+        "source": { "isAllMatch": true, "patterns": [] },
+        "destination": { "isAllMatch": true, "patterns": [] },
+        "addedLater": 14
+      },
+      "actions": [
+        {
+          "name": "Test iOS",
+          "actionType": "TEST",
+          "destination": "ANY_IOS_SIMULATOR",
+          "testConfiguration": {
+            "kind": "SPECIFIC_TEST_PLANS",
+            "testPlanName": "Smoke",
+            "testDestinations": [
+              {
+                "deviceTypeName": "iPhone 12",
+                "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-12",
+                "runtimeName": "iOS 13.0",
+                "runtimeIdentifier": "com.apple.CoreSimulator.SimRuntime.iOS-13-0",
+                "kind": "SIMULATOR",
+                "addedLater": 15
+              }
+            ],
+            "addedLater": 16
+          },
+          "scheme": "MyApp",
+          "platform": "IOS",
+          "isRequiredToPass": false,
+          "addedLater": { "nested": [17] }
+        },
+        {
+          "name": "Archive macOS",
+          "actionType": "ARCHIVE",
+          "destination": "ANY_MAC",
+          "buildDistributionAudience": "APP_STORE_ELIGIBLE",
+          "scheme": "MyApp",
+          "platform": "MACOS",
+          "isRequiredToPass": true
+        }
+      ]
+    }
+  },
+  "links": { "self": "https://api.appstoreconnect.apple.com/v1/ciWorkflows/3fa0575f-4de0-44cb-bf0f-9aa2651c2f1f" }
+}

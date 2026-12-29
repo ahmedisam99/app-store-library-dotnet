@@ -1353,6 +1353,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/ciProduct",
+      "method": "GetCiProductForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/customerReviewSummarizations",
       "method": "ListCustomerReviewSummarizationsForAppAsync"
     },
@@ -1535,6 +1540,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/builds",
       "method": "ListBuildIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/ciProduct",
+      "method": "GetCiProductIdForAppAsync"
     },
     {
       "verb": "GET",
@@ -2495,6 +2505,131 @@
       "verb": "GET",
       "path": "/v1/certificates/{id}/relationships/passTypeId",
       "method": "GetPassTypeIdIdForCertificateAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciMacOsVersions",
+      "method": "ListCiMacOsVersionsAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciMacOsVersions/{id}",
+      "method": "GetCiMacOsVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciMacOsVersions/{id}/relationships/xcodeVersions",
+      "method": "ListXcodeVersionIdsForCiMacOsVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciMacOsVersions/{id}/xcodeVersions",
+      "method": "ListXcodeVersionsForCiMacOsVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts",
+      "method": "ListCiProductsAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/ciProducts/{id}",
+      "method": "DeleteCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}",
+      "method": "GetCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}/additionalRepositories",
+      "method": "ListAdditionalRepositoriesForCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}/app",
+      "method": "GetAppForCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}/primaryRepositories",
+      "method": "ListPrimaryRepositoriesForCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}/relationships/additionalRepositories",
+      "method": "ListAdditionalRepositoryIdsForCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}/relationships/app",
+      "method": "GetAppIdForCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}/relationships/primaryRepositories",
+      "method": "ListPrimaryRepositoryIdsForCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}/relationships/workflows",
+      "method": "ListWorkflowIdsForCiProductAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciProducts/{id}/workflows",
+      "method": "ListWorkflowsForCiProductAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/ciWorkflows",
+      "method": "CreateCiWorkflowAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/ciWorkflows/{id}",
+      "method": "DeleteCiWorkflowAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciWorkflows/{id}",
+      "method": "GetCiWorkflowAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/ciWorkflows/{id}",
+      "method": "UpdateCiWorkflowAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciWorkflows/{id}/relationships/repository",
+      "method": "GetRepositoryIdForCiWorkflowAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciWorkflows/{id}/repository",
+      "method": "GetRepositoryForCiWorkflowAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciXcodeVersions",
+      "method": "ListCiXcodeVersionsAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciXcodeVersions/{id}",
+      "method": "GetCiXcodeVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciXcodeVersions/{id}/macOsVersions",
+      "method": "ListMacOsVersionsForCiXcodeVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/ciXcodeVersions/{id}/relationships/macOsVersions",
+      "method": "ListMacOsVersionIdsForCiXcodeVersionAsync"
     },
     {
       "verb": "POST",
@@ -3950,6 +4085,66 @@
       "verb": "GET",
       "path": "/v1/salesReports",
       "method": "GetSalesReportAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmGitReferences/{id}",
+      "method": "GetScmGitReferenceAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmProviders",
+      "method": "ListScmProvidersAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmProviders/{id}",
+      "method": "GetScmProviderAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmProviders/{id}/relationships/repositories",
+      "method": "ListRepositoryIdsForScmProviderAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmProviders/{id}/repositories",
+      "method": "ListRepositoriesForScmProviderAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmPullRequests/{id}",
+      "method": "GetScmPullRequestAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmRepositories",
+      "method": "ListScmRepositoriesAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmRepositories/{id}",
+      "method": "GetScmRepositoryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmRepositories/{id}/gitReferences",
+      "method": "ListGitReferencesForScmRepositoryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmRepositories/{id}/pullRequests",
+      "method": "ListPullRequestsForScmRepositoryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmRepositories/{id}/relationships/gitReferences",
+      "method": "ListGitReferenceIdsForScmRepositoryAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/scmRepositories/{id}/relationships/pullRequests",
+      "method": "ListPullRequestIdsForScmRepositoryAsync"
     },
     {
       "verb": "POST",

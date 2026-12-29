@@ -1,0 +1,64 @@
+{
+  "data": {
+    "type": "ciWorkflows",
+    "attributes": {
+      "name": "A new workflow",
+      "description": "A new workflow that verifies my changes.",
+      "branchStartCondition": {
+        "source": {
+          "isAllMatch": false,
+          "patterns": [
+            {
+              "pattern": "main",
+              "isPrefix": false
+            }
+          ]
+        },
+        "filesAndFoldersRule": {
+          "mode": "START_IF_ANY_FILE_MATCHES",
+          "matchers": []
+        },
+        "autoCancel": true
+      },
+      "actions": [
+        {
+          "name": "Archive iOS",
+          "actionType": "ARCHIVE",
+          "scheme": "MyApp",
+          "platform": "IOS",
+          "isRequiredToPass": true
+        }
+      ],
+      "isEnabled": true,
+      "isLockedForEditing": false,
+      "clean": false,
+      "containerFilePath": "MyXcodeProject.xcodeproj"
+    },
+    "relationships": {
+      "xcodeVersion": {
+        "data": {
+          "type": "ciXcodeVersions",
+          "id": "Xcode12E507:stable"
+        }
+      },
+      "macOsVersion": {
+        "data": {
+          "type": "ciMacOsVersions",
+          "id": "20G95"
+        }
+      },
+      "product": {
+        "data": {
+          "type": "ciProducts",
+          "id": "8ca28eb1-2948-4848-813b-07c500665157"
+        }
+      },
+      "repository": {
+        "data": {
+          "type": "scmRepositories",
+          "id": "195430ae-7262-4b24-abd2-cbb6891feab8"
+        }
+      }
+    }
+  }
+}
