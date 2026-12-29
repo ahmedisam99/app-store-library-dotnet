@@ -338,6 +338,46 @@
     },
     {
       "verb": "POST",
+      "path": "/v1/appPriceSchedules",
+      "method": "CreateAppPriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appPriceSchedules/{id}",
+      "method": "GetAppPriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appPriceSchedules/{id}/automaticPrices",
+      "method": "ListAutomaticPricesForAppPriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appPriceSchedules/{id}/baseTerritory",
+      "method": "GetBaseTerritoryForAppPriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appPriceSchedules/{id}/manualPrices",
+      "method": "ListManualPricesForAppPriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appPriceSchedules/{id}/relationships/automaticPrices",
+      "method": "ListAutomaticPriceIdsForAppPriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appPriceSchedules/{id}/relationships/baseTerritory",
+      "method": "GetBaseTerritoryIdForAppPriceScheduleAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appPriceSchedules/{id}/relationships/manualPrices",
+      "method": "ListManualPriceIdsForAppPriceScheduleAsync"
+    },
+    {
+      "verb": "POST",
       "path": "/v1/appStoreReviewAttachments",
       "method": "CreateAppStoreReviewAttachmentAsync"
     },
@@ -588,8 +628,23 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/appAvailabilityV2",
+      "method": "GetAvailabilityForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/appInfos",
       "method": "ListAppInfosForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/appPricePoints",
+      "method": "ListPricePointsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/appPriceSchedule",
+      "method": "GetPriceScheduleForAppAsync"
     },
     {
       "verb": "GET",
@@ -653,8 +708,23 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appAvailabilityV2",
+      "method": "GetAvailabilityIdForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/relationships/appInfos",
       "method": "ListAppInfoIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appPricePoints",
+      "method": "ListPricePointIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/appPriceSchedule",
+      "method": "GetPriceScheduleIdForAppAsync"
     },
     {
       "verb": "GET",
@@ -1010,6 +1080,11 @@
       "verb": "GET",
       "path": "/v1/diagnosticSignatures/{id}/logs",
       "method": "GetLogsForDiagnosticSignatureAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/endAppAvailabilityPreOrders",
+      "method": "CreateEndAppAvailabilityPreOrderAsync"
     },
     {
       "verb": "POST",
@@ -2677,6 +2752,11 @@
       "method": "ListTerritoriesAsync"
     },
     {
+      "verb": "PATCH",
+      "path": "/v1/territoryAvailabilities/{id}",
+      "method": "UpdateTerritoryAvailabilityAsync"
+    },
+    {
       "verb": "POST",
       "path": "/v1/winBackOffers",
       "method": "CreateWinBackOfferAsync"
@@ -2700,6 +2780,26 @@
       "verb": "GET",
       "path": "/v1/winBackOffers/{id}/prices",
       "method": "ListPricesForWinBackOfferAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v2/appAvailabilities",
+      "method": "CreateAppAvailabilityAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/appAvailabilities/{id}",
+      "method": "GetAppAvailabilityAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/appAvailabilities/{id}/relationships/territoryAvailabilities",
+      "method": "ListTerritoryAvailabilityIdsForAppAvailabilityAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v2/appAvailabilities/{id}/territoryAvailabilities",
+      "method": "ListTerritoryAvailabilitiesForAppAvailabilityAsync"
     },
     {
       "verb": "POST",
@@ -3220,6 +3320,21 @@
       "verb": "PATCH",
       "path": "/v2/subscriptionLocalizations/{id}",
       "method": "UpdateSubscriptionLocalizationV2Async"
+    },
+    {
+      "verb": "GET",
+      "path": "/v3/appPricePoints/{id}",
+      "method": "GetAppPricePointAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v3/appPricePoints/{id}/equalizations",
+      "method": "ListEqualizationsForAppPricePointAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v3/appPricePoints/{id}/relationships/equalizations",
+      "method": "ListEqualizationIdsForAppPricePointAsync"
     }
   ],
   "specOperations": [

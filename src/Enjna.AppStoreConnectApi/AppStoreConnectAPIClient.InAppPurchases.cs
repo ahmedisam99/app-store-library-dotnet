@@ -687,6 +687,13 @@ public partial class AppStoreConnectAPIClient
     /// send every manual price you want to keep, and the App Store derives the price of every
     /// territory you leave out from the base territory.
     /// </summary>
+    /// <remarks>
+    /// For an in-app purchase that has prices, read every page of
+    /// <see cref="ListManualPricesForInAppPurchasePriceScheduleAsync"/>, and send the ones you want
+    /// to keep again. Send the base territory it has too, which
+    /// <see cref="GetBaseTerritoryForInAppPurchasePriceScheduleAsync"/> reads. Another one changes
+    /// the prices that the App Store derives from it.
+    /// </remarks>
     /// <param name="request">The price schedule to set, with the prices in its included array.</param>
     /// <param name="cancellationToken">A token to cancel the operation.</param>
     /// <returns>A response that contains the new In-App Purchase Price Schedules resource.</returns>

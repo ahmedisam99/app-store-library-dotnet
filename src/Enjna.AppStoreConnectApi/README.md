@@ -18,11 +18,12 @@ A .NET library for the [App Store Connect API](https://developer.apple.com/docum
    6. [Retention messages](#retention-messages)
    7. [App Store versions](#app-store-versions)
    8. [App information](#app-information)
-   9. [App Asset Library](#app-asset-library)
-   10. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
-   11. [Game Center](#game-center)
-   12. [Deprecated endpoints](#deprecated-endpoints)
-   13. [Error Handling](#error-handling)
+   9. [App pricing and availability](#app-pricing-and-availability)
+   10. [App Asset Library](#app-asset-library)
+   11. [Performance metrics and diagnostics](#performance-metrics-and-diagnostics)
+   12. [Game Center](#game-center)
+   13. [Deprecated endpoints](#deprecated-endpoints)
+   14. [Error Handling](#error-handling)
 5. [Using with Dependency Injection](#using-with-dependency-injection)
 6. [Coverage](#coverage)
 
@@ -352,7 +353,7 @@ if (version.Data.Attributes is
 - **If a version is already under way,** carry on with that one. Apple creates another only when the platform's current version is `READY_FOR_DISTRIBUTION`. Find it with `ListAppStoreVersionsForAppAsync`.
 - **If App Review rejected the version,** it is still in the submission, which is now `UNRESOLVED_ISSUES`. Find that with `ListReviewSubmissionsForAppAsync`. Fix the version, set `Resolved` on its item with `UpdateReviewSubmissionItemAsync`, then submit that same submission again.
 - **To take a version out of review,** set `Canceled` on its submission with `UpdateReviewSubmissionAsync`. The version is then `DEVELOPER_REJECTED`, and needs a new submission.
-- **The first version of an app** is there as soon as you add the app, so find it instead of creating it. It can't have `WhatsNew`. It has nothing to copy, so it needs a description, keywords, a support URL, a copyright and screenshots before you submit it. The app itself has to be complete too, with its [category, age rating and privacy policy](#app-information), its content rights through `UpdateAppAsync`, and a price. Its privacy details have no endpoint, so give those on the App Store Connect website.
+- **The first version of an app** is there as soon as you add the app, so find it instead of creating it. It can't have `WhatsNew`. It has nothing to copy, so it needs a description, keywords, a support URL, a copyright and screenshots before you submit it. The app itself has to be complete too, with its [category, age rating and privacy policy](#app-information), its content rights through `UpdateAppAsync`, and its [price and availability](#app-pricing-and-availability). Its privacy details have no endpoint, so give those on the App Store Connect website.
 - **What you can edit** depends on the state of the version, and `AppVersionState` says what each one allows. The promotional text can change at any time.
 - **App Review needs a contact,** and an account if it has to sign in. A version has one set of these details, and an update starts with a copy of the last one. So read them with `GetAppStoreReviewDetailForAppStoreVersionAsync`, then change them with `UpdateAppStoreReviewDetailAsync`. Only a version that has none needs `CreateAppStoreReviewDetailAsync`.
 - **To give App Review a file,** such as a demo video, reserve it with `CreateAppStoreReviewAttachmentAsync`, send it with `UploadAssetAsync`, then commit it with `UpdateAppStoreReviewAttachmentAsync` and the checksum from `ComputeSourceFileChecksum`. An app that gives directions uploads its coverage file the same way, through `CreateRoutingAppCoverageAsync`. If a part fails or the reservation expires, do what the [App Asset Library](#app-asset-library) section says.
@@ -460,6 +461,179 @@ await client.UpdateAgeRatingDeclarationAsync(declaration.Data.Id, new AgeRatingD
 - **The questions about the age rating** are all the attributes of the declaration except the overrides, the Kids age band, the GRAC number and the web page, which are optional.
 - **App Store Connect works out the age rating** from your answers, and it can differ by territory. Read it with `ListTerritoryAgeRatingsForAppInfoAsync`, `Include("territory")` and `Limit(200)`. `AgeRatingOverrideV2` raises it.
 - **Your own license agreement** applies only in the territories you name, and Apple's standard one in the rest. Create it with `CreateEndUserLicenseAgreementAsync`. You can change it at any time, without a new version, and new territories replace the old ones.
+
+### App pricing and availability
+
+A new app needs a price, even when it is free, and a list of the territories it is for. You can't submit its first version without them. After that, you can change both at any time, without a new version.
+
+Any price above zero needs the Paid Apps Agreement, which the Account Holder accepts on the App Store Connect website. This gives a new app one price:
+
+```csharp
+// 1. Find the price in the territory that decides the price of the others.
+string? pricePointId = null;
+var pricePoints = await client.ListPricePointsForAppAsync(
+    appId,
+    new AppStoreConnectQuery().Filter("territory", "USA").Limit(200));
+
+await foreach (var pricePoint in client.EnumerateResourcesAsync(pricePoints))
+{
+    if (decimal.Parse(pricePoint.Attributes!.CustomerPrice!, CultureInfo.InvariantCulture) == 4.99m)
+    {
+        pricePointId = pricePoint.Id;
+        break;
+    }
+}
+
+// 2. Set it. You make up the ID of the price, but it needs the ${...} around it.
+await client.CreateAppPriceScheduleAsync(new AppPriceScheduleCreateRequest
+{
+    Data = new AppPriceScheduleCreateRequestData
+    {
+        Relationships = new AppPriceScheduleCreateRequestDataRelationships
+        {
+            App = RelationshipDeclaration.To("apps", appId),
+            BaseTerritory = RelationshipDeclaration.To("territories", "USA"),
+            ManualPrices = RelationshipDeclarationList.To("appPrices", "${price}")
+        }
+    },
+    Included =
+    [
+        new AppPriceV2InlineCreate
+        {
+            Id = "${price}",
+            Attributes = new AppPriceV2InlineCreateAttributes(), // Without dates, it applies from now on.
+            Relationships = new AppPriceV2InlineCreateRelationships
+            {
+                AppPricePoint = RelationshipDeclaration.To(
+                    "appPricePoints",
+                    pricePointId ?? throw new InvalidOperationException("The App Store has no such price."))
+            }
+        }
+    ]
+});
+```
+
+In every territory you leave out, the App Store works out the price from the base territory, and adjusts it when exchange rates or taxes change. A price you set there yourself is never adjusted. `ListEqualizationsForAppPricePointAsync` shows what the App Store would charge.
+
+**An app that has a price takes more care.** The new schedule replaces the old one, so whatever you leave out is gone, planned changes included. This plans a new price in the base territory, and sends the rest again. Apple allows planned changes once you have accepted the Paid Apps Agreement and submitted the app for review:
+
+```csharp
+var today = DateOnly.FromDateTime(DateTime.UtcNow);
+var change = today.AddMonths(1); // Any day from tomorrow up to the end of next year.
+
+// 1. Keep the base territory. Another one changes the automatic prices at once, and the prices of
+//    in-app purchases that follow the app.
+var baseTerritory = await client.GetBaseTerritoryForAppPriceScheduleAsync(appId);
+
+// 2. Read the prices you set yourself, on every page.
+var manualPrices = await client.ListManualPricesForAppPriceScheduleAsync(
+    appId,
+    new AppStoreConnectQuery().Include("appPricePoint", "territory").Limit(200));
+
+var prices = new List<AppPriceV2InlineCreate>();
+
+await foreach (var price in client.EnumerateResourcesAsync(manualPrices))
+{
+    var start = price.Attributes!.StartDate;
+    var end = price.Attributes.EndDate;
+
+    if (end <= today)
+    {
+        continue; // It no longer applies.
+    }
+
+    // 3. In the base territory, the new price takes over on the day of the change.
+    if (price.Relationships!["territory"].ToOne()!.Id == baseTerritory.Data.Id)
+    {
+        if (start >= change)
+        {
+            continue; // This drops a later change that was planned there.
+        }
+
+        end = end < change ? end : change;
+    }
+
+    // Apple doesn't document what to send for a price that started in the past. Without a start date,
+    // it takes effect immediately, which keeps the price people already pay.
+    AddPrice(price.Relationships["appPricePoint"].ToOne()!.Id, start <= today ? null : start, end);
+}
+
+// 4. Add the new price. Find its price point as above, in the base territory of the app.
+AddPrice(newPricePointId, change, null);
+
+await client.CreateAppPriceScheduleAsync(new AppPriceScheduleCreateRequest
+{
+    Data = new AppPriceScheduleCreateRequestData
+    {
+        Relationships = new AppPriceScheduleCreateRequestDataRelationships
+        {
+            App = RelationshipDeclaration.To("apps", appId),
+            BaseTerritory = RelationshipDeclaration.To("territories", baseTerritory.Data.Id),
+            ManualPrices = RelationshipDeclarationList.To("appPrices", prices.Select(price => price.Id).ToArray())
+        }
+    },
+    Included = prices.ToArray()
+});
+
+void AddPrice(string pricePointId, DateOnly? start, DateOnly? end)
+{
+    prices.Add(new AppPriceV2InlineCreate
+    {
+        Id = "${price" + prices.Count + "}",
+        Attributes = new AppPriceV2InlineCreateAttributes { StartDate = start, EndDate = end },
+        Relationships = new AppPriceV2InlineCreateRelationships
+        {
+            AppPricePoint = RelationshipDeclaration.To("appPricePoints", pricePointId)
+        }
+    });
+}
+```
+
+- **To change the price now** instead, skip every price of the base territory in step 3, and add the new one without dates. That also drops the changes planned there.
+- **Don't run this on a day when a price starts or ends.** A new day [starts at a different hour in each territory](https://developer.apple.com/help/app-store-connect/reference/pricing-and-availability/app-store-pricing-and-availability-start-times-by-country-or-region), so a price could change some hours early.
+
+A new app also needs to know where it is available. You do this once for an app, and name every territory, also the ones it isn't for:
+
+```csharp
+var territoryIds = new List<string>();
+var territories = await client.ListTerritoriesAsync(new AppStoreConnectQuery().Limit(200));
+
+await foreach (var territory in client.EnumerateResourcesAsync(territories))
+{
+    territoryIds.Add(territory.Id);
+}
+
+await client.CreateAppAvailabilityAsync(new AppAvailabilityV2CreateRequest
+{
+    Data = new AppAvailabilityV2CreateRequestData
+    {
+        Attributes = new AppAvailabilityV2CreateRequestDataAttributes { AvailableInNewTerritories = true },
+        Relationships = new AppAvailabilityV2CreateRequestDataRelationships
+        {
+            App = RelationshipDeclaration.To("apps", appId),
+            TerritoryAvailabilities = RelationshipDeclarationList.To(
+                "territoryAvailabilities",
+                territoryIds.Select(id => "${" + id + "}").ToArray())
+        }
+    },
+    Included = territoryIds.Select(id => new TerritoryAvailabilityInlineCreate
+    {
+        Id = "${" + id + "}",
+        Attributes = new TerritoryAvailabilityInlineCreateAttributes { Available = id != "CHN" },
+        Relationships = new TerritoryAvailabilityInlineCreateRelationships
+        {
+            Territory = RelationshipDeclaration.To("territories", id)
+        }
+    }).ToArray()
+});
+```
+
+- **Apple doesn't document what happens to a territory you leave out,** but has been seen refusing the request. It has also been seen refusing a second availability for the same app.
+- **To change an app that has an availability,** find it with `GetAvailabilityForAppAsync`, and its territories with `ListTerritoryAvailabilitiesForAppAvailabilityAsync`, `Include("territory")` and `Limit(200)`, since one page doesn't hold them all by default. Then call `UpdateTerritoryAvailabilityAsync` for each one that changes. Only the App Store Connect website can change `AvailableInNewTerritories`.
+- **To offer a pre-order,** set `Available` and `PreOrderEnabled` to `true`, with a `ReleaseDate`, in the territories where the app has never been out. The date can be 2 to 180 days ahead, or up to 365 when the app is already out somewhere else. The pre-order of a new app starts when you release its approved version, which only the website can do. In an app that is already out, it starts immediately.
+- **A pre-order ends** by itself on its release date, or as soon as you call `CreateEndAppAvailabilityPreOrderAsync`. Both release the app, and charge everyone who ordered it if it isn't free. If its price changed in the meantime, they pay the lower of the price they ordered at and the price on the release date.
+- **Withdrawing a pre-order** means the people who ordered don't get the app, and aren't charged, unless you offer it again before the release date. Apple describes this for its website, and doesn't say which attribute does it in the API. So expect it both when you set `Available` to `false` and when you set `PreOrderEnabled` to `false`. After the release date, you can't offer a pre-order there again.
+- **If people can't get the app somewhere,** the `ContentStatuses` of that territory say why.
 
 ### App Asset Library
 
@@ -721,4 +895,4 @@ A client handed an `HttpClient` never disposes it, so the factory keeps that lif
 
 Built against the App Store Connect API specification 4.6.1.
 
-Covered today: apps, app information with its categories, age ratings and license agreements, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: app pricing and availability, export compliance documents, custom product pages, product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.
+Covered today: apps, app information with its categories, age ratings and license agreements, app pricing and availability with pre-orders, App Store versions with their localizations, builds, releases, App Review details and routing app coverage files, in-app purchases, subscriptions and subscription groups together with their versions, subscription pricing with volume tiers, retention messages and offers, the App Asset Library, review submissions, offer codes, customer reviews, analytics reports, performance metrics and diagnostics, TestFlight builds and beta groups, and Game Center: achievements, leaderboards and their sets, activities, challenges, groups, matchmaking, score and achievement submissions, and the moderation of players and scores. Not covered yet, among others: export compliance documents, custom product pages, product page experiments, in-app events, App Clips, alternative distribution, provisioning and Xcode Cloud.

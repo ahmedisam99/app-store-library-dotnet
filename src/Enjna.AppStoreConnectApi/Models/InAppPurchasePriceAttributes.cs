@@ -17,8 +17,8 @@ public sealed class InAppPurchasePriceAttributes
     public DateOnly? StartDate { get; set; }
 
     /// <summary>
-    /// The last date the price applies on. A price with no end date stays in effect until the next
-    /// scheduled price change.
+    /// The date the price stops applying. When another price follows it, that one starts on this
+    /// same date. A price with no end date stays in effect until the next scheduled price change.
     /// </summary>
     [JsonPropertyName("endDate")]
     public DateOnly? EndDate { get; set; }

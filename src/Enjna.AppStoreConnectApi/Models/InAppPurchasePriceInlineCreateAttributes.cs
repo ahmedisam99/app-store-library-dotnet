@@ -18,8 +18,8 @@ public sealed class InAppPurchasePriceInlineCreateAttributes
     public DateOnly? StartDate { get; set; }
 
     /// <summary>
-    /// The last date the price applies on. Leave it unset to keep the price in effect until the
-    /// next scheduled price change.
+    /// The date the price stops applying. When another price follows it, that one starts on this
+    /// same date. Leave it unset to keep the price in effect until the next scheduled price change.
     /// </summary>
     /// <remarks>
     /// Leaving this <c>null</c> leaves the attribute out of the request, which is the shape Apple's
