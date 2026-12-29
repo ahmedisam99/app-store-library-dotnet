@@ -38,6 +38,101 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/alternativeDistributionDomains",
+      "method": "ListAlternativeDistributionDomainsAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/alternativeDistributionDomains",
+      "method": "CreateAlternativeDistributionDomainAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/alternativeDistributionDomains/{id}",
+      "method": "DeleteAlternativeDistributionDomainAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionDomains/{id}",
+      "method": "GetAlternativeDistributionDomainAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionKeys",
+      "method": "ListAlternativeDistributionKeysAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/alternativeDistributionKeys",
+      "method": "CreateAlternativeDistributionKeyAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/alternativeDistributionKeys/{id}",
+      "method": "DeleteAlternativeDistributionKeyAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionKeys/{id}",
+      "method": "GetAlternativeDistributionKeyAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackageDeltas/{id}",
+      "method": "GetAlternativeDistributionPackageDeltaAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackageVariants/{id}",
+      "method": "GetAlternativeDistributionPackageVariantAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackageVersions/{id}",
+      "method": "GetAlternativeDistributionPackageVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackageVersions/{id}/deltas",
+      "method": "ListDeltasForAlternativeDistributionPackageVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackageVersions/{id}/relationships/deltas",
+      "method": "ListDeltaIdsForAlternativeDistributionPackageVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackageVersions/{id}/relationships/variants",
+      "method": "ListVariantIdsForAlternativeDistributionPackageVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackageVersions/{id}/variants",
+      "method": "ListVariantsForAlternativeDistributionPackageVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/alternativeDistributionPackages",
+      "method": "CreateAlternativeDistributionPackageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackages/{id}",
+      "method": "GetAlternativeDistributionPackageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackages/{id}/relationships/versions",
+      "method": "ListVersionIdsForAlternativeDistributionPackageAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/alternativeDistributionPackages/{id}/versions",
+      "method": "ListVersionsForAlternativeDistributionPackageAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/analyticsReportInstances/{id}",
       "method": "GetAnalyticsReportInstanceAsync"
     },
@@ -998,6 +1093,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/alternativeDistributionPackage",
+      "method": "GetAlternativeDistributionPackageForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/appClipDefaultExperience",
       "method": "GetAppClipDefaultExperienceForAppStoreVersionAsync"
     },
@@ -1035,6 +1135,11 @@
       "verb": "GET",
       "path": "/v1/appStoreVersions/{id}/gameCenterAppVersion",
       "method": "GetGameCenterAppVersionForAppStoreVersionAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/appStoreVersions/{id}/relationships/alternativeDistributionPackage",
+      "method": "GetAlternativeDistributionPackageIdForAppStoreVersionAsync"
     },
     {
       "verb": "GET",
@@ -1125,6 +1230,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/accessibilityDeclarations",
       "method": "ListAccessibilityDeclarationsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/alternativeDistributionKey",
+      "method": "GetAlternativeDistributionKeyForAppAsync"
     },
     {
       "verb": "GET",
@@ -1268,6 +1378,11 @@
     },
     {
       "verb": "GET",
+      "path": "/v1/apps/{id}/marketplaceSearchDetail",
+      "method": "GetMarketplaceSearchDetailForAppAsync"
+    },
+    {
+      "verb": "GET",
       "path": "/v1/apps/{id}/metrics/betaTesterUsages",
       "method": "ListBetaTesterUsageMetricsForAppAsync"
     },
@@ -1295,6 +1410,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/accessibilityDeclarations",
       "method": "ListAccessibilityDeclarationIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/alternativeDistributionKey",
+      "method": "GetAlternativeDistributionKeyIdForAppAsync"
     },
     {
       "verb": "GET",
@@ -1435,6 +1555,11 @@
       "verb": "GET",
       "path": "/v1/apps/{id}/relationships/inAppPurchasesV2",
       "method": "ListInAppPurchaseIdsForAppAsync"
+    },
+    {
+      "verb": "GET",
+      "path": "/v1/apps/{id}/relationships/marketplaceSearchDetail",
+      "method": "GetMarketplaceSearchDetailIdForAppAsync"
     },
     {
       "verb": "GET",
@@ -3430,6 +3555,21 @@
       "verb": "GET",
       "path": "/v1/inAppPurchaseVersions/{id}/relationships/localizations",
       "method": "ListLocalizationIdsForInAppPurchaseVersionAsync"
+    },
+    {
+      "verb": "POST",
+      "path": "/v1/marketplaceSearchDetails",
+      "method": "CreateMarketplaceSearchDetailAsync"
+    },
+    {
+      "verb": "DELETE",
+      "path": "/v1/marketplaceSearchDetails/{id}",
+      "method": "DeleteMarketplaceSearchDetailAsync"
+    },
+    {
+      "verb": "PATCH",
+      "path": "/v1/marketplaceSearchDetails/{id}",
+      "method": "UpdateMarketplaceSearchDetailAsync"
     },
     {
       "verb": "GET",
